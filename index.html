@@ -708,611 +708,6 @@ html{scroll-behavior:smooth}
 </footer>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════════════════
-   Three artifacts. Each is one self-contained HTML file, stored exactly as
-   written here and rendered the way Exhibit renders one: into a sandboxed
-   frame with no same-origin access, behind a storage shim the host injects at
-   render time and that appears in none of these files.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-var ART = {};
-
-/* ── Field · a strange attractor you steer ──────────────────────────────── */
-ART.field = {
-  name: "Field", id: "av-w4kz", slot: "slot-a",
-  body: `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Field</title>
-<style>
-  html,body{height:100%}
-  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
-       overflow:hidden;touch-action:none;
-       font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
-  canvas{flex:1;width:100%;min-height:0;display:block;cursor:crosshair}
-  .bar{display:flex;align-items:center;gap:16px;padding:11px 16px;
-       border-top:1px solid #E3E5E0;
-       font:500 10px ui-sans-serif,system-ui,sans-serif;
-       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
-  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
-     font-variant-numeric:tabular-nums;display:inline-block;min-width:3.6em}
-  .go{font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
-      text-transform:uppercase;padding:6px 11px;border:1.5px solid #16181C;
-      border-radius:2px;background:#fff;color:#16181C;cursor:pointer}
-  .go:hover{background:#16181C;color:#fff}
-  .hint{margin-left:auto;color:#DE281D}
-  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
-</style>
-
-<canvas id="c"></canvas>
-<div class="bar">
-  <span>a <span class="v" id="va"></span></span>
-  <span>b <span class="v" id="vb"></span></span>
-  <button class="go" type="button" id="shuffle">Shuffle</button>
-  <span class="hint">Drag the field</span>
-</div>
-
-<script>
-  var c = document.getElementById("c"), x = c.getContext("2d");
-  var va = document.getElementById("va"), vb = document.getElementById("vb");
-  var P = { a: num("a", 164), b: num("b", -190), c: num("c", 32), d: num("d", 153) };
-  var px = 0.1, py = 0.1, w = 0, h = 0, mx = null, my = null;
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function num(k, dflt) { return Number(localStorage.getItem(k) || dflt) / 100; }
-
-  function size() {
-    if (!c.clientWidth || !c.clientHeight) return false;   // never measure 0x0
-    var r = Math.min(devicePixelRatio || 1, 2);
-    w = c.clientWidth; h = c.clientHeight;
-    c.width = w * r; c.height = h * r;
-    x.setTransform(r, 0, 0, r, 0, 0);
-    wipe();
-    return true;
-  }
-  function wipe() { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); px = 0.1; py = 0.1; }
-
-  // de Jong. Four numbers in, an infinite line out, no dependencies anywhere.
-  function draw(n) {
-    x.fillStyle = "rgba(255,255,255,.04)";
-    x.fillRect(0, 0, w, h);
-    x.fillStyle = "rgba(35,85,158,.5)";
-    var s = Math.min(w, h) / 4.4;
-    for (var i = 0; i < n; i++) {
-      var nx = Math.sin(P.a * py) - Math.cos(P.b * px);
-      var ny = Math.sin(P.c * px) - Math.cos(P.d * py);
-      px = nx; py = ny;
-      x.fillRect(w / 2 + px * s, h / 2 + py * s, 1, 1);
-    }
-    if (mx !== null) {
-      x.strokeStyle = "#DE281D"; x.lineWidth = 1.5;
-      x.strokeRect(mx - 7, my - 7, 14, 14);
-      x.beginPath();
-      x.moveTo(mx - 15, my); x.lineTo(mx - 10, my);
-      x.moveTo(mx + 10, my); x.lineTo(mx + 15, my);
-      x.moveTo(mx, my - 15); x.lineTo(mx, my - 10);
-      x.moveTo(mx, my + 10); x.lineTo(mx, my + 15);
-      x.stroke();
-    }
-  }
-  function loop() { draw(1500); requestAnimationFrame(loop); }
-
-  function label() {
-    va.textContent = P.a.toFixed(2);
-    vb.textContent = P.b.toFixed(2);
-    localStorage.setItem("a", Math.round(P.a * 100));
-    localStorage.setItem("b", Math.round(P.b * 100));
-  }
-
-  function steer(e) {
-    var r = c.getBoundingClientRect();
-    mx = Math.max(0, Math.min(w, e.clientX - r.left));
-    my = Math.max(0, Math.min(h, e.clientY - r.top));
-    P.a = 1 + (mx / w) * 2;          // never through zero: zero is a dead point
-    P.b = -1 - (my / h) * 2;
-    label();                          // no wipe: the fade smears one into the next
-  }
-
-  c.addEventListener("pointerdown", function (e) {
-    c.setPointerCapture(e.pointerId); steer(e);
-  });
-  c.addEventListener("pointermove", function (e) { if (e.buttons) steer(e); });
-
-  function away() {
-    var v = 0.4 + Math.random() * 2.0;
-    return Math.round((Math.random() < 0.5 ? -v : v) * 100) / 100;
-  }
-
-  document.getElementById("shuffle").addEventListener("click", function () {
-    P.c = away(); P.d = away();
-    localStorage.setItem("c", Math.round(P.c * 100));
-    localStorage.setItem("d", Math.round(P.d * 100));
-    wipe();
-  });
-
-  if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(c);
-  label();
-  (function boot() {
-    if (!size()) { requestAnimationFrame(boot); return; }
-    if (still) draw(90000); else requestAnimationFrame(loop);
-  })();
-<\/script>
-`};
-
-/* ── Ramp · a palette you drag out of a colour field ────────────────────── */
-ART.ramp = {
-  name: "Ramp", id: "av-7d2p", slot: "slot-b",
-  body: `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Ramp</title>
-<style>
-  html,body{height:100%}
-  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
-       overflow:hidden;touch-action:none;
-       font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
-  .field{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
-         cursor:crosshair}
-  .field div{display:flex;align-items:flex-end;padding:12px 9px}
-  .field span{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.03em}
-  .bar{display:flex;align-items:center;gap:16px;padding:11px 16px;
-       border-top:1px solid #E3E5E0;
-       font:500 10px ui-sans-serif,system-ui,sans-serif;
-       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
-  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
-     font-variant-numeric:tabular-nums}
-  .hint{margin-left:auto;color:#DE281D}
-</style>
-
-<div class="field" id="f">
-  <div><span></span></div><div><span></span></div><div><span></span></div>
-  <div><span></span></div><div><span></span></div>
-</div>
-<div class="bar">
-  <span>hue <span class="v" id="vh"></span></span>
-  <span>chroma <span class="v" id="vc"></span></span>
-  <span class="hint">Drag across, and up</span>
-</div>
-
-<script>
-  var STEP = [94, 80, 62, 44, 27];
-  var f = document.getElementById("f");
-  var vh = document.getElementById("vh"), vc = document.getElementById("vc");
-  var hue = Number(localStorage.getItem("hue") || 214);
-  var sat = Number(localStorage.getItem("chroma") || 62);
-
-  // hsl to hex by hand, because a colour tool that needs a CDN is not a file
-  function hex(l) {
-    var s = sat / 100, a = s * Math.min(l, 1 - l);
-    function ch(n) {
-      var k = (n + hue / 30) % 12;
-      var v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-      return Math.round(255 * v).toString(16).padStart(2, "0");
-    }
-    return "#" + ch(0) + ch(8) + ch(4);
-  }
-
-  function draw() {
-    var all = [];
-    for (var i = 0; i < 5; i++) {
-      var col = hex(STEP[i] / 100).toUpperCase();
-      all.push(col);
-      f.children[i].style.background = col;
-      var t = f.children[i].firstChild;
-      t.textContent = col;
-      t.style.color = STEP[i] > 55 ? "#16181C" : "#FFFFFF";
-    }
-    vh.textContent = Math.round(hue);
-    vc.textContent = Math.round(sat);
-    localStorage.setItem("hue", Math.round(hue));
-    localStorage.setItem("chroma", Math.round(sat));
-    localStorage.setItem("ramp", all.join(","));
-  }
-
-  function pick(e) {
-    var r = f.getBoundingClientRect();
-    var fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    var fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-    hue = fx * 359;
-    sat = 95 - fy * 80;
-    draw();
-  }
-
-  f.addEventListener("pointerdown", function (e) { f.setPointerCapture(e.pointerId); pick(e); });
-  f.addEventListener("pointermove", function (e) { if (e.buttons) pick(e); });
-  draw();
-<\/script>
-`};
-
-/* ── Board · the one artifact here that reaches the network ─────────────
-   It fetches real readings from a real host. Whether it can is decided by
-   the policy the render surface stamps into the document, which is built
-   from the allowlist in the section it lives in. Refused, it says which
-   directive refused it, using the browser's own violation event.
-   ──────────────────────────────────────────────────────────────────── */
-ART.board = {
-  name: "Board", id: "av-9f2c",
-  body: `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Board</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<style>
-  html,body{height:100%}
-  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
-       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
-  .places{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
-  .places button{
-    font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
-    text-transform:uppercase;padding:6px 10px;border:1.5px solid #DFE1DC;
-    border-radius:2px;background:#fff;color:#585F69;cursor:pointer}
-  .places button:hover{border-color:#16181C;color:#16181C}
-  .places button[aria-pressed="true"]{background:#16181C;border-color:#16181C;color:#fff}
-  .read{flex:1;min-height:0;display:flex;align-items:center;gap:clamp(16px,4vw,40px);
-        padding:0 16px;flex-wrap:wrap}
-  .temp{font-family:Archivo,Helvetica Neue,Arial,sans-serif;
-        font-variation-settings:"wdth" 110,"wght" 800;
-        font-size:clamp(44px,7vw,72px);line-height:.9;letter-spacing:-.035em}
-  .temp i{font-style:normal;font-size:.38em;font-variation-settings:"wdth" 110,"wght" 600;
-          color:#6E757E;letter-spacing:0}
-  dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 14px;align-content:center}
-  dt{font:500 9.5px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
-     text-transform:uppercase;color:#6E757E}
-  dd{margin:0;font:500 13px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-  .halt{max-width:38ch;font:400 12px/1.55 ui-sans-serif,system-ui,sans-serif;color:#585F69}
-  .halt b{display:block;font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
-          text-transform:uppercase;color:#BE2114;margin-bottom:5px}
-  .halt code{font:500 11px ui-monospace,Menlo,monospace;background:#F2F2EE;padding:1px 4px;
-             border-radius:2px;color:#16181C}
-  .log{border-top:1px solid #E3E5E0;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;
-       font:400 10.5px/1.6 ui-monospace,Menlo,monospace;color:#6E757E}
-  .log .ok{color:#23559E}
-  .log .no{color:#BE2114}
-  .log .next{margin-left:auto;font-variant-numeric:tabular-nums}
-  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
-</style>
-
-<div class="places" id="places"></div>
-<div class="read" id="read"></div>
-<div class="log" id="log"></div>
-
-<script>
-  var PLACES = [
-    { n: "Reykjavik", la: 64.15, lo: -21.94 },
-    { n: "Berlin",    la: 52.52, lo: 13.41 },
-    { n: "Nairobi",   la: -1.29, lo: 36.82 },
-    { n: "Singapore", la: 1.35,  lo: 103.82 },
-    { n: "Ushuaia",   la: -54.8, lo: -68.3 }
-  ];
-  var HOST = "api.open-meteo.com";
-  var EVERY = 45;
-
-  var places = document.getElementById("places");
-  var read = document.getElementById("read");
-  var log = document.getElementById("log");
-  var pick = Number(localStorage.getItem("place") || 1);
-  var refused = null, left = EVERY, timer = null, seen = {};
-
-  // The browser names every directive that refused something. Record them all.
-  document.addEventListener("securitypolicyviolation", function (e) {
-    seen[e.effectiveDirective] = true;
-    if (e.blockedURI && e.blockedURI.indexOf(HOST) > -1) {
-      refused = e.effectiveDirective;
-      show();
-    }
-    paintRefused();
-  });
-
-  PLACES.forEach(function (p, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = p.n;
-    b.setAttribute("aria-pressed", i === pick);
-    b.addEventListener("click", function () {
-      pick = i;
-      localStorage.setItem("place", i);
-      [].forEach.call(places.children, function (x, j) {
-        x.setAttribute("aria-pressed", j === i);
-      });
-      pull();
-    });
-    places.appendChild(b);
-  });
-
-  function line(cls, text) {
-    var s = document.createElement("span");
-    if (cls) s.className = cls;
-    s.textContent = text;
-    return s;
-  }
-
-  // No sniffing. Every refusal below is a directive the browser named itself.
-  function refusedList() {
-    var out = [];
-    for (var k in seen) if (seen.hasOwnProperty(k)) out.push(k);
-    return out.sort().join(", ");
-  }
-  function paintRefused() {
-    var el = document.getElementById("fs");
-    if (!el) return;
-    var r = refusedList();
-    el.textContent = r ? "refused " + r : "nothing refused";
-    el.className = r ? "no" : "ok";
-  }
-
-  function show(data, ms, bytes, err) {
-    read.textContent = "";
-    log.textContent = "";
-
-    if (data) {
-      var c = data.current;
-      var t = document.createElement("div");
-      t.className = "temp";
-      t.innerHTML = Math.round(c.temperature_2m) + "<i>&deg;C</i>";
-      read.appendChild(t);
-
-      var dl = document.createElement("dl");
-      dl.innerHTML =
-        "<dt>Place</dt><dd>" + PLACES[pick].n + "</dd>" +
-        "<dt>Wind</dt><dd>" + c.wind_speed_10m + " km/h</dd>" +
-        "<dt>Local time</dt><dd>" + String(c.time).replace("T", " ") + "</dd>" +
-        "<dt>Daylight</dt><dd>" + (c.is_day ? "yes" : "no") + "</dd>";
-      read.appendChild(dl);
-
-      log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
-      log.appendChild(line("ok", "200"));
-      log.appendChild(line("", ms + " ms"));
-      log.appendChild(line("", bytes + " B"));
-      var fs = line("", "");
-      fs.id = "fs";
-      log.appendChild(fs);
-      var nx = line("next", "next in " + left + "s");
-      nx.id = "nx";
-      log.appendChild(nx);
-      return;
-    }
-
-    var h = document.createElement("div");
-    h.className = "halt";
-    h.innerHTML = "<b>No reading</b>This artifact wants one host and cannot have it. " +
-      "The policy stamped into this document refused the request " +
-      (refused ? "under <code>" + refused + "</code>" : "before it left the page") +
-      ". Nothing else here broke.";
-    read.appendChild(h);
-
-    log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
-    log.appendChild(line("no", "refused"));
-    if (err) log.appendChild(line("", String(err).slice(0, 60)));
-    var f2 = line("", "");
-    f2.id = "fs";
-    log.appendChild(f2);
-    paintRefused();
-  }
-
-  setTimeout(paintRefused, 1400);   // late refusals still get reported
-
-  function pull() {
-    var p = PLACES[pick];
-    var url = "https://" + HOST + "/v1/forecast?latitude=" + p.la + "&longitude=" + p.lo +
-      "&current=temperature_2m,wind_speed_10m,is_day&timezone=auto";
-    var t0 = performance.now();
-    fetch(url).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.text();
-    }).then(function (body) {
-      left = EVERY;
-      show(JSON.parse(body), Math.round(performance.now() - t0), body.length);
-      paintRefused();
-    }, function (err) {
-      show(null, 0, 0, err && err.message ? err.message : err);
-    });
-  }
-
-  clearInterval(timer);
-  timer = setInterval(function () {
-    left--;
-    var nx = document.getElementById("nx");
-    if (nx) nx.textContent = "next in " + Math.max(0, left) + "s";
-    if (left <= 0) { left = EVERY; pull(); }
-  }, 1000);
-
-  pull();
-<\/script>
-`};
-
-/* ── Pulse · a sequencer that synthesises every sound it makes ──────────── */
-ART.pulse = {
-  name: "Pulse", id: "av-2r6d", slot: "slot-c",
-  body: `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Pulse</title>
-<style>
-  html,body{height:100%}
-  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
-       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
-  .seq{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:13px 16px 9px}
-  .ruler{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;height:8px;flex:0 0 auto}
-  .ruler i{display:block;background:#E7E9E3;border-radius:1px}
-  .ruler i:nth-child(4n+1){background:#CFD3CC}
-  .ruler i.on{background:#DE281D}
-  .row{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;flex:1;min-height:0}
-  .row button{border:1.5px solid #E7E9E3;border-radius:2px;background:#fff;
-              padding:0;min-width:0;cursor:pointer;transition:transform .09s ease-out}
-  .row button:hover{border-color:#16181C}
-  .row button[aria-pressed="true"]{background:var(--c);border-color:#16181C}
-  .row button.hit{transform:scale(.86)}
-  .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;
-       border-top:1px solid #E3E5E0;
-       font:500 10px ui-sans-serif,system-ui,sans-serif;
-       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
-  .go{font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
-      text-transform:uppercase;padding:7px 13px;border:1.5px solid #16181C;
-      border-radius:2px;background:#fff;color:#16181C;cursor:pointer}
-  .go:hover{background:#16181C;border-color:#16181C;color:#fff}
-  .go[data-on="1"],.go[data-on="1"]:hover{background:#DE281D;border-color:#DE281D;color:#fff}
-  input[type=range]{width:92px;accent-color:#23559E}
-  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
-     font-variant-numeric:tabular-nums}
-  .hint{margin-left:auto;color:#DE281D}
-  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
-  @media(prefers-reduced-motion:reduce){.row button{transition:none}}
-</style>
-
-<div class="seq" id="seq">
-  <div class="ruler" id="ruler"></div>
-  <div class="row" id="r0" style="--c:#16181C"></div>
-  <div class="row" id="r1" style="--c:#DE281D"></div>
-  <div class="row" id="r2" style="--c:#FAE317"></div>
-  <div class="row" id="r3" style="--c:#23559E"></div>
-</div>
-<div class="bar">
-  <button class="go" type="button" id="snd">Sound off</button>
-  <span>bpm <span class="v" id="vbpm"></span></span>
-  <input type="range" id="bpm" min="70" max="150" aria-label="Tempo">
-  <span class="hint">Tap the grid</span>
-</div>
-
-<script>
-  var DEFAULT = "1000001010000010" +   // kick
-                "0000100000001000" +   // snare
-                "1010101010101011" +   // hat
-                "0000000000100100";    // blip
-  var pat = (localStorage.getItem("pat") || DEFAULT).slice(0, 64).split("");
-  var bpm = Number(localStorage.getItem("bpm") || 104);
-
-  var ruler = document.getElementById("ruler");
-  var vbpm = document.getElementById("vbpm");
-  var bpmEl = document.getElementById("bpm");
-  var cells = [];
-
-  for (var s = 0; s < 16; s++) ruler.appendChild(document.createElement("i"));
-  for (var t = 0; t < 4; t++) {
-    var row = document.getElementById("r" + t);
-    for (var k = 0; k < 16; k++) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.dataset.i = t * 16 + k;
-      b.setAttribute("aria-label", "Track " + (t + 1) + ", step " + (k + 1));
-      row.appendChild(b);
-      cells.push(b);
-    }
-  }
-  cells.forEach(function (b, i) { b.setAttribute("aria-pressed", pat[i] === "1"); });
-
-  /* ── voices. Nothing is loaded; every sound is built from an oscillator
-     or a buffer of noise this file fills in itself. ─────────────────────── */
-  var ctx = null, on = false, noiseBuf = null;
-
-  function noise() {
-    if (!noiseBuf) {
-      var len = Math.floor(ctx.sampleRate * 0.3);
-      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-      var d = noiseBuf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    }
-    var src = ctx.createBufferSource();
-    src.buffer = noiseBuf;
-    return src;
-  }
-
-  function voice(track, at) {
-    var g = ctx.createGain();
-    g.connect(ctx.destination);
-    if (track === 0) {
-      var o = ctx.createOscillator();
-      o.type = "sine";
-      o.frequency.setValueAtTime(150, at);
-      o.frequency.exponentialRampToValueAtTime(44, at + 0.11);
-      g.gain.setValueAtTime(0.85, at);
-      g.gain.exponentialRampToValueAtTime(0.001, at + 0.26);
-      o.connect(g); o.start(at); o.stop(at + 0.28);
-    } else if (track === 1) {
-      var n = noise(), f = ctx.createBiquadFilter();
-      f.type = "highpass"; f.frequency.value = 1500;
-      g.gain.setValueAtTime(0.4, at);
-      g.gain.exponentialRampToValueAtTime(0.001, at + 0.17);
-      n.connect(f); f.connect(g); n.start(at); n.stop(at + 0.18);
-    } else if (track === 2) {
-      var n2 = noise(), f2 = ctx.createBiquadFilter();
-      f2.type = "highpass"; f2.frequency.value = 7200;
-      g.gain.setValueAtTime(0.18, at);
-      g.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
-      n2.connect(f2); f2.connect(g); n2.start(at); n2.stop(at + 0.06);
-    } else {
-      var o2 = ctx.createOscillator();
-      o2.type = "triangle";
-      o2.frequency.setValueAtTime(587, at);
-      g.gain.setValueAtTime(0.26, at);
-      g.gain.exponentialRampToValueAtTime(0.001, at + 0.14);
-      o2.connect(g); o2.start(at); o2.stop(at + 0.16);
-    }
-  }
-
-  /* ── transport. The playhead runs from load; sound waits for a click,
-     because a page that makes noise on its own is a rude page. ─────────── */
-  var step = 0, t0 = 0, timer = null, head = -1;
-
-  function flash(i) {
-    var b = cells[i];
-    b.classList.add("hit");
-    setTimeout(function () { b.classList.remove("hit"); }, 95);
-  }
-
-  function run() {
-    var due = t0 + step * (60000 / bpm / 4);
-    timer = setTimeout(function () {
-      var s = step % 16;
-      if (head >= 0) ruler.children[head].classList.remove("on");
-      ruler.children[s].classList.add("on");
-      head = s;
-      var at = on && ctx ? ctx.currentTime + 0.02 : 0;
-      for (var t = 0; t < 4; t++) {
-        if (pat[t * 16 + s] !== "1") continue;
-        flash(t * 16 + s);
-        if (on && ctx) voice(t, at);
-      }
-      step++;
-      run();
-    }, Math.max(0, due - performance.now()));
-  }
-
-  function restart() { clearTimeout(timer); t0 = performance.now(); step = 0; run(); }
-
-  document.getElementById("seq").addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (!b) return;
-    var i = Number(b.dataset.i);
-    pat[i] = pat[i] === "1" ? "0" : "1";
-    b.setAttribute("aria-pressed", pat[i] === "1");
-    localStorage.setItem("pat", pat.join(""));
-    if (pat[i] === "1" && on && ctx) voice(i >> 4, ctx.currentTime + 0.01);
-  });
-
-  document.getElementById("snd").addEventListener("click", function () {
-    on = !on;
-    if (on) {
-      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === "suspended") ctx.resume();
-    }
-    this.textContent = on ? "Sound on" : "Sound off";
-    this.dataset.on = on ? "1" : "";
-  });
-
-  bpmEl.value = bpm; vbpm.textContent = bpm;
-  bpmEl.addEventListener("input", function () {
-    bpm = Number(bpmEl.value);
-    vbpm.textContent = bpm;
-    localStorage.setItem("bpm", bpm);
-    restart();
-  });
-
-  restart();
-<\/script>
-`};
-</script>
-
-<script>
 /* ═══ the host frame ═══════════════════════════════════════════════════════
    What Exhibit's server and host page do for real: hold the state, inline it
    into the shim at render, and take write-throughs back over postMessage.
@@ -1323,8 +718,34 @@ ART.pulse = {
 (function () {
   "use strict";
 
+  /* ── where the artifacts come from ──────────────────────────────────
+     Point INSTANCE and each share path at a real Exhibit library and the
+     shelf loads that server's renders: its sandbox, its per-artifact
+     policy, its storage shim. Leave a share empty and the compartment
+     falls back to the copy in artifacts/, rendered here behind a stand-in
+     shim, so this page runs before it is wired up.
+     ─────────────────────────────────────────────────────────────────── */
+  var INSTANCE = "";
+
+  var ART = {
+    field: { name: "Field", id: "av-w4kz", share: "", slot: "slot-a" },
+    ramp:  { name: "Ramp",  id: "av-7d2p", share: "", slot: "slot-b" },
+    pulse: { name: "Pulse", id: "av-2r6d", share: "", slot: "slot-c" },
+    board: { name: "Board", id: "av-9f2c", share: "" }
+  };
+
   var IDS = ["field", "ramp", "pulse"];          // the shelf
-  var ALL = IDS.concat(["board"]);              // everything with state
+  var ALL = IDS.concat(["board"]);               // everything with state
+  var SOURCE = {};                               // key -> the file, once fetched
+
+  function fetchArtifact(key) {
+    return fetch("artifacts/" + key + ".html").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (text) { SOURCE[key] = text; return text; });
+  }
+
+  function live(key) { return !!(INSTANCE && ART[key].share); }
   var STORE_KEY = "exhibit.hero.shelf.v1";
   var frames = new Map();     // contentWindow -> artifact id
 
@@ -1366,7 +787,9 @@ ART.pulse = {
   }
 
   function mount(frame, id, extraHead) {
-    frame.srcdoc = inject(ART[id].body, (extraHead || "") + shim(id, state[id]));
+    if (live(id)) { frame.src = INSTANCE + ART[id].share; return; }
+    if (!SOURCE[id]) return;                     // not fetched yet
+    frame.srcdoc = inject(SOURCE[id], (extraHead || "") + shim(id, state[id]));
     frame.addEventListener("load", function () {
       if (frame.contentWindow) frames.set(frame.contentWindow, id);
     }, { once: true });
@@ -1405,23 +828,37 @@ ART.pulse = {
     el.innerHTML =
       '<div class="stage"><iframe sandbox="allow-scripts" title="' +
         a.name + ', running"></iframe></div>' +
-      '<div class="file"><pre>' + highlight(a.body) + "</pre></div>" +
+      '<div class="file"><pre></pre></div>' +
       '<div class="plaque">' +
         '<div class="plaque-top"><span class="plaque-name">' + a.name + "</span>" +
         '<span class="plaque-id">' + a.id + "</span></div>" +
         '<div class="plaque-bot">' +
-          '<span class="plaque-spec">single-file HTML &middot; ' + kb(a.body) +
-            " KB &middot; tier 1 &middot; no network</span>" +
+          '<span class="plaque-spec"></span>' +
           '<button class="dl" type="button" hidden>' + ARROW +
             '<span class="dl-t">Download</span></button>' +
         "</div>" +
       "</div>";
     shelf.appendChild(el);
-    mount(el.querySelector("iframe"), id);
 
     var dl = el.querySelector(".dl");
     savers.push(dl);
     dl.addEventListener("click", function () { handOver(dl, id); });
+
+    // A live share can render before its file arrives; the file is only
+    // needed for the source pane, the weight and the download.
+    if (live(id)) mount(el.querySelector("iframe"), id);
+
+    fetchArtifact(id).then(function (text) {
+      el.querySelector(".file pre").innerHTML = highlight(text);
+      el.querySelector(".plaque-spec").innerHTML =
+        "single-file HTML &middot; " + kb(text) +
+        " KB &middot; tier 1 &middot; " + (live(id) ? "served from your library" : "no network");
+      if (!live(id)) mount(el.querySelector("iframe"), id);
+      tally();
+    }, function (err) {
+      el.querySelector(".plaque-spec").textContent = "artifacts/" + id + ".html did not load";
+      el.querySelector(".file pre").textContent = String(err);
+    });
   });
 
   /* ── taking one home ──────────────────────────────────────────────────
@@ -1450,7 +887,8 @@ ART.pulse = {
     if (!handler) return;
     btn.disabled = true;
     say(btn, "Saving");
-    handler.save({ filename: id + ".html", data: ART[id].body }).then(
+    if (!SOURCE[id]) { say(btn, "Not loaded", true); btn.disabled = false; return; }
+    handler.save({ filename: id + ".html", data: SOURCE[id] }).then(
       function () { btn.disabled = false; say(btn, "Saved", true); },
       function (err) {
         btn.disabled = false;
@@ -1491,13 +929,16 @@ ART.pulse = {
   mRun.addEventListener("click", function () { view(false); });
   mFiles.addEventListener("click", function () { view(true); });
 
-  /* ── the shelf knows its own weight ──────────────────────────────────── */
-  var bytes = 0;
-  IDS.forEach(function (id) { bytes += new Blob([ART[id].body]).size; });
-  document.getElementById("stat").innerHTML =
-    "<b>" + IDS.length + "</b> artifacts &middot; <b>" + IDS.length +
-    "</b> files &middot; <b>" + (bytes / 1024).toFixed(1) +
-    " KB</b> &middot; nothing fetched, ever";
+  /* ── the shelf knows its own weight, once it has been handed one ────── */
+  function tally() {
+    var have = IDS.filter(function (id) { return SOURCE[id]; });
+    if (!have.length) return;
+    var bytes = have.reduce(function (n, id) { return n + new Blob([SOURCE[id]]).size; }, 0);
+    document.getElementById("stat").innerHTML =
+      "<b>" + IDS.length + "</b> artifacts &middot; <b>" + IDS.length +
+      "</b> files &middot; <b>" + (bytes / 1024).toFixed(1) + " KB</b> &middot; " +
+      (INSTANCE ? "served from your library" : "nothing fetched, ever");
+  }
 
   /* ── copy the run command ────────────────────────────────────────────── */
   var copyBtn = document.getElementById("copy");
@@ -1624,6 +1065,7 @@ ART.pulse = {
   var boardState = document.getElementById("board-state");
 
   function renderBoard() {
+    if (!SOURCE.board) return;                   // waiting on artifacts/board.html
     var meta = '<meta http-equiv="Content-Security-Policy" content="' +
       policy().replace(/"/g, "&quot;") + '">';
     mount(boardFrame, "board", meta);
@@ -1662,6 +1104,7 @@ ART.pulse = {
     }
     firstPaint = false;
   }
+  fetchArtifact("board").then(paintPolicy, function () {});
   paintPolicy();
 
   /* ── two devices, one artifact ───────────────────────────────────────── */
@@ -1676,7 +1119,8 @@ ART.pulse = {
   var pathSteps = [].slice.call(document.querySelectorAll("#path .step"));
   var macOpened = false, writes = 0;
 
-  mount(phoneFrame, "pulse");
+  if (SOURCE.pulse) mount(phoneFrame, "pulse");
+  else fetchArtifact("pulse").then(function () { mount(phoneFrame, "pulse"); });
 
   /* ── write-through, exactly one channel ──────────────────────────────── */
   window.addEventListener("message", function (e) {
