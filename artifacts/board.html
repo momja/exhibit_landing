@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .places{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
+  .places button{
+    font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+    text-transform:uppercase;padding:6px 10px;border:1.5px solid #DFE1DC;
+    border-radius:2px;background:#fff;color:#585F69;cursor:pointer}
+  .places button:hover{border-color:#16181C;color:#16181C}
+  .places button[aria-pressed="true"]{background:#16181C;border-color:#16181C;color:#fff}
+  .read{flex:1;min-height:0;display:flex;align-items:center;gap:clamp(16px,4vw,40px);
+        padding:0 16px;flex-wrap:wrap}
+  .temp{font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+        font-variation-settings:"wdth" 110,"wght" 800;
+        font-size:clamp(44px,7vw,72px);line-height:.9;letter-spacing:-.035em}
+  .temp i{font-style:normal;font-size:.38em;font-variation-settings:"wdth" 110,"wght" 600;
+          color:#6E757E;letter-spacing:0}
+  dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 14px;align-content:center}
+  dt{font:500 9.5px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+     text-transform:uppercase;color:#6E757E}
+  dd{margin:0;font:500 13px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+  .halt{max-width:38ch;font:400 12px/1.55 ui-sans-serif,system-ui,sans-serif;color:#585F69}
+  .halt b{display:block;font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+          text-transform:uppercase;color:#BE2114;margin-bottom:5px}
+  .halt code{font:500 11px ui-monospace,Menlo,monospace;background:#F2F2EE;padding:1px 4px;
+             border-radius:2px;color:#16181C}
+  .log{border-top:1px solid #E3E5E0;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;
+       font:400 10.5px/1.6 ui-monospace,Menlo,monospace;color:#6E757E}
+  .log .ok{color:#23559E}
+  .log .no{color:#BE2114}
+  .log .next{margin-left:auto;font-variant-numeric:tabular-nums}
+  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
+</style>
+
+<div class="places" id="places"></div>
+<div class="read" id="read"></div>
+<div class="log" id="log"></div>
+
+<script>
+  var PLACES = [
+    { n: "Reykjavik", la: 64.15, lo: -21.94 },
+    { n: "Berlin",    la: 52.52, lo: 13.41 },
+    { n: "Nairobi",   la: -1.29, lo: 36.82 },
+    { n: "Singapore", la: 1.35,  lo: 103.82 },
+    { n: "Ushuaia",   la: -54.8, lo: -68.3 }
+  ];
+  var HOST = "api.open-meteo.com";
+  var EVERY = 45;
+
+  var places = document.getElementById("places");
+  var read = document.getElementById("read");
+  var log = document.getElementById("log");
+  var pick = Number(localStorage.getItem("place") || 1);
+  var refused = null, left = EVERY, timer = null, seen = {};
+
+  // The browser names every directive that refused something. Record them all.
+  document.addEventListener("securitypolicyviolation", function (e) {
+    seen[e.effectiveDirective] = true;
+    if (e.blockedURI && e.blockedURI.indexOf(HOST) > -1) {
+      refused = e.effectiveDirective;
+      show();
+    }
+    paintRefused();
+  });
+
+  PLACES.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.n;
+    b.setAttribute("aria-pressed", i === pick);
+    b.addEventListener("click", function () {
+      pick = i;
+      localStorage.setItem("place", i);
+      [].forEach.call(places.children, function (x, j) {
+        x.setAttribute("aria-pressed", j === i);
+      });
+      pull();
+    });
+    places.appendChild(b);
+  });
+
+  function line(cls, text) {
+    var s = document.createElement("span");
+    if (cls) s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  // No sniffing. Every refusal below is a directive the browser named itself.
+  function refusedList() {
+    var out = [];
+    for (var k in seen) if (seen.hasOwnProperty(k)) out.push(k);
+    return out.sort().join(", ");
+  }
+  function paintRefused() {
+    var el = document.getElementById("fs");
+    if (!el) return;
+    var r = refusedList();
+    el.textContent = r ? "refused " + r : "nothing refused";
+    el.className = r ? "no" : "ok";
+  }
+
+  function show(data, ms, bytes, err) {
+    read.textContent = "";
+    log.textContent = "";
+
+    if (data) {
+      var c = data.current;
+      var t = document.createElement("div");
+      t.className = "temp";
+      t.innerHTML = Math.round(c.temperature_2m) + "<i>&deg;C</i>";
+      read.appendChild(t);
+
+      var dl = document.createElement("dl");
+      dl.innerHTML =
+        "<dt>Place</dt><dd>" + PLACES[pick].n + "</dd>" +
+        "<dt>Wind</dt><dd>" + c.wind_speed_10m + " km/h</dd>" +
+        "<dt>Local time</dt><dd>" + String(c.time).replace("T", " ") + "</dd>" +
+        "<dt>Daylight</dt><dd>" + (c.is_day ? "yes" : "no") + "</dd>";
+      read.appendChild(dl);
+
+      log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
+      log.appendChild(line("ok", "200"));
+      log.appendChild(line("", ms + " ms"));
+      log.appendChild(line("", bytes + " B"));
+      var fs = line("", "");
+      fs.id = "fs";
+      log.appendChild(fs);
+      var nx = line("next", "next in " + left + "s");
+      nx.id = "nx";
+      log.appendChild(nx);
+      return;
+    }
+
+    var h = document.createElement("div");
+    h.className = "halt";
+    h.innerHTML = "<b>No reading</b>This artifact wants one host and cannot have it. " +
+      "The policy stamped into this document refused the request " +
+      (refused ? "under <code>" + refused + "</code>" : "before it left the page") +
+      ". Nothing else here broke.";
+    read.appendChild(h);
+
+    log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
+    log.appendChild(line("no", "refused"));
+    if (err) log.appendChild(line("", String(err).slice(0, 60)));
+    var f2 = line("", "");
+    f2.id = "fs";
+    log.appendChild(f2);
+    paintRefused();
+  }
+
+  setTimeout(paintRefused, 1400);   // late refusals still get reported
+
+  function pull() {
+    var p = PLACES[pick];
+    var url = "https://" + HOST + "/v1/forecast?latitude=" + p.la + "&longitude=" + p.lo +
+      "&current=temperature_2m,wind_speed_10m,is_day&timezone=auto";
+    var t0 = performance.now();
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (body) {
+      left = EVERY;
+      show(JSON.parse(body), Math.round(performance.now() - t0), body.length);
+      paintRefused();
+    }, function (err) {
+      show(null, 0, 0, err && err.message ? err.message : err);
+    });
+  }
+
+  clearInterval(timer);
+  timer = setInterval(function () {
+    left--;
+    var nx = document.getElementById("nx");
+    if (nx) nx.textContent = "next in " + Math.max(0, left) + "s";
+    if (left <= 0) { left = EVERY; pull(); }
+  }, 1000);
+
+  pull();
+</script>

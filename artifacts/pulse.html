@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pulse</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .seq{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:13px 16px 9px}
+  .ruler{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;height:8px;flex:0 0 auto}
+  .ruler i{display:block;background:#E7E9E3;border-radius:1px}
+  .ruler i:nth-child(4n+1){background:#CFD3CC}
+  .ruler i.on{background:#DE281D}
+  .row{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;flex:1;min-height:0}
+  .row button{border:1.5px solid #E7E9E3;border-radius:2px;background:#fff;
+              padding:0;min-width:0;cursor:pointer;transition:transform .09s ease-out}
+  .row button:hover{border-color:#16181C}
+  .row button[aria-pressed="true"]{background:var(--c);border-color:#16181C}
+  .row button.hit{transform:scale(.86)}
+  .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;
+       border-top:1px solid #E3E5E0;
+       font:500 10px ui-sans-serif,system-ui,sans-serif;
+       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
+  .go{font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
+      text-transform:uppercase;padding:7px 13px;border:1.5px solid #16181C;
+      border-radius:2px;background:#fff;color:#16181C;cursor:pointer}
+  .go:hover{background:#16181C;border-color:#16181C;color:#fff}
+  .go[data-on="1"],.go[data-on="1"]:hover{background:#DE281D;border-color:#DE281D;color:#fff}
+  input[type=range]{width:92px;accent-color:#23559E}
+  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
+     font-variant-numeric:tabular-nums}
+  .hint{margin-left:auto;color:#DE281D}
+  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.row button{transition:none}}
+</style>
+
+<div class="seq" id="seq">
+  <div class="ruler" id="ruler"></div>
+  <div class="row" id="r0" style="--c:#16181C"></div>
+  <div class="row" id="r1" style="--c:#DE281D"></div>
+  <div class="row" id="r2" style="--c:#FAE317"></div>
+  <div class="row" id="r3" style="--c:#23559E"></div>
+</div>
+<div class="bar">
+  <button class="go" type="button" id="snd">Sound off</button>
+  <span>bpm <span class="v" id="vbpm"></span></span>
+  <input type="range" id="bpm" min="70" max="150" aria-label="Tempo">
+  <span class="hint">Tap the grid</span>
+</div>
+
+<script>
+  var DEFAULT = "1000001010000010" +   // kick
+                "0000100000001000" +   // snare
+                "1010101010101011" +   // hat
+                "0000000000100100";    // blip
+  var pat = (localStorage.getItem("pat") || DEFAULT).slice(0, 64).split("");
+  var bpm = Number(localStorage.getItem("bpm") || 104);
+
+  var ruler = document.getElementById("ruler");
+  var vbpm = document.getElementById("vbpm");
+  var bpmEl = document.getElementById("bpm");
+  var cells = [];
+
+  for (var s = 0; s < 16; s++) ruler.appendChild(document.createElement("i"));
+  for (var t = 0; t < 4; t++) {
+    var row = document.getElementById("r" + t);
+    for (var k = 0; k < 16; k++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.dataset.i = t * 16 + k;
+      b.setAttribute("aria-label", "Track " + (t + 1) + ", step " + (k + 1));
+      row.appendChild(b);
+      cells.push(b);
+    }
+  }
+  cells.forEach(function (b, i) { b.setAttribute("aria-pressed", pat[i] === "1"); });
+
+  /* ── voices. Nothing is loaded; every sound is built from an oscillator
+     or a buffer of noise this file fills in itself. ─────────────────────── */
+  var ctx = null, on = false, noiseBuf = null;
+
+  function noise() {
+    if (!noiseBuf) {
+      var len = Math.floor(ctx.sampleRate * 0.3);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuf;
+    return src;
+  }
+
+  function voice(track, at) {
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+    if (track === 0) {
+      var o = ctx.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(150, at);
+      o.frequency.exponentialRampToValueAtTime(44, at + 0.11);
+      g.gain.setValueAtTime(0.85, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.26);
+      o.connect(g); o.start(at); o.stop(at + 0.28);
+    } else if (track === 1) {
+      var n = noise(), f = ctx.createBiquadFilter();
+      f.type = "highpass"; f.frequency.value = 1500;
+      g.gain.setValueAtTime(0.4, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.17);
+      n.connect(f); f.connect(g); n.start(at); n.stop(at + 0.18);
+    } else if (track === 2) {
+      var n2 = noise(), f2 = ctx.createBiquadFilter();
+      f2.type = "highpass"; f2.frequency.value = 7200;
+      g.gain.setValueAtTime(0.18, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
+      n2.connect(f2); f2.connect(g); n2.start(at); n2.stop(at + 0.06);
+    } else {
+      var o2 = ctx.createOscillator();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(587, at);
+      g.gain.setValueAtTime(0.26, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.14);
+      o2.connect(g); o2.start(at); o2.stop(at + 0.16);
+    }
+  }
+
+  /* ── transport. The playhead runs from load; sound waits for a click,
+     because a page that makes noise on its own is a rude page. ─────────── */
+  var step = 0, t0 = 0, timer = null, head = -1;
+
+  function flash(i) {
+    var b = cells[i];
+    b.classList.add("hit");
+    setTimeout(function () { b.classList.remove("hit"); }, 95);
+  }
+
+  function run() {
+    var due = t0 + step * (60000 / bpm / 4);
+    timer = setTimeout(function () {
+      var s = step % 16;
+      if (head >= 0) ruler.children[head].classList.remove("on");
+      ruler.children[s].classList.add("on");
+      head = s;
+      var at = on && ctx ? ctx.currentTime + 0.02 : 0;
+      for (var t = 0; t < 4; t++) {
+        if (pat[t * 16 + s] !== "1") continue;
+        flash(t * 16 + s);
+        if (on && ctx) voice(t, at);
+      }
+      step++;
+      run();
+    }, Math.max(0, due - performance.now()));
+  }
+
+  function restart() { clearTimeout(timer); t0 = performance.now(); step = 0; run(); }
+
+  document.getElementById("seq").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var i = Number(b.dataset.i);
+    pat[i] = pat[i] === "1" ? "0" : "1";
+    b.setAttribute("aria-pressed", pat[i] === "1");
+    localStorage.setItem("pat", pat.join(""));
+    if (pat[i] === "1" && on && ctx) voice(i >> 4, ctx.currentTime + 0.01);
+  });
+
+  document.getElementById("snd").addEventListener("click", function () {
+    on = !on;
+    if (on) {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+    }
+    this.textContent = on ? "Sound on" : "Sound off";
+    this.dataset.on = on ? "1" : "";
+  });
+
+  bpmEl.value = bpm; vbpm.textContent = bpm;
+  bpmEl.addEventListener("input", function () {
+    bpm = Number(bpmEl.value);
+    vbpm.textContent = bpm;
+    localStorage.setItem("bpm", bpm);
+    restart();
+  });
+
+  restart();
+</script>

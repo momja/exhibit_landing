@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ramp</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;touch-action:none;
+       font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .field{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
+         cursor:crosshair}
+  .field div{display:flex;align-items:flex-end;padding:12px 9px}
+  .field span{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.03em}
+  .bar{display:flex;align-items:center;gap:16px;padding:11px 16px;
+       border-top:1px solid #E3E5E0;
+       font:500 10px ui-sans-serif,system-ui,sans-serif;
+       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
+  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
+     font-variant-numeric:tabular-nums}
+  .hint{margin-left:auto;color:#DE281D}
+</style>
+
+<div class="field" id="f">
+  <div><span></span></div><div><span></span></div><div><span></span></div>
+  <div><span></span></div><div><span></span></div>
+</div>
+<div class="bar">
+  <span>hue <span class="v" id="vh"></span></span>
+  <span>chroma <span class="v" id="vc"></span></span>
+  <span class="hint">Drag across, and up</span>
+</div>
+
+<script>
+  var STEP = [94, 80, 62, 44, 27];
+  var f = document.getElementById("f");
+  var vh = document.getElementById("vh"), vc = document.getElementById("vc");
+  var hue = Number(localStorage.getItem("hue") || 214);
+  var sat = Number(localStorage.getItem("chroma") || 62);
+
+  // hsl to hex by hand, because a colour tool that needs a CDN is not a file
+  function hex(l) {
+    var s = sat / 100, a = s * Math.min(l, 1 - l);
+    function ch(n) {
+      var k = (n + hue / 30) % 12;
+      var v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(255 * v).toString(16).padStart(2, "0");
+    }
+    return "#" + ch(0) + ch(8) + ch(4);
+  }
+
+  function draw() {
+    var all = [];
+    for (var i = 0; i < 5; i++) {
+      var col = hex(STEP[i] / 100).toUpperCase();
+      all.push(col);
+      f.children[i].style.background = col;
+      var t = f.children[i].firstChild;
+      t.textContent = col;
+      t.style.color = STEP[i] > 55 ? "#16181C" : "#FFFFFF";
+    }
+    vh.textContent = Math.round(hue);
+    vc.textContent = Math.round(sat);
+    localStorage.setItem("hue", Math.round(hue));
+    localStorage.setItem("chroma", Math.round(sat));
+    localStorage.setItem("ramp", all.join(","));
+  }
+
+  function pick(e) {
+    var r = f.getBoundingClientRect();
+    var fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    hue = fx * 359;
+    sat = 95 - fy * 80;
+    draw();
+  }
+
+  f.addEventListener("pointerdown", function (e) { f.setPointerCapture(e.pointerId); pick(e); });
+  f.addEventListener("pointermove", function (e) { if (e.buttons) pick(e); });
+  draw();
+</script>

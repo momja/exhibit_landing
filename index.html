@@ -1,0 +1,1744 @@
+<title>Exhibit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@300;400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* ── Exhibit ────────────────────────────────────────────────────────────────
+   A cabinet, not a page. The wall is plaster; the compartments are lit; the
+   structure between them is real. Palette is the product's own logo: De Stijl
+   primaries (#23559e / #fae317 / #de281d) against black.
+   One rule runs through the whole sheet: anything ON THE WALL uses the wall
+   palette and flips with the theme. Anything INSIDE THE GLASS uses the case
+   palette and never flips, because a lit vitrine is lit in both.
+   ──────────────────────────────────────────────────────────────────────── */
+
+:root{
+  --wall:#E2E4DE;
+  --ink:#16181C;
+  --ink-2:#454B54;
+  --ink-3:#5A616A;
+  --frame:#16181C;
+  --frame-hair:rgba(22,24,28,.16);
+
+  --blue:#23559E;
+  --blue-deep:#1A4076;
+  --red:#DE281D;
+  --yellow:#FAE317;
+  --link-hot:var(--blue);
+
+  /* inside the glass, fixed in both themes */
+  --case:#FFFFFF;
+  --case-ink:#16181C;
+  --case-ink-2:#585F69;
+  --case-ink-3:#6E757E;
+  --case-hair:#E3E5E0;
+
+  --shadow-case:0 1px 0 rgba(22,24,28,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --wall:#111419;
+    --ink:#E7E9E3;
+    --ink-2:#AEB4BC;
+    --ink-3:#7B828C;
+    --frame:#2A303A;
+    --frame-hair:rgba(231,233,227,.14);
+    --shadow-case:0 26px 64px -30px rgba(0,0,0,.9);
+    --link-hot:var(--yellow);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --wall:#111419;
+  --ink:#E7E9E3;
+  --ink-2:#AEB4BC;
+  --ink-3:#7B828C;
+  --frame:#2A303A;
+  --frame-hair:rgba(231,233,227,.14);
+  --shadow-case:0 26px 64px -30px rgba(0,0,0,.9);
+  --link-hot:var(--yellow);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--wall);
+  background-image:radial-gradient(circle at 1px 1px,var(--frame-hair) .5px,transparent 0);
+  background-size:4px 4px;
+  color:var(--ink);
+  font:400 1.0625rem/1.68 Spectral,Iowan Old Style,Palatino,Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3.4vw,40px)}
+
+/* ── type roles ─────────────────────────────────────────────────────────── */
+.display{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 118,"wght" 800;
+  line-height:.94; letter-spacing:-.025em; margin:0;
+}
+h2.display{text-wrap:balance}
+.tag{
+  font-family:DM Mono,ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.68rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+}
+
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:1px}
+
+/* ── top rail ───────────────────────────────────────────────────────────── */
+.top{background:var(--wall);border-bottom:1.5px solid var(--frame)}
+.top-in{display:flex;align-items:center;gap:18px;height:58px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand-mark{display:grid;grid-template-columns:8px 8px;grid-template-rows:8px 8px;gap:2px;flex:0 0 auto}
+.brand-mark i{display:block;background:var(--ink)}
+.brand-mark i:nth-child(1){background:var(--red)}
+.brand-mark i:nth-child(2){background:var(--yellow)}
+.brand-mark i:nth-child(3){background:var(--blue)}
+.brand-name{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:1.06rem;letter-spacing:.02em;
+}
+.top-link{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.76rem;letter-spacing:.06em;
+  text-decoration:none;color:var(--ink-2);padding:6px 2px;border-bottom:1.5px solid transparent;
+}
+.top-link:hover{color:var(--ink);border-bottom-color:var(--red)}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+.hero{padding-block:clamp(34px,4.8vw,58px) clamp(22px,2.6vw,30px)}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;color:var(--ink-3);margin-bottom:clamp(16px,2.2vw,24px)}
+.hero-eyebrow .bar{height:1.5px;flex:1;background:var(--frame-hair);max-width:110px}
+h1.display{font-size:clamp(2.4rem,5.7vw,4.9rem);max-width:none}
+.h1-said{display:block}
+.h1-turn{display:block;color:var(--ink-3);font-variation-settings:"wdth" 118,"wght" 500}
+.hero-cols{display:grid;gap:clamp(20px,3vw,48px);margin-top:clamp(20px,2.6vw,30px);align-items:end}
+@media(min-width:900px){.hero-cols{grid-template-columns:minmax(0,1fr) auto}}
+.hero-body{margin:0;max-width:50ch;font-size:clamp(1.06rem,1.5vw,1.16rem);color:var(--ink-2)}
+.hero-body b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.jump{
+  display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.jump a{text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.jump a:hover{color:var(--ink)}
+.jump .sq{width:8px;height:8px}
+.jump .is-blue{background:var(--blue)}
+.jump .is-red{background:var(--red)}
+.jump .is-yellow{background:var(--yellow)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 105,"wght" 700;
+  font-size:.94rem;
+  padding:13px 20px;border:1.5px solid var(--frame);border-radius:2px;
+  text-decoration:none;cursor:pointer;background:transparent;color:var(--ink);
+  transition:transform .13s cubic-bezier(.2,.7,.3,1),box-shadow .13s,background .13s;
+}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--frame)}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--frame);background:var(--blue-deep)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--frame)}
+.btn-ghost:hover{background:var(--ink);color:var(--wall);border-color:var(--ink)}
+
+.copyline{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.83rem;
+  padding:12px 14px;border:1.5px dashed var(--frame-hair);border-radius:2px;color:var(--ink-2);
+  background:transparent;cursor:copy;
+}
+.copyline:hover{border-color:var(--frame);color:var(--ink)}
+.copyline .dollar{color:var(--red)}
+.copyline .did{color:var(--link-hot);font-weight:500}
+
+/* ── the cabinet ────────────────────────────────────────────────────────────
+   Three compartments, unequal on purpose: two side by side over one wide one.
+   Nothing sits between the visitor and the artifact: the frames take pointer
+   events, because these are the tools, not pictures of them.
+   ──────────────────────────────────────────────────────────────────────── */
+.cabinet{
+  border:2px solid var(--frame);background:var(--frame);
+  box-shadow:var(--shadow-case);margin-bottom:clamp(52px,7vw,92px);
+}
+.rail{
+  display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;
+  background:var(--wall);padding:11px 14px;border-bottom:2px solid var(--frame);
+}
+.rail-title{color:var(--ink);display:flex;align-items:center;gap:9px}
+.rail-title .dot{width:9px;height:9px;background:var(--red);flex:0 0 auto}
+.rail-stat{
+  color:var(--ink-3);margin-right:auto;font-size:.66rem;letter-spacing:.1em;
+  font-variant-numeric:tabular-nums;
+}
+.rail-stat b{color:var(--ink-2);font-weight:500}
+@media(max-width:760px){.rail-stat{display:none}}
+
+.switch{
+  display:inline-flex;border:1.5px solid var(--frame);border-radius:2px;
+  overflow:hidden;background:var(--wall);margin-left:auto;
+}
+.switch button{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.68rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 13px;border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+  transition:background .14s,color .14s;
+}
+.switch button + button{border-left:1.5px solid var(--frame)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--wall)}
+.switch button:hover[aria-pressed="false"]{color:var(--ink);background:var(--frame-hair)}
+
+.shelf{display:grid;grid-template-columns:1fr;gap:2px}
+.slot{background:var(--case);display:flex;flex-direction:column;min-width:0;--stage:320px}
+@media(min-width:900px){
+  .shelf{grid-template-columns:repeat(12,1fr)}
+  .slot-a{grid-column:span 7;--stage:396px}
+  .slot-b{grid-column:span 5;--stage:396px}
+  .slot-c{grid-column:1 / -1;--stage:276px}
+}
+.stage{height:var(--stage);position:relative;background:var(--case)}
+.stage iframe{width:100%;height:100%;border:0;display:block;background:var(--case)}
+
+.plaque{
+  border-top:1px solid var(--case-hair);padding:12px 14px 14px;
+  background:var(--case);color:var(--case-ink);
+  display:flex;flex-direction:column;gap:4px;margin-top:auto;
+}
+.plaque-top{display:flex;align-items:baseline;gap:10px}
+.plaque-name{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 106,"wght" 700;
+  font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;margin-right:auto;
+}
+.plaque-id{font-family:DM Mono,ui-monospace,monospace;font-size:.64rem;color:var(--case-ink-3);letter-spacing:.06em}
+.plaque-bot{display:flex;align-items:center;gap:12px;min-height:29px}
+.plaque-spec{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;color:var(--case-ink-3);
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-right:auto;
+}
+
+/* The take-it-with-you control. Hidden until the viewer's runtime says it
+   can hand over a file, because a button that cannot do its job is worse
+   than no button. */
+.dl{
+  display:none;align-items:center;gap:7px;flex:0 0 auto;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.65rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 10px;border:1.5px solid var(--case-ink);border-radius:2px;
+  background:var(--case);color:var(--case-ink);cursor:pointer;
+  transition:background .13s,color .13s;
+}
+.cabinet.showing-files .dl{display:inline-flex}
+.dl:hover{background:var(--case-ink);color:var(--case)}
+.dl svg{width:11px;height:11px;flex:0 0 auto}
+.dl:disabled{opacity:.45;cursor:default;background:var(--case);color:var(--case-ink)}
+
+.cab-foot{
+  background:var(--wall);border-top:2px solid var(--frame);padding:12px 14px;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.72rem;color:var(--ink-3);
+  line-height:1.55;
+}
+.cab-foot b{color:var(--ink-2);font-weight:500}
+
+/* ── source view ────────────────────────────────────────────────────────── */
+.file{display:none;height:var(--stage);overflow:auto;background:#FBFBF9;border-bottom:1px solid var(--case-hair)}
+.file pre{
+  margin:0;padding:14px 18px 20px 32px;
+  font-family:DM Mono,ui-monospace,monospace;font-size:10.5px;line-height:1.62;
+  color:var(--case-ink-2);tab-size:2;
+  white-space:pre-wrap;word-break:break-word;text-indent:-16px;
+}
+.cabinet.showing-files .stage{display:none}
+.cabinet.showing-files .file{display:block}
+.k-tag{color:var(--blue);font-weight:500}
+.k-str{color:#BE2114}
+.k-com{color:var(--case-ink-3);font-style:italic}
+.k-kw{color:var(--case-ink);font-weight:500}
+
+/* ── sections ───────────────────────────────────────────────────────────── */
+.section{padding-block:clamp(52px,8vw,108px);border-top:1.5px solid var(--frame-hair)}
+.sec-head{display:grid;gap:clamp(16px,2.4vw,26px);margin-bottom:clamp(32px,4.4vw,52px)}
+@media(min-width:900px){
+  .sec-head{grid-template-columns:minmax(0,14ch) minmax(0,1fr);gap:clamp(26px,3.4vw,52px);align-items:start}
+}
+@media(min-width:1200px){
+  .sec-head{grid-template-columns:minmax(0,11ch) minmax(0,1.02fr) minmax(0,1fr)}
+  .sec-text{padding-top:.5em}
+}
+.sec-text{min-width:0}
+.sec-label{display:flex;align-items:center;gap:9px;color:var(--ink-3);padding-top:.55em}
+.sec-label .sq{width:10px;height:10px;flex:0 0 auto}
+.sec-label.is-blue .sq{background:var(--blue)}
+.sec-label.is-red .sq{background:var(--red)}
+.sec-label.is-yellow .sq{background:var(--yellow)}
+h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
+.sec-copy{margin:0;max-width:60ch;color:var(--ink-2)}
+.sec-copy + .sec-copy{margin-top:1.05em}
+.sec-copy code{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.86em;
+  background:var(--frame-hair);padding:.1em .38em;border-radius:2px;color:var(--ink);
+}
+.sec-copy b{color:var(--ink);font-weight:600}
+
+/* ── policy bench (containment) ─────────────────────────────────────────── */
+.bench{display:grid;grid-template-columns:1fr;gap:2px;background:var(--frame);border:2px solid var(--frame)}
+@media(min-width:900px){.bench{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.bench-pane{background:var(--case);color:var(--case-ink);padding:18px 18px 20px;min-width:0}
+
+/* the specimen at the door: a real artifact under the real policy below it */
+.bench-stage{grid-column:1 / -1;background:var(--case);display:flex;flex-direction:column}
+.stage-bar{
+  display:flex;align-items:center;gap:10px;margin:0;padding:11px 16px;
+  border-bottom:1px solid var(--case-hair);
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.stage-bar .nm{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 106,"wght" 700;
+  font-size:.86rem;letter-spacing:.04em;color:var(--case-ink);
+}
+.stage-bar .id{color:var(--case-ink-3);margin-right:auto}
+.stage-bar .live{color:var(--blue);display:flex;align-items:center;gap:7px}
+.stage-bar .live::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);
+  animation:beat 2.4s ease-in-out infinite;
+}
+.stage-bar .dead{color:#BE2114}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.28}}
+.stage-frame{height:262px}
+.stage-frame iframe{width:100%;height:100%;border:0;display:block;background:var(--case)}
+.bench-plate{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:16px;border-bottom:1.5px solid var(--case-ink);
+}
+.bench-plate .nm{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 106,"wght" 700;
+  font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;
+}
+.bench-plate .id{font-family:DM Mono,ui-monospace,monospace;font-size:.64rem;color:var(--case-ink-3);letter-spacing:.06em;margin-right:auto}
+.bench-plate .state{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;color:#BE2114;border:1.5px solid #BE2114;padding:2px 7px;border-radius:2px;
+}
+.bench-h{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--case-ink-3);
+  margin:0 0 14px;display:flex;align-items:center;gap:8px;
+}
+.bench-h .n{color:var(--case-ink);font-variant-numeric:tabular-nums}
+
+.orig{display:flex;flex-direction:column;margin:0 0 20px}
+.orig-row{
+  display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:3px 12px;
+  align-items:center;width:100%;text-align:left;
+  padding:11px 2px;border:0;border-bottom:1px solid var(--case-hair);
+  background:transparent;cursor:pointer;font:inherit;color:inherit;
+}
+.orig-row:first-child{border-top:1px solid var(--case-hair)}
+.orig-row:hover{background:#F7F7F4}
+.orig-box{
+  width:17px;height:17px;border:1.5px solid var(--case-ink);border-radius:1px;
+  display:grid;place-items:center;transition:background .13s,border-color .13s;
+}
+.orig-box svg{width:11px;height:11px;opacity:0;transition:opacity .13s}
+.orig-row[aria-pressed="true"] .orig-box{background:var(--blue);border-color:var(--blue)}
+.orig-row[aria-pressed="true"] .orig-box svg{opacity:1;color:#fff}
+.orig-row[aria-pressed="false"] .orig-box{
+  border-color:#C9CDC6;
+  background:repeating-linear-gradient(135deg,#F0F0EC 0 3px,#E2E3DE 3px 6px);
+}
+.orig-name{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.8rem;color:var(--case-ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.orig-row[aria-pressed="false"] .orig-name{color:var(--case-ink-3);text-decoration:line-through;text-decoration-color:#C9CDC6}
+.orig-kind{
+  grid-column:3;grid-row:1;justify-self:end;white-space:nowrap;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--case-ink-3);border:1px solid var(--case-hair);padding:2px 6px;border-radius:2px;
+}
+.orig-flag{
+  grid-column:2 / -1;grid-row:2;font-family:Spectral,Georgia,serif;font-size:.78rem;
+  color:#BE2114;font-style:italic;line-height:1.3;
+}
+
+.caps{display:flex;flex-wrap:wrap;gap:7px}
+.cap{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.7rem;letter-spacing:.04em;
+  padding:7px 11px;border:1.5px solid #D7DAD3;border-radius:2px;background:transparent;
+  color:var(--case-ink-3);cursor:pointer;transition:all .13s;
+}
+.cap[aria-pressed="true"]{border-color:var(--case-ink);color:var(--case-ink);background:var(--yellow)}
+.cap:hover{border-color:var(--case-ink)}
+
+.headers{background:#14171B;color:#E7E9E3;padding:18px;overflow-x:auto}
+.headers h3{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:#7B828C;margin:0 0 12px;
+}
+.headers h3 em{font-style:normal;color:#5C636D;letter-spacing:.1em;margin-left:9px}
+.headers pre + h3{margin-top:24px}
+.headers pre{
+  margin:0;font-family:DM Mono,ui-monospace,monospace;font-size:11.5px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;color:#C7CBD1;
+}
+.headers .d{color:#7FA7DE}
+.headers .v{color:#FAE317}
+.headers .n{color:#FF7B6E}
+.headers .g{color:#7B828C}
+.headers .flash{animation:flash .5s ease-out}
+@keyframes flash{from{background:rgba(250,227,23,.22)}to{background:transparent}}
+
+/* ── devices (continuity) ───────────────────────────────────────────────── */
+.devices{display:grid;grid-template-columns:1fr;gap:2px;background:var(--frame);border:2px solid var(--frame)}
+@media(min-width:900px){.devices{grid-template-columns:1fr 1fr}}
+.device{background:var(--case);display:flex;flex-direction:column;min-width:0}
+.device-h{
+  display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--case-hair);
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--case-ink-3);
+}
+.device-h .who{color:var(--case-ink);font-weight:500;margin-right:auto}
+.device-h .live{display:flex;align-items:center;gap:6px;color:var(--blue)}
+.device-h .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.device-stage{position:relative;height:284px}
+.device iframe{width:100%;height:100%;border:0;display:block;background:var(--case)}
+.device-foot{
+  padding:11px 14px;border-top:1px solid var(--case-hair);
+  font-family:DM Mono,ui-monospace,monospace;font-size:.7rem;color:var(--case-ink-3);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px;
+}
+.stale-veil{
+  position:absolute;inset:0;display:none;place-items:center;z-index:2;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.94) 0 8px,rgba(226,228,222,.94) 8px 16px);
+}
+.device.is-stale .stale-veil{display:grid}
+.stale-veil .txt{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--case-ink-2);text-align:center;padding:0 20px;max-width:26ch;line-height:1.7;
+}
+.btn-sm{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 12px;border:1.5px solid var(--case-ink);border-radius:2px;background:var(--case);
+  color:var(--case-ink);cursor:pointer;transition:background .13s,color .13s;
+}
+.btn-sm:hover{background:var(--case-ink);color:var(--case)}
+
+.path{
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.68rem;color:var(--ink-3);letter-spacing:.02em;
+}
+.path .step{border:1px solid var(--frame-hair);padding:5px 9px;border-radius:2px;white-space:nowrap;transition:all .2s}
+.path .step.hot{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.path .arr{color:var(--frame-hair)}
+
+/* ── closing ────────────────────────────────────────────────────────────── */
+.start{display:grid;gap:clamp(26px,4vw,44px);align-items:start}
+@media(min-width:900px){.start{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}}
+.facts{border:2px solid var(--frame);background:var(--frame);display:grid;gap:2px}
+@media(min-width:520px){.facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--case);color:var(--case-ink);padding:16px 16px 18px}
+.fact dt{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--case-ink-3);margin:0 0 7px;
+}
+.fact dd{
+  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 108,"wght" 700;font-size:1.02rem;line-height:1.25;
+}
+.fact dd small{
+  display:block;font-family:Spectral,Georgia,serif;font-variation-settings:normal;
+  font-weight:400;font-size:.8rem;color:var(--case-ink-2);margin-top:5px;line-height:1.5;
+}
+.warn{
+  border-left:3px solid var(--red);padding:2px 0 2px 15px;margin:26px 0 0;
+  color:var(--ink-2);font-size:.98rem;max-width:56ch;
+}
+.warn b{color:var(--ink);font-weight:600}
+
+footer{border-top:1.5px solid var(--frame);padding:26px 0 40px;margin-top:clamp(50px,7vw,90px)}
+.foot-in{
+  display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.72rem;color:var(--ink-3);letter-spacing:.04em;
+}
+.foot-in a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--frame-hair)}
+.foot-in a:hover{color:var(--ink);border-bottom-color:var(--red)}
+.foot-in .sp{margin-left:auto}
+
+/* ── motion ─────────────────────────────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(14px)}
+.rise.in{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.7,.3,1),transform .62s cubic-bezier(.2,.7,.3,1)}
+.slot.rise{opacity:0;transform:translateY(10px) scale(.99)}
+.slot.rise.in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0ms),transform .5s cubic-bezier(.2,.7,.3,1) var(--d,0ms)}
+@media(prefers-reduced-motion:reduce){
+  .rise,.rise.in,.slot.rise,.slot.rise.in{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Exhibit</span>
+    </a>
+    <a class="top-link" href="https://github.com/momja/Exhibit">Source&nbsp;&#8599;</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── hero ──────────────────────────────────────────────────────────── -->
+  <section class="wrap hero">
+    <p class="tag hero-eyebrow rise"><span class="bar"></span>A library for single-file web tools</p>
+    <h1 class="display rise"><span class="h1-said">You made a tool.</span><span class="h1-turn">Then the chat scrolled away.</span></h1>
+    <div class="hero-cols rise">
+      <div>
+        <p class="hero-body">
+          Exhibit is a library you host for the small HTML files you keep generating. It
+          runs each one live in its own sandbox, keeps its state in step across every
+          device you open it on, and hands the whole thing back as <b>one file</b>
+          whenever you ask.
+        </p>
+        <p class="jump">
+          <a href="#durability"><span class="sq is-blue"></span>The file</a>
+          <a href="#containment"><span class="sq is-red"></span>The sandbox</a>
+          <a href="#continuity"><span class="sq is-yellow"></span>The state</a>
+        </p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/momja/Exhibit">Self-host it</a>
+        <button class="copyline" type="button" id="copy" data-cmd="docker compose up">
+          <span class="dollar">$</span><span>docker compose up</span><span class="did" id="copied">copy</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── the shelf: signature ──────────────────────────────────────────── -->
+  <section class="wrap">
+    <div class="cabinet" id="cabinet">
+      <div class="rail">
+        <span class="tag rail-title"><span class="dot"></span>The shelf</span>
+        <span class="tag rail-stat" id="stat"></span>
+        <div class="switch" role="group" aria-label="Show the artifacts running, or show their source">
+          <button type="button" id="m-run" aria-pressed="true">Running</button>
+          <button type="button" id="m-files" aria-pressed="false">Source</button>
+        </div>
+      </div>
+      <div class="shelf" id="shelf"></div>
+      <p class="cab-foot" id="cabfoot">
+        These are not screenshots. <b>Drag the field, drag the colour, tap the grid and
+        turn the sound on.</b> Switch to <b>Source</b> to read one, or to take it with you.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── durability ────────────────────────────────────────────────────── -->
+  <section class="wrap section" id="durability">
+    <div class="sec-head">
+      <p class="tag sec-label is-blue rise"><span class="sq"></span>Durability</p>
+      <div class="rise"><h2 class="display">Nothing here is a deployment.</h2></div>
+      <div class="sec-text rise">
+        <p class="sec-copy">
+          An artifact is one HTML document with its dependencies inside it. Exhibit stores
+          the bytes and serves the bytes back. It never runs your tool on the server, so
+          there is no build to break, no key to expire, and no dependency that can go
+          missing three years from now.
+        </p>
+        <p class="sec-copy">
+          The sequencer above synthesises every sound it makes from arithmetic. It ships no
+          samples, fetches nothing, and weighs less than a small photograph.
+          <b>Export writes it back out as a single file.</b> Flip the shelf above to
+          <b>Source</b> and every label offers you exactly that: 7 KB that plays in any
+          browser, on any machine, with nothing else installed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── containment ───────────────────────────────────────────────────── -->
+  <section class="wrap section" id="containment">
+    <div class="sec-head">
+      <p class="tag sec-label is-red rise"><span class="sq"></span>Containment</p>
+      <div class="rise"><h2 class="display">A tool you didn&rsquo;t write is code you didn&rsquo;t read.</h2></div>
+      <div class="sec-text rise">
+        <p class="sec-copy">
+          Every artifact renders on a separate origin, in a sandbox with no access to your
+          session, under a policy written for that one file. The three on the shelf reach
+          nothing at all. Board is different. It wants one host, and until you say so it
+          does not get one.
+        </p>
+        <p class="sec-copy">
+          The policy on the right is not a picture of a header. It is stamped into that
+          document and enforced by your browser. Allow the first origin and real readings
+          land. Take it away and the artifact tells you which directive refused it, using
+          the browser&rsquo;s own violation event, and carries on without them. Downloads, the
+          clipboard, the camera and the microphone are separate decisions, asked the first
+          time a tool reaches for one.
+        </p>
+      </div>
+    </div>
+
+    <div class="bench rise">
+      <div class="bench-stage">
+        <p class="stage-bar">
+          <span class="nm">Board</span>
+          <span class="id">av-9f2c</span>
+          <span id="board-state" class="dead">network refused</span>
+        </p>
+        <div class="stage-frame">
+          <iframe id="board-frame" sandbox="allow-scripts"
+                  title="Board, running under the policy shown below"></iframe>
+        </div>
+      </div>
+      <div class="bench-pane">
+        <p class="bench-h">Origins the scan found &middot; <span class="n" id="allowed-n">0</span> of 3 allowed</p>
+        <div class="orig" id="origins"></div>
+        <p class="bench-h">Asked at first use</p>
+        <div class="caps" id="caps"></div>
+      </div>
+      <div class="bench-pane headers">
+        <h3>Content-Security-Policy <em>enforced on the frame above</em></h3>
+        <pre id="csp"></pre>
+        <h3>Permissions-Policy <em>sent on a direct open</em></h3>
+        <pre id="pp"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── continuity ────────────────────────────────────────────────────── -->
+  <section class="wrap section" id="continuity">
+    <div class="sec-head">
+      <p class="tag sec-label is-yellow rise"><span class="sq"></span>Continuity</p>
+      <div class="rise"><h2 class="display">Your phone writes. Your laptop reads.</h2></div>
+      <div class="sec-text rise">
+        <p class="sec-copy">
+          A tool that saves to <code>localStorage</code> saves to one browser on one
+          machine. Exhibit swaps that storage out before your tool&rsquo;s first line runs,
+          so the writes land on your server instead and come back inlined the next time the
+          artifact renders anywhere else.
+        </p>
+        <p class="sec-copy">
+          This is <b>Pulse</b>, the same sequencer on the shelf above. Tap out a pattern on
+          the phone, then open it on the Mac: it arrives with the render. The copy on the
+          shelf keeps playing what it was handed at load, which is correct. Nothing is
+          pushed into a running artifact. State turns up the next time one renders.
+        </p>
+      </div>
+    </div>
+
+    <div class="devices rise">
+      <div class="device" id="dev-phone">
+        <p class="device-h"><span class="who">iPhone</span><span class="live">writing</span></p>
+        <div class="device-stage">
+          <iframe id="phone-frame" title="Pulse, open on a phone" sandbox="allow-scripts"></iframe>
+        </div>
+        <p class="device-foot" id="phone-foot">Waiting for a tap.</p>
+      </div>
+      <div class="device is-stale" id="dev-mac">
+        <p class="device-h"><span class="who">MacBook</span><span id="mac-status">not open</span></p>
+        <div class="device-stage">
+          <div class="stale-veil"><span class="txt" id="veil-text">Closed. It will inline whatever the server holds when you open it.</span></div>
+          <iframe id="mac-frame" title="The same artifact, open on a laptop" sandbox="allow-scripts"></iframe>
+        </div>
+        <p class="device-foot">
+          <button class="btn-sm" type="button" id="open-mac">Open it on the Mac</button>
+          <span id="mac-note"></span>
+        </p>
+      </div>
+    </div>
+    <div class="path" id="path" aria-hidden="true">
+      <span class="step">setItem</span><span class="arr">&rarr;</span>
+      <span class="step">host frame</span><span class="arr">&rarr;</span>
+      <span class="step">PUT /api/artifacts/:id/state</span><span class="arr">&rarr;</span>
+      <span class="step">inlined at the next render</span>
+    </div>
+  </section>
+
+  <!-- ── closing ───────────────────────────────────────────────────────── -->
+  <section class="wrap section" id="start">
+    <div class="start">
+      <div class="rise">
+        <p class="tag sec-label" style="margin-bottom:18px"><span class="sq" style="background:var(--frame)"></span>Run it</p>
+        <h2 class="display">One binary, one file, one command.</h2>
+        <p class="sec-copy" style="margin-top:22px">
+          Exhibit is a single Go binary and a SQLite file. It runs on a laptop, a Pi, or the
+          smallest VPS you can rent. Point two hostnames at it, one for the library and one
+          for the artifacts, and bring your own proxy.
+        </p>
+        <div class="hero-cta" style="margin-top:26px">
+          <a class="btn btn-primary" href="https://github.com/momja/Exhibit">Get the source</a>
+          <a class="btn btn-ghost" href="https://github.com/momja/Exhibit#quick-start">Deployment guide</a>
+        </div>
+        <p class="warn">
+          <b>Early days.</b> Breaking changes are coming and the storage format is not
+          settled. Keep a copy of anything you would miss.
+        </p>
+      </div>
+      <dl class="facts rise">
+        <div class="fact"><dt>Runtime</dt><dd>Go + SQLite<small>No Node, no Redis, no queue.</small></dd></div>
+        <div class="fact"><dt>Image</dt><dd>~25 MB<small>One process, one volume.</small></dd></div>
+        <div class="fact"><dt>Artifact tiers</dt><dd>Static &amp; React<small>If it needs a server, it is not an artifact.</small></dd></div>
+        <div class="fact"><dt>Licence</dt><dd>Open source<small>Your library, your machine, your files.</small></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Exhibit</span>
+    <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
+    <span class="sp">This page is one HTML file.</span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   Three artifacts. Each is one self-contained HTML file, stored exactly as
+   written here and rendered the way Exhibit renders one: into a sandboxed
+   frame with no same-origin access, behind a storage shim the host injects at
+   render time and that appears in none of these files.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+var ART = {};
+
+/* ── Field · a strange attractor you steer ──────────────────────────────── */
+ART.field = {
+  name: "Field", id: "av-w4kz", slot: "slot-a",
+  body: `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Field</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;touch-action:none;
+       font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  canvas{flex:1;width:100%;min-height:0;display:block;cursor:crosshair}
+  .bar{display:flex;align-items:center;gap:16px;padding:11px 16px;
+       border-top:1px solid #E3E5E0;
+       font:500 10px ui-sans-serif,system-ui,sans-serif;
+       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
+  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
+     font-variant-numeric:tabular-nums;display:inline-block;min-width:3.6em}
+  .go{font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
+      text-transform:uppercase;padding:6px 11px;border:1.5px solid #16181C;
+      border-radius:2px;background:#fff;color:#16181C;cursor:pointer}
+  .go:hover{background:#16181C;color:#fff}
+  .hint{margin-left:auto;color:#DE281D}
+  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
+</style>
+
+<canvas id="c"></canvas>
+<div class="bar">
+  <span>a <span class="v" id="va"></span></span>
+  <span>b <span class="v" id="vb"></span></span>
+  <button class="go" type="button" id="shuffle">Shuffle</button>
+  <span class="hint">Drag the field</span>
+</div>
+
+<script>
+  var c = document.getElementById("c"), x = c.getContext("2d");
+  var va = document.getElementById("va"), vb = document.getElementById("vb");
+  var P = { a: num("a", 164), b: num("b", -190), c: num("c", 32), d: num("d", 153) };
+  var px = 0.1, py = 0.1, w = 0, h = 0, mx = null, my = null;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function num(k, dflt) { return Number(localStorage.getItem(k) || dflt) / 100; }
+
+  function size() {
+    if (!c.clientWidth || !c.clientHeight) return false;   // never measure 0x0
+    var r = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    x.setTransform(r, 0, 0, r, 0, 0);
+    wipe();
+    return true;
+  }
+  function wipe() { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); px = 0.1; py = 0.1; }
+
+  // de Jong. Four numbers in, an infinite line out, no dependencies anywhere.
+  function draw(n) {
+    x.fillStyle = "rgba(255,255,255,.04)";
+    x.fillRect(0, 0, w, h);
+    x.fillStyle = "rgba(35,85,158,.5)";
+    var s = Math.min(w, h) / 4.4;
+    for (var i = 0; i < n; i++) {
+      var nx = Math.sin(P.a * py) - Math.cos(P.b * px);
+      var ny = Math.sin(P.c * px) - Math.cos(P.d * py);
+      px = nx; py = ny;
+      x.fillRect(w / 2 + px * s, h / 2 + py * s, 1, 1);
+    }
+    if (mx !== null) {
+      x.strokeStyle = "#DE281D"; x.lineWidth = 1.5;
+      x.strokeRect(mx - 7, my - 7, 14, 14);
+      x.beginPath();
+      x.moveTo(mx - 15, my); x.lineTo(mx - 10, my);
+      x.moveTo(mx + 10, my); x.lineTo(mx + 15, my);
+      x.moveTo(mx, my - 15); x.lineTo(mx, my - 10);
+      x.moveTo(mx, my + 10); x.lineTo(mx, my + 15);
+      x.stroke();
+    }
+  }
+  function loop() { draw(1500); requestAnimationFrame(loop); }
+
+  function label() {
+    va.textContent = P.a.toFixed(2);
+    vb.textContent = P.b.toFixed(2);
+    localStorage.setItem("a", Math.round(P.a * 100));
+    localStorage.setItem("b", Math.round(P.b * 100));
+  }
+
+  function steer(e) {
+    var r = c.getBoundingClientRect();
+    mx = Math.max(0, Math.min(w, e.clientX - r.left));
+    my = Math.max(0, Math.min(h, e.clientY - r.top));
+    P.a = 1 + (mx / w) * 2;          // never through zero: zero is a dead point
+    P.b = -1 - (my / h) * 2;
+    label();                          // no wipe: the fade smears one into the next
+  }
+
+  c.addEventListener("pointerdown", function (e) {
+    c.setPointerCapture(e.pointerId); steer(e);
+  });
+  c.addEventListener("pointermove", function (e) { if (e.buttons) steer(e); });
+
+  function away() {
+    var v = 0.4 + Math.random() * 2.0;
+    return Math.round((Math.random() < 0.5 ? -v : v) * 100) / 100;
+  }
+
+  document.getElementById("shuffle").addEventListener("click", function () {
+    P.c = away(); P.d = away();
+    localStorage.setItem("c", Math.round(P.c * 100));
+    localStorage.setItem("d", Math.round(P.d * 100));
+    wipe();
+  });
+
+  if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(c);
+  label();
+  (function boot() {
+    if (!size()) { requestAnimationFrame(boot); return; }
+    if (still) draw(90000); else requestAnimationFrame(loop);
+  })();
+<\/script>
+`};
+
+/* ── Ramp · a palette you drag out of a colour field ────────────────────── */
+ART.ramp = {
+  name: "Ramp", id: "av-7d2p", slot: "slot-b",
+  body: `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ramp</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;touch-action:none;
+       font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .field{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
+         cursor:crosshair}
+  .field div{display:flex;align-items:flex-end;padding:12px 9px}
+  .field span{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.03em}
+  .bar{display:flex;align-items:center;gap:16px;padding:11px 16px;
+       border-top:1px solid #E3E5E0;
+       font:500 10px ui-sans-serif,system-ui,sans-serif;
+       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
+  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
+     font-variant-numeric:tabular-nums}
+  .hint{margin-left:auto;color:#DE281D}
+</style>
+
+<div class="field" id="f">
+  <div><span></span></div><div><span></span></div><div><span></span></div>
+  <div><span></span></div><div><span></span></div>
+</div>
+<div class="bar">
+  <span>hue <span class="v" id="vh"></span></span>
+  <span>chroma <span class="v" id="vc"></span></span>
+  <span class="hint">Drag across, and up</span>
+</div>
+
+<script>
+  var STEP = [94, 80, 62, 44, 27];
+  var f = document.getElementById("f");
+  var vh = document.getElementById("vh"), vc = document.getElementById("vc");
+  var hue = Number(localStorage.getItem("hue") || 214);
+  var sat = Number(localStorage.getItem("chroma") || 62);
+
+  // hsl to hex by hand, because a colour tool that needs a CDN is not a file
+  function hex(l) {
+    var s = sat / 100, a = s * Math.min(l, 1 - l);
+    function ch(n) {
+      var k = (n + hue / 30) % 12;
+      var v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(255 * v).toString(16).padStart(2, "0");
+    }
+    return "#" + ch(0) + ch(8) + ch(4);
+  }
+
+  function draw() {
+    var all = [];
+    for (var i = 0; i < 5; i++) {
+      var col = hex(STEP[i] / 100).toUpperCase();
+      all.push(col);
+      f.children[i].style.background = col;
+      var t = f.children[i].firstChild;
+      t.textContent = col;
+      t.style.color = STEP[i] > 55 ? "#16181C" : "#FFFFFF";
+    }
+    vh.textContent = Math.round(hue);
+    vc.textContent = Math.round(sat);
+    localStorage.setItem("hue", Math.round(hue));
+    localStorage.setItem("chroma", Math.round(sat));
+    localStorage.setItem("ramp", all.join(","));
+  }
+
+  function pick(e) {
+    var r = f.getBoundingClientRect();
+    var fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    hue = fx * 359;
+    sat = 95 - fy * 80;
+    draw();
+  }
+
+  f.addEventListener("pointerdown", function (e) { f.setPointerCapture(e.pointerId); pick(e); });
+  f.addEventListener("pointermove", function (e) { if (e.buttons) pick(e); });
+  draw();
+<\/script>
+`};
+
+/* ── Board · the one artifact here that reaches the network ─────────────
+   It fetches real readings from a real host. Whether it can is decided by
+   the policy the render surface stamps into the document, which is built
+   from the allowlist in the section it lives in. Refused, it says which
+   directive refused it, using the browser's own violation event.
+   ──────────────────────────────────────────────────────────────────── */
+ART.board = {
+  name: "Board", id: "av-9f2c",
+  body: `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .places{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
+  .places button{
+    font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+    text-transform:uppercase;padding:6px 10px;border:1.5px solid #DFE1DC;
+    border-radius:2px;background:#fff;color:#585F69;cursor:pointer}
+  .places button:hover{border-color:#16181C;color:#16181C}
+  .places button[aria-pressed="true"]{background:#16181C;border-color:#16181C;color:#fff}
+  .read{flex:1;min-height:0;display:flex;align-items:center;gap:clamp(16px,4vw,40px);
+        padding:0 16px;flex-wrap:wrap}
+  .temp{font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+        font-variation-settings:"wdth" 110,"wght" 800;
+        font-size:clamp(44px,7vw,72px);line-height:.9;letter-spacing:-.035em}
+  .temp i{font-style:normal;font-size:.38em;font-variation-settings:"wdth" 110,"wght" 600;
+          color:#6E757E;letter-spacing:0}
+  dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 14px;align-content:center}
+  dt{font:500 9.5px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+     text-transform:uppercase;color:#6E757E}
+  dd{margin:0;font:500 13px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+  .halt{max-width:38ch;font:400 12px/1.55 ui-sans-serif,system-ui,sans-serif;color:#585F69}
+  .halt b{display:block;font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+          text-transform:uppercase;color:#BE2114;margin-bottom:5px}
+  .halt code{font:500 11px ui-monospace,Menlo,monospace;background:#F2F2EE;padding:1px 4px;
+             border-radius:2px;color:#16181C}
+  .log{border-top:1px solid #E3E5E0;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;
+       font:400 10.5px/1.6 ui-monospace,Menlo,monospace;color:#6E757E}
+  .log .ok{color:#23559E}
+  .log .no{color:#BE2114}
+  .log .next{margin-left:auto;font-variant-numeric:tabular-nums}
+  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
+</style>
+
+<div class="places" id="places"></div>
+<div class="read" id="read"></div>
+<div class="log" id="log"></div>
+
+<script>
+  var PLACES = [
+    { n: "Reykjavik", la: 64.15, lo: -21.94 },
+    { n: "Berlin",    la: 52.52, lo: 13.41 },
+    { n: "Nairobi",   la: -1.29, lo: 36.82 },
+    { n: "Singapore", la: 1.35,  lo: 103.82 },
+    { n: "Ushuaia",   la: -54.8, lo: -68.3 }
+  ];
+  var HOST = "api.open-meteo.com";
+  var EVERY = 45;
+
+  var places = document.getElementById("places");
+  var read = document.getElementById("read");
+  var log = document.getElementById("log");
+  var pick = Number(localStorage.getItem("place") || 1);
+  var refused = null, left = EVERY, timer = null, seen = {};
+
+  // The browser names every directive that refused something. Record them all.
+  document.addEventListener("securitypolicyviolation", function (e) {
+    seen[e.effectiveDirective] = true;
+    if (e.blockedURI && e.blockedURI.indexOf(HOST) > -1) {
+      refused = e.effectiveDirective;
+      show();
+    }
+    paintRefused();
+  });
+
+  PLACES.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.n;
+    b.setAttribute("aria-pressed", i === pick);
+    b.addEventListener("click", function () {
+      pick = i;
+      localStorage.setItem("place", i);
+      [].forEach.call(places.children, function (x, j) {
+        x.setAttribute("aria-pressed", j === i);
+      });
+      pull();
+    });
+    places.appendChild(b);
+  });
+
+  function line(cls, text) {
+    var s = document.createElement("span");
+    if (cls) s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  // No sniffing. Every refusal below is a directive the browser named itself.
+  function refusedList() {
+    var out = [];
+    for (var k in seen) if (seen.hasOwnProperty(k)) out.push(k);
+    return out.sort().join(", ");
+  }
+  function paintRefused() {
+    var el = document.getElementById("fs");
+    if (!el) return;
+    var r = refusedList();
+    el.textContent = r ? "refused " + r : "nothing refused";
+    el.className = r ? "no" : "ok";
+  }
+
+  function show(data, ms, bytes, err) {
+    read.textContent = "";
+    log.textContent = "";
+
+    if (data) {
+      var c = data.current;
+      var t = document.createElement("div");
+      t.className = "temp";
+      t.innerHTML = Math.round(c.temperature_2m) + "<i>&deg;C</i>";
+      read.appendChild(t);
+
+      var dl = document.createElement("dl");
+      dl.innerHTML =
+        "<dt>Place</dt><dd>" + PLACES[pick].n + "</dd>" +
+        "<dt>Wind</dt><dd>" + c.wind_speed_10m + " km/h</dd>" +
+        "<dt>Local time</dt><dd>" + String(c.time).replace("T", " ") + "</dd>" +
+        "<dt>Daylight</dt><dd>" + (c.is_day ? "yes" : "no") + "</dd>";
+      read.appendChild(dl);
+
+      log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
+      log.appendChild(line("ok", "200"));
+      log.appendChild(line("", ms + " ms"));
+      log.appendChild(line("", bytes + " B"));
+      var fs = line("", "");
+      fs.id = "fs";
+      log.appendChild(fs);
+      var nx = line("next", "next in " + left + "s");
+      nx.id = "nx";
+      log.appendChild(nx);
+      return;
+    }
+
+    var h = document.createElement("div");
+    h.className = "halt";
+    h.innerHTML = "<b>No reading</b>This artifact wants one host and cannot have it. " +
+      "The policy stamped into this document refused the request " +
+      (refused ? "under <code>" + refused + "</code>" : "before it left the page") +
+      ". Nothing else here broke.";
+    read.appendChild(h);
+
+    log.appendChild(line("", "GET " + HOST + "/v1/forecast"));
+    log.appendChild(line("no", "refused"));
+    if (err) log.appendChild(line("", String(err).slice(0, 60)));
+    var f2 = line("", "");
+    f2.id = "fs";
+    log.appendChild(f2);
+    paintRefused();
+  }
+
+  setTimeout(paintRefused, 1400);   // late refusals still get reported
+
+  function pull() {
+    var p = PLACES[pick];
+    var url = "https://" + HOST + "/v1/forecast?latitude=" + p.la + "&longitude=" + p.lo +
+      "&current=temperature_2m,wind_speed_10m,is_day&timezone=auto";
+    var t0 = performance.now();
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (body) {
+      left = EVERY;
+      show(JSON.parse(body), Math.round(performance.now() - t0), body.length);
+      paintRefused();
+    }, function (err) {
+      show(null, 0, 0, err && err.message ? err.message : err);
+    });
+  }
+
+  clearInterval(timer);
+  timer = setInterval(function () {
+    left--;
+    var nx = document.getElementById("nx");
+    if (nx) nx.textContent = "next in " + Math.max(0, left) + "s";
+    if (left <= 0) { left = EVERY; pull(); }
+  }, 1000);
+
+  pull();
+<\/script>
+`};
+
+/* ── Pulse · a sequencer that synthesises every sound it makes ──────────── */
+ART.pulse = {
+  name: "Pulse", id: "av-2r6d", slot: "slot-c",
+  body: `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pulse</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:#16181C;display:flex;flex-direction:column;
+       overflow:hidden;font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif}
+  .seq{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:13px 16px 9px}
+  .ruler{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;height:8px;flex:0 0 auto}
+  .ruler i{display:block;background:#E7E9E3;border-radius:1px}
+  .ruler i:nth-child(4n+1){background:#CFD3CC}
+  .ruler i.on{background:#DE281D}
+  .row{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;flex:1;min-height:0}
+  .row button{border:1.5px solid #E7E9E3;border-radius:2px;background:#fff;
+              padding:0;min-width:0;cursor:pointer;transition:transform .09s ease-out}
+  .row button:hover{border-color:#16181C}
+  .row button[aria-pressed="true"]{background:var(--c);border-color:#16181C}
+  .row button.hit{transform:scale(.86)}
+  .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;
+       border-top:1px solid #E3E5E0;
+       font:500 10px ui-sans-serif,system-ui,sans-serif;
+       letter-spacing:.16em;text-transform:uppercase;color:#6E757E}
+  .go{font:500 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
+      text-transform:uppercase;padding:7px 13px;border:1.5px solid #16181C;
+      border-radius:2px;background:#fff;color:#16181C;cursor:pointer}
+  .go:hover{background:#16181C;border-color:#16181C;color:#fff}
+  .go[data-on="1"],.go[data-on="1"]:hover{background:#DE281D;border-color:#DE281D;color:#fff}
+  input[type=range]{width:92px;accent-color:#23559E}
+  .v{font-family:ui-monospace,Menlo,monospace;color:#16181C;text-transform:none;
+     font-variant-numeric:tabular-nums}
+  .hint{margin-left:auto;color:#DE281D}
+  :focus-visible{outline:2px solid #DE281D;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.row button{transition:none}}
+</style>
+
+<div class="seq" id="seq">
+  <div class="ruler" id="ruler"></div>
+  <div class="row" id="r0" style="--c:#16181C"></div>
+  <div class="row" id="r1" style="--c:#DE281D"></div>
+  <div class="row" id="r2" style="--c:#FAE317"></div>
+  <div class="row" id="r3" style="--c:#23559E"></div>
+</div>
+<div class="bar">
+  <button class="go" type="button" id="snd">Sound off</button>
+  <span>bpm <span class="v" id="vbpm"></span></span>
+  <input type="range" id="bpm" min="70" max="150" aria-label="Tempo">
+  <span class="hint">Tap the grid</span>
+</div>
+
+<script>
+  var DEFAULT = "1000001010000010" +   // kick
+                "0000100000001000" +   // snare
+                "1010101010101011" +   // hat
+                "0000000000100100";    // blip
+  var pat = (localStorage.getItem("pat") || DEFAULT).slice(0, 64).split("");
+  var bpm = Number(localStorage.getItem("bpm") || 104);
+
+  var ruler = document.getElementById("ruler");
+  var vbpm = document.getElementById("vbpm");
+  var bpmEl = document.getElementById("bpm");
+  var cells = [];
+
+  for (var s = 0; s < 16; s++) ruler.appendChild(document.createElement("i"));
+  for (var t = 0; t < 4; t++) {
+    var row = document.getElementById("r" + t);
+    for (var k = 0; k < 16; k++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.dataset.i = t * 16 + k;
+      b.setAttribute("aria-label", "Track " + (t + 1) + ", step " + (k + 1));
+      row.appendChild(b);
+      cells.push(b);
+    }
+  }
+  cells.forEach(function (b, i) { b.setAttribute("aria-pressed", pat[i] === "1"); });
+
+  /* ── voices. Nothing is loaded; every sound is built from an oscillator
+     or a buffer of noise this file fills in itself. ─────────────────────── */
+  var ctx = null, on = false, noiseBuf = null;
+
+  function noise() {
+    if (!noiseBuf) {
+      var len = Math.floor(ctx.sampleRate * 0.3);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuf;
+    return src;
+  }
+
+  function voice(track, at) {
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+    if (track === 0) {
+      var o = ctx.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(150, at);
+      o.frequency.exponentialRampToValueAtTime(44, at + 0.11);
+      g.gain.setValueAtTime(0.85, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.26);
+      o.connect(g); o.start(at); o.stop(at + 0.28);
+    } else if (track === 1) {
+      var n = noise(), f = ctx.createBiquadFilter();
+      f.type = "highpass"; f.frequency.value = 1500;
+      g.gain.setValueAtTime(0.4, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.17);
+      n.connect(f); f.connect(g); n.start(at); n.stop(at + 0.18);
+    } else if (track === 2) {
+      var n2 = noise(), f2 = ctx.createBiquadFilter();
+      f2.type = "highpass"; f2.frequency.value = 7200;
+      g.gain.setValueAtTime(0.18, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
+      n2.connect(f2); f2.connect(g); n2.start(at); n2.stop(at + 0.06);
+    } else {
+      var o2 = ctx.createOscillator();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(587, at);
+      g.gain.setValueAtTime(0.26, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.14);
+      o2.connect(g); o2.start(at); o2.stop(at + 0.16);
+    }
+  }
+
+  /* ── transport. The playhead runs from load; sound waits for a click,
+     because a page that makes noise on its own is a rude page. ─────────── */
+  var step = 0, t0 = 0, timer = null, head = -1;
+
+  function flash(i) {
+    var b = cells[i];
+    b.classList.add("hit");
+    setTimeout(function () { b.classList.remove("hit"); }, 95);
+  }
+
+  function run() {
+    var due = t0 + step * (60000 / bpm / 4);
+    timer = setTimeout(function () {
+      var s = step % 16;
+      if (head >= 0) ruler.children[head].classList.remove("on");
+      ruler.children[s].classList.add("on");
+      head = s;
+      var at = on && ctx ? ctx.currentTime + 0.02 : 0;
+      for (var t = 0; t < 4; t++) {
+        if (pat[t * 16 + s] !== "1") continue;
+        flash(t * 16 + s);
+        if (on && ctx) voice(t, at);
+      }
+      step++;
+      run();
+    }, Math.max(0, due - performance.now()));
+  }
+
+  function restart() { clearTimeout(timer); t0 = performance.now(); step = 0; run(); }
+
+  document.getElementById("seq").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var i = Number(b.dataset.i);
+    pat[i] = pat[i] === "1" ? "0" : "1";
+    b.setAttribute("aria-pressed", pat[i] === "1");
+    localStorage.setItem("pat", pat.join(""));
+    if (pat[i] === "1" && on && ctx) voice(i >> 4, ctx.currentTime + 0.01);
+  });
+
+  document.getElementById("snd").addEventListener("click", function () {
+    on = !on;
+    if (on) {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+    }
+    this.textContent = on ? "Sound on" : "Sound off";
+    this.dataset.on = on ? "1" : "";
+  });
+
+  bpmEl.value = bpm; vbpm.textContent = bpm;
+  bpmEl.addEventListener("input", function () {
+    bpm = Number(bpmEl.value);
+    vbpm.textContent = bpm;
+    localStorage.setItem("bpm", bpm);
+    restart();
+  });
+
+  restart();
+<\/script>
+`};
+</script>
+
+<script>
+/* ═══ the host frame ═══════════════════════════════════════════════════════
+   What Exhibit's server and host page do for real: hold the state, inline it
+   into the shim at render, and take write-throughs back over postMessage.
+   Nothing is ever pushed into a running artifact. State arrives when the
+   artifact next renders, which is the whole of the cross-device story.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+(function () {
+  "use strict";
+
+  var IDS = ["field", "ramp", "pulse"];          // the shelf
+  var ALL = IDS.concat(["board"]);              // everything with state
+  var STORE_KEY = "exhibit.hero.shelf.v1";
+  var frames = new Map();     // contentWindow -> artifact id
+
+  var state = {};
+  ALL.forEach(function (id) { state[id] = {}; });
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      ALL.forEach(function (id) {
+        if (saved[id] && typeof saved[id] === "object") state[id] = saved[id];
+      });
+    }
+  } catch (e) { /* private window or blocked storage: start empty, still runs */ }
+
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ── the render preamble: injected, in none of the stored files ──────── */
+  function shim(id, bag) {
+    return '<scr' + 'ipt>(function(){var c=' + JSON.stringify(bag) + ';var s={' +
+      'getItem:function(k){return Object.prototype.hasOwnProperty.call(c,k)?c[k]:null},' +
+      'setItem:function(k,v){c[k]=String(v);parent.postMessage({x:"exhibit",id:' +
+        JSON.stringify(id) + ',k:k,v:c[k]},"*");},' +
+      'removeItem:function(k){delete c[k];},clear:function(){c={};},' +
+      'key:function(i){return Object.keys(c)[i]||null}};' +
+      'Object.defineProperty(s,"length",{get:function(){return Object.keys(c).length}});' +
+      'try{Object.defineProperty(window,"localStorage",{value:s,configurable:true});}catch(e){}' +
+      '})();</scr' + 'ipt>';
+  }
+
+  /* A document whose doctype is not first lands in quirks mode, so the
+     preamble is spliced in after the charset rather than pasted on the front.
+     It is also where a policy has to go: before anything it governs. */
+  function inject(body, head) {
+    var mark = '<meta charset="utf-8">';
+    var i = body.indexOf(mark);
+    return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
+  }
+
+  function mount(frame, id, extraHead) {
+    frame.srcdoc = inject(ART[id].body, (extraHead || "") + shim(id, state[id]));
+    frame.addEventListener("load", function () {
+      if (frame.contentWindow) frames.set(frame.contentWindow, id);
+    }, { once: true });
+  }
+
+  /* ── source view ─────────────────────────────────────────────────────── */
+  function esc(s) {
+    return s.replace(/[&<>]/g, function (c) {
+      return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;";
+    });
+  }
+  /* one pass, one alternation: nothing this inserts is ever rescanned */
+  var TOKENS = /(&lt;!--[\s\S]*?--&gt;|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(&lt;\/?[a-zA-Z][\w-]*)|\b(var|function|return|if|else|for|new|Math|document|localStorage|parent|requestAnimationFrame|setTimeout)\b/g;
+  function highlight(src) {
+    return esc(src).replace(TOKENS, function (m, com, str, tag, kw) {
+      if (com) return '<span class="k-com">' + com + "</span>";
+      if (str) return '<span class="k-str">' + str + "</span>";
+      if (tag) return '<span class="k-tag">' + tag + "</span>";
+      return '<span class="k-kw">' + kw + "</span>";
+    });
+  }
+  function kb(s) { return (new Blob([s]).size / 1024).toFixed(1); }
+
+  var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="square">' +
+    '<path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg>';
+
+  /* ── the shelf ───────────────────────────────────────────────────────── */
+  var shelf = document.getElementById("shelf");
+  var savers = [];
+  IDS.forEach(function (id, i) {
+    var a = ART[id];
+    var el = document.createElement("div");
+    el.className = "slot " + a.slot + " rise";
+    el.style.setProperty("--d", (90 * i) + "ms");
+    el.innerHTML =
+      '<div class="stage"><iframe sandbox="allow-scripts" title="' +
+        a.name + ', running"></iframe></div>' +
+      '<div class="file"><pre>' + highlight(a.body) + "</pre></div>" +
+      '<div class="plaque">' +
+        '<div class="plaque-top"><span class="plaque-name">' + a.name + "</span>" +
+        '<span class="plaque-id">' + a.id + "</span></div>" +
+        '<div class="plaque-bot">' +
+          '<span class="plaque-spec">single-file HTML &middot; ' + kb(a.body) +
+            " KB &middot; tier 1 &middot; no network</span>" +
+          '<button class="dl" type="button" hidden>' + ARROW +
+            '<span class="dl-t">Download</span></button>' +
+        "</div>" +
+      "</div>";
+    shelf.appendChild(el);
+    mount(el.querySelector("iframe"), id);
+
+    var dl = el.querySelector(".dl");
+    savers.push(dl);
+    dl.addEventListener("click", function () { handOver(dl, id); });
+  });
+
+  /* ── taking one home ──────────────────────────────────────────────────
+     The viewer's sandbox will not let a page save a file by itself, so the
+     platform does it: the page offers, the viewer confirms, the browser
+     downloads. Where that runtime is absent the buttons never appear at
+     all, which is the whole reason they start hidden.
+     ─────────────────────────────────────────────────────────────────── */
+  var handler = null;
+
+  function say(btn, text, revert) {
+    btn.querySelector(".dl-t").textContent = text;
+    clearTimeout(btn._t);
+    if (revert) {
+      btn._t = setTimeout(function () {
+        btn.querySelector(".dl-t").textContent = "Download";
+      }, 2400);
+    }
+  }
+  function retire() {
+    handler = null;
+    savers.forEach(function (b) { b.hidden = true; });
+  }
+
+  function handOver(btn, id) {
+    if (!handler) return;
+    btn.disabled = true;
+    say(btn, "Saving");
+    handler.save({ filename: id + ".html", data: ART[id].body }).then(
+      function () { btn.disabled = false; say(btn, "Saved", true); },
+      function (err) {
+        btn.disabled = false;
+        var code = err && err.code;
+        if (code === "declined") say(btn, "Download");
+        else if (code === "rate_limited") say(btn, "One at a time", true);
+        else if (code === "too_large" || code === "bad_request" ||
+                 code === "transform_error") say(btn, "Could not save", true);
+        else retire();                    // unavailable, revoked, unknown
+      }
+    );
+  }
+
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function (api) {
+      if (!api) return;                   // not served here: no affordance
+      handler = api;
+      savers.forEach(function (b) { b.hidden = false; });
+    }, function () {});
+  }
+
+  /* ── running / source ────────────────────────────────────────────────── */
+  var cabinet = document.getElementById("cabinet");
+  var mRun = document.getElementById("m-run");
+  var mFiles = document.getElementById("m-files");
+  var cabfoot = document.getElementById("cabfoot");
+  var footRunning = cabfoot.innerHTML;
+  var footFiles = "This is what the library stores: three documents, byte for byte. " +
+    "The shim, the policy and the sandbox are all somewhere else. " +
+    "<b>Download one and it runs by double-clicking it.</b>";
+
+  function view(files) {
+    cabinet.classList.toggle("showing-files", files);
+    mRun.setAttribute("aria-pressed", String(!files));
+    mFiles.setAttribute("aria-pressed", String(files));
+    cabfoot.innerHTML = files ? footFiles : footRunning;
+  }
+  mRun.addEventListener("click", function () { view(false); });
+  mFiles.addEventListener("click", function () { view(true); });
+
+  /* ── the shelf knows its own weight ──────────────────────────────────── */
+  var bytes = 0;
+  IDS.forEach(function (id) { bytes += new Blob([ART[id].body]).size; });
+  document.getElementById("stat").innerHTML =
+    "<b>" + IDS.length + "</b> artifacts &middot; <b>" + IDS.length +
+    "</b> files &middot; <b>" + (bytes / 1024).toFixed(1) +
+    " KB</b> &middot; nothing fetched, ever";
+
+  /* ── copy the run command ────────────────────────────────────────────── */
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function () {
+    var label = document.getElementById("copied");
+    function done(text) {
+      label.textContent = text;
+      setTimeout(function () { label.textContent = "copy"; }, 1600);
+    }
+    function legacy() {
+      var ta = document.createElement("textarea");
+      ta.value = copyBtn.dataset.cmd;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-100px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done(ok ? "copied" : "copy by hand");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyBtn.dataset.cmd).then(
+        function () { done("copied"); }, legacy
+      );
+    } else { legacy(); }
+  });
+
+  /* ── policy bench ────────────────────────────────────────────────────── */
+  /* What the scanner found in Board, and nothing invented. Every row is an
+     origin the file really names, and every toggle really moves the policy
+     that gets stamped into it. All three start refused, because an artifact
+     is network-inert until somebody decides otherwise. */
+  var ORIGINS = [
+    { o: "api.open-meteo.com",  kinds: ["connect"], on: false,
+      flag: "the readings. Nothing arrives until this is allowed." },
+    { o: "fonts.googleapis.com", kinds: ["style"],  on: false },
+    { o: "fonts.gstatic.com",    kinds: ["font"],   on: false }
+  ];
+  var CAPS = [
+    { label: "Downloads",  on: false, header: false },
+    { label: "Clipboard",  on: false, header: false },
+    { label: "Camera",     on: false, header: true },
+    { label: "Microphone", on: false, header: true }
+  ];
+  var CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2 4.7 9 10 3.3" ' +
+    'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
+
+  var originsEl = document.getElementById("origins");
+  var capsEl = document.getElementById("caps");
+  var cspEl = document.getElementById("csp");
+  var ppEl = document.getElementById("pp");
+  var allowedN = document.getElementById("allowed-n");
+
+  ORIGINS.forEach(function (row) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "orig-row";
+    b.setAttribute("aria-pressed", String(row.on));
+    b.innerHTML =
+      '<span class="orig-box">' + CHECK + "</span>" +
+      '<span class="orig-name">' + row.o + "</span>" +
+      '<span class="orig-kind">' + row.kinds.join(" ") + "</span>" +
+      (row.flag ? '<span class="orig-flag">' + row.flag + "</span>" : "");
+    b.addEventListener("click", function () {
+      row.on = !row.on;
+      b.setAttribute("aria-pressed", String(row.on));
+      paintPolicy();
+    });
+    originsEl.appendChild(b);
+  });
+
+  CAPS.forEach(function (cap) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cap";
+    b.textContent = cap.label;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      cap.on = !cap.on;
+      b.setAttribute("aria-pressed", String(cap.on));
+      paintPolicy();
+    });
+    capsEl.appendChild(b);
+  });
+
+  function srcList(kind) {
+    return ORIGINS.filter(function (r) { return r.on && r.kinds.indexOf(kind) > -1; })
+      .map(function (r) { return "https://" + r.o; });
+  }
+
+  /* One definition. The string below is the string the browser enforces on
+     the frame above, character for character. */
+  var DIRECTIVES = [
+    ["default-src", ["'none'"], null],
+    ["script-src", ["'unsafe-inline'"], null],
+    ["style-src", ["'unsafe-inline'"], "style"],
+    ["font-src", ["data:"], "font"],
+    ["img-src", ["data:"], null],
+    ["connect-src", [], "connect"],
+    ["form-action", ["'none'"], null]
+  ];
+
+  function policy() {
+    return DIRECTIVES.map(function (d) {
+      var parts = d[1].concat(d[2] ? srcList(d[2]) : []);
+      return d[0] + " " + (parts.length ? parts.join(" ") : "'none'");
+    }).join("; ");
+  }
+
+  function policyHTML() {
+    return DIRECTIVES.map(function (d) {
+      var parts = d[1].concat(d[2] ? srcList(d[2]) : []);
+      var body = parts.length
+        ? parts.map(function (x) {
+            return x.charAt(0) === "'" ? '<span class="v">' + x + "</span>" : x;
+          }).join(" ")
+        : '<span class="n">\'none\'</span>';
+      return '<span class="d">' + d[0] + "</span> " + body + ";";
+    }).join("\n");
+  }
+
+  var boardFrame = document.getElementById("board-frame");
+  var boardState = document.getElementById("board-state");
+
+  function renderBoard() {
+    var meta = '<meta http-equiv="Content-Security-Policy" content="' +
+      policy().replace(/"/g, "&quot;") + '">';
+    mount(boardFrame, "board", meta);
+    var open = ORIGINS.filter(function (r) { return r.on; }).length;
+    boardState.textContent = open ? open + " of 3 origins allowed" : "network refused";
+    boardState.className = open ? "live" : "dead";
+  }
+
+  var firstPaint = true;
+  function paintPolicy() {
+    allowedN.textContent = ORIGINS.filter(function (r) { return r.on; }).length;
+
+    cspEl.innerHTML = policyHTML();
+    renderBoard();
+
+    var cam = CAPS[2].on ? "(self)" : "()";
+    var mic = CAPS[3].on ? "(self)" : "()";
+    var bridged = CAPS.filter(function (c) { return !c.header && c.on; })
+      .map(function (c) { return c.label.toLowerCase(); });
+
+    ppEl.innerHTML =
+      '<span class="d">camera</span>=' +
+        (CAPS[2].on ? '<span class="v">' + cam + "</span>" : '<span class="n">' + cam + "</span>") +
+      ', <span class="d">microphone</span>=' +
+        (CAPS[3].on ? '<span class="v">' + mic + "</span>" : '<span class="n">' + mic + "</span>") + "\n" +
+      '<span class="g">// ' + (bridged.length
+        ? bridged.join(" and ") + " go through the host frame, not a header"
+        : "downloads and the clipboard stay refused") + "</span>";
+
+    if (!firstPaint) {
+      [cspEl, ppEl].forEach(function (el) {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      });
+    }
+    firstPaint = false;
+  }
+  paintPolicy();
+
+  /* ── two devices, one artifact ───────────────────────────────────────── */
+  var phoneFrame = document.getElementById("phone-frame");
+  var macFrame = document.getElementById("mac-frame");
+  var macCase = document.getElementById("dev-mac");
+  var macStatus = document.getElementById("mac-status");
+  var macNote = document.getElementById("mac-note");
+  var veilText = document.getElementById("veil-text");
+  var phoneFoot = document.getElementById("phone-foot");
+  var openMac = document.getElementById("open-mac");
+  var pathSteps = [].slice.call(document.querySelectorAll("#path .step"));
+  var macOpened = false, writes = 0;
+
+  mount(phoneFrame, "pulse");
+
+  /* ── write-through, exactly one channel ──────────────────────────────── */
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.x !== "exhibit") return;
+    var id = frames.get(e.source);
+    if (!id || id !== d.id) return;
+    state[id][d.k] = d.v;
+    persist();
+    if (e.source === phoneFrame.contentWindow) onPhoneWrite();
+  });
+
+  function onPhoneWrite() {
+    writes++;
+    phoneFoot.textContent = writes + (writes === 1 ? " write" : " writes") +
+      " sent to the server.";
+    if (macOpened) {
+      macCase.classList.add("is-stale");
+      macStatus.textContent = "behind";
+      veilText.textContent = "The phone wrote after this render. Open it again.";
+      macNote.textContent = "";
+    }
+    runPath();
+  }
+
+  var pathTimer = null;
+  function runPath() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearTimeout(pathTimer);
+    pathSteps.forEach(function (s) { s.classList.remove("hot"); });
+    var i = 0;
+    (function walk() {
+      if (i > 0) pathSteps[i - 1].classList.remove("hot");
+      if (i >= pathSteps.length) return;
+      pathSteps[i].classList.add("hot");
+      i++;
+      pathTimer = setTimeout(walk, 260);
+    })();
+  }
+
+  openMac.addEventListener("click", function () {
+    mount(macFrame, "pulse");
+    macOpened = true;
+    macCase.classList.remove("is-stale");
+    macStatus.textContent = "reading";
+    var stored = state.pulse.pat;
+    macNote.textContent = stored
+      ? (stored.split("1").length - 1) + " cells came down with the render."
+      : "Nothing stored yet, so it opened on the file's own defaults.";
+  });
+
+  /* ── reveals ─────────────────────────────────────────────────────────── */
+  var rises = [].slice.call(document.querySelectorAll(".rise"));
+  if (!("IntersectionObserver" in window)) {
+    rises.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    rises.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
