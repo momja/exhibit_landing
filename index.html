@@ -973,10 +973,10 @@ html{scroll-behavior:smooth}
      that gets stamped into it. All three start refused, because an artifact
      is network-inert until somebody decides otherwise. */
   var ORIGINS = [
-    { o: "api.open-meteo.com",  kinds: ["connect"], on: false,
+    { o: "api.open-meteo.com",  kinds: ["fetch"], on: false,
       flag: "the readings. Nothing arrives until this is allowed." },
-    { o: "fonts.googleapis.com", kinds: ["style"],  on: false },
-    { o: "fonts.gstatic.com",    kinds: ["font"],   on: false }
+    { o: "fonts.googleapis.com", kinds: ["style"], on: false },
+    { o: "fonts.gstatic.com",    kinds: ["font"],  on: false }
   ];
   var CAPS = [
     { label: "Downloads",  on: false, header: false },
@@ -1025,39 +1025,38 @@ html{scroll-behavior:smooth}
     capsEl.appendChild(b);
   });
 
-  function srcList(kind) {
-    return ORIGINS.filter(function (r) { return r.on && r.kinds.indexOf(kind) > -1; })
+  function allowed() {
+    return ORIGINS.filter(function (r) { return r.on; })
       .map(function (r) { return "https://" + r.o; });
   }
 
-  /* One definition. The string below is the string the browser enforces on
-     the frame above, character for character. */
+  /* Shaped exactly like Exhibit's own buildCSP (internal/render/render.go):
+     one allowlist, appended to every directive an artifact can reach through.
+     It does not sort origins by kind. The badge beside each row is what the
+     scanner thinks the origin is for, not a separate grant. */
   var DIRECTIVES = [
-    ["default-src", ["'none'"], null],
-    ["script-src", ["'unsafe-inline'"], null],
-    ["style-src", ["'unsafe-inline'"], "style"],
-    ["font-src", ["data:"], "font"],
-    ["img-src", ["data:"], null],
-    ["connect-src", [], "connect"],
-    ["form-action", ["'none'"], null]
+    ["default-src", ["'none'"], false],
+    ["script-src", ["'unsafe-inline'", "'unsafe-eval'", "blob:", "data:"], true],
+    ["worker-src", ["blob:", "data:"], true],
+    ["style-src", ["'unsafe-inline'"], true],
+    ["img-src", ["data:"], true],
+    ["font-src", ["data:"], true],
+    ["media-src", ["blob:"], true],
+    ["connect-src", ["blob:", "data:"], true],
+    ["form-action", ["'self'"], true]
   ];
 
+  function parts(d) { return d[1].concat(d[2] ? allowed() : []); }
+
   function policy() {
-    return DIRECTIVES.map(function (d) {
-      var parts = d[1].concat(d[2] ? srcList(d[2]) : []);
-      return d[0] + " " + (parts.length ? parts.join(" ") : "'none'");
-    }).join("; ");
+    return DIRECTIVES.map(function (d) { return d[0] + " " + parts(d).join(" "); }).join("; ");
   }
 
   function policyHTML() {
     return DIRECTIVES.map(function (d) {
-      var parts = d[1].concat(d[2] ? srcList(d[2]) : []);
-      var body = parts.length
-        ? parts.map(function (x) {
-            return x.charAt(0) === "'" ? '<span class="v">' + x + "</span>" : x;
-          }).join(" ")
-        : '<span class="n">\'none\'</span>';
-      return '<span class="d">' + d[0] + "</span> " + body + ";";
+      return '<span class="d">' + d[0] + "</span> " + parts(d).map(function (x) {
+        return x.charAt(0) === "'" ? '<span class="v">' + x + "</span>" : x;
+      }).join(" ") + ";";
     }).join("\n");
   }
 
