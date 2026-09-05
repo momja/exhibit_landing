@@ -503,7 +503,7 @@ html{scroll-behavior:smooth}
 
   <!-- ── hero ──────────────────────────────────────────────────────────── -->
   <section class="wrap hero">
-    <p class="tag hero-eyebrow rise"><span class="bar"></span>A library for single-file web tools</p>
+    <p class="tag hero-eyebrow rise"><span class="bar"></span><span data-copy="hero.eyebrow">A library for single-file web tools</span></p>
     <h1 class="display rise"><span class="h1-said">You made a tool.</span><span class="h1-turn">Then the chat scrolled away.</span></h1>
     <div class="hero-cols rise">
       <div>
@@ -514,9 +514,9 @@ html{scroll-behavior:smooth}
           whenever you ask.
         </p>
         <p class="jump">
-          <a href="#durability"><span class="sq is-blue"></span>The file</a>
-          <a href="#containment"><span class="sq is-red"></span>The sandbox</a>
-          <a href="#continuity"><span class="sq is-yellow"></span>The state</a>
+          <a href="#durability"><span class="sq is-blue"></span><span data-copy="hero.jump1">The file</span></a>
+          <a href="#containment"><span class="sq is-red"></span><span data-copy="hero.jump2">The sandbox</span></a>
+          <a href="#continuity"><span class="sq is-yellow"></span><span data-copy="hero.jump3">The state</span></a>
         </p>
       </div>
       <div class="hero-cta">
@@ -532,7 +532,7 @@ html{scroll-behavior:smooth}
   <section class="wrap">
     <div class="cabinet" id="cabinet">
       <div class="rail">
-        <span class="tag rail-title"><span class="dot"></span>The shelf</span>
+        <span class="tag rail-title"><span class="dot"></span><span data-copy="shelf.title">The shelf</span></span>
         <span class="tag rail-stat" id="stat"></span>
         <div class="switch" role="group" aria-label="Show the artifacts running, or show their source">
           <button type="button" id="m-run" aria-pressed="true">Running</button>
@@ -540,7 +540,8 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="shelf" id="shelf"></div>
-      <p class="cab-foot" id="cabfoot">
+      <p class="cab-foot" id="cabfoot" data-copy="shelf.footRunning"
+         data-files="This is what the library stores: three documents, byte for byte. The shim, the policy and the sandbox are all somewhere else. &lt;b&gt;Download one and it runs by double-clicking it.&lt;/b&gt;">
         These are not screenshots. <b>Drag the field, drag the colour, tap the grid and
         turn the sound on.</b> Switch to <b>Source</b> to read one, or to take it with you.
       </p>
@@ -550,7 +551,7 @@ html{scroll-behavior:smooth}
   <!-- ── durability ────────────────────────────────────────────────────── -->
   <section class="wrap section" id="durability">
     <div class="sec-head">
-      <p class="tag sec-label is-blue rise"><span class="sq"></span>Durability</p>
+      <p class="tag sec-label is-blue rise"><span class="sq"></span><span data-copy="dur.label">Durability</span></p>
       <div class="rise"><h2 class="display">Nothing here is a deployment.</h2></div>
       <div class="sec-text rise">
         <p class="sec-copy">
@@ -573,7 +574,7 @@ html{scroll-behavior:smooth}
   <!-- ── containment ───────────────────────────────────────────────────── -->
   <section class="wrap section" id="containment">
     <div class="sec-head">
-      <p class="tag sec-label is-red rise"><span class="sq"></span>Containment</p>
+      <p class="tag sec-label is-red rise"><span class="sq"></span><span data-copy="con.label">Containment</span></p>
       <div class="rise"><h2 class="display">A tool you didn&rsquo;t write is code you didn&rsquo;t read.</h2></div>
       <div class="sec-text rise">
         <p class="sec-copy">
@@ -606,15 +607,15 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="bench-pane">
-        <p class="bench-h">Origins the scan found &middot; <span class="n" id="allowed-n">0</span> of 3 allowed</p>
+        <p class="bench-h"><span data-copy="con.originsLabel">Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 3 allowed</p>
         <div class="orig" id="origins"></div>
-        <p class="bench-h">Asked at first use</p>
+        <p class="bench-h" data-copy="con.capsLabel">Asked at first use</p>
         <div class="caps" id="caps"></div>
       </div>
       <div class="bench-pane headers">
-        <h3>Content-Security-Policy <em>enforced on the frame above</em></h3>
+        <h3>Content-Security-Policy <em data-copy="con.cspNote">enforced on the frame above</em></h3>
         <pre id="csp"></pre>
-        <h3>Permissions-Policy <em>sent on a direct open</em></h3>
+        <h3>Permissions-Policy <em data-copy="con.ppNote">sent on a direct open</em></h3>
         <pre id="pp"></pre>
       </div>
     </div>
@@ -623,7 +624,7 @@ html{scroll-behavior:smooth}
   <!-- ── continuity ────────────────────────────────────────────────────── -->
   <section class="wrap section" id="continuity">
     <div class="sec-head">
-      <p class="tag sec-label is-yellow rise"><span class="sq"></span>Continuity</p>
+      <p class="tag sec-label is-yellow rise"><span class="sq"></span><span data-copy="cnt.label">Continuity</span></p>
       <div class="rise"><h2 class="display">Your phone writes. Your laptop reads.</h2></div>
       <div class="sec-text rise">
         <p class="sec-copy">
@@ -643,14 +644,14 @@ html{scroll-behavior:smooth}
 
     <div class="devices rise">
       <div class="device" id="dev-phone">
-        <p class="device-h"><span class="who">iPhone</span><span class="live">writing</span></p>
+        <p class="device-h"><span class="who" data-copy="cnt.phone">iPhone</span><span class="live" data-copy="cnt.writing">writing</span></p>
         <div class="device-stage">
           <iframe id="phone-frame" title="Pulse, open on a phone" sandbox="allow-scripts"></iframe>
         </div>
         <p class="device-foot" id="phone-foot">Waiting for a tap.</p>
       </div>
       <div class="device is-stale" id="dev-mac">
-        <p class="device-h"><span class="who">MacBook</span><span id="mac-status">not open</span></p>
+        <p class="device-h"><span class="who" data-copy="cnt.mac">MacBook</span><span id="mac-status">not open</span></p>
         <div class="device-stage">
           <div class="stale-veil"><span class="txt" id="veil-text">Closed. It will inline whatever the server holds when you open it.</span></div>
           <iframe id="mac-frame" title="The same artifact, open on a laptop" sandbox="allow-scripts"></iframe>
@@ -673,7 +674,7 @@ html{scroll-behavior:smooth}
   <section class="wrap section" id="start">
     <div class="start">
       <div class="rise">
-        <p class="tag sec-label" style="margin-bottom:18px"><span class="sq" style="background:var(--frame)"></span>Run it</p>
+        <p class="tag sec-label" style="margin-bottom:18px"><span class="sq" style="background:var(--frame)"></span><span data-copy="run.label">Run it</span></p>
         <h2 class="display">One binary, one file, one command.</h2>
         <p class="sec-copy" style="margin-top:22px">
           Exhibit is a single Go binary and a SQLite file. It runs on a laptop, a Pi, or the
@@ -690,10 +691,10 @@ html{scroll-behavior:smooth}
         </p>
       </div>
       <dl class="facts rise">
-        <div class="fact"><dt>Runtime</dt><dd>Go + SQLite<small>No Node, no Redis, no queue.</small></dd></div>
-        <div class="fact"><dt>Image</dt><dd>~25 MB<small>One process, one volume.</small></dd></div>
-        <div class="fact"><dt>Artifact tiers</dt><dd>Static &amp; React<small>If it needs a server, it is not an artifact.</small></dd></div>
-        <div class="fact"><dt>Licence</dt><dd>Open source<small>Your library, your machine, your files.</small></dd></div>
+        <div class="fact"><dt data-copy="fact1.k">Runtime</dt><dd><span data-copy="fact1.v">Go + SQLite</span><small data-copy="fact1.note">No Node, no Redis, no queue.</small></dd></div>
+        <div class="fact"><dt data-copy="fact2.k">Image</dt><dd><span data-copy="fact2.v">~25 MB</span><small data-copy="fact2.note">One process, one volume.</small></dd></div>
+        <div class="fact"><dt data-copy="fact3.k">Artifact tiers</dt><dd><span data-copy="fact3.v">Static &amp; React</span><small data-copy="fact3.note">If it needs a server, it is not an artifact.</small></dd></div>
+        <div class="fact"><dt data-copy="fact4.k">Licence</dt><dd><span data-copy="fact4.v">Open source</span><small data-copy="fact4.note">Your library, your machine, your files.</small></dd></div>
       </dl>
     </div>
   </section>
@@ -701,11 +702,29 @@ html{scroll-behavior:smooth}
 
 <footer>
   <div class="wrap foot-in">
-    <span>Exhibit</span>
+    <span data-copy="foot.name">Exhibit</span>
     <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
-    <span class="sp">This page is one HTML file.</span>
+    <span class="sp" data-copy="foot.note">This page is one HTML file.</span>
   </div>
 </footer>
+
+<script src="copy.js"></script>
+<script>
+/* The words come from copy.json when it is there. Absent, the markup's own
+   text stands, so the page never depends on the file existing. edit.html
+   previews changes by posting them in, which is why this listens. */
+(function () {
+  fetch("copy.json").then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (v) {
+    if (v) window.copyApply(document, v);
+  }, function () {});
+
+  addEventListener("message", function (e) {
+    if (e.data && e.data.__copy) window.copyApply(document, e.data.__copy);
+  });
+})();
+</script>
 
 <script>
 /* ═══ the host frame ═══════════════════════════════════════════════════════
@@ -725,13 +744,17 @@ html{scroll-behavior:smooth}
      falls back to the copy in artifacts/, rendered here behind a stand-in
      shim, so this page runs before it is wired up.
      ─────────────────────────────────────────────────────────────────── */
-  var INSTANCE = "";
+  var INSTANCE = "https://artifacts.dizzard.net";
 
   var ART = {
-    field: { name: "Field", id: "av-w4kz", share: "", slot: "slot-a" },
-    ramp:  { name: "Ramp",  id: "av-7d2p", share: "", slot: "slot-b" },
-    pulse: { name: "Pulse", id: "av-2r6d", share: "", slot: "slot-c" },
-    board: { name: "Board", id: "av-9f2c", share: "" }
+    field: { name: "Field", id: "av-w4kz", slot: "slot-a",
+             share: "/s/8d0a03e0-7716-42e9-9c54-6c04196d69b5" },
+    ramp:  { name: "Ramp",  id: "av-7d2p", slot: "slot-b",
+             share: "/s/ed4ad9b5-7277-48a1-8bf9-6974bec73cc7" },
+    pulse: { name: "Pulse", id: "av-2r6d", slot: "slot-c",
+             share: "/s/b059f9b5-4cc0-4e0f-b683-dbf179f5eae2" },
+    board: { name: "Board", id: "av-9f2c",
+             share: "/s/82d28d33-548f-4ebe-9e1e-07a930d4a7d4" }
   };
 
   var IDS = ["field", "ramp", "pulse"];          // the shelf
@@ -786,7 +809,14 @@ html{scroll-behavior:smooth}
     return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
   }
 
+  /* ?nolive leaves every compartment empty. The copy editor previews this
+     page in an iframe, and six artifacts running inside that preview, three of
+     them remote and two of them animating, is enough to wedge the tab. Words
+     are all that view needs. */
+  var NOLIVE = /[?&]nolive\b/.test(location.search);
+
   function mount(frame, id, extraHead) {
+    if (NOLIVE) return;
     if (live(id)) { frame.src = INSTANCE + ART[id].share; return; }
     if (!SOURCE[id]) return;                     // not fetched yet
     frame.srcdoc = inject(SOURCE[id], (extraHead || "") + shim(id, state[id]));
@@ -915,16 +945,14 @@ html{scroll-behavior:smooth}
   var mRun = document.getElementById("m-run");
   var mFiles = document.getElementById("m-files");
   var cabfoot = document.getElementById("cabfoot");
-  var footRunning = cabfoot.innerHTML;
-  var footFiles = "This is what the library stores: three documents, byte for byte. " +
-    "The shim, the policy and the sandbox are all somewhere else. " +
-    "<b>Download one and it runs by double-clicking it.</b>";
+  var footRunning = null;
 
   function view(files) {
+    if (footRunning === null) footRunning = cabfoot.innerHTML;
     cabinet.classList.toggle("showing-files", files);
     mRun.setAttribute("aria-pressed", String(!files));
     mFiles.setAttribute("aria-pressed", String(files));
-    cabfoot.innerHTML = files ? footFiles : footRunning;
+    cabfoot.innerHTML = files ? cabfoot.dataset.files : footRunning;
   }
   mRun.addEventListener("click", function () { view(false); });
   mFiles.addEventListener("click", function () { view(true); });

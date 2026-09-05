@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit copy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@300;400;500&display=swap">
+
+<style>
+  :root{
+    --wall:#E2E4DE; --ink:#16181C; --ink-2:#454B54; --ink-3:#5A616A;
+    --frame:#16181C; --hair:rgba(22,24,28,.16);
+    --blue:#23559E; --red:#DE281D; --yellow:#FAE317; --case:#fff;
+    color-scheme:light;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--wall);color:var(--ink);display:flex;flex-direction:column;
+    font:400 13px/1.5 DM Mono,ui-monospace,Menlo,monospace;
+  }
+
+  header{
+    display:flex;align-items:center;gap:14px;padding:11px 16px;
+    background:var(--wall);border-bottom:1.5px solid var(--frame);flex:0 0 auto;
+  }
+  .mark{display:grid;grid-template-columns:8px 8px;grid-template-rows:8px 8px;gap:2px}
+  .mark i{display:block;background:var(--ink)}
+  .mark i:nth-child(1){background:var(--red)}
+  .mark i:nth-child(2){background:var(--yellow)}
+  .mark i:nth-child(3){background:var(--blue)}
+  h1{
+    margin:0;font:800 15px Archivo,Helvetica Neue,Arial,sans-serif;
+    font-variation-settings:"wdth" 112,"wght" 800;letter-spacing:.02em;
+  }
+  .count{color:var(--ink-3);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:auto}
+  .dirty{color:var(--red)}
+  button{
+    font:500 11px DM Mono,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+    padding:8px 13px;border:1.5px solid var(--frame);border-radius:2px;
+    background:var(--case);color:var(--ink);cursor:pointer;
+  }
+  button:hover:not(:disabled){background:var(--ink);color:var(--wall)}
+  button:disabled{opacity:.4;cursor:default}
+  button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.go:hover:not(:disabled){background:#1A4076;color:#fff}
+  .said{color:var(--blue);font-size:11px;letter-spacing:.08em}
+
+  main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,420px) 1fr}
+  @media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+
+  .fields{overflow:auto;background:var(--case);border-right:1.5px solid var(--frame);padding-bottom:40px}
+  .grp{
+    position:sticky;top:0;z-index:2;background:var(--wall);
+    padding:8px 16px;border-block:1px solid var(--hair);
+    font:500 10px DM Mono,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .row{padding:11px 16px;border-bottom:1px solid #EDEFEA}
+  .row:focus-within{background:#F7F8F5}
+  label{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+  .t{font:500 11px DM Mono,monospace;letter-spacing:.06em}
+  .k{color:#9AA0A8;font-size:10px;margin-left:auto}
+  textarea{
+    width:100%;display:block;resize:vertical;
+    font:400 12px/1.5 DM Mono,ui-monospace,Menlo,monospace;color:var(--ink);
+    padding:8px 9px;border:1.5px solid #DFE1DC;border-radius:2px;background:#fff;
+  }
+  textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+  .row.changed .t::before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);margin-right:6px}
+
+  .preview{position:relative;background:var(--wall);min-width:0}
+  iframe{width:100%;height:100%;border:0;display:block;background:var(--wall)}
+  .hint{
+    position:absolute;left:0;right:0;bottom:0;padding:7px 14px;
+    background:var(--frame);color:var(--wall);font-size:11px;letter-spacing:.06em;
+  }
+</style>
+
+<header>
+  <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <h1>Copy</h1>
+  <span class="count" id="count"></span>
+  <span class="said" id="said"></span>
+  <button type="button" id="revert" disabled>Revert</button>
+  <button type="button" class="go" id="save" disabled>Save</button>
+</header>
+
+<main>
+  <div class="fields" id="fields"></div>
+  <div class="preview">
+    <iframe id="pv" src="index.html?nolive=1" title="The page, as you are writing it"></iframe>
+    <p class="hint">The preview updates as you type. Save writes copy.json.</p>
+  </div>
+</main>
+
+<script src="copy.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var fields = document.getElementById("fields");
+  var pv = document.getElementById("pv");
+  var saveBtn = document.getElementById("save");
+  var revertBtn = document.getElementById("revert");
+  var countEl = document.getElementById("count");
+  var saidEl = document.getElementById("said");
+
+  var saved = {};      // what is on disk
+  var live = {};       // what is in the boxes
+  var boxes = {};
+
+  function say(text) {
+    saidEl.textContent = text;
+    clearTimeout(say._t);
+    if (text) say._t = setTimeout(function () { saidEl.textContent = ""; }, 6000);
+  }
+
+  function changedKeys() {
+    return window.COPY_SLOTS.filter(function (s) {
+      return (live[s.k] || "") !== (saved[s.k] || "");
+    }).map(function (s) { return s.k; });
+  }
+
+  function mark() {
+    var ch = changedKeys();
+    window.COPY_SLOTS.forEach(function (s) {
+      var row = boxes[s.k] && boxes[s.k].closest(".row");
+      if (row) row.classList.toggle("changed", ch.indexOf(s.k) > -1);
+    });
+    countEl.innerHTML = window.COPY_SLOTS.length + " slots" +
+      (ch.length ? ' &middot; <span class="dirty">' + ch.length + " unsaved</span>" : "");
+    saveBtn.disabled = revertBtn.disabled = ch.length === 0;
+  }
+
+  function push() {
+    if (pv.contentWindow) pv.contentWindow.postMessage({ __copy: live }, "*");
+  }
+
+  function grow(ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.min(300, Math.max(34, ta.scrollHeight + 2)) + "px";
+  }
+
+  function build() {
+    var group = null;
+    window.COPY_SLOTS.forEach(function (s) {
+      if (s.g !== group) {
+        group = s.g;
+        var h = document.createElement("div");
+        h.className = "grp";
+        h.textContent = group;
+        fields.appendChild(h);
+      }
+      var row = document.createElement("div");
+      row.className = "row";
+      var id = "f_" + s.k.replace(/\W/g, "_");
+      row.innerHTML = '<label for="' + id + '"><span class="t"></span>' +
+                      '<span class="k"></span></label>' +
+                      '<textarea id="' + id + '" rows="1" spellcheck="true"></textarea>';
+      row.querySelector(".t").textContent = s.t;
+      row.querySelector(".k").textContent = s.k;
+      var ta = row.querySelector("textarea");
+      ta.value = live[s.k] || "";
+      ta.addEventListener("input", function () {
+        live[s.k] = ta.value;
+        grow(ta);
+        mark();
+        push();
+      });
+      fields.appendChild(row);
+      boxes[s.k] = ta;
+      grow(ta);
+    });
+    mark();
+  }
+
+  function fill(values) {
+    saved = JSON.parse(JSON.stringify(values));
+    live = JSON.parse(JSON.stringify(values));
+    Object.keys(boxes).forEach(function (k) {
+      boxes[k].value = live[k] || "";
+      grow(boxes[k]);
+    });
+    mark();
+  }
+
+  /* Seed from copy.json if it exists, otherwise from the page's own markup,
+     which is how the first ever edit gets its starting text. */
+  function seed() {
+    return fetch("copy.json").then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; });
+  }
+
+  pv.addEventListener("load", function () {
+    var doc = pv.contentDocument;
+    seed().then(function (onDisk) {
+      if (onDisk) {
+        live = onDisk;
+        if (!Object.keys(boxes).length) build(); else fill(onDisk);
+        saved = JSON.parse(JSON.stringify(onDisk));
+      } else {
+        // No copy.json yet. The markup is the current copy, so treat it as
+        // the baseline: nothing reads as changed until you actually change it,
+        // and the first Save writes the file.
+        var fromMarkup = window.copyRead(doc);
+        live = fromMarkup;
+        saved = JSON.parse(JSON.stringify(fromMarkup));
+        if (!Object.keys(boxes).length) build();
+        else Object.keys(boxes).forEach(function (k) { boxes[k].value = live[k] || ""; });
+      }
+      mark();
+      push();
+    });
+  }, { once: true });
+
+  saveBtn.addEventListener("click", function () {
+    saveBtn.disabled = true;
+    say("saving");
+    var settled = false;
+    var giveUp = setTimeout(function () {
+      if (!settled) { settled = true; mark(); say("no answer from the server"); }
+    }, 8000);
+
+    fetch("copy.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(live, null, 2) + "\n"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (settled) return;
+      settled = true; clearTimeout(giveUp);
+      saved = JSON.parse(JSON.stringify(live));
+      mark();
+      say("saved to copy.json");
+    }).catch(function (err) {
+      if (settled) return;
+      settled = true; clearTimeout(giveUp);
+      mark();
+      say("no writer here, downloading instead");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(live, null, 2) + "\n"],
+                                            { type: "application/json" }));
+      a.download = "copy.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  });
+
+  revertBtn.addEventListener("click", function () {
+    fill(saved);
+    pv.contentWindow.location.reload();
+    say("reverted");
+  });
+
+  addEventListener("beforeunload", function (e) {
+    if (changedKeys().length) { e.preventDefault(); e.returnValue = ""; }
+  });
+})();
+</script>

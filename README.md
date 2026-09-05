@@ -16,6 +16,33 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+## Rewrite the copy
+
+```sh
+python3 serve.py 8000
+```
+
+Then open <http://localhost:8000/edit.html>. Every string in the page is a
+field on the left, the page itself is on the right, and it updates as you
+type. Save writes `copy.json`.
+
+`index.html` reads `copy.json` at load and falls back to the text in its own
+markup when the file is missing, so the page never depends on it. The two stay
+in step through `copy.js`, which names each slot once and is read by both.
+
+Values are HTML, so `<b>` and `<code>` survive an edit. Adding a slot means
+adding a line to `copy.js`; a key that no element matches is ignored, and an
+element with no key keeps whatever the markup says.
+
+The preview loads `index.html?nolive=1`, which leaves the artifact frames
+empty. Six artifacts running inside a preview, three of them remote, is enough
+to wedge the tab, and none of them is words.
+
+Saving needs `serve.py` rather than `python3 -m http.server`, because
+something has to accept the write. It is a static file server with one
+writable path. Served any other way, Save falls back to downloading
+`copy.json` for you to drop in yourself.
+
 ## Point it at a real library
 
 Each file in `artifacts/` is meant to be uploaded to an Exhibit instance once
