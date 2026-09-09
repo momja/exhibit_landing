@@ -96,11 +96,7 @@ a{color:inherit}
 .top{background:var(--wall);border-bottom:1.5px solid var(--frame)}
 .top-in{display:flex;align-items:center;gap:18px;height:58px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
-.brand-mark{display:grid;grid-template-columns:8px 8px;grid-template-rows:8px 8px;gap:2px;flex:0 0 auto}
-.brand-mark i{display:block;background:var(--ink)}
-.brand-mark i:nth-child(1){background:var(--red)}
-.brand-mark i:nth-child(2){background:var(--yellow)}
-.brand-mark i:nth-child(3){background:var(--blue)}
+.brand-mark{display:block;height:27px;width:auto;flex:0 0 auto}
 .brand-name{
   font-family:Archivo,Helvetica Neue,Arial,sans-serif;
   font-variation-settings:"wdth" 112,"wght" 800;
@@ -125,18 +121,6 @@ h1.display{font-size:clamp(2.4rem,5.7vw,4.9rem);max-width:none}
 .hero-body b{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
-.jump{
-  display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;
-  font-family:DM Mono,ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--ink-3);
-}
-.jump a{text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-.jump a:hover{color:var(--ink)}
-.jump .sq{width:8px;height:8px}
-.jump .is-blue{background:var(--blue)}
-.jump .is-red{background:var(--red)}
-.jump .is-yellow{background:var(--yellow)}
-
 .btn{
   display:inline-flex;align-items:center;gap:9px;
   font-family:Archivo,Helvetica Neue,Arial,sans-serif;
@@ -150,16 +134,6 @@ h1.display{font-size:clamp(2.4rem,5.7vw,4.9rem);max-width:none}
 .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--frame);background:var(--blue-deep)}
 .btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--frame)}
 .btn-ghost:hover{background:var(--ink);color:var(--wall);border-color:var(--ink)}
-
-.copyline{
-  display:inline-flex;align-items:center;gap:12px;
-  font-family:DM Mono,ui-monospace,monospace;font-size:.83rem;
-  padding:12px 14px;border:1.5px dashed var(--frame-hair);border-radius:2px;color:var(--ink-2);
-  background:transparent;cursor:copy;
-}
-.copyline:hover{border-color:var(--frame);color:var(--ink)}
-.copyline .dollar{color:var(--red)}
-.copyline .did{color:var(--link-hot);font-weight:500}
 
 /* ── the cabinet ────────────────────────────────────────────────────────────
    Three compartments, unequal on purpose: two side by side over one wide one.
@@ -443,30 +417,6 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 .path .step.hot{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
 .path .arr{color:var(--frame-hair)}
 
-/* ── closing ────────────────────────────────────────────────────────────── */
-.start{display:grid;gap:clamp(26px,4vw,44px);align-items:start}
-@media(min-width:900px){.start{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}}
-.facts{border:2px solid var(--frame);background:var(--frame);display:grid;gap:2px}
-@media(min-width:520px){.facts{grid-template-columns:1fr 1fr}}
-.fact{background:var(--case);color:var(--case-ink);padding:16px 16px 18px}
-.fact dt{
-  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--case-ink-3);margin:0 0 7px;
-}
-.fact dd{
-  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;
-  font-variation-settings:"wdth" 108,"wght" 700;font-size:1.02rem;line-height:1.25;
-}
-.fact dd small{
-  display:block;font-family:Spectral,Georgia,serif;font-variation-settings:normal;
-  font-weight:400;font-size:.8rem;color:var(--case-ink-2);margin-top:5px;line-height:1.5;
-}
-.warn{
-  border-left:3px solid var(--red);padding:2px 0 2px 15px;margin:26px 0 0;
-  color:var(--ink-2);font-size:.98rem;max-width:56ch;
-}
-.warn b{color:var(--ink);font-weight:600}
-
 footer{border-top:1.5px solid var(--frame);padding:26px 0 40px;margin-top:clamp(50px,7vw,90px)}
 .foot-in{
   display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;
@@ -474,7 +424,6 @@ footer{border-top:1.5px solid var(--frame);padding:26px 0 40px;margin-top:clamp(
 }
 .foot-in a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--frame-hair)}
 .foot-in a:hover{color:var(--ink);border-bottom-color:var(--red)}
-.foot-in .sp{margin-left:auto}
 
 /* ── motion ─────────────────────────────────────────────────────────────── */
 .rise{opacity:0;transform:translateY(14px)}
@@ -492,7 +441,32 @@ html{scroll-behavior:smooth}
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg class="brand-mark" viewBox="0 0 40.316795 49.983387" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ex-lg2"><stop stop-color="#808080" stop-opacity="1" offset="0.39322534"/><stop stop-color="#808080" stop-opacity="0" offset="1"/></linearGradient>
+          <linearGradient id="ex-lg3"><stop stop-color="#808080" stop-opacity="1" offset="0"/><stop stop-color="#000000" stop-opacity="0" offset="1"/></linearGradient>
+          <filter id="ex-shadow" x="-.0192" y="-.0195" width="1.0758" height="1.0757" color-interpolation-filters="sRGB">
+            <feFlood result="flood" in="SourceGraphic" flood-opacity=".498039" flood-color="#000"/>
+            <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation=".3"/>
+            <feOffset result="offset" in="blur" dx="1.4" dy="1.359517"/>
+            <feComposite result="c1" operator="in" in="flood" in2="offset"/>
+            <feComposite operator="over" in="SourceGraphic" in2="c1"/>
+          </filter>
+          <radialGradient xlink:href="#ex-lg2" id="ex-rg2" cx="64.152313" cy="38.879951" fx="64.152313" fy="38.879948" r=".90295792" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.9795058,0,0,2.9795058,-132.5485,-75.425508)"/>
+          <radialGradient xlink:href="#ex-lg3" id="ex-rg3" cx="60.668537" cy="43.098862" fx="60.668537" fy="43.098862" r="4.7164111" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.5026119,5.749967,-1.9159477,-0.50068562,235.03101,-297.57977)"/>
+        </defs>
+        <g transform="translate(-36.08545,-36.625489)">
+          <rect fill="#808080" width="37.476799" height="36.98209" x="36.80545" y="47.547268" filter="url(#ex-shadow)"/>
+          <path fill="url(#ex-rg3)" d="M 58.467752,40.747145 45.560307,58.310204 a 0.26725721,0.26725721 0 0 0 0.05701,0.375298 0.26725721,0.26725721 0 0 0 0.375301,-0.05701 L 58.41075,41.72577 67.950003,58.376709 a 0.26725721,0.26725721 0 0 0 0.3658,0.09977 0.26725721,0.26725721 0 0 0 0.09977,-0.365799 z"/>
+          <rect fill="#ffffff" stroke="#000000" stroke-width="1.00649" stroke-linecap="round" width="37.476799" height="36.98209" x="36.80545" y="47.547268"/>
+          <rect fill="#23559e" stroke="#000000" stroke-width="1.99229" stroke-linecap="round" paint-order="stroke markers fill" width="12.447359" height="16.068565" x="61.341995" y="67.967896"/>
+          <circle fill="url(#ex-rg2)" cx="58.593651" cy="40.417534" r="2.6903682"/>
+          <path fill="#de281d" stroke="#000000" stroke-width="1.98523" stroke-linecap="round" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
+          <path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" d="m 50.96285,47.859368 5.356268,-7.874052 4.90919,8.007163"/>
+          <rect fill="#fae317" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
+          <circle fill="#000000" cx="56.133476" cy="38.734268" r="2.1087794"/>
+        </g>
+      </svg>
       <span class="brand-name">Exhibit</span>
     </a>
     <a class="top-link" href="https://github.com/momja/Exhibit">Source&nbsp;&#8599;</a>
@@ -513,17 +487,9 @@ html{scroll-behavior:smooth}
           device you open it on, and hands the whole thing back as <b>one file</b>
           whenever you ask.
         </p>
-        <p class="jump">
-          <a href="#durability"><span class="sq is-blue"></span><span data-copy="hero.jump1">The file</span></a>
-          <a href="#containment"><span class="sq is-red"></span><span data-copy="hero.jump2">The sandbox</span></a>
-          <a href="#continuity"><span class="sq is-yellow"></span><span data-copy="hero.jump3">The state</span></a>
-        </p>
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://github.com/momja/Exhibit">Self-host it</a>
-        <button class="copyline" type="button" id="copy" data-cmd="docker compose up">
-          <span class="dollar">$</span><span>docker compose up</span><span class="did" id="copied">copy</span>
-        </button>
       </div>
     </div>
   </section>
@@ -533,13 +499,53 @@ html{scroll-behavior:smooth}
     <div class="cabinet" id="cabinet">
       <div class="rail">
         <span class="tag rail-title"><span class="dot"></span><span data-copy="shelf.title">The shelf</span></span>
-        <span class="tag rail-stat" id="stat"></span>
+        <span class="tag rail-stat"><b>3</b> artifacts &middot; <b>14.6 KB</b></span>
         <div class="switch" role="group" aria-label="Show the artifacts running, or show their source">
           <button type="button" id="m-run" aria-pressed="true">Running</button>
           <button type="button" id="m-files" aria-pressed="false">Source</button>
         </div>
       </div>
-      <div class="shelf" id="shelf"></div>
+      <div class="shelf" id="shelf">
+        <div class="slot slot-a rise" style="--d:0ms" data-art="field">
+          <div class="stage"><iframe sandbox="allow-scripts" title="Field, running"></iframe></div>
+          <div class="file"><pre></pre></div>
+          <div class="plaque">
+            <div class="plaque-top">
+              <span class="plaque-name">Field</span><span class="plaque-id">av-w4kz</span>
+            </div>
+            <div class="plaque-bot">
+              <span class="plaque-spec">one file &middot; 4.4 KB</span>
+              <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="slot slot-b rise" style="--d:90ms" data-art="ramp">
+          <div class="stage"><iframe sandbox="allow-scripts" title="Ramp, running"></iframe></div>
+          <div class="file"><pre></pre></div>
+          <div class="plaque">
+            <div class="plaque-top">
+              <span class="plaque-name">Ramp</span><span class="plaque-id">av-7d2p</span>
+            </div>
+            <div class="plaque-bot">
+              <span class="plaque-spec">one file &middot; 2.9 KB</span>
+              <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="slot slot-c rise" style="--d:180ms" data-art="pulse">
+          <div class="stage"><iframe sandbox="allow-scripts" title="Pulse, running"></iframe></div>
+          <div class="file"><pre></pre></div>
+          <div class="plaque">
+            <div class="plaque-top">
+              <span class="plaque-name">Pulse</span><span class="plaque-id">av-2r6d</span>
+            </div>
+            <div class="plaque-bot">
+              <span class="plaque-spec">one file &middot; 7.3 KB</span>
+              <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
       <p class="cab-foot" id="cabfoot" data-copy="shelf.footRunning"
          data-files="This is what the library stores: three documents, byte for byte. The shim, the policy and the sandbox are all somewhere else. &lt;b&gt;Download one and it runs by double-clicking it.&lt;/b&gt;">
         These are not screenshots. <b>Drag the field, drag the colour, tap the grid and
@@ -670,41 +676,12 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <!-- ── closing ───────────────────────────────────────────────────────── -->
-  <section class="wrap section" id="start">
-    <div class="start">
-      <div class="rise">
-        <p class="tag sec-label" style="margin-bottom:18px"><span class="sq" style="background:var(--frame)"></span><span data-copy="run.label">Run it</span></p>
-        <h2 class="display">One binary, one file, one command.</h2>
-        <p class="sec-copy" style="margin-top:22px">
-          Exhibit is a single Go binary and a SQLite file. It runs on a laptop, a Pi, or the
-          smallest VPS you can rent. Point two hostnames at it, one for the library and one
-          for the artifacts, and bring your own proxy.
-        </p>
-        <div class="hero-cta" style="margin-top:26px">
-          <a class="btn btn-primary" href="https://github.com/momja/Exhibit">Get the source</a>
-          <a class="btn btn-ghost" href="https://github.com/momja/Exhibit#quick-start">Deployment guide</a>
-        </div>
-        <p class="warn">
-          <b>Early days.</b> Breaking changes are coming and the storage format is not
-          settled. Keep a copy of anything you would miss.
-        </p>
-      </div>
-      <dl class="facts rise">
-        <div class="fact"><dt data-copy="fact1.k">Runtime</dt><dd><span data-copy="fact1.v">Go + SQLite</span><small data-copy="fact1.note">No Node, no Redis, no queue.</small></dd></div>
-        <div class="fact"><dt data-copy="fact2.k">Image</dt><dd><span data-copy="fact2.v">~25 MB</span><small data-copy="fact2.note">One process, one volume.</small></dd></div>
-        <div class="fact"><dt data-copy="fact3.k">Artifact tiers</dt><dd><span data-copy="fact3.v">Static &amp; React</span><small data-copy="fact3.note">If it needs a server, it is not an artifact.</small></dd></div>
-        <div class="fact"><dt data-copy="fact4.k">Licence</dt><dd><span data-copy="fact4.v">Open source</span><small data-copy="fact4.note">Your library, your machine, your files.</small></dd></div>
-      </dl>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap foot-in">
     <span data-copy="foot.name">Exhibit</span>
     <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
-    <span class="sp" data-copy="foot.note">This page is one HTML file.</span>
   </div>
 </footer>
 
@@ -743,18 +720,18 @@ html{scroll-behavior:smooth}
      policy, its storage shim. Leave a share empty and the compartment
      falls back to the copy in artifacts/, rendered here behind a stand-in
      shim, so this page runs before it is wired up.
+
+     Names, ids and file sizes are not here: those are on the labels in the
+     markup above, which is the only place that has to be right for the page
+     to read correctly.
      ─────────────────────────────────────────────────────────────────── */
   var INSTANCE = "https://artifacts.dizzard.net";
 
-  var ART = {
-    field: { name: "Field", id: "av-w4kz", slot: "slot-a",
-             share: "/s/8d0a03e0-7716-42e9-9c54-6c04196d69b5" },
-    ramp:  { name: "Ramp",  id: "av-7d2p", slot: "slot-b",
-             share: "/s/ed4ad9b5-7277-48a1-8bf9-6974bec73cc7" },
-    pulse: { name: "Pulse", id: "av-2r6d", slot: "slot-c",
-             share: "/s/b059f9b5-4cc0-4e0f-b683-dbf179f5eae2" },
-    board: { name: "Board", id: "av-9f2c",
-             share: "/s/82d28d33-548f-4ebe-9e1e-07a930d4a7d4" }
+  var SHARE = {
+    field: "/s/8d0a03e0-7716-42e9-9c54-6c04196d69b5",
+    ramp:  "/s/ed4ad9b5-7277-48a1-8bf9-6974bec73cc7",
+    pulse: "/s/b059f9b5-4cc0-4e0f-b683-dbf179f5eae2",
+    board: "/s/82d28d33-548f-4ebe-9e1e-07a930d4a7d4"
   };
 
   var IDS = ["field", "ramp", "pulse"];          // the shelf
@@ -768,7 +745,7 @@ html{scroll-behavior:smooth}
     }).then(function (text) { SOURCE[key] = text; return text; });
   }
 
-  function live(key) { return !!(INSTANCE && ART[key].share); }
+  function live(key) { return !!(INSTANCE && SHARE[key]); }
   var STORE_KEY = "exhibit.hero.shelf.v1";
   var frames = new Map();     // contentWindow -> artifact id
 
@@ -817,7 +794,7 @@ html{scroll-behavior:smooth}
 
   function mount(frame, id, extraHead) {
     if (NOLIVE) return;
-    if (live(id)) { frame.src = INSTANCE + ART[id].share; return; }
+    if (live(id)) { frame.src = INSTANCE + SHARE[id]; return; }
     if (!SOURCE[id]) return;                     // not fetched yet
     frame.srcdoc = inject(SOURCE[id], (extraHead || "") + shim(id, state[id]));
     frame.addEventListener("load", function () {
@@ -841,52 +818,28 @@ html{scroll-behavior:smooth}
       return '<span class="k-kw">' + kw + "</span>";
     });
   }
-  function kb(s) { return (new Blob([s]).size / 1024).toFixed(1); }
-
-  var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" ' +
-    'stroke="currentColor" stroke-width="1.6" stroke-linecap="square">' +
-    '<path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg>';
-
-  /* ── the shelf ───────────────────────────────────────────────────────── */
-  var shelf = document.getElementById("shelf");
+  /* ── the shelf ───────────────────────────────────────────────────────
+     The compartments and their labels are written into the page, so nothing
+     here has to invent them. This mounts each artifact, fills its source
+     pane, and gives its Download button something to save.
+     ─────────────────────────────────────────────────────────────────── */
   var savers = [];
-  IDS.forEach(function (id, i) {
-    var a = ART[id];
-    var el = document.createElement("div");
-    el.className = "slot " + a.slot + " rise";
-    el.style.setProperty("--d", (90 * i) + "ms");
-    el.innerHTML =
-      '<div class="stage"><iframe sandbox="allow-scripts" title="' +
-        a.name + ', running"></iframe></div>' +
-      '<div class="file"><pre></pre></div>' +
-      '<div class="plaque">' +
-        '<div class="plaque-top"><span class="plaque-name">' + a.name + "</span>" +
-        '<span class="plaque-id">' + a.id + "</span></div>" +
-        '<div class="plaque-bot">' +
-          '<span class="plaque-spec"></span>' +
-          '<button class="dl" type="button" hidden>' + ARROW +
-            '<span class="dl-t">Download</span></button>' +
-        "</div>" +
-      "</div>";
-    shelf.appendChild(el);
-
+  IDS.forEach(function (id) {
+    var el = document.querySelector('.slot[data-art="' + id + '"]');
+    if (!el) return;
+    var frame = el.querySelector("iframe");
     var dl = el.querySelector(".dl");
     savers.push(dl);
     dl.addEventListener("click", function () { handOver(dl, id); });
 
     // A live share can render before its file arrives; the file is only
-    // needed for the source pane, the weight and the download.
-    if (live(id)) mount(el.querySelector("iframe"), id);
+    // needed for the source pane and the download.
+    if (live(id)) mount(frame, id);
 
     fetchArtifact(id).then(function (text) {
       el.querySelector(".file pre").innerHTML = highlight(text);
-      el.querySelector(".plaque-spec").innerHTML =
-        "single-file HTML &middot; " + kb(text) +
-        " KB &middot; tier 1 &middot; " + (live(id) ? "served from your library" : "no network");
-      if (!live(id)) mount(el.querySelector("iframe"), id);
-      tally();
+      if (!live(id)) mount(frame, id);
     }, function (err) {
-      el.querySelector(".plaque-spec").textContent = "artifacts/" + id + ".html did not load";
       el.querySelector(".file pre").textContent = String(err);
     });
   });
@@ -956,44 +909,6 @@ html{scroll-behavior:smooth}
   }
   mRun.addEventListener("click", function () { view(false); });
   mFiles.addEventListener("click", function () { view(true); });
-
-  /* ── the shelf knows its own weight, once it has been handed one ────── */
-  function tally() {
-    var have = IDS.filter(function (id) { return SOURCE[id]; });
-    if (!have.length) return;
-    var bytes = have.reduce(function (n, id) { return n + new Blob([SOURCE[id]]).size; }, 0);
-    document.getElementById("stat").innerHTML =
-      "<b>" + IDS.length + "</b> artifacts &middot; <b>" + IDS.length +
-      "</b> files &middot; <b>" + (bytes / 1024).toFixed(1) + " KB</b> &middot; " +
-      (INSTANCE ? "served from your library" : "nothing fetched, ever");
-  }
-
-  /* ── copy the run command ────────────────────────────────────────────── */
-  var copyBtn = document.getElementById("copy");
-  copyBtn.addEventListener("click", function () {
-    var label = document.getElementById("copied");
-    function done(text) {
-      label.textContent = text;
-      setTimeout(function () { label.textContent = "copy"; }, 1600);
-    }
-    function legacy() {
-      var ta = document.createElement("textarea");
-      ta.value = copyBtn.dataset.cmd;
-      ta.setAttribute("readonly", "");
-      ta.style.cssText = "position:fixed;top:-100px;opacity:0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      done(ok ? "copied" : "copy by hand");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(copyBtn.dataset.cmd).then(
-        function () { done("copied"); }, legacy
-      );
-    } else { legacy(); }
-  });
 
   /* ── policy bench ────────────────────────────────────────────────────── */
   /* What the scanner found in Board, and nothing invented. Every row is an

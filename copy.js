@@ -11,9 +11,6 @@ window.COPY_SLOTS = [
   { g: "Hero",        k: "hero.h1a",         t: "Headline, first line",  sel: ".h1-said" },
   { g: "Hero",        k: "hero.h1b",         t: "Headline, second line", sel: ".h1-turn" },
   { g: "Hero",        k: "hero.body",        t: "Opening paragraph",     sel: ".hero-body", big: 1 },
-  { g: "Hero",        k: "hero.jump1",       t: "Jump link 1" },
-  { g: "Hero",        k: "hero.jump2",       t: "Jump link 2" },
-  { g: "Hero",        k: "hero.jump3",       t: "Jump link 3" },
   { g: "Hero",        k: "hero.cta",         t: "Primary button",        sel: ".hero .btn-primary" },
 
   { g: "The shelf",   k: "shelf.title",      t: "Rail title" },
@@ -47,28 +44,7 @@ window.COPY_SLOTS = [
   { g: "Continuity",  k: "cnt.phoneFoot",    t: "Write counter, idle",   sel: "#phone-foot" },
   { g: "Continuity",  k: "cnt.openMac",      t: "Open button",           sel: "#open-mac" },
 
-  { g: "Run it",      k: "run.label",        t: "Section label" },
-  { g: "Run it",      k: "run.h",            t: "Heading",               sel: "#start h2" },
-  { g: "Run it",      k: "run.p",            t: "Paragraph",             sel: "#start .sec-copy", big: 1 },
-  { g: "Run it",      k: "run.cta1",         t: "Primary button",        sel: "#start .btn-primary" },
-  { g: "Run it",      k: "run.cta2",         t: "Secondary button",      sel: "#start .btn-ghost" },
-  { g: "Run it",      k: "run.warn",         t: "Warning",               sel: ".warn", big: 1 },
-
-  { g: "Facts",       k: "fact1.k",          t: "1 label" },
-  { g: "Facts",       k: "fact1.v",          t: "1 value" },
-  { g: "Facts",       k: "fact1.note",       t: "1 note" },
-  { g: "Facts",       k: "fact2.k",          t: "2 label" },
-  { g: "Facts",       k: "fact2.v",          t: "2 value" },
-  { g: "Facts",       k: "fact2.note",       t: "2 note" },
-  { g: "Facts",       k: "fact3.k",          t: "3 label" },
-  { g: "Facts",       k: "fact3.v",          t: "3 value" },
-  { g: "Facts",       k: "fact3.note",       t: "3 note" },
-  { g: "Facts",       k: "fact4.k",          t: "4 label" },
-  { g: "Facts",       k: "fact4.v",          t: "4 value" },
-  { g: "Facts",       k: "fact4.note",       t: "4 note" },
-
-  { g: "Footer",      k: "foot.name",        t: "Name" },
-  { g: "Footer",      k: "foot.note",        t: "Right-hand note" }
+  { g: "Footer",      k: "foot.name",        t: "Name" }
 ];
 
 /* Where a slot's words live in the document. */

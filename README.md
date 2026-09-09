@@ -51,10 +51,10 @@ config block near the top of the script in `index.html`:
 
 ```js
 var INSTANCE = "https://artifacts.example.com";
-var SHELF = [
-  { key: "field", name: "Field", id: "av-w4kz", share: "/s/xxxxxxxx", slot: "slot-a" },
+var SHARE = {
+  field: "/s/xxxxxxxx",
   ...
-];
+};
 ```
 
 With a share set, the compartment loads that URL and the sandbox, the
@@ -64,6 +64,14 @@ stand-in shim, so the page runs before it is wired up.
 
 Keep the uploaded artifact and the file in `artifacts/` in step. The page's
 Source view and its Download button both read the local file.
+
+Each compartment's markup lives in `index.html`, in the `.shelf` div: its name,
+its id, and the line under it. The script only mounts the artifact, fills the
+Source pane and wires the Download button, and finds each compartment by its
+`data-art` attribute. Adding an artifact means adding a `.slot` there as well as
+a line to `SHARE`. The size on the label is written by hand, so it drifts if the
+file changes underneath it; that is the trade for a page that reads the same
+before its JavaScript runs as after.
 
 ## Open questions
 
