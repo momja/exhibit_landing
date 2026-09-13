@@ -32,11 +32,16 @@ in step through `copy.js`, which names each slot once and is read by both.
 
 Values are HTML, so `<b>` and `<code>` survive an edit. Adding a slot means
 adding a line to `copy.js`; a key that no element matches is ignored, and an
-element with no key keeps whatever the markup says.
+element with no key keeps whatever the markup says. A slot fills every element
+it matches, which is how one artifact name sits on two devices at once. `attr`
+puts the words in a `data-` attribute, for a second string the script swaps in,
+and `prop` puts them in a DOM property, which is how a placeholder is written.
 
 The preview loads `index.html?nolive=1`, which leaves the artifact frames
-empty. Six artifacts running inside a preview, three of them remote, is enough
-to wedge the tab, and none of them is words.
+empty. Four artifacts running inside a preview, three of them remote, is enough
+to wedge the tab, and none of them is words. The notes tool in Continuity is
+drawn by the page rather than mounted, so it still runs in the preview, where
+its words can be edited against the thing itself.
 
 Saving needs `serve.py` rather than `python3 -m http.server`, because
 something has to accept the write. It is a static file server with one
@@ -73,19 +78,22 @@ a line to `SHARE`. The size on the label is written by hand, so it drifts if the
 file changes underneath it; that is the trade for a page that reads the same
 before its JavaScript runs as after.
 
-## Open questions
-
-Two sections cannot be driven by a public instance as things stand.
+## The two demonstrations that are not artifacts
 
 **The policy bench (Containment).** It toggles origins and regenerates the
 policy that governs the artifact next to it. That only works because the page
 renders that artifact itself. A share served by a real instance carries the
 policy that instance decided, and a public visitor cannot change it. Either the
 bench stays a local demonstration and says so, or it becomes a read-only view
-of the real policy.
+of the real policy. This one is still open.
 
-**The device panels (Continuity).** Public mode deliberately inlines no state
-for an anonymous visitor, and a share opened top-level uses the render origin's
-own storage rather than the server's. So an anonymous visitor cannot be shown
-state following them between devices. It needs a session on the instance, or it
-stays a local demonstration.
+**The device panels (Continuity).** These are drawn by the page: markup and a
+few arrays, no iframe, no artifact, nothing fetched. That is deliberate. Public
+mode inlines no state for an anonymous visitor, and a share opened top-level
+uses the render origin's own storage rather than the server's, so a real pair
+of frames would sit there doing nothing on a deployed instance. What the panels
+show instead is the shape of the trip: one string under one key, a revision
+that moves only when something writes, and a render that carries whatever the
+row held when it started. The preamble in the dark pane is the same one
+`shim()` in `index.html` writes for a local artifact. The copy says outright
+that the page is drawing it, and it should keep saying so.

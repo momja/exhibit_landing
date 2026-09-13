@@ -4,7 +4,10 @@
 
    `sel` is a CSS selector. Without one the slot is found by its own
    data-copy attribute, which is what the markup carries where an element
-   holds both words and structure. `big` asks the editor for a tall field.
+   holds both words and structure. A slot may match more than one element and
+   fills all of them. `attr` puts the words in a data- attribute, for a second
+   string the script swaps in; `prop` puts them in a DOM property, which is
+   how a placeholder is written. `big` asks the editor for a tall field.
    Values are HTML, so <b> and <code> survive an edit. */
 window.COPY_SLOTS = [
   { g: "Hero",        k: "hero.eyebrow",     t: "Eyebrow" },
@@ -37,20 +40,32 @@ window.COPY_SLOTS = [
   { g: "Continuity",  k: "cnt.h",            t: "Heading",               sel: "#continuity h2" },
   { g: "Continuity",  k: "cnt.p1",           t: "Paragraph 1",           sel: "#continuity .sec-copy:nth-of-type(1)", big: 1 },
   { g: "Continuity",  k: "cnt.p2",           t: "Paragraph 2",           sel: "#continuity .sec-copy:nth-of-type(2)", big: 1 },
+  { g: "Continuity",  k: "cnt.name",         t: "Artifact name",         sel: "#continuity .app-bar .nm" },
   { g: "Continuity",  k: "cnt.phone",        t: "Left device" },
   { g: "Continuity",  k: "cnt.writing",      t: "Left device status" },
+  { g: "Continuity",  k: "cnt.placeholder",  t: "Note field, empty",     sel: "#note-input", prop: "placeholder" },
+  { g: "Continuity",  k: "cnt.write",        t: "Write button",          sel: "#note-form button" },
+  { g: "Continuity",  k: "cnt.phoneFoot",    t: "Write counter, idle",   sel: "#phone-foot" },
   { g: "Continuity",  k: "cnt.mac",          t: "Right device" },
   { g: "Continuity",  k: "cnt.veil",         t: "Closed-device text",    sel: "#veil-text", big: 1 },
-  { g: "Continuity",  k: "cnt.phoneFoot",    t: "Write counter, idle",   sel: "#phone-foot" },
+  { g: "Continuity",  k: "cnt.veilStale",    t: "Behind-device text",    sel: "#veil-text", attr: "stale", big: 1 },
   { g: "Continuity",  k: "cnt.openMac",      t: "Open button",           sel: "#open-mac" },
+  { g: "Continuity",  k: "cnt.rowLabel",     t: "Server row heading" },
+  { g: "Continuity",  k: "cnt.rowNote",      t: "Server row caption" },
+  { g: "Continuity",  k: "cnt.preLabel",     t: "Preamble heading" },
+  { g: "Continuity",  k: "cnt.preNote",      t: "Preamble caption" },
 
   { g: "Footer",      k: "foot.name",        t: "Name" }
 ];
 
-/* Where a slot's words live in the document. */
+/* Where a slot's words live in the document. One string can be in two places
+   at once, so this hands back every match; reading takes the first. */
+window.copyNodes = function (doc, slot) {
+  var sel = slot.sel || '[data-copy="' + slot.k + '"]';
+  return [].slice.call(doc.querySelectorAll(sel));
+};
 window.copyNode = function (doc, slot) {
-  return slot.sel ? doc.querySelector(slot.sel)
-                  : doc.querySelector('[data-copy="' + slot.k + '"]');
+  return window.copyNodes(doc, slot)[0] || null;
 };
 
 /* Read every slot's current words out of a document. */
@@ -59,7 +74,9 @@ window.copyRead = function (doc) {
   window.COPY_SLOTS.forEach(function (s) {
     var el = window.copyNode(doc, s);
     if (!el) return;
-    var v = s.attr ? (el.dataset[s.attr] || "") : el.innerHTML;
+    var v = s.attr ? (el.dataset[s.attr] || "")
+          : s.prop ? (el[s.prop] || "")
+          : el.innerHTML;
     // Prose wrapped across source lines comes back with the indentation of the
     // file it was written in. Nobody wants to edit that, and none of these
     // slots is whitespace-significant.
@@ -73,9 +90,10 @@ window.copyRead = function (doc) {
 window.copyApply = function (doc, values) {
   window.COPY_SLOTS.forEach(function (s) {
     if (!(s.k in values)) return;
-    var el = window.copyNode(doc, s);
-    if (!el) return;
-    if (s.attr) el.dataset[s.attr] = values[s.k];
-    else el.innerHTML = values[s.k];
+    window.copyNodes(doc, s).forEach(function (el) {
+      if (s.attr) el.dataset[s.attr] = values[s.k];
+      else if (s.prop) el[s.prop] = values[s.k];
+      else el.innerHTML = values[s.k];
+    });
   });
 };

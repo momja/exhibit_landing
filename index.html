@@ -409,6 +409,53 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 }
 .btn-sm:hover{background:var(--case-ink);color:var(--case)}
 
+/* the notes tool, drawn by the page: case palette, because it reads as a
+   thing under glass even though nothing is mounted behind it */
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--case);min-width:0}
+.app-bar{
+  display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 14px;
+  border-bottom:1px solid var(--case-hair);
+  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--case-ink-3);
+}
+.app-bar .nm{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 106,"wght" 700;
+  font-size:.82rem;letter-spacing:.04em;text-transform:none;color:var(--case-ink);margin-right:auto;
+}
+.notes{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow:auto}
+.notes li{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;
+  padding:10px 8px 10px 14px;border-bottom:1px solid var(--case-hair);
+}
+.notes .txt{font-family:Spectral,Georgia,serif;font-size:.94rem;color:var(--case-ink);overflow-wrap:anywhere}
+.notes .rv{
+  font-family:DM Mono,ui-monospace,monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--case-ink-3);border:1px solid var(--case-hair);padding:2px 5px;border-radius:2px;
+}
+.notes .x{
+  border:0;background:transparent;padding:2px 6px;line-height:1;cursor:pointer;
+  font:500 .9rem DM Mono,ui-monospace,monospace;color:#B3B8AF;
+}
+.notes .x:hover{color:var(--red)}
+.notes li.fresh{animation:fresh .7s ease-out}
+@keyframes fresh{from{background:rgba(250,227,23,.45)}to{background:transparent}}
+.notes li.none{
+  display:block;border-bottom:0;padding:14px;font-family:Spectral,Georgia,serif;
+  font-style:italic;font-size:.92rem;color:var(--case-ink-3);
+}
+.note-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--case-hair)}
+.note-form input{
+  flex:1;min-width:0;font:400 .8rem DM Mono,ui-monospace,Menlo,monospace;color:var(--case-ink);
+  padding:8px 9px;border:1.5px solid #DFE1DC;border-radius:2px;background:#fff;
+}
+.note-form input::placeholder{color:#A9AFA6}
+.note-form input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--case-ink)}
+@media(max-width:900px){.note-form input{font-size:16px}}  /* no zoom-on-focus */
+
+/* the row both devices read from, spanning the pair */
+.ledger{grid-column:1 / -1}
+
 .path{
   margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   font-family:DM Mono,ui-monospace,monospace;font-size:.68rem;color:var(--ink-3);letter-spacing:.02em;
@@ -635,15 +682,17 @@ html{scroll-behavior:smooth}
       <div class="sec-text rise">
         <p class="sec-copy">
           A tool that saves to <code>localStorage</code> saves to one browser on one
-          machine. Exhibit swaps that storage out before your tool&rsquo;s first line runs,
-          so the writes land on your server instead and come back inlined the next time the
-          artifact renders anywhere else.
+          machine. Exhibit swaps that storage out before your tool&rsquo;s first line runs, so
+          every write lands on your server under your account, and comes back stamped into
+          the document the next time the artifact renders anywhere else.
         </p>
         <p class="sec-copy">
-          This is <b>Pulse</b>, the same sequencer on the shelf above. Tap out a pattern on
-          the phone, then open it on the Mac: it arrives with the render. The copy on the
-          shelf keeps playing what it was handed at load, which is correct. Nothing is
-          pushed into a running artifact. State turns up the next time one renders.
+          Below is <b>Slate</b>, a notes tool. This page is drawing the trip rather than
+          taking it: the real one needs a server holding a row for an account, and a
+          visitor reading this page has neither. The shapes are the real ones. Write on the
+          phone and the row moves. Open the Mac and it renders with whatever the row held
+          at that moment and nothing after it, because <b>nothing is ever pushed into a
+          running artifact</b>. State turns up at the next render.
         </p>
       </div>
     </div>
@@ -652,22 +701,46 @@ html{scroll-behavior:smooth}
       <div class="device" id="dev-phone">
         <p class="device-h"><span class="who" data-copy="cnt.phone">iPhone</span><span class="live" data-copy="cnt.writing">writing</span></p>
         <div class="device-stage">
-          <iframe id="phone-frame" title="Pulse, open on a phone" sandbox="allow-scripts"></iframe>
+          <div class="app">
+            <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="phone-count"></span></p>
+            <ul class="notes" id="phone-notes"></ul>
+            <form class="note-form" id="note-form">
+              <input id="note-input" type="text" maxlength="46" autocomplete="off"
+                     aria-label="New note" placeholder="New note">
+              <button class="btn-sm" type="submit" data-copy="cnt.write">Write</button>
+            </form>
+          </div>
         </div>
-        <p class="device-foot" id="phone-foot">Waiting for a tap.</p>
+        <p class="device-foot" id="phone-foot">Waiting for a note.</p>
       </div>
+
       <div class="device is-stale" id="dev-mac">
         <p class="device-h"><span class="who" data-copy="cnt.mac">MacBook</span><span id="mac-status">not open</span></p>
         <div class="device-stage">
-          <div class="stale-veil"><span class="txt" id="veil-text">Closed. It will inline whatever the server holds when you open it.</span></div>
-          <iframe id="mac-frame" title="The same artifact, open on a laptop" sandbox="allow-scripts"></iframe>
+          <div class="stale-veil"><span class="txt" id="veil-text"
+               data-stale="The phone wrote after this render. Open it again."
+               >Closed. It will inline whatever the server holds when you open it.</span></div>
+          <div class="app">
+            <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="mac-count"></span></p>
+            <ul class="notes" id="mac-notes"></ul>
+          </div>
         </div>
         <p class="device-foot">
           <button class="btn-sm" type="button" id="open-mac">Open it on the Mac</button>
           <span id="mac-note"></span>
         </p>
       </div>
+
+      <div class="ledger headers">
+        <h3><span data-copy="cnt.rowLabel">The row on your server</span>
+            <em data-copy="cnt.rowNote">one per artifact, per account</em></h3>
+        <pre id="row"></pre>
+        <h3><span data-copy="cnt.preLabel">Stamped into the next render</span>
+            <em data-copy="cnt.preNote">ahead of the artifact&rsquo;s first line</em></h3>
+        <pre id="preamble"></pre>
+      </div>
     </div>
+
     <div class="path" id="path" aria-hidden="true">
       <span class="step">setItem</span><span class="arr">&rarr;</span>
       <span class="step">host frame</span><span class="arr">&rarr;</span>
@@ -1049,22 +1122,10 @@ html{scroll-behavior:smooth}
   fetchArtifact("board").then(paintPolicy, function () {});
   paintPolicy();
 
-  /* ── two devices, one artifact ───────────────────────────────────────── */
-  var phoneFrame = document.getElementById("phone-frame");
-  var macFrame = document.getElementById("mac-frame");
-  var macCase = document.getElementById("dev-mac");
-  var macStatus = document.getElementById("mac-status");
-  var macNote = document.getElementById("mac-note");
-  var veilText = document.getElementById("veil-text");
-  var phoneFoot = document.getElementById("phone-foot");
-  var openMac = document.getElementById("open-mac");
-  var pathSteps = [].slice.call(document.querySelectorAll("#path .step"));
-  var macOpened = false, writes = 0;
-
-  if (SOURCE.pulse) mount(phoneFrame, "pulse");
-  else fetchArtifact("pulse").then(function () { mount(phoneFrame, "pulse"); });
-
-  /* ── write-through, exactly one channel ──────────────────────────────── */
+  /* ── write-through, exactly one channel ──────────────────────────────
+     Every mounted artifact talks back the same way: a message from its own
+     frame, naming its own id. Anything else is ignored.
+     ─────────────────────────────────────────────────────────────────── */
   window.addEventListener("message", function (e) {
     var d = e.data;
     if (!d || d.x !== "exhibit") return;
@@ -1072,20 +1133,144 @@ html{scroll-behavior:smooth}
     if (!id || id !== d.id) return;
     state[id][d.k] = d.v;
     persist();
-    if (e.source === phoneFrame.contentWindow) onPhoneWrite();
   });
 
-  function onPhoneWrite() {
+  /* ── continuity: one row, two renders ────────────────────────────────
+     Drawn by this page, not mounted. The trip needs a server keeping a row
+     for an account, and a visitor reading this page has no account on any
+     instance. What is real here is the shape of the thing: one string under
+     one key, a revision that moves only when something writes, and a render
+     that carries whatever the row held at the moment it started.
+     ─────────────────────────────────────────────────────────────────── */
+  var NOTE_KEY = "notes.v1";
+  var phoneNotes = document.getElementById("phone-notes");
+  var macNotes = document.getElementById("mac-notes");
+  var phoneCount = document.getElementById("phone-count");
+  var macCount = document.getElementById("mac-count");
+  var noteForm = document.getElementById("note-form");
+  var noteInput = document.getElementById("note-input");
+  var rowEl = document.getElementById("row");
+  var preEl = document.getElementById("preamble");
+  var macCase = document.getElementById("dev-mac");
+  var macStatus = document.getElementById("mac-status");
+  var macNote = document.getElementById("mac-note");
+  var veilText = document.getElementById("veil-text");
+  var phoneFoot = document.getElementById("phone-foot");
+  var openMac = document.getElementById("open-mac");
+  var pathSteps = [].slice.call(document.querySelectorAll("#path .step"));
+
+  // The notes, and the revision each one arrived at. Two are already there so
+  // the Mac has something to render before anyone types.
+  var notes = [{ t: "Pick up the keys", r: 1 }, { t: "Ask about the lease", r: 2 }];
+  var rev = notes.length;
+  var writes = 0;
+  var macSnap = null;                  // the notes the Mac rendered with
+  var macAt = 0;                       // the revision it rendered at
+
+  function stored() {
+    return JSON.stringify(notes.map(function (n) { return n.t; }));
+  }
+  function tally(n) { return n + (n === 1 ? " note" : " notes"); }
+  function span(cls, text) { return '<span class="' + cls + '">' + text + "</span>"; }
+
+  function paintList(ul, list, fresh) {
+    ul.innerHTML = "";
+    if (!list.length) {
+      var none = document.createElement("li");
+      none.className = "none";
+      none.textContent = "No notes yet.";
+      ul.appendChild(none);
+      return;
+    }
+    list.forEach(function (note, i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="txt"></span><span class="rv">r' + note.r + "</span>";
+      li.querySelector(".txt").textContent = note.t;
+      if (ul === phoneNotes) {
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "x";
+        x.textContent = "\u00d7";
+        x.setAttribute("aria-label", "Delete this note");
+        x.addEventListener("click", function () { drop(i); });
+        li.appendChild(x);
+      }
+      if (i === fresh) li.classList.add("fresh");
+      ul.appendChild(li);
+    });
+    ul.scrollTop = ul.scrollHeight;
+  }
+
+  function paintPhone(fresh) {
+    paintList(phoneNotes, notes, fresh);
+    phoneCount.textContent = tally(notes.length);
+  }
+
+  function paintMac() {
+    paintList(macNotes, macSnap || [], -1);
+    macCount.textContent = macSnap ? tally(macSnap.length) + " \u00b7 r" + macAt : "";
+  }
+
+  /* The row as the server holds it, and the preamble the next render of this
+     artifact would carry. The second block is the same shape this page's own
+     shim() writes above, because it is the same idea. */
+  var firstRow = true;
+  function paintRow() {
+    var bag = {};
+    bag[NOTE_KEY] = stored();
+    rowEl.innerHTML =
+      span("g", "artifact  ") + "slate" + span("g", " \u00b7 av-4c71") + "\n" +
+      span("g", "key       ") + span("d", NOTE_KEY) + "\n" +
+      span("g", "value     ") + span("v", esc(stored())) + "\n" +
+      span("g", "revision  ") + span("n", String(rev)) +
+      span("g", writes ? " \u00b7 last written from the phone" : " \u00b7 nothing written yet");
+    preEl.innerHTML =
+      span("g", "&lt;script&gt;") + "\n" +
+      "var c = {" + span("d", '"' + NOTE_KEY + '"') + ": " +
+        span("v", esc(JSON.stringify(bag[NOTE_KEY]))) + "};\n" +
+      "Object.defineProperty(window, " + span("d", '"localStorage"') +
+        ", { value: shim(c) });\n" +
+      span("g", "&lt;/script&gt;");
+    if (!firstRow) {
+      [rowEl, preEl].forEach(function (el) {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      });
+    }
+    firstRow = false;
+  }
+
+  function wrote() {
     writes++;
     phoneFoot.textContent = writes + (writes === 1 ? " write" : " writes") +
       " sent to the server.";
-    if (macOpened) {
+    paintRow();
+    if (macSnap) {
       macCase.classList.add("is-stale");
       macStatus.textContent = "behind";
-      veilText.textContent = "The phone wrote after this render. Open it again.";
-      macNote.textContent = "";
+      veilText.textContent = veilText.dataset.stale;
+      macNote.textContent = "Still showing revision " + macAt + ".";
     }
     runPath();
+  }
+
+  noteForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = noteInput.value.trim();
+    if (!text) return;
+    rev++;
+    notes.push({ t: text, r: rev });
+    noteInput.value = "";
+    paintPhone(notes.length - 1);
+    wrote();
+  });
+
+  function drop(i) {
+    rev++;
+    notes.splice(i, 1);
+    paintPhone(-1);
+    wrote();
   }
 
   var pathTimer = null;
@@ -1104,15 +1289,19 @@ html{scroll-behavior:smooth}
   }
 
   openMac.addEventListener("click", function () {
-    mount(macFrame, "pulse");
-    macOpened = true;
+    macSnap = notes.map(function (n) { return { t: n.t, r: n.r }; });
+    macAt = rev;
+    paintMac();
     macCase.classList.remove("is-stale");
     macStatus.textContent = "reading";
-    var stored = state.pulse.pat;
-    macNote.textContent = stored
-      ? (stored.split("1").length - 1) + " cells came down with the render."
-      : "Nothing stored yet, so it opened on the file's own defaults.";
+    macNote.textContent = macSnap.length
+      ? tally(macSnap.length) + " came down with the render, at revision " + macAt + "."
+      : "The row was empty, so it opened on the file's own defaults.";
   });
+
+  paintPhone(-1);
+  paintMac();
+  paintRow();
 
   /* ── reveals ─────────────────────────────────────────────────────────── */
   var rises = [].slice.call(document.querySelectorAll(".rise"));
