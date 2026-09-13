@@ -82,10 +82,12 @@ before its JavaScript runs as after.
 
 **The policy bench (Containment).** It toggles origins and regenerates the
 policy that governs the artifact next to it. That only works because the page
-renders that artifact itself. A share served by a real instance carries the
-policy that instance decided, and a public visitor cannot change it. Either the
-bench stays a local demonstration and says so, or it becomes a read-only view
-of the real policy. This one is still open.
+renders that artifact itself, so `mount()` takes a `forceLocal` flag and Board
+always renders from `artifacts/board.html`, never from its share, even when one
+is configured. A share carries the policy the instance decided, and a public
+visitor cannot change it, so the toggles would appear to do nothing. Whether
+the bench should instead become a read-only view of the real policy is still
+open.
 
 **The device panels (Continuity).** These are drawn by the page: markup and a
 few arrays, no iframe, no artifact, nothing fetched. That is deliberate. Public
@@ -97,3 +99,10 @@ that moves only when something writes, and a render that carries whatever the
 row held when it started. The preamble in the dark pane is the same one
 `shim()` in `index.html` writes for a local artifact. The copy says outright
 that the page is drawing it, and it should keep saying so.
+
+Both panels are the same tool, built by the same `device()` call and carrying
+the same affordances, because on a real instance they would be one document
+rendered twice. Either one can write. Whichever one did not write goes behind
+a veil, keeps showing the revision it rendered with, and stays there until its
+own button renders it again. A panel that is behind is `inert`, so the keyboard
+cannot reach a form the veil has covered.

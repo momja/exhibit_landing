@@ -312,7 +312,7 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 }
 .bench-h .n{color:var(--case-ink);font-variant-numeric:tabular-nums}
 
-.orig{display:flex;flex-direction:column;margin:0 0 20px}
+.orig{display:flex;flex-direction:column;margin:0}
 .orig-row{
   display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:3px 12px;
   align-items:center;width:100%;text-align:left;
@@ -336,6 +336,7 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
   font-family:DM Mono,ui-monospace,monospace;font-size:.8rem;color:var(--case-ink);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+.orig-row.is-group .orig-name{white-space:normal;overflow:visible;line-height:1.5;overflow-wrap:anywhere}
 .orig-row[aria-pressed="false"] .orig-name{color:var(--case-ink-3);text-decoration:line-through;text-decoration-color:#C9CDC6}
 .orig-kind{
   grid-column:3;grid-row:1;justify-self:end;white-space:nowrap;
@@ -346,15 +347,6 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
   grid-column:2 / -1;grid-row:2;font-family:Spectral,Georgia,serif;font-size:.78rem;
   color:#BE2114;font-style:italic;line-height:1.3;
 }
-
-.caps{display:flex;flex-wrap:wrap;gap:7px}
-.cap{
-  font-family:DM Mono,ui-monospace,monospace;font-size:.7rem;letter-spacing:.04em;
-  padding:7px 11px;border:1.5px solid #D7DAD3;border-radius:2px;background:transparent;
-  color:var(--case-ink-3);cursor:pointer;transition:all .13s;
-}
-.cap[aria-pressed="true"]{border-color:var(--case-ink);color:var(--case-ink);background:var(--yellow)}
-.cap:hover{border-color:var(--case-ink)}
 
 .headers{background:#14171B;color:#E7E9E3;padding:18px;overflow-x:auto}
 .headers h3{
@@ -384,8 +376,9 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
   color:var(--case-ink-3);
 }
 .device-h .who{color:var(--case-ink);font-weight:500;margin-right:auto}
-.device-h .live{display:flex;align-items:center;gap:6px;color:var(--blue)}
-.device-h .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.device-h .st{display:flex;align-items:center;gap:6px}
+.device-h .st.live{color:var(--blue)}
+.device-h .st.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .device-stage{position:relative;height:284px}
 .device iframe{width:100%;height:100%;border:0;display:block;background:var(--case)}
 .device-foot{
@@ -640,9 +633,7 @@ html{scroll-behavior:smooth}
           The policy on the right is not a picture of a header. It is stamped into that
           document and enforced by your browser. Allow the first origin and real readings
           land. Take it away and the artifact tells you which directive refused it, using
-          the browser&rsquo;s own violation event, and carries on without them. Downloads, the
-          clipboard, the camera and the microphone are separate decisions, asked the first
-          time a tool reaches for one.
+          the browser&rsquo;s own violation event, and carries on without them.
         </p>
       </div>
     </div>
@@ -660,10 +651,8 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="bench-pane">
-        <p class="bench-h"><span data-copy="con.originsLabel">Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 3 allowed</p>
+        <p class="bench-h"><span data-copy="con.originsLabel">Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 2 allowed</p>
         <div class="orig" id="origins"></div>
-        <p class="bench-h" data-copy="con.capsLabel">Asked at first use</p>
-        <div class="caps" id="caps"></div>
       </div>
       <div class="bench-pane headers">
         <h3>Content-Security-Policy <em data-copy="con.cspNote">enforced on the frame above</em></h3>
@@ -689,44 +678,58 @@ html{scroll-behavior:smooth}
         <p class="sec-copy">
           Below is <b>Slate</b>, a notes tool. This page is drawing the trip rather than
           taking it: the real one needs a server holding a row for an account, and a
-          visitor reading this page has neither. The shapes are the real ones. Write on the
-          phone and the row moves. Open the Mac and it renders with whatever the row held
-          at that moment and nothing after it, because <b>nothing is ever pushed into a
-          running artifact</b>. State turns up at the next render.
+          visitor reading this page has neither. The shapes are the real ones. Both panels
+          are the same tool, so write on whichever you like. The other one does not move.
+          It holds what the row said when it rendered, and tells you which revision that
+          was, until you render it again. <b>Nothing is ever pushed into a running
+          artifact.</b>
         </p>
       </div>
     </div>
 
     <div class="devices rise">
       <div class="device" id="dev-phone">
-        <p class="device-h"><span class="who" data-copy="cnt.phone">iPhone</span><span class="live" data-copy="cnt.writing">writing</span></p>
+        <p class="device-h"><span class="who" data-copy="cnt.phone">iPhone</span><span class="st" id="phone-status">open</span></p>
         <div class="device-stage">
+          <div class="stale-veil"><span class="txt"
+               data-stale="Something wrote after this render. Open it again."
+               >Something wrote after this render. Open it again.</span></div>
           <div class="app">
             <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="phone-count"></span></p>
             <ul class="notes" id="phone-notes"></ul>
-            <form class="note-form" id="note-form">
-              <input id="note-input" type="text" maxlength="46" autocomplete="off"
+            <form class="note-form" id="phone-form">
+              <input id="phone-input" type="text" maxlength="46" autocomplete="off"
                      aria-label="New note" placeholder="New note">
               <button class="btn-sm" type="submit" data-copy="cnt.write">Write</button>
             </form>
           </div>
         </div>
-        <p class="device-foot" id="phone-foot">Waiting for a note.</p>
+        <p class="device-foot">
+          <button class="btn-sm" type="button" id="phone-open"
+                  data-again="Open it again" hidden>Open it again</button>
+          <span id="phone-note"></span>
+        </p>
       </div>
 
       <div class="device is-stale" id="dev-mac">
-        <p class="device-h"><span class="who" data-copy="cnt.mac">MacBook</span><span id="mac-status">not open</span></p>
+        <p class="device-h"><span class="who" data-copy="cnt.mac">MacBook</span><span class="st" id="mac-status">not open</span></p>
         <div class="device-stage">
-          <div class="stale-veil"><span class="txt" id="veil-text"
-               data-stale="The phone wrote after this render. Open it again."
+          <div class="stale-veil"><span class="txt" id="mac-veil"
+               data-stale="Something wrote after this render. Open it again."
                >Closed. It will inline whatever the server holds when you open it.</span></div>
           <div class="app">
             <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="mac-count"></span></p>
             <ul class="notes" id="mac-notes"></ul>
+            <form class="note-form" id="mac-form">
+              <input id="mac-input" type="text" maxlength="46" autocomplete="off"
+                     aria-label="New note" placeholder="New note">
+              <button class="btn-sm" type="submit" data-copy="cnt.write">Write</button>
+            </form>
           </div>
         </div>
         <p class="device-foot">
-          <button class="btn-sm" type="button" id="open-mac">Open it on the Mac</button>
+          <button class="btn-sm" type="button" id="mac-open"
+                  data-again="Open it again">Open it on the Mac</button>
           <span id="mac-note"></span>
         </p>
       </div>
@@ -797,6 +800,10 @@ html{scroll-behavior:smooth}
      Names, ids and file sizes are not here: those are on the labels in the
      markup above, which is the only place that has to be right for the page
      to read correctly.
+
+     Board is the exception: the containment bench has to stamp its own
+     policy into the document on every toggle, so it always renders the
+     local copy in artifacts/ behind the stand-in shim, never the share.
      ─────────────────────────────────────────────────────────────────── */
   var INSTANCE = "https://artifacts.dizzard.net";
 
@@ -865,10 +872,11 @@ html{scroll-behavior:smooth}
      are all that view needs. */
   var NOLIVE = /[?&]nolive\b/.test(location.search);
 
-  function mount(frame, id, extraHead) {
+  function mount(frame, id, extraHead, forceLocal) {
     if (NOLIVE) return;
-    if (live(id)) { frame.src = INSTANCE + SHARE[id]; return; }
+    if (!forceLocal && live(id)) { frame.src = INSTANCE + SHARE[id]; return; }
     if (!SOURCE[id]) return;                     // not fetched yet
+    frame.removeAttribute("src");
     frame.srcdoc = inject(SOURCE[id], (extraHead || "") + shim(id, state[id]));
     frame.addEventListener("load", function () {
       if (frame.contentWindow) frames.set(frame.contentWindow, id);
@@ -984,27 +992,23 @@ html{scroll-behavior:smooth}
   mFiles.addEventListener("click", function () { view(true); });
 
   /* ── policy bench ────────────────────────────────────────────────────── */
-  /* What the scanner found in Board, and nothing invented. Every row is an
-     origin the file really names, and every toggle really moves the policy
-     that gets stamped into it. All three start refused, because an artifact
-     is network-inert until somebody decides otherwise. */
+  /* What the scanner found in Board, and nothing invented. Every row is a
+     group of origins the file really names, and every toggle really moves
+     the policy that gets stamped into it. api.open-meteo.com stands alone.
+     The two fonts hosts share one switch, because allowing either one by
+     itself has no visible effect: the stylesheet and the files need each
+     other. Both start refused, because an artifact is network-inert until
+     somebody decides otherwise. */
   var ORIGINS = [
-    { o: "api.open-meteo.com",  kinds: ["fetch"], on: false,
+    { hosts: ["api.open-meteo.com"], kinds: ["fetch"], on: false,
       flag: "the readings. Nothing arrives until this is allowed." },
-    { o: "fonts.googleapis.com", kinds: ["style"], on: false },
-    { o: "fonts.gstatic.com",    kinds: ["font"],  on: false }
-  ];
-  var CAPS = [
-    { label: "Downloads",  on: false, header: false },
-    { label: "Clipboard",  on: false, header: false },
-    { label: "Camera",     on: false, header: true },
-    { label: "Microphone", on: false, header: true }
+    { hosts: ["fonts.googleapis.com", "fonts.gstatic.com"], kinds: ["style", "font"], on: false,
+      flag: "the typeface. Both hosts are needed together, so they share one switch." }
   ];
   var CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2 4.7 9 10 3.3" ' +
     'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
 
   var originsEl = document.getElementById("origins");
-  var capsEl = document.getElementById("caps");
   var cspEl = document.getElementById("csp");
   var ppEl = document.getElementById("pp");
   var allowedN = document.getElementById("allowed-n");
@@ -1012,11 +1016,11 @@ html{scroll-behavior:smooth}
   ORIGINS.forEach(function (row) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "orig-row";
+    b.className = "orig-row" + (row.hosts.length > 1 ? " is-group" : "");
     b.setAttribute("aria-pressed", String(row.on));
     b.innerHTML =
       '<span class="orig-box">' + CHECK + "</span>" +
-      '<span class="orig-name">' + row.o + "</span>" +
+      '<span class="orig-name">' + row.hosts.join(", ") + "</span>" +
       '<span class="orig-kind">' + row.kinds.join(" ") + "</span>" +
       (row.flag ? '<span class="orig-flag">' + row.flag + "</span>" : "");
     b.addEventListener("click", function () {
@@ -1027,29 +1031,18 @@ html{scroll-behavior:smooth}
     originsEl.appendChild(b);
   });
 
-  CAPS.forEach(function (cap) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "cap";
-    b.textContent = cap.label;
-    b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function () {
-      cap.on = !cap.on;
-      b.setAttribute("aria-pressed", String(cap.on));
-      paintPolicy();
-    });
-    capsEl.appendChild(b);
-  });
-
   function allowed() {
-    return ORIGINS.filter(function (r) { return r.on; })
-      .map(function (r) { return "https://" + r.o; });
+    var out = [];
+    ORIGINS.forEach(function (r) {
+      if (r.on) r.hosts.forEach(function (h) { out.push("https://" + h); });
+    });
+    return out;
   }
 
   /* Shaped exactly like Exhibit's own buildCSP (internal/render/render.go):
      one allowlist, appended to every directive an artifact can reach through.
-     It does not sort origins by kind. The badge beside each row is what the
-     scanner thinks the origin is for, not a separate grant. */
+     It does not sort origins by kind. The badge beside each row lists what the
+     scanner thinks the grouped origin(s) are for, not a separate grant. */
   var DIRECTIVES = [
     ["default-src", ["'none'"], false],
     ["script-src", ["'unsafe-inline'", "'unsafe-eval'", "blob:", "data:"], true],
@@ -1083,9 +1076,11 @@ html{scroll-behavior:smooth}
     if (!SOURCE.board) return;                   // waiting on artifacts/board.html
     var meta = '<meta http-equiv="Content-Security-Policy" content="' +
       policy().replace(/"/g, "&quot;") + '">';
-    mount(boardFrame, "board", meta);
+    // Always local: a share carries the instance's own policy, which this
+    // bench cannot rewrite, so toggling origins would appear to do nothing.
+    mount(boardFrame, "board", meta, true);
     var open = ORIGINS.filter(function (r) { return r.on; }).length;
-    boardState.textContent = open ? open + " of 3 origins allowed" : "network refused";
+    boardState.textContent = open ? open + " of 2 allowed" : "network refused";
     boardState.className = open ? "live" : "dead";
   }
 
@@ -1096,26 +1091,15 @@ html{scroll-behavior:smooth}
     cspEl.innerHTML = policyHTML();
     renderBoard();
 
-    var cam = CAPS[2].on ? "(self)" : "()";
-    var mic = CAPS[3].on ? "(self)" : "()";
-    var bridged = CAPS.filter(function (c) { return !c.header && c.on; })
-      .map(function (c) { return c.label.toLowerCase(); });
-
     ppEl.innerHTML =
-      '<span class="d">camera</span>=' +
-        (CAPS[2].on ? '<span class="v">' + cam + "</span>" : '<span class="n">' + cam + "</span>") +
-      ', <span class="d">microphone</span>=' +
-        (CAPS[3].on ? '<span class="v">' + mic + "</span>" : '<span class="n">' + mic + "</span>") + "\n" +
-      '<span class="g">// ' + (bridged.length
-        ? bridged.join(" and ") + " go through the host frame, not a header"
-        : "downloads and the clipboard stay refused") + "</span>";
+      '<span class="d">camera</span>=<span class="n">()</span>, ' +
+      '<span class="d">microphone</span>=<span class="n">()</span>\n' +
+      '<span class="g">// downloads and the clipboard stay refused</span>';
 
     if (!firstPaint) {
-      [cspEl, ppEl].forEach(function (el) {
-        el.classList.remove("flash");
-        void el.offsetWidth;
-        el.classList.add("flash");
-      });
+      cspEl.classList.remove("flash");
+      void cspEl.offsetWidth;
+      cspEl.classList.add("flash");
     }
     firstPaint = false;
   }
@@ -1141,31 +1125,22 @@ html{scroll-behavior:smooth}
      instance. What is real here is the shape of the thing: one string under
      one key, a revision that moves only when something writes, and a render
      that carries whatever the row held at the moment it started.
+
+     The two panels are the same tool with the same affordances, because on a
+     real instance they would be the same document rendered twice. Either one
+     can write. Whichever one does not write falls behind and stays behind
+     until it renders again, which is the only claim this section makes.
      ─────────────────────────────────────────────────────────────────── */
   var NOTE_KEY = "notes.v1";
-  var phoneNotes = document.getElementById("phone-notes");
-  var macNotes = document.getElementById("mac-notes");
-  var phoneCount = document.getElementById("phone-count");
-  var macCount = document.getElementById("mac-count");
-  var noteForm = document.getElementById("note-form");
-  var noteInput = document.getElementById("note-input");
   var rowEl = document.getElementById("row");
   var preEl = document.getElementById("preamble");
-  var macCase = document.getElementById("dev-mac");
-  var macStatus = document.getElementById("mac-status");
-  var macNote = document.getElementById("mac-note");
-  var veilText = document.getElementById("veil-text");
-  var phoneFoot = document.getElementById("phone-foot");
-  var openMac = document.getElementById("open-mac");
   var pathSteps = [].slice.call(document.querySelectorAll("#path .step"));
 
   // The notes, and the revision each one arrived at. Two are already there so
   // the Mac has something to render before anyone types.
   var notes = [{ t: "Pick up the keys", r: 1 }, { t: "Ask about the lease", r: 2 }];
   var rev = notes.length;
-  var writes = 0;
-  var macSnap = null;                  // the notes the Mac rendered with
-  var macAt = 0;                       // the revision it rendered at
+  var wroteLast = null;
 
   function stored() {
     return JSON.stringify(notes.map(function (n) { return n.t; }));
@@ -1173,42 +1148,106 @@ html{scroll-behavior:smooth}
   function tally(n) { return n + (n === 1 ? " note" : " notes"); }
   function span(cls, text) { return '<span class="' + cls + '">' + text + "</span>"; }
 
-  function paintList(ul, list, fresh) {
+  /* One device: the panel, the copy of the row it rendered with, and the
+     revision that copy came from. Both are built the same way. */
+  function device(key) {
+    var d = {
+      key: key,
+      root: document.getElementById("dev-" + key),
+      status: document.getElementById(key + "-status"),
+      list: document.getElementById(key + "-notes"),
+      count: document.getElementById(key + "-count"),
+      form: document.getElementById(key + "-form"),
+      input: document.getElementById(key + "-input"),
+      btn: document.getElementById(key + "-open"),
+      foot: document.getElementById(key + "-note"),
+      snap: null,                        // the notes it rendered with
+      at: 0                              // the revision it rendered at
+    };
+    d.app = d.root.querySelector(".app");
+    d.veil = d.root.querySelector(".stale-veil .txt");
+    d.who = d.root.querySelector(".who");
+    d.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = d.input.value.trim();
+      if (!text) return;
+      d.input.value = "";
+      write(d, function () { notes.push({ t: text, r: rev }); return notes.length - 1; });
+    });
+    d.btn.addEventListener("click", function () { render(d); });
+    return d;
+  }
+
+  function paintList(d, fresh) {
+    var ul = d.list;
     ul.innerHTML = "";
-    if (!list.length) {
+    if (!d.snap.length) {
       var none = document.createElement("li");
       none.className = "none";
       none.textContent = "No notes yet.";
       ul.appendChild(none);
-      return;
-    }
-    list.forEach(function (note, i) {
-      var li = document.createElement("li");
-      li.innerHTML = '<span class="txt"></span><span class="rv">r' + note.r + "</span>";
-      li.querySelector(".txt").textContent = note.t;
-      if (ul === phoneNotes) {
+    } else {
+      d.snap.forEach(function (note, i) {
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="txt"></span><span class="rv">r' + note.r + "</span>";
+        li.querySelector(".txt").textContent = note.t;
         var x = document.createElement("button");
         x.type = "button";
         x.className = "x";
         x.textContent = "\u00d7";
         x.setAttribute("aria-label", "Delete this note");
-        x.addEventListener("click", function () { drop(i); });
+        x.addEventListener("click", function () {
+          write(d, function () { notes.splice(i, 1); return -1; });
+        });
         li.appendChild(x);
-      }
-      if (i === fresh) li.classList.add("fresh");
-      ul.appendChild(li);
-    });
+        if (i === fresh) li.classList.add("fresh");
+        ul.appendChild(li);
+      });
+    }
+    d.count.textContent = tally(d.snap.length) + " \u00b7 r" + d.at;
     ul.scrollTop = ul.scrollHeight;
   }
 
-  function paintPhone(fresh) {
-    paintList(phoneNotes, notes, fresh);
-    phoneCount.textContent = tally(notes.length);
+  /* Render: the row as it stands right now is inlined, and that is the last
+     this panel hears of it until somebody renders it again. */
+  function render(d, fresh, wrote) {
+    d.snap = notes.map(function (n) { return { t: n.t, r: n.r }; });
+    d.at = rev;
+    paintList(d, typeof fresh === "number" ? fresh : -1);
+    d.root.classList.remove("is-stale");
+    d.app.inert = false;
+    d.status.textContent = "open";
+    d.status.classList.add("live");
+    d.btn.hidden = true;
+    d.foot.textContent = wrote
+      ? "Wrote revision " + rev + ", and sent it to the server."
+      : d.snap.length
+        ? tally(d.snap.length) + " came down with the render, at revision " + d.at + "."
+        : "The row was empty, so it opened on the file's own defaults.";
   }
 
-  function paintMac() {
-    paintList(macNotes, macSnap || [], -1);
-    macCount.textContent = macSnap ? tally(macSnap.length) + " \u00b7 r" + macAt : "";
+  function behind(d) {
+    d.root.classList.add("is-stale");
+    d.app.inert = true;                  // veiled to the mouse, gone to the keyboard
+    d.veil.textContent = d.veil.dataset.stale;
+    d.status.textContent = "behind";
+    d.status.classList.remove("live");
+    d.btn.hidden = false;
+    d.btn.textContent = d.btn.dataset.again;
+    d.foot.textContent = "Still showing revision " + d.at + ".";
+  }
+
+  /* A write moves the row, and the writer sees its own change at once: it
+     changed its own copy and sent the result on. Every other panel that is
+     open keeps what it rendered with, and says so. */
+  function write(d, mutate) {
+    rev++;
+    var fresh = mutate();
+    wroteLast = d;
+    render(d, fresh, true);
+    devices.forEach(function (o) { if (o !== d && o.snap) behind(o); });
+    paintRow();
+    runPath();
   }
 
   /* The row as the server holds it, and the preamble the next render of this
@@ -1223,7 +1262,8 @@ html{scroll-behavior:smooth}
       span("g", "key       ") + span("d", NOTE_KEY) + "\n" +
       span("g", "value     ") + span("v", esc(stored())) + "\n" +
       span("g", "revision  ") + span("n", String(rev)) +
-      span("g", writes ? " \u00b7 last written from the phone" : " \u00b7 nothing written yet");
+      span("g", wroteLast ? " \u00b7 last written from the " + esc(wroteLast.who.textContent)
+                          : " \u00b7 nothing written yet");
     preEl.innerHTML =
       span("g", "&lt;script&gt;") + "\n" +
       "var c = {" + span("d", '"' + NOTE_KEY + '"') + ": " +
@@ -1241,38 +1281,6 @@ html{scroll-behavior:smooth}
     firstRow = false;
   }
 
-  function wrote() {
-    writes++;
-    phoneFoot.textContent = writes + (writes === 1 ? " write" : " writes") +
-      " sent to the server.";
-    paintRow();
-    if (macSnap) {
-      macCase.classList.add("is-stale");
-      macStatus.textContent = "behind";
-      veilText.textContent = veilText.dataset.stale;
-      macNote.textContent = "Still showing revision " + macAt + ".";
-    }
-    runPath();
-  }
-
-  noteForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var text = noteInput.value.trim();
-    if (!text) return;
-    rev++;
-    notes.push({ t: text, r: rev });
-    noteInput.value = "";
-    paintPhone(notes.length - 1);
-    wrote();
-  });
-
-  function drop(i) {
-    rev++;
-    notes.splice(i, 1);
-    paintPhone(-1);
-    wrote();
-  }
-
   var pathTimer = null;
   function runPath() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1288,19 +1296,11 @@ html{scroll-behavior:smooth}
     })();
   }
 
-  openMac.addEventListener("click", function () {
-    macSnap = notes.map(function (n) { return { t: n.t, r: n.r }; });
-    macAt = rev;
-    paintMac();
-    macCase.classList.remove("is-stale");
-    macStatus.textContent = "reading";
-    macNote.textContent = macSnap.length
-      ? tally(macSnap.length) + " came down with the render, at revision " + macAt + "."
-      : "The row was empty, so it opened on the file's own defaults.";
-  });
-
-  paintPhone(-1);
-  paintMac();
+  /* The phone is open at the top of the section. The Mac is shut, so the
+     first thing anyone does with it is watch a render arrive. */
+  var devices = [device("phone"), device("mac")];
+  devices[1].app.inert = true;
+  render(devices[0]);
   paintRow();
 
   /* ── reveals ─────────────────────────────────────────────────────────── */
