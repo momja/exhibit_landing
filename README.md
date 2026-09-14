@@ -5,6 +5,7 @@ artifacts it puts on the shelf.
 
 ```
 index.html          the page
+wall.html           another take on the page: the library around the name
 artifacts/*.html    the artifacts, as the single files they are
 ```
 
@@ -77,6 +78,100 @@ Source pane and wires the Download button, and finds each compartment by its
 a line to `SHARE`. The size on the label is written by hand, so it drifts if the
 file changes underneath it; that is the trade for a page that reads the same
 before its JavaScript runs as after.
+
+## The library and Glances
+
+The wall under the hero is a library the way Exhibit draws one, and every
+card's face is that artifact's widget. A widget is a second single-file
+document in `artifacts/widgets/`, named for the card it sits on. The page
+renders it the way Exhibit's widget mode does: the artifact's row stamped into
+a storage shim whose writes stop inside the frame, the artifact's CSP, no
+pointer events, and a health report that sends the card back to its monogram
+when the widget throws, draws nothing, or stays silent for six seconds after
+coming into view.
+
+Field, Ramp and Pulse read this page's own rows, the ones `state` holds. With
+their shares configured a visitor's row stays empty, so those tiles show each
+tool's defaults. That matches what an anonymous visitor to a real instance
+gets. Board has no widget on purpose, so its card shows the monogram.
+
+The last four cards have no tool on this page. Their widgets are copied from
+Exhibit's `dev/samples`, and they read `artifacts/widgets/state.json`, whose
+`{{date:N}}` and `{{monday:N}}` tokens the page rolls forward to today the way
+the seeder does. Copy them again from the Exhibit repo when the samples change.
+
+The Glances bench renders Ramp locally, as Board is rendered, so its writes land
+in the row its card reads. The card does not follow along. It says it is behind
+until its button renders it again, because nothing is pushed into a tile.
+
+Widget frames are local and small and draw once, so `?nolive=1` still renders
+them.
+
+## The wall
+
+`wall.html` puts the library first. Cards surround the name, each one a real
+artifact wearing its widget, set back until you point at one. Click a card and
+the tool renders over the wall. Close it and the card renders again from
+whatever the tool wrote, which is what going back to the gallery does in
+Exhibit. The words about the project sit under the wall.
+
+Cards come from `WALL` near the top of the script in `wall.html`, one line per
+artifact: its id, the name on the card, a monogram and hue for when it has no
+widget, whether it has one, and the origins it is approved for. The files
+follow the id. `artifacts/<id>.html` is the tool, `artifacts/widgets/<id>.html`
+is its widget, and a row under `<id>` in `artifacts/widgets/state.json` is the
+demo state both start from. The origins become one policy for the tool and its
+widget alike.
+
+Cards marked `fake` are placeholders until the real artifacts arrive. Nothing is
+fetched for one. The page draws its face from the `face` in its entry, in one
+of the shapes in `FACES` (a number, bars, a meter, a row of cells, a note, a
+sprite), or shows the monogram when it has none, and opening it shows a note
+where the tool would be. Replace an entry with a real one and drop the flag.
+
+Order is fill order. At six columns the first twenty-two cards take the row above
+the name, the cells beside the name and beside the lines under it (the lines
+span two rows, so there are two rows of cells beside them), and the full
+row below. The rows
+after that fray: `PLAN` holds a mask per row for 6, 4 and 2 columns, with 0
+for a hole, and a card past the last mask is not shown at that width. Add
+masks there when the wall gets longer.
+
+Everything on the wall renders from the files in `artifacts/`, never from a
+share, because the card has to read the row the tool writes. A visitor's writes
+stay in their own browser under `exhibit.wall.v1`. A tool that writes back
+what it already holds, as Ramp does on every draw, changes nothing and the
+card is left alone.
+
+Widgets lay out at 272 by 132, the size Exhibit's are written for, and scale
+to the column, so a narrow column shows the same tile smaller.
+
+The tools behind the Exhibit samples (Run Log, Reading List, Marathon Training
+Plan, Mortgage Calculator, Unit Converter) are copied from Exhibit's
+`dev/samples/<name>/artifact.html`, like their widgets.
+
+Each point under the wall has a small looping picture beside it, a `.view`
+drawn in HTML and CSS with no images and no library. Every length inside one
+is in `cqw`, so a picture scales as a single piece. An element's plain styles
+are its last frame, and its keyframes run from its first frame to there, so a
+picture off screen or under reduced motion simply shows how it ends. The
+script adds `.play` while a picture is on screen and restarts it every
+`--loop`. The pictures follow what Exhibit does: the laptop picks up the run
+when it renders, and the card keeps its old numbers until it renders again.
+
+There are two join forms, one under the name and one under "Run your own", and
+both post to `SIGNUP` in the small script after the copy loader. It is empty,
+and an empty `SIGNUP` makes a submitted form say it isn't connected to a list.
+Set `url` to the list's endpoint and `field` to the name it expects the
+address under (`email` for most, `EMAIL` for Mailchimp, `email_address` for
+ConvertKit). The page sends one urlencoded field from its own origin, so the
+endpoint has to allow a cross-origin POST and answer with
+`Access-Control-Allow-Origin`, or a join that worked shows as a failure. Any
+2xx counts as joined.
+
+The wall's words are copy slots marked `page: "wall.html"` in `copy.js`, and
+they live in the same `copy.json`. Open `edit.html?page=wall.html` to edit
+them against the page.
 
 ## The two demonstrations that are not artifacts
 

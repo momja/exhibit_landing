@@ -194,7 +194,6 @@ h1.display{font-size:clamp(2.4rem,5.7vw,4.9rem);max-width:none}
   font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;margin-right:auto;
 }
 .plaque-id{font-family:DM Mono,ui-monospace,monospace;font-size:.64rem;color:var(--case-ink-3);letter-spacing:.06em}
-.plaque-bot{display:flex;align-items:center;gap:12px;min-height:29px}
 .plaque-spec{
   font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;color:var(--case-ink-3);
   letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-right:auto;
@@ -265,7 +264,6 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 
 /* ── policy bench (containment) ─────────────────────────────────────────── */
 .bench{display:grid;grid-template-columns:1fr;gap:2px;background:var(--frame);border:2px solid var(--frame)}
-@media(min-width:900px){.bench{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .bench-pane{background:var(--case);color:var(--case-ink);padding:18px 18px 20px;min-width:0}
 
 /* the specimen at the door: a real artifact under the real policy below it */
@@ -366,6 +364,33 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 .headers .flash{animation:flash .5s ease-out}
 @keyframes flash{from{background:rgba(250,227,23,.22)}to{background:transparent}}
 
+/* ── disclosures (default-collapsed detail) ───────────────────────────────
+   The policy and the server row stay on the page for the curious, but shut
+   by default so they don't overwhelm. Native details/summary: keyboard and
+   screen-reader support for free. Inside the glass, so case palette. */
+.bench > .more,.devices > .more,.gbench > .more{grid-column:1 / -1}
+.more{background:var(--case);color:var(--case-ink);min-width:0}
+.more-sum{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  padding:13px 18px;margin:0;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--case-ink-3);
+}
+.more-sum::-webkit-details-marker{display:none}
+.more-sum::marker{content:""}
+.more-box{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:17px;height:17px;border:1.5px solid var(--case-ink);border-radius:1px;
+  color:var(--case-ink);
+  transition:background-color .13s,color .13s;
+}
+.more-box svg{width:11px;height:11px}
+.more[open] .more-box .bar-v{display:none}
+.more-sum:hover{color:var(--case-ink)}
+.more-sum:hover .more-box{background-color:var(--case-ink);color:var(--case)}
+.more-body{border-top:1px solid var(--case-hair)}
+
 /* ── devices (continuity) ───────────────────────────────────────────────── */
 .devices{display:grid;grid-template-columns:1fr;gap:2px;background:var(--frame);border:2px solid var(--frame)}
 @media(min-width:900px){.devices{grid-template-columns:1fr 1fr}}
@@ -457,6 +482,65 @@ h2.display{font-size:clamp(1.72rem,3.2vw,2.85rem);max-width:17ch;min-width:0}
 .path .step.hot{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
 .path .arr{color:var(--frame-hair)}
 
+/* ── the library (glances) ────────────────────────────────────────────────
+   The wall under the hero is a library the way Exhibit draws one: each card's
+   face is that artifact's widget, a second small document rendered read-only
+   from the artifact's saved state. The same card sits in the Glances bench,
+   beside the tool it reads. Tile geometry is Exhibit's own (components.css):
+   132px tall, the monogram always underneath, the frame deaf to the pointer.
+   ──────────────────────────────────────────────────────────────────────── */
+.library{border:2px solid var(--frame);background:var(--frame);box-shadow:var(--shadow-case);margin-bottom:clamp(28px,4vw,44px)}
+/* Phones get one swipeable row rather than eight tiles stacked above the shelf. */
+.wall{
+  display:grid;gap:2px;grid-auto-flow:column;grid-auto-columns:min(78%,300px);
+  overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+}
+@media(min-width:620px){.wall{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}}
+@media(min-width:980px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.glance{position:relative;background:var(--case);color:var(--case-ink);display:flex;flex-direction:column;min-width:0;scroll-snap-align:start}
+.glance-tile{position:relative;height:132px;overflow:hidden;background:var(--case);border-bottom:1px solid var(--case-hair)}
+.glance-tile iframe{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
+.glance-default{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,hsl(var(--tile-hue) 58% 96%),hsl(calc(var(--tile-hue) + 28) 52% 89%));
+}
+.glance-tile.has-frame .glance-default{display:none}
+.glance-tile.has-frame.failed .glance-default{display:flex}
+.glance-tile.has-frame.failed iframe{display:none}
+.glance-mono{
+  display:grid;place-items:center;width:56px;height:56px;border-radius:16px;
+  background:hsl(var(--tile-hue) 60% 100% / .72);box-shadow:0 1px 4px hsl(var(--tile-hue) 40% 30% / .16);
+  color:hsl(var(--tile-hue) 42% 34%);font:600 22px/1 system-ui,sans-serif;letter-spacing:.5px;
+}
+.glance-plate{display:flex;align-items:center;gap:10px;padding:11px 14px 12px}
+.glance-name{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 106,"wght" 700;
+  font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--case-ink);
+  text-decoration:none;margin-right:auto;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* the whole card is the link, with no interactive content nested in an <a> */
+a.glance-name::after{content:"";position:absolute;inset:0;z-index:2}
+a.glance-name:focus-visible{outline:none}
+.glance:has(a.glance-name:focus-visible){outline:2.5px solid var(--red);outline-offset:-2.5px}
+.glance:has(a.glance-name:hover) .glance-name{color:var(--blue)}
+.glance-kind{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  font-family:DM Mono,ui-monospace,monospace;font-size:.62rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--case-ink-3);
+}
+.glance-kind svg{width:11px;height:11px}
+
+/* the bench: the tool on one side, its card on the other */
+.gbench{display:grid;grid-template-columns:1fr;gap:2px;background:var(--frame);border:2px solid var(--frame)}
+@media(min-width:900px){.gbench{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.gbench-pane{background:var(--case);color:var(--case-ink);display:flex;flex-direction:column;min-width:0}
+.gbench-well{flex:1;display:grid;place-items:center;padding:24px 18px;background:#F4F5F2}
+.gbench-well .glance{width:min(100%,300px);border:1.5px solid var(--case-ink);box-shadow:4px 4px 0 var(--case-ink)}
+.sec-label.is-ink .sq{background:var(--ink)}
+
 footer{border-top:1.5px solid var(--frame);padding:26px 0 40px;margin-top:clamp(50px,7vw,90px)}
 .foot-in{
   display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;
@@ -534,6 +618,55 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- ── the library: every card wears its artifact's widget ───────────── -->
+  <section class="wrap">
+    <div class="library rise" id="library">
+      <div class="rail">
+        <span class="tag rail-title"><span class="dot"></span><span data-copy="lib.title">Your library</span></span>
+        <span class="tag rail-stat"><b>8</b> artifacts &middot; <b>7</b> widgets</span>
+      </div>
+      <div class="wall" id="wall">
+        <div class="glance" data-glance="field" data-widget="field" data-state="field">
+          <div class="glance-tile" style="--tile-hue:214"><div class="glance-default"><span class="glance-mono">F</span></div></div>
+          <div class="glance-plate"><a class="glance-name" href="#cabinet">Field</a><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="ramp" data-widget="ramp" data-state="ramp">
+          <div class="glance-tile" style="--tile-hue:262"><div class="glance-default"><span class="glance-mono">R</span></div></div>
+          <div class="glance-plate"><a class="glance-name" href="#cabinet">Ramp</a><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="pulse" data-widget="pulse" data-state="pulse">
+          <div class="glance-tile" style="--tile-hue:8"><div class="glance-default"><span class="glance-mono">P</span></div></div>
+          <div class="glance-plate"><a class="glance-name" href="#cabinet">Pulse</a><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="board">
+          <div class="glance-tile" style="--tile-hue:172"><div class="glance-default"><span class="glance-mono">B</span></div></div>
+          <div class="glance-plate"><a class="glance-name" href="#containment">Board</a><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.7"/><path d="M1.3 6h9.4M6 1.3c1.3 1.3 2 3 2 4.7s-.7 3.4-2 4.7c-1.3-1.3-2-3-2-4.7s.7-3.4 2-4.7z"/></svg>2 origins</span></div>
+        </div>
+        <div class="glance" data-glance="reading-list" data-widget="reading-list" data-sample="reading-list">
+          <div class="glance-tile" style="--tile-hue:36"><div class="glance-default"><span class="glance-mono">RL</span></div></div>
+          <div class="glance-plate"><span class="glance-name">Reading List</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="run-tracker" data-widget="run-tracker" data-sample="run-tracker">
+          <div class="glance-tile" style="--tile-hue:140"><div class="glance-default"><span class="glance-mono">RT</span></div></div>
+          <div class="glance-plate"><span class="glance-name">Run Tracker</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="marathon-plan" data-widget="marathon-plan" data-sample="marathon-plan">
+          <div class="glance-tile" style="--tile-hue:320"><div class="glance-default"><span class="glance-mono">MP</span></div></div>
+          <div class="glance-plate"><span class="glance-name">Marathon Plan</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+        <div class="glance" data-glance="mortgage-calculator" data-widget="mortgage-calculator">
+          <div class="glance-tile" style="--tile-hue:196"><div class="glance-default"><span class="glance-mono">MC</span></div></div>
+          <div class="glance-plate"><span class="glance-name">Mortgage Calculator</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+        </div>
+      </div>
+      <p class="cab-foot" id="libfoot">
+        Your library, as Exhibit draws it. Each card&rsquo;s face is a widget, a second small
+        file that reads the saved state of the tool under it. The first four run on this
+        page. Board carries no widget, so it wears a monogram.
+      </p>
+    </div>
+  </section>
+
   <!-- ── the shelf: signature ──────────────────────────────────────────── -->
   <section class="wrap">
     <div class="cabinet" id="cabinet">
@@ -551,10 +684,7 @@ html{scroll-behavior:smooth}
           <div class="file"><pre></pre></div>
           <div class="plaque">
             <div class="plaque-top">
-              <span class="plaque-name">Field</span><span class="plaque-id">av-w4kz</span>
-            </div>
-            <div class="plaque-bot">
-              <span class="plaque-spec">one file &middot; 4.4 KB</span>
+              <span class="plaque-name">Field</span>
               <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
             </div>
           </div>
@@ -564,10 +694,7 @@ html{scroll-behavior:smooth}
           <div class="file"><pre></pre></div>
           <div class="plaque">
             <div class="plaque-top">
-              <span class="plaque-name">Ramp</span><span class="plaque-id">av-7d2p</span>
-            </div>
-            <div class="plaque-bot">
-              <span class="plaque-spec">one file &middot; 2.9 KB</span>
+              <span class="plaque-name">Ramp</span>
               <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
             </div>
           </div>
@@ -577,10 +704,7 @@ html{scroll-behavior:smooth}
           <div class="file"><pre></pre></div>
           <div class="plaque">
             <div class="plaque-top">
-              <span class="plaque-name">Pulse</span><span class="plaque-id">av-2r6d</span>
-            </div>
-            <div class="plaque-bot">
-              <span class="plaque-spec">one file &middot; 7.3 KB</span>
+              <span class="plaque-name">Pulse</span>
               <button class="dl" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 1.2v6.2"/><path d="M3.3 5 6 7.7 8.7 5"/><path d="M1.4 10.6h9.2"/></svg><span class="dl-t">Download</span></button>
             </div>
           </div>
@@ -654,12 +778,15 @@ html{scroll-behavior:smooth}
         <p class="bench-h"><span data-copy="con.originsLabel">Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 2 allowed</p>
         <div class="orig" id="origins"></div>
       </div>
-      <div class="bench-pane headers">
-        <h3>Content-Security-Policy <em data-copy="con.cspNote">enforced on the frame above</em></h3>
-        <pre id="csp"></pre>
-        <h3>Permissions-Policy <em data-copy="con.ppNote">sent on a direct open</em></h3>
-        <pre id="pp"></pre>
-      </div>
+      <details class="more bench-more">
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="con.more">Policy details</span></summary>
+        <div class="bench-pane headers more-body">
+          <h3>Content-Security-Policy <em data-copy="con.cspNote">enforced on the frame above</em></h3>
+          <pre id="csp"></pre>
+          <h3>Permissions-Policy <em data-copy="con.ppNote">sent on a direct open</em></h3>
+          <pre id="pp"></pre>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -734,21 +861,78 @@ html{scroll-behavior:smooth}
         </p>
       </div>
 
-      <div class="ledger headers">
-        <h3><span data-copy="cnt.rowLabel">The row on your server</span>
-            <em data-copy="cnt.rowNote">one per artifact, per account</em></h3>
-        <pre id="row"></pre>
-        <h3><span data-copy="cnt.preLabel">Stamped into the next render</span>
-            <em data-copy="cnt.preNote">ahead of the artifact&rsquo;s first line</em></h3>
-        <pre id="preamble"></pre>
+      <details class="more ledger-more">
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="cnt.more">Server details</span></summary>
+        <div class="ledger headers more-body">
+          <h3><span data-copy="cnt.rowLabel">The row on your server</span>
+              <em data-copy="cnt.rowNote">one per artifact, per account</em></h3>
+          <pre id="row"></pre>
+          <h3><span data-copy="cnt.preLabel">Stamped into the next render</span>
+              <em data-copy="cnt.preNote">ahead of the artifact&rsquo;s first line</em></h3>
+          <pre id="preamble"></pre>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ── glances ───────────────────────────────────────────────────────── -->
+  <section class="wrap section" id="glances">
+    <div class="sec-head">
+      <p class="tag sec-label is-ink rise"><span class="sq"></span><span data-copy="glc.label">Glances</span></p>
+      <div class="rise"><h2 class="display">Know what&rsquo;s inside before you open it.</h2></div>
+      <div class="sec-text rise">
+        <p class="sec-copy">
+          An artifact can carry a widget. It is a second small HTML file, and Exhibit draws
+          it as the face of the artifact&rsquo;s card in your library. Exhibit stamps the
+          artifact&rsquo;s saved state into it before its first line runs, the same as for the
+          tool, so the widget reads the keys the tool writes and shows one of them. The book
+          you&rsquo;re halfway through. The kilometres this month. The colour you left Ramp on.
+        </p>
+        <p class="sec-copy">
+          A widget can do less than its artifact, never more. It renders under the
+          artifact&rsquo;s policy, so it reaches no host the artifact wasn&rsquo;t granted, and it
+          gets no camera or microphone. Its writes stop inside its own frame. The frame takes
+          no clicks, so a click lands on the card and opens the tool. Leave the widget out and
+          the card shows a monogram. <b>Nothing is pushed into a tile.</b> Drag the ramp below
+          and the card keeps the colour it rendered with until the library renders it again.
+        </p>
       </div>
     </div>
 
-    <div class="path" id="path" aria-hidden="true">
-      <span class="step">setItem</span><span class="arr">&rarr;</span>
-      <span class="step">host frame</span><span class="arr">&rarr;</span>
-      <span class="step">PUT /api/artifacts/:id/state</span><span class="arr">&rarr;</span>
-      <span class="step">inlined at the next render</span>
+    <div class="gbench rise">
+      <div class="gbench-pane">
+        <p class="stage-bar"><span class="nm">Ramp</span><span class="id" data-copy="glc.toolNote">the tool, running</span></p>
+        <div class="stage-frame">
+          <iframe id="glance-tool" sandbox="allow-scripts"
+                  title="Ramp, running, writing the row its card reads"></iframe>
+        </div>
+      </div>
+      <div class="gbench-pane">
+        <p class="stage-bar"><span class="nm" data-copy="glc.card">Its card</span><span class="id" data-copy="glc.cardNote">as the library draws it</span><span id="glance-state" class="live">current</span></p>
+        <div class="gbench-well">
+          <div class="glance" id="glance-card" data-glance="ramp" data-widget="ramp">
+            <div class="glance-tile" style="--tile-hue:262"><div class="glance-default"><span class="glance-mono">R</span></div></div>
+            <div class="glance-plate"><span class="glance-name">Ramp</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
+          </div>
+        </div>
+        <p class="device-foot">
+          <button class="btn-sm" type="button" id="glance-again" data-copy="glc.again" hidden>Render the tile again</button>
+          <span id="glance-note"></span>
+        </p>
+      </div>
+      <details class="more">
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="glc.more">Widget details</span></summary>
+        <div class="headers more-body">
+          <h3><span data-copy="glc.preLabel">Stamped into the tile</span>
+              <em data-copy="glc.preNote">the tool&rsquo;s shim, with writes cut off</em></h3>
+          <pre id="glance-pre"></pre>
+          <h3>Content-Security-Policy <em data-copy="glc.cspNote">the artifact&rsquo;s own, unchanged</em></h3>
+          <pre id="glance-csp"></pre>
+          <h3>Permissions-Policy <em data-copy="glc.ppNote">denied to every tile</em></h3>
+          <pre id="glance-pp"></pre>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -818,11 +1002,12 @@ html{scroll-behavior:smooth}
   var ALL = IDS.concat(["board"]);               // everything with state
   var SOURCE = {};                               // key -> the file, once fetched
 
+  var FETCHING = {};                             // key -> the one request for it
   function fetchArtifact(key) {
-    return fetch("artifacts/" + key + ".html").then(function (r) {
+    return FETCHING[key] || (FETCHING[key] = fetch("artifacts/" + key + ".html").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.text();
-    }).then(function (text) { SOURCE[key] = text; return text; });
+    }).then(function (text) { SOURCE[key] = text; return text; }));
   }
 
   function live(key) { return !!(INSTANCE && SHARE[key]); }
@@ -844,12 +1029,14 @@ html{scroll-behavior:smooth}
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  /* ── the render preamble: injected, in none of the stored files ──────── */
-  function shim(id, bag) {
+  /* ── the render preamble: injected, in none of the stored files ──────────
+     A widget render gets the same shim with its write-through cut off, so a
+     tile's setItem lives and dies inside the tile. */
+  function shim(id, bag, widget) {
     return '<scr' + 'ipt>(function(){var c=' + JSON.stringify(bag) + ';var s={' +
       'getItem:function(k){return Object.prototype.hasOwnProperty.call(c,k)?c[k]:null},' +
-      'setItem:function(k,v){c[k]=String(v);parent.postMessage({x:"exhibit",id:' +
-        JSON.stringify(id) + ',k:k,v:c[k]},"*");},' +
+      'setItem:function(k,v){c[k]=String(v);' + (widget ? "" :
+        'parent.postMessage({x:"exhibit",id:' + JSON.stringify(id) + ',k:k,v:c[k]},"*");') + '},' +
       'removeItem:function(k){delete c[k];},clear:function(){c={};},' +
       'key:function(i){return Object.keys(c)[i]||null}};' +
       'Object.defineProperty(s,"length",{get:function(){return Object.keys(c).length}});' +
@@ -1000,10 +1187,8 @@ html{scroll-behavior:smooth}
      other. Both start refused, because an artifact is network-inert until
      somebody decides otherwise. */
   var ORIGINS = [
-    { hosts: ["api.open-meteo.com"], kinds: ["fetch"], on: false,
-      flag: "the readings. Nothing arrives until this is allowed." },
-    { hosts: ["fonts.googleapis.com", "fonts.gstatic.com"], kinds: ["style", "font"], on: false,
-      flag: "the typeface. Both hosts are needed together, so they share one switch." }
+    { hosts: ["api.open-meteo.com"], kinds: ["fetch"], on: false },
+    { hosts: ["fonts.googleapis.com", "fonts.gstatic.com"], kinds: ["style", "font"], on: false }
   ];
   var CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2 4.7 9 10 3.3" ' +
     'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
@@ -1021,8 +1206,7 @@ html{scroll-behavior:smooth}
     b.innerHTML =
       '<span class="orig-box">' + CHECK + "</span>" +
       '<span class="orig-name">' + row.hosts.join(", ") + "</span>" +
-      '<span class="orig-kind">' + row.kinds.join(" ") + "</span>" +
-      (row.flag ? '<span class="orig-flag">' + row.flag + "</span>" : "");
+      '<span class="orig-kind">' + row.kinds.join(" ") + "</span>";
     b.addEventListener("click", function () {
       row.on = !row.on;
       b.setAttribute("aria-pressed", String(row.on));
@@ -1055,15 +1239,20 @@ html{scroll-behavior:smooth}
     ["form-action", ["'self'"], true]
   ];
 
-  function parts(d) { return d[1].concat(d[2] ? allowed() : []); }
+  function parts(d, list) { return d[1].concat(d[2] ? list : []); }
 
-  function policy() {
-    return DIRECTIVES.map(function (d) { return d[0] + " " + parts(d).join(" "); }).join("; ");
+  function policy(list) {
+    return DIRECTIVES.map(function (d) { return d[0] + " " + parts(d, list).join(" "); }).join("; ");
   }
 
-  function policyHTML() {
+  function cspMeta(list) {
+    return '<meta http-equiv="Content-Security-Policy" content="' +
+      policy(list).replace(/"/g, "&quot;") + '">';
+  }
+
+  function policyHTML(list) {
     return DIRECTIVES.map(function (d) {
-      return '<span class="d">' + d[0] + "</span> " + parts(d).map(function (x) {
+      return '<span class="d">' + d[0] + "</span> " + parts(d, list).map(function (x) {
         return x.charAt(0) === "'" ? '<span class="v">' + x + "</span>" : x;
       }).join(" ") + ";";
     }).join("\n");
@@ -1074,8 +1263,7 @@ html{scroll-behavior:smooth}
 
   function renderBoard() {
     if (!SOURCE.board) return;                   // waiting on artifacts/board.html
-    var meta = '<meta http-equiv="Content-Security-Policy" content="' +
-      policy().replace(/"/g, "&quot;") + '">';
+    var meta = cspMeta(allowed());
     // Always local: a share carries the instance's own policy, which this
     // bench cannot rewrite, so toggling origins would appear to do nothing.
     mount(boardFrame, "board", meta, true);
@@ -1088,15 +1276,15 @@ html{scroll-behavior:smooth}
   function paintPolicy() {
     allowedN.textContent = ORIGINS.filter(function (r) { return r.on; }).length;
 
-    cspEl.innerHTML = policyHTML();
+    if (cspEl) cspEl.innerHTML = policyHTML(allowed());
     renderBoard();
 
-    ppEl.innerHTML =
+    if (ppEl) ppEl.innerHTML =
       '<span class="d">camera</span>=<span class="n">()</span>, ' +
       '<span class="d">microphone</span>=<span class="n">()</span>\n' +
       '<span class="g">// downloads and the clipboard stay refused</span>';
 
-    if (!firstPaint) {
+    if (!firstPaint && cspEl) {
       cspEl.classList.remove("flash");
       void cspEl.offsetWidth;
       cspEl.classList.add("flash");
@@ -1117,6 +1305,7 @@ html{scroll-behavior:smooth}
     if (!id || id !== d.id) return;
     state[id][d.k] = d.v;
     persist();
+    onWrite(id);
   });
 
   /* ── continuity: one row, two renders ────────────────────────────────
@@ -1302,6 +1491,185 @@ html{scroll-behavior:smooth}
   devices[1].app.inert = true;
   render(devices[0]);
   paintRow();
+
+  /* ── glances ─────────────────────────────────────────────────────────
+     A widget is a second document an artifact carries, and the library draws
+     it as the face of the artifact's card. It renders the way its artifact
+     does, minus three things: its writes stop inside its own frame, it gets
+     no bridges, and its frame takes no pointer events. It keeps the artifact's
+     policy, so a tile can only ever be a narrower render of the same artifact.
+     That is Exhibit's shape too (internal/render, widget mode).
+
+     Every card's monogram is already in the markup under its frame. A widget
+     that throws, draws nothing, or stays silent past the deadline goes back to
+     it, as it does in Exhibit's own gallery.
+
+     The last four cards on the wall have no tool on this page. Their widgets
+     are Exhibit's own samples (dev/samples) and read the demo rows in
+     artifacts/widgets/state.json, dates rolled forward to today the way the
+     sample seeder does it.
+     ─────────────────────────────────────────────────────────────────── */
+  var WIDGET_BASE = "<style>html,body{margin:0;height:100%;background:transparent}" +
+    "body{font-family:system-ui,sans-serif}</style>";
+  var HEALTH = "<scr" + "ipt>(function(){var sent=false;" +
+    'function post(s){if(sent)return;sent=true;parent.postMessage({__avWidget:true,status:s},"*");}' +
+    'addEventListener("error",function(){post("error")});' +
+    'addEventListener("unhandledrejection",function(){post("error")});' +
+    'addEventListener("load",function(){requestAnimationFrame(function(){var b=document.body;' +
+    'post(b&&(b.children.length||(b.textContent||"").trim())?"ready":"error");});});' +
+    "})();</scr" + "ipt>";
+  var DEADLINE = 6000;
+  var WIDGETS = {};                              // name -> the one request for it
+
+  function loadWidget(name) {
+    return WIDGETS[name] || (WIDGETS[name] = fetch("artifacts/widgets/" + name + ".html").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }));
+  }
+
+  function pad(n) { return ("0" + n).slice(-2); }
+  function rollDates(text) {
+    var now = new Date();
+    return text.replace(/\{\{(date|monday):(-?\d+)\}\}/g, function (m, unit, n) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (unit === "monday") d.setDate(d.getDate() - (d.getDay() + 6) % 7 + 7 * Number(n));
+      else d.setDate(d.getDate() + Number(n));
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    });
+  }
+  var samples = fetch("artifacts/widgets/state.json").then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  }).then(function (t) { return JSON.parse(rollDates(t)); })
+    .catch(function () { return {}; });          // no rows: the widgets draw their empty states
+
+  /* A row as the shim holds it: every value a string, as localStorage has it. */
+  function rowOf(obj) {
+    var bag = {};
+    Object.keys(obj || {}).forEach(function (k) {
+      bag[k] = typeof obj[k] === "string" ? obj[k] : JSON.stringify(obj[k]);
+    });
+    return bag;
+  }
+
+  function renderGlance(card, src, row) {
+    var tile = card.querySelector(".glance-tile");
+    var frame = tile.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-scripts");
+      frame.setAttribute("tabindex", "-1");
+      frame.setAttribute("scrolling", "no");
+      frame.title = card.querySelector(".glance-name").textContent + " widget";
+      tile.appendChild(frame);
+      tile.classList.add("has-frame");
+    }
+    card.snap = rowOf(row);
+    frame.heard = false;
+    clearTimeout(frame.deadline);
+    // Every artifact that carries a widget here reaches no host at all, so
+    // this is its policy. A widget gets its artifact's, never one of its own.
+    frame.srcdoc = inject(src, cspMeta([]) + HEALTH + WIDGET_BASE +
+      shim(card.dataset.glance, card.snap, true));
+    watchTile(frame, tile);
+  }
+
+  /* The clock starts when the tile comes into view. A tile nobody has
+     scrolled to has not failed. */
+  function watchTile(frame, tile) {
+    function start() {
+      if (frame.heard) return;
+      frame.deadline = setTimeout(function () { tile.classList.add("failed"); }, DEADLINE);
+    }
+    if (!("IntersectionObserver" in window)) { start(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (en) { return en.isIntersecting; })) return;
+      io.disconnect();
+      start();
+    });
+    io.observe(tile);
+  }
+
+  // An opaque frame is known by its window, never by its origin.
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.__avWidget !== true) return;
+    [].forEach.call(document.querySelectorAll(".glance-tile iframe"), function (f) {
+      if (f.contentWindow !== e.source) return;
+      f.heard = true;
+      clearTimeout(f.deadline);
+      f.parentNode.classList.toggle("failed", d.status !== "ready");
+    });
+  });
+
+  [].forEach.call(document.querySelectorAll("#wall .glance[data-widget]"), function (card) {
+    Promise.all([loadWidget(card.dataset.widget), samples]).then(function (got) {
+      var s = card.dataset.sample;
+      renderGlance(card, got[0], s ? got[1][s] : state[card.dataset.state]);
+    }, function () {});                          // no file: the monogram stays
+  });
+
+  /* ── the glance bench ────────────────────────────────────────────────
+     Ramp runs on the left, rendered here the way Board is, so its writes land
+     in the row its card reads. The card renders from that row and then keeps
+     what it rendered with. Nothing pushes a write into it. It says it is
+     behind and waits for a render, which on a real library is the next load.
+     ─────────────────────────────────────────────────────────────────── */
+  var gCard = document.getElementById("glance-card");
+  var gState = document.getElementById("glance-state");
+  var gAgain = document.getElementById("glance-again");
+  var gNote = document.getElementById("glance-note");
+  var RAMP_KEYS = ["hue", "chroma", "ramp"];
+
+  function rampSays(row) {
+    return "hue " + (row.hue || 214) + ", chroma " + (row.chroma || 62);
+  }
+
+  function paintTile() {
+    loadWidget("ramp").then(function (src) {
+      renderGlance(gCard, src, state.ramp);
+      gState.textContent = "current";
+      gState.className = "live";
+      gAgain.hidden = true;
+      gNote.textContent = "Rendered with " + rampSays(gCard.snap) + ".";
+      paintTileDetails();
+    }, function (err) { gNote.textContent = String(err); });
+  }
+
+  function paintTileDetails() {
+    document.getElementById("glance-pre").innerHTML =
+      span("g", "&lt;script&gt;") + "\n" +
+      "var WIDGET = " + span("n", "true") + ";\n" +
+      "var c = " + span("v", esc(JSON.stringify(gCard.snap))) + ";\n" +
+      "setItem(k, v) " + span("g", "// c[k] = v, and nothing else: no message, no row") + "\n" +
+      span("g", "&lt;/script&gt;");
+    document.getElementById("glance-csp").innerHTML = policyHTML([]);
+    document.getElementById("glance-pp").innerHTML =
+      span("d", "camera") + "=" + span("n", "()") + ", " +
+      span("d", "microphone") + "=" + span("n", "()") + "\n" +
+      span("g", "// whatever the artifact holds: a tile draws with nobody at it");
+  }
+
+  /* Called by the write-through channel for every accepted write. */
+  function onWrite(id) {
+    if (id !== "ramp" || !gCard.snap) return;
+    var same = RAMP_KEYS.every(function (k) {
+      return (state.ramp[k] || null) === (gCard.snap[k] || null);
+    });
+    if (same) return;
+    gState.textContent = "behind";
+    gState.className = "dead";
+    gAgain.hidden = false;
+    gNote.textContent = "The tool is on " + rampSays(state.ramp) +
+      ". The tile still shows what it rendered with.";
+  }
+
+  gAgain.addEventListener("click", paintTile);
+  fetchArtifact("ramp").then(function () {
+    mount(document.getElementById("glance-tool"), "ramp", "", true);
+  }, function () {});
+  paintTile();
 
   /* ── reveals ─────────────────────────────────────────────────────────── */
   var rises = [].slice.call(document.querySelectorAll(".rise"));

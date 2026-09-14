@@ -34,6 +34,10 @@
     margin:0;font:800 15px Archivo,Helvetica Neue,Arial,sans-serif;
     font-variation-settings:"wdth" 112,"wght" 800;letter-spacing:.02em;
   }
+  .pages{display:inline-flex;border:1.5px solid var(--frame);border-radius:2px;overflow:hidden}
+  .pages a{padding:5px 10px;font-size:11px;letter-spacing:.08em;color:var(--ink-2);text-decoration:none}
+  .pages a + a{border-left:1.5px solid var(--frame)}
+  .pages a[aria-current="page"]{background:var(--ink);color:var(--wall)}
   .count{color:var(--ink-3);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:auto}
   .dirty{color:var(--red)}
   button{
@@ -80,6 +84,7 @@
 <header>
   <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <h1>Copy</h1>
+  <nav class="pages" id="pages" aria-label="Page"><a href="?page=index.html">index</a><a href="?page=wall.html">wall</a></nav>
   <span class="count" id="count"></span>
   <span class="said" id="said"></span>
   <button type="button" id="revert" disabled>Revert</button>
@@ -89,7 +94,7 @@
 <main>
   <div class="fields" id="fields"></div>
   <div class="preview">
-    <iframe id="pv" src="index.html?nolive=1" title="The page, as you are writing it"></iframe>
+    <iframe id="pv" title="The page, as you are writing it"></iframe>
     <p class="hint">The preview updates as you type. Save writes copy.json.</p>
   </div>
 </main>
@@ -110,6 +115,16 @@
   var live = {};       // what is in the boxes
   var boxes = {};
 
+  // One page's slots at a time. Every page shares copy.json, so a save still
+  // writes every key, including the ones this page does not show.
+  var PAGES = ["index.html", "wall.html"];
+  var asked = new URLSearchParams(location.search).get("page");
+  var PAGE = PAGES.indexOf(asked) > -1 ? asked : PAGES[0];
+  var SLOTS = window.COPY_SLOTS.filter(function (s) { return (s.page || PAGES[0]) === PAGE; });
+  [].forEach.call(document.querySelectorAll("#pages a"), function (a) {
+    if (a.getAttribute("href") === "?page=" + PAGE) a.setAttribute("aria-current", "page");
+  });
+
   function say(text) {
     saidEl.textContent = text;
     clearTimeout(say._t);
@@ -117,18 +132,18 @@
   }
 
   function changedKeys() {
-    return window.COPY_SLOTS.filter(function (s) {
+    return SLOTS.filter(function (s) {
       return (live[s.k] || "") !== (saved[s.k] || "");
     }).map(function (s) { return s.k; });
   }
 
   function mark() {
     var ch = changedKeys();
-    window.COPY_SLOTS.forEach(function (s) {
+    SLOTS.forEach(function (s) {
       var row = boxes[s.k] && boxes[s.k].closest(".row");
       if (row) row.classList.toggle("changed", ch.indexOf(s.k) > -1);
     });
-    countEl.innerHTML = window.COPY_SLOTS.length + " slots" +
+    countEl.innerHTML = SLOTS.length + " slots" +
       (ch.length ? ' &middot; <span class="dirty">' + ch.length + " unsaved</span>" : "");
     saveBtn.disabled = revertBtn.disabled = ch.length === 0;
   }
@@ -144,7 +159,7 @@
 
   function build() {
     var group = null;
-    window.COPY_SLOTS.forEach(function (s) {
+    SLOTS.forEach(function (s) {
       if (s.g !== group) {
         group = s.g;
         var h = document.createElement("div");
@@ -197,9 +212,12 @@
     var doc = pv.contentDocument;
     seed().then(function (onDisk) {
       if (onDisk) {
-        live = onDisk;
-        if (!Object.keys(boxes).length) build(); else fill(onDisk);
-        saved = JSON.parse(JSON.stringify(onDisk));
+        // A slot newer than the file takes the markup's words as its baseline,
+        // so it opens showing what the page says rather than an empty box.
+        var merged = Object.assign(window.copyRead(doc), onDisk);
+        live = merged;
+        if (!Object.keys(boxes).length) build(); else fill(merged);
+        saved = JSON.parse(JSON.stringify(merged));
       } else {
         // No copy.json yet. The markup is the current copy, so treat it as
         // the baseline: nothing reads as changed until you actually change it,
@@ -214,6 +232,8 @@
       push();
     });
   }, { once: true });
+  // After the listener, so the page's load cannot come and go before it.
+  pv.src = PAGE + "?nolive=1";
 
   saveBtn.addEventListener("click", function () {
     saveBtn.disabled = true;

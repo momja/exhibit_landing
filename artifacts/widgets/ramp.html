@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ramp, widget</title>
+<style>
+  /* Ramp's tile: the five colours the tool last saved, and the middle one by
+     name. Nothing here looks pressable, because nothing here is. */
+  html,body{margin:0;height:100%}
+  body{color:#111;font:400 11px/1.3 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .w{box-sizing:border-box;height:100%;padding:12px 14px 10px;display:flex;flex-direction:column}
+  .strip{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
+         border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .meta{flex:none;display:flex;align-items:baseline;gap:10px;margin-top:8px;white-space:nowrap;overflow:hidden}
+  .hex{font:600 15px/1 ui-monospace,Menlo,monospace;letter-spacing:-.01em}
+  .sub{margin-left:auto;color:#888;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<div class="w">
+  <div class="strip" id="strip"></div>
+  <div class="meta"><span class="hex" id="hex"></span><span class="sub" id="sub"></span></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STEP = [94, 80, 62, 44, 27];
+  var hue = Number(localStorage.getItem("hue") || 214);
+  var sat = Number(localStorage.getItem("chroma") || 62);
+  if (!isFinite(hue)) hue = 214;
+  if (!isFinite(sat)) sat = 62;
+
+  // The tool's own conversion, for a row that has hue and chroma but no ramp
+  // yet (the tool writes all three, but a row is only as good as its last write).
+  function hex(l) {
+    var s = sat / 100, a = s * Math.min(l, 1 - l);
+    function ch(n) {
+      var k = (n + hue / 30) % 12;
+      var v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(255 * v).toString(16).padStart(2, "0");
+    }
+    return ("#" + ch(0) + ch(8) + ch(4)).toUpperCase();
+  }
+
+  var saved = String(localStorage.getItem("ramp") || "").split(",");
+  var ramp = saved.length === 5 && saved.every(function (v) { return /^#[0-9A-F]{6}$/i.test(v); })
+    ? saved.map(function (v) { return v.toUpperCase(); })
+    : STEP.map(function (l) { return hex(l / 100); });
+
+  var strip = document.getElementById("strip");
+  ramp.forEach(function (col) {
+    var d = document.createElement("div");
+    d.style.background = col;
+    strip.appendChild(d);
+  });
+  document.getElementById("hex").textContent = ramp[2];
+  document.getElementById("sub").textContent = "hue " + Math.round(hue) + " · chroma " + Math.round(sat);
+})();
+</script>

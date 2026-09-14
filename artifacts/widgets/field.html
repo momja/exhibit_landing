@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Field, widget</title>
+<style>
+  /* Field's tile. It reads the four numbers the tool saves and draws the
+     attractor they make, once. The tool animates; the tile holds still, because
+     a library of tiles that animate keeps costing after you scroll past them. */
+  html,body{margin:0;height:100%}
+  body{position:relative;overflow:hidden;color:#111;
+       font:400 11px/1.3 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .txt{position:absolute;left:14px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .lbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#888}
+  .p{display:grid;grid-template-columns:auto auto;gap:3px 12px;margin:0;
+     font:500 12.5px/1.25 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#111}
+  .p i{font-style:normal;color:#888;margin-right:5px}
+</style>
+
+<canvas id="c"></canvas>
+<div class="txt">
+  <span class="lbl">de Jong</span>
+  <p class="p" id="p"></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var c = document.getElementById("c"), x = c.getContext("2d");
+
+  // Same read as the tool, down to the defaults, so an empty row and a fresh
+  // tool draw the same shape.
+  function num(k, dflt) {
+    var v = Number(localStorage.getItem(k) || dflt) / 100;
+    return isFinite(v) ? v : dflt / 100;
+  }
+  var P = { a: num("a", 164), b: num("b", -190), c: num("c", 32), d: num("d", 153) };
+
+  document.getElementById("p").innerHTML = ["a", "b", "c", "d"].map(function (k) {
+    return "<span><i>" + k + "</i>" + P[k].toFixed(2).replace("-", "−") + "</span>";
+  }).join("");
+
+  function draw() {
+    var w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) { requestAnimationFrame(draw); return; }
+    var r = Math.min(devicePixelRatio || 1, 2);
+    c.width = w * r; c.height = h * r;
+    x.setTransform(r, 0, 0, r, 0, 0);
+    x.fillStyle = "rgba(35,85,158,.16)";
+    var s = h / 4.6, cx = w - h * 0.56, cy = h / 2, px = 0.1, py = 0.1;
+    for (var i = 0; i < 70000; i++) {
+      var nx = Math.sin(P.a * py) - Math.cos(P.b * px);
+      var ny = Math.sin(P.c * px) - Math.cos(P.d * py);
+      px = nx; py = ny;
+      x.fillRect(cx + px * s, cy + py * s, 1, 1);
+    }
+  }
+  draw();
+})();
+</script>

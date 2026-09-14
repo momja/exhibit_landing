@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pulse, widget</title>
+<style>
+  /* Pulse's tile: the tempo, large, and the pattern as it was saved. No
+     playhead and no sound. A tile has no gesture to start audio with, and it
+     should not want one. */
+  html,body{margin:0;height:100%}
+  body{color:#111;font:400 11px/1.3 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .w{box-sizing:border-box;height:100%;padding:12px 14px;display:flex;align-items:center;gap:16px}
+  .t{flex:none;display:flex;flex-direction:column;gap:3px}
+  .bpm{font-size:32px;font-weight:650;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .bpm span{font-size:12px;font-weight:500;color:#888;letter-spacing:0;margin-left:4px}
+  .sub{color:#888;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .grid{flex:1;min-width:0;align-self:stretch;display:grid;grid-template-columns:repeat(16,1fr);
+        grid-template-rows:repeat(4,1fr);gap:2px;padding:4px 0}
+  .grid i{border-radius:1px;background:#EEEEEC}
+  .grid i.beat{background:#E0E0DC}
+</style>
+
+<div class="w">
+  <div class="t">
+    <div class="bpm" id="bpm"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="grid" id="grid" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DEFAULT = "1000001010000010" + "0000100000001000" +
+                "1010101010101011" + "0000000000100100";
+  var COLOR = ["#16181C", "#DE281D", "#FAE317", "#23559E"];
+
+  var raw = String(localStorage.getItem("pat") || DEFAULT).slice(0, 64);
+  if (!/^[01]+$/.test(raw)) raw = DEFAULT;
+  while (raw.length < 64) raw += "0";
+  var bpm = Math.round(Number(localStorage.getItem("bpm") || 104));
+  if (!isFinite(bpm) || bpm <= 0) bpm = 104;
+
+  var grid = document.getElementById("grid"), on = 0;
+  for (var i = 0; i < 64; i++) {
+    var cell = document.createElement("i");
+    if (raw[i] === "1") { cell.style.background = COLOR[i >> 4]; on++; }
+    else if (i % 16 % 4 === 0) cell.className = "beat";
+    grid.appendChild(cell);
+  }
+  document.getElementById("bpm").innerHTML = bpm + "<span>bpm</span>";
+  document.getElementById("sub").textContent = on + (on === 1 ? " hit" : " hits") + " a bar";
+})();
+</script>

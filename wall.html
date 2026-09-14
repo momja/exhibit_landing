@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+
+<style>
+/* ── Exhibit, the wall ──────────────────────────────────────────────────────
+   The library is the page. Every card is a real artifact wearing its real
+   widget, set back so the name in the middle reads first. Point at a card and
+   it comes forward. Open it and the tool itself renders over the wall.
+
+   Two vocabularies on purpose. The cards are drawn the way Exhibit's gallery
+   draws them: white, 10px corners, system type, a blue title. Everything that
+   belongs to this page rather than to the product (the name, the buttons,
+   the sheet a tool opens in) is the site's own: ink frames and soft shadows
+   that fade out like the logo's own shading.
+   ──────────────────────────────────────────────────────────────────────── */
+
+:root{
+  --wall:#E2E4DE;
+  --ink:#16181C;
+  --ink-2:#454B54;
+  --ink-3:#5A616A;
+  --hair:rgba(22,24,28,.16);
+  --blue:#23559E;
+  --blue-deep:#1A4076;
+  --red:#DE281D;
+  --yellow:#FAE317;
+  --link:var(--blue);
+  /* Soft shadows that fade out, the same pattern as the hero mark's
+     drop-shadow: offset down-right, blurred, no hard edge. */
+  --sh-rest:4px 7px 16px rgba(22,24,28,.28);   /* a resting button or join bar */
+  --sh-hover:6px 12px 26px rgba(22,24,28,.30); /* lifted on hover */
+  --sh-press:1px 3px 8px rgba(22,24,28,.25);   /* pressed */
+  --sh-card:7px 14px 30px rgba(22,24,28,.26);  /* a card you point at */
+  --scrim:rgba(226,228,222,.88);
+  --dim:.32;               /* how far a card sits back until you point at it */
+  --sheet-shadow:14px 30px 80px rgba(22,24,28,.30);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --wall:#111419; --ink:#E7E9E3; --ink-2:#AEB4BC; --ink-3:#7B828C;
+    --hair:rgba(231,233,227,.14); --link:#8FB3EA;
+    --sh-rest:4px 8px 20px rgba(0,0,0,.55);
+    --sh-hover:6px 14px 30px rgba(0,0,0,.60);
+    --sh-press:1px 3px 8px rgba(0,0,0,.50);
+    --sh-card:8px 16px 36px rgba(0,0,0,.55);
+    --scrim:rgba(17,20,25,.86); --dim:.24;
+    --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --wall:#111419; --ink:#E7E9E3; --ink-2:#AEB4BC; --ink-3:#7B828C;
+  --hair:rgba(231,233,227,.14); --link:#8FB3EA;
+  --sh-rest:4px 8px 20px rgba(0,0,0,.55);
+  --sh-hover:6px 14px 30px rgba(0,0,0,.60);
+  --sh-press:1px 3px 8px rgba(0,0,0,.50);
+  --sh-card:8px 16px 36px rgba(0,0,0,.55);
+  --scrim:rgba(17,20,25,.86); --dim:.24;
+  --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+html:has(.viewer[open]){overflow:hidden}
+
+body{
+  margin:0;
+  background:var(--wall);
+  background-image:radial-gradient(circle at 1px 1px,var(--hair) .5px,transparent 0);
+  background-size:4px 4px;
+  color:var(--ink);
+  font:400 1.0625rem/1.68 Spectral,Iowan Old Style,Palatino,Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:1px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 105,"wght" 700;
+  font-size:.98rem;line-height:1.2;
+  padding:13px 22px;border:1.5px solid var(--blue);border-radius:2px;
+  text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;
+  box-shadow:var(--sh-rest);
+  transition:transform .13s cubic-bezier(.2,.7,.3,1),box-shadow .13s,background .13s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-hover);background:var(--blue-deep)}
+.btn:active{transform:translate(2px,2px);box-shadow:var(--sh-press)}
+.quiet{
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 600;
+  font-size:.98rem;color:var(--ink-2);text-decoration:none;
+  border-bottom:1.5px solid var(--hair);padding-bottom:2px;
+}
+.quiet:hover{color:var(--ink);border-bottom-color:var(--red)}
+
+/* ── the wall ───────────────────────────────────────────────────────────────
+   A grid of --cols columns. The name takes the middle of rows two and three,
+   so no card ever sits behind it. The script fills the rest in order, cuts a
+   few holes into the rows under the name so the wall frays instead of
+   stopping, and fades everything past --solid into the plaster.
+   ──────────────────────────────────────────────────────────────────────── */
+.wall{
+  --cols:2;
+  position:relative;
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  gap:clamp(10px,1.05vw,16px);
+  max-width:1560px;margin-inline:auto;
+  padding:clamp(16px,2.2vw,30px) clamp(16px,2.2vw,30px) 0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 var(--solid,70%),transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 var(--solid,70%),transparent 100%);
+}
+@media (min-width:640px){.wall{--cols:4}}
+@media (min-width:1024px){.wall{--cols:6}}
+
+/* The name and the lines under it are two grid items. At six columns the name
+   takes the middle four cells of its row and the lines under it take the
+   middle two of the next two rows, which leaves a card either side of them.
+   The lines span two rows so their height never stretches a single card row:
+   every card row stays card-height and the gaps between cards stay uniform. */
+.masthead{display:contents}
+.name{
+  grid-column:1 / -1;grid-row:2;justify-self:center;align-self:end;
+  margin:0;padding-top:clamp(26px,5vw,52px);display:flex;align-items:center;gap:.14em;
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
+  font-variation-settings:"wdth" 125,"wght" 850;
+  font-size:clamp(3.4rem,8.4vw,8.6rem);line-height:.84;letter-spacing:-.035em;
+}
+.name .mark{height:.8em;width:auto;flex:none;margin-top:-.04em;transform-origin:49.7% 4.2%;animation:knock 2.8s ease-in-out .25s both;filter:drop-shadow(5px 9px 16px rgba(22,24,28,.30))}
+/* Stolen from the 404 page (web/gallery/notfound.css in artifact_viewer):
+   the pivot is the nail already drawn into the mark, not the box centre —
+   in the logo's own viewBox (0 0 40.316795 49.983387) the nail sits at
+   (20.048, 2.1088) -> 49.7% 4.2%. Negative angles swing the bottom of the
+   frame to the right, i.e. struck on the left. ease-in-out applies per
+   segment, giving slow extremes and a fast pass through centre; peaks decay
+   15 -> 9.5 -> 6.2 -> 4 -> 2.5 -> 1.4 -> 0.6 before settling straight.
+   The drop-shadow is a soft one that fades out, like the blurred shading
+   already inside the mark's own artwork — offset down-right, blurred, no
+   hard edge. */
+@keyframes knock{
+  0%{rotate:0deg}
+  8%{rotate:-15deg}
+  22%{rotate:9.5deg}
+  36%{rotate:-6.2deg}
+  50%{rotate:4deg}
+  64%{rotate:-2.5deg}
+  78%{rotate:1.4deg}
+  90%{rotate:-0.6deg}
+  100%{rotate:0deg}
+}
+.lede{
+  grid-column:1 / -1;grid-row:3;align-self:start;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-bottom:clamp(26px,5vw,52px);
+}
+@media (min-width:1024px){
+  .name{grid-column:2 / 6;padding-top:0;font-size:clamp(2.6rem,5.2vw,5rem)}
+  /* Span two rows: the lines get a two-card-tall track to live in, so rows 3
+     and 4 both stay card-height and the vertical gaps match the horizontal. */
+  .lede{grid-column:3 / 5;grid-row:3 / span 2;align-self:center;padding-bottom:0}
+  .lede .sub{font-size:clamp(1.02rem,1.25vw,1.2rem);line-height:1.28;max-width:32ch}
+  .lede .join-box{max-width:360px;margin-top:12px}
+  .lede .join input{padding:10px 12px;font-size:.92rem}
+  .lede .join button{padding:0 16px;font-size:.9rem}
+  .lede .acts{margin-top:12px;gap:10px 20px}
+  .lede .acts .quiet{font-size:.9rem}
+  .lede .hint{margin-top:8px;font-size:.85rem}
+}
+.sub{
+  margin:0;max-width:30ch;
+  font-size:clamp(1.15rem,1.85vw,1.6rem);line-height:1.3;color:var(--ink-2);text-wrap:balance;
+}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 26px;margin-top:clamp(16px,2vw,24px)}
+.hint{margin:clamp(12px,1.4vw,16px) 0 0;font-style:italic;font-size:.94rem;color:var(--ink-3)}
+
+/* The join form: one field and one button, fused, carrying the soft shadow
+   the site's primary buttons wear. The same form sits at the top and the
+   bottom of the page. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.join-box{width:100%;max-width:440px;margin-top:clamp(16px,2vw,24px)}
+.join{display:flex;border-radius:2px;box-shadow:var(--sh-rest)}
+.join input{
+  flex:1;min-width:0;margin:0;padding:13px 14px;
+  font:500 1rem/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#16181C;background:#fff;
+  border:1.5px solid #16181C;border-right:0;border-radius:2px 0 0 2px;
+}
+.join input::placeholder{color:#8A9099}
+.join button{
+  flex:none;margin:0;padding:0 20px;cursor:pointer;
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 700;font-size:.98rem;
+  color:#fff;background:var(--blue);border:1.5px solid var(--blue);border-radius:0 2px 2px 0;
+}
+.join button:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.join button:disabled{cursor:progress;opacity:.7}
+.join-say{margin:10px 0 0;font-style:italic;font-size:.94rem;color:var(--ink-3)}
+.join-say:empty{display:none}
+.join-box.is-fail .join-say{color:var(--red)}
+.join-box.is-done .join{display:none}
+.join-box.is-done .join-say{margin:0;font-style:normal;font-size:1.1rem;color:var(--ink)}
+
+/* A card, the way the gallery draws one. The widget is laid out at the size
+   widgets are written for, 272 by 132, and scaled to the column (--s), so a
+   narrow column shows the same tile smaller rather than a squeezed one. */
+.card{
+  position:relative;align-self:center;min-width:0;
+  container-type:inline-size;
+  background:#fff;color:#111;border-radius:10px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+  opacity:var(--dim);filter:grayscale(.55);
+  transition:opacity .2s ease,filter .2s ease,transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease;
+}
+@media (hover:none){.card{--dim:.72;filter:none}}
+.card:hover,.card:has(.title:focus-visible),.card.fresh{
+  opacity:1;filter:none;transform:translate(-3px,-3px);box-shadow:var(--sh-card);
+}
+.card:has(.title:focus-visible){outline:2.5px solid var(--red);outline-offset:3px}
+.card.fresh{transition-duration:.12s}
+
+.face{position:relative;display:block;aspect-ratio:272 / 132;overflow:hidden;border-bottom:1px solid #E0E0E0}
+.face-in{position:absolute;left:0;top:0;width:272px;height:132px;transform-origin:0 0;transform:scale(var(--s,1))}
+.face iframe{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
+.tile{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,hsl(var(--tile-hue) 58% 96%),hsl(calc(var(--tile-hue) + 28) 52% 89%));
+}
+.card.has-frame .tile{display:none}
+.card.has-frame.failed .tile{display:flex}
+.card.has-frame.failed iframe{display:none}
+.mono{
+  display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;
+  background:hsl(var(--tile-hue) 60% 100% / .72);box-shadow:0 1px 4px hsl(var(--tile-hue) 40% 30% / .16);
+  color:hsl(var(--tile-hue) 42% 34%);font:600 22px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.5px;
+}
+
+/* Placeholder faces. The page draws these from a fake card's entry, in the
+   shapes Exhibit's sample widgets use, inside the same 272 by 132 box so they
+   scale like the real ones. They go when real artifacts take their places. */
+.card.has-face .tile{display:none}
+.pf{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 14px;background:#fff;color:#111;
+    font:400 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.pf-lbl{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-big{display:flex;align-items:baseline;gap:5px;margin-top:2px;white-space:nowrap;overflow:hidden}
+.pf-big b{font-size:34px;font-weight:650;letter-spacing:-.03em;line-height:1.02}
+.pf-big span{font-size:12px;color:#888}
+.pf-sub{margin-top:auto;padding-top:5px;font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-note{margin-top:auto;font-size:12.5px;line-height:1.35;color:#333;
+         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:6px;margin-top:8px}
+.pf-bars i{flex:1;background:#BFCDE3;border-radius:2px 2px 0 0}
+.pf-bars i:last-child{background:#23559e}
+.pf-title{font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-meter{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pf-meter span{flex:1;height:8px;border-radius:4px;background:#E6E7EA;overflow:hidden}
+.pf-meter i{display:block;height:100%;background:#23559e}
+.pf-meter b{font-size:13px;font-weight:600;color:#23559e}
+.pf-cells{display:grid;gap:3px;margin-top:auto}
+.pf-cells i{height:11px;border-radius:2px}
+.pf-cells + .pf-sub{margin-top:0}
+.pf-split{display:flex;align-items:center;gap:16px;height:100%}
+.pf-sprite{flex:none;width:108px;height:108px;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);
+           border-radius:4px;overflow:hidden;background:repeating-conic-gradient(#F1F2F4 0 25%,#E6E8EB 0 50%) 0 0 / 25% 25%}
+.pf-side{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pf-side .pf-sub{margin-top:2px;padding-top:0}
+
+.plate{
+  display:flex;align-items:center;gap:8px;padding:8px 12px 9px;
+  font:400 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.title{
+  margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#23559E;font-weight:600;text-decoration:none;
+}
+.title::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.title:focus-visible{outline:none}
+.posture{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#888}
+.posture svg{width:12px;height:12px;flex:none}
+@container (max-width:210px){.posture span{display:none}}
+
+/* The one moment the page moves on its own: cards arrive outward from the
+   name, nearest first. */
+.wall.pre .card{opacity:0;transform:translateY(10px)}
+.wall.arriving .card{transition:opacity .55s ease var(--d,0ms),transform .6s cubic-bezier(.2,.7,.3,1) var(--d,0ms),filter .2s}
+
+/* ── the words under the wall ───────────────────────────────────────────── */
+.details{max-width:1120px;margin:clamp(4px,1.5vw,20px) auto 0;padding-inline:clamp(16px,3.4vw,40px)}
+.point{display:grid;gap:12px 56px;padding-block:clamp(26px,3.6vw,44px)}
+@media (min-width:860px){.point{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline}}
+.point h2{
+  margin:0;text-wrap:balance;
+  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 112,"wght" 780;
+  font-size:clamp(1.5rem,2.5vw,2.15rem);line-height:1.04;letter-spacing:-.018em;
+}
+.point p{margin:0;max-width:60ch;font-size:clamp(1.06rem,1.3vw,1.15rem);line-height:1.72;color:var(--ink-2)}
+.point p a,.end p a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.point p a:hover{color:var(--ink);text-decoration-color:var(--red)}
+.point code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace}
+.pt{min-width:0}
+
+/* ── the pictures beside the words ──────────────────────────────────────────
+   One small loop per point, in HTML and CSS. Every length is in cqw, a
+   hundredth of the picture's own width, so a picture scales as one piece.
+   Plain styles are the last frame, which is what shows off screen and with
+   reduced motion. While a picture is on screen the script gives it .play:
+   every .k inside runs its entrance (--in) from its first frame, then fades
+   out just before the loop starts over.
+   ──────────────────────────────────────────────────────────────────────── */
+.view{
+  --loop:8s;--ease:cubic-bezier(.2,.7,.3,1);
+  position:relative;width:100%;max-width:420px;aspect-ratio:8 / 5;margin-top:clamp(18px,2.2vw,26px);
+  container-type:inline-size;overflow:hidden;
+  font:600 3cqw/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#16181C;
+}
+.view *,.view *::before,.view *::after{box-sizing:border-box}
+.view i,.view b{font-style:normal}
+.view .ob{position:absolute;overflow:hidden;background:#fff;border:.45cqw solid var(--ink);border-radius:1.2cqw}
+.view .vm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.view .sw{display:inline-grid}
+.view .sw > *{grid-area:1 / 1}
+.k{--in:k-none 1ms}
+.view.play .k{animation:var(--in),k-out var(--loop) linear both}
+
+@keyframes k-none{}
+@keyframes k-out{0%,93%{filter:opacity(1)}100%{filter:opacity(0)}}
+@keyframes k-fade{from{opacity:0}}
+@keyframes k-was{from{opacity:1}}
+@keyframes k-grow-x{from{transform:scaleX(0)}}
+@keyframes k-grow-y{from{transform:scaleY(0)}}
+@keyframes k-rise{from{opacity:0;translate:0 2cqw}}
+@keyframes k-pop{0%{opacity:0;scale:.5}65%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
+@keyframes k-tap{50%{scale:.86}}
+@keyframes k-dbl{0%,40%,80%,100%{scale:1}20%,60%{scale:.8}}
+@keyframes k-ring{0%{opacity:0;scale:.3}8%{opacity:.85}100%{opacity:0;scale:1.7}}
+@keyframes k-go{0%{opacity:0;translate:0 0}12%{opacity:1}88%{opacity:1;translate:var(--dx,0) var(--dy,0)}100%{opacity:0;translate:var(--dx,0) var(--dy,0)}}
+@keyframes k-hit{0%{opacity:0;translate:0 0}12%{opacity:1}70%{opacity:1;translate:var(--dx,0) var(--dy,0)}100%{opacity:0;translate:var(--dx,0) var(--dy,0)}}
+@keyframes k-fly{0%{opacity:1;translate:0 0;scale:1}85%{opacity:1;translate:var(--dx,0) var(--dy,0);scale:var(--ds,1)}100%{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ds,1)}}
+@keyframes k-width{from{width:var(--w0)}}
+@keyframes k-open{from{height:0;margin-top:0;opacity:0}}
+@keyframes k-type{from{width:0}}
+@keyframes k-from{from{translate:var(--fx,0) var(--fy,0)}}
+@keyframes k-sweep{0%{opacity:1;translate:-100% 0}100%{opacity:1;translate:100% 0}}
+
+/* 1. One file: three parts written into one sheet, then it runs. */
+.vf-file{left:4cqw;top:5cqw;width:39cqw;height:52cqw}
+.vf-name{padding:1.8cqw 2.4cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
+.vf-blk{margin:2.2cqw 2.4cqw 0;padding:1.3cqw 1.8cqw 1.5cqw;border-radius:.7cqw;font-size:2.3cqw}
+.vf-blk span{display:block}
+.vf-blk i{display:block;width:78%;height:1.1cqw;margin-top:.9cqw;border-radius:.55cqw;background:rgba(22,24,28,.32);transform-origin:left}
+.vf-blk i + i{width:50%}
+.vf-style{background:#FAE317}
+.vf-body{background:#23559E;color:#fff}
+.vf-script{background:#DE281D;color:#fff}
+.vf-body i,.vf-script i{background:rgba(255,255,255,.6)}
+.vf-arrow{position:absolute;left:46cqw;top:31cqw;width:9.5cqw;height:.5cqw;background:var(--ink);transform-origin:left}
+.vf-arrow::after{content:"";position:absolute;right:.1cqw;top:50%;width:2.2cqw;height:2.2cqw;margin-top:-1.1cqw;
+  border-top:.5cqw solid var(--ink);border-right:.5cqw solid var(--ink);transform:rotate(45deg)}
+.vf-tool{left:58cqw;top:11cqw;width:38cqw;height:42cqw}
+.vf-th{padding:1.6cqw 2.2cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
+.vf-big{padding:1.8cqw 2.2cqw 0;font-size:6.4cqw;font-weight:700;letter-spacing:-.03em;line-height:1}
+.vf-big small{margin-left:.8cqw;font-size:2.4cqw;font-weight:500;letter-spacing:0;color:#6E757E}
+.vf-bars{position:absolute;left:2.2cqw;right:2.2cqw;bottom:2.2cqw;height:13cqw;display:flex;align-items:flex-end;gap:1.1cqw}
+.vf-bars i{flex:1;background:#BFCDE3;border-radius:.4cqw .4cqw 0 0;transform-origin:bottom}
+.vf-bars i:last-child{background:#23559E}
+.vf-style i{--in:k-grow-x .45s .3s var(--ease) both}
+.vf-style i + i{--in:k-grow-x .35s .6s var(--ease) both}
+.vf-body i{--in:k-grow-x .45s 1s var(--ease) both}
+.vf-body i + i{--in:k-grow-x .35s 1.3s var(--ease) both}
+.vf-script i{--in:k-grow-x .45s 1.7s var(--ease) both}
+.vf-script i + i{--in:k-grow-x .35s 2s var(--ease) both}
+.vf-arrow{--in:k-grow-x .5s 2.7s var(--ease) both}
+.vf-tool{--in:k-rise .5s 3.4s var(--ease) both}
+.vf-bars i:nth-child(1){height:34%;--in:k-grow-y .6s 3.9s var(--ease) both}
+.vf-bars i:nth-child(2){height:22%;--in:k-grow-y .6s 3.96s var(--ease) both}
+.vf-bars i:nth-child(3){height:48%;--in:k-grow-y .6s 4.02s var(--ease) both}
+.vf-bars i:nth-child(4){height:41%;--in:k-grow-y .6s 4.08s var(--ease) both}
+.vf-bars i:nth-child(5){height:60%;--in:k-grow-y .6s 4.14s var(--ease) both}
+.vf-bars i:nth-child(6){height:52%;--in:k-grow-y .6s 4.2s var(--ease) both}
+.vf-bars i:nth-child(7){height:92%;--in:k-grow-y .6s 4.26s var(--ease) both}
+
+/* 2. Describe it or paste it: both end as a card in the library. */
+.va-ask{left:4cqw;top:5cqw;width:46cqw;height:10.5cqw;border-radius:2.6cqw;display:flex;align-items:center;padding:0 2.6cqw}
+.va-type{display:inline-block;overflow:hidden;white-space:nowrap;width:17ch;font-size:2.8cqw}
+.va-fly1,.va-fly2{position:absolute;opacity:0}
+.va-fly1{left:12cqw;top:18.5cqw}
+.va-fly2{left:17cqw;top:36cqw}
+.va-chip{display:flex;align-items:center;gap:1.2cqw;height:7.5cqw;padding:0 2.2cqw;white-space:nowrap;
+  background:#fff;color:#16181C;border:.45cqw solid var(--ink);border-radius:1.2cqw;font-size:2.4cqw}
+.va-chip i{flex:none;width:2.6cqw;height:2.6cqw;background:#23559E}
+.va-fly2 .va-chip i{background:#FAE317;box-shadow:inset 0 0 0 .3cqw #16181C}
+.va-key{left:4cqw;top:36cqw;width:10cqw;height:7.5cqw;display:grid;place-items:center;font-size:2.6cqw}
+.va-card{width:18cqw;height:12.5cqw;border-radius:1.4cqw}
+.va-card b{position:absolute;left:0;right:0;top:0;height:60%;background:#E8EEF7;border-bottom:.3cqw solid #E3E5E0}
+.va-card::after{content:"";position:absolute;left:1.8cqw;bottom:1.5cqw;width:55%;height:1.1cqw;border-radius:.55cqw;background:#C9CDD3}
+.va-c1{left:58cqw;top:5cqw}
+.va-c2{left:78cqw;top:5cqw}
+.va-c2 b{background:#FFF6BF}
+.va-c3{left:58cqw;top:20cqw}
+.va-c3 b{background:#F9DAD7}
+.va-c4{left:78cqw;top:20cqw}
+.va-c4 b{background:#EEF0EC}
+.va-new1{left:58cqw;top:35cqw}
+.va-new1 b{background:#23559E}
+.va-new2{left:78cqw;top:35cqw}
+.va-new2 b{background:#FAE317}
+.va-type{--in:k-type 1.3s .3s steps(17) both}
+.va-fly1 .va-chip{--in:k-pop .4s 1.9s var(--ease) both}
+.va-fly1{--dx:42cqw;--dy:19cqw;--ds:.6;--in:k-fly .8s 2.7s cubic-bezier(.5,0,.3,1) both}
+.va-new1{--in:k-pop .45s 3.4s var(--ease) both}
+.va-key{--in:k-tap .3s 4.5s both}
+.va-fly2 .va-chip{--in:k-pop .4s 4.8s var(--ease) both}
+.va-fly2{--dx:55cqw;--dy:1.5cqw;--ds:.55;--in:k-fly .8s 5.5s cubic-bezier(.5,0,.3,1) both}
+.va-new2{--in:k-pop .45s 6.2s var(--ease) both}
+
+/* 3. The sandbox: one request goes through the policy, two stop at it. */
+.vs-wall{position:absolute;left:27cqw;top:9cqw;width:36cqw;height:43.5cqw;border:.4cqw dashed var(--link);border-radius:2.2cqw}
+.vs-art{left:31cqw;top:13cqw;width:28cqw;height:35.5cqw}
+.vs-th{padding:1.5cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
+.vs-read{margin:2.6cqw 2cqw 0;font-size:7.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1}
+.vs-host{position:absolute;white-space:nowrap;font-size:2.2cqw;color:var(--ink-2)}
+.vs-ha{left:72cqw;top:19cqw}
+.vs-hb{left:72cqw;top:36cqw}
+.vs-hc{left:2cqw;top:27.6cqw}
+.vs-mark{position:absolute;width:3.4cqw;height:3.4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.1cqw;font-weight:800;color:#fff}
+.vs-ok{background:#23559E}
+.vs-no{background:#DE281D}
+.vs-ma{left:67.5cqw;top:18.4cqw}
+.vs-mb{left:67.5cqw;top:35.4cqw}
+.vs-mc{left:21.5cqw;top:27cqw}
+.vs-pk{position:absolute;width:2.2cqw;height:2.2cqw;background:var(--ink);opacity:0}
+.vs-pa{left:52cqw;top:19.5cqw}
+.vs-pr{left:66cqw;top:19.5cqw;background:#23559E}
+.vs-pb{left:52cqw;top:36.5cqw}
+.vs-pc{left:36cqw;top:28cqw}
+.vs-ring{position:absolute;width:5cqw;height:5cqw;border:.45cqw solid #DE281D;border-radius:50%;opacity:0}
+.vs-rb{left:60.5cqw;top:35.1cqw}
+.vs-rc{left:24.7cqw;top:26.6cqw}
+.vs-pa{--dx:14cqw;--in:k-go 1s .4s cubic-bezier(.4,0,.6,1) both}
+.vs-ma{--in:k-pop .35s 1.35s var(--ease) both}
+.vs-pr{--dx:-14cqw;--in:k-go .9s 1.6s cubic-bezier(.4,0,.6,1) both}
+.vs-was{--in:k-was .25s 2.45s both}
+.vs-now{--in:k-fade .3s 2.45s both}
+.vs-pb{--dx:8.4cqw;--in:k-hit 1s 3.1s cubic-bezier(.4,0,.6,1) both}
+.vs-rb{--in:k-ring .6s 3.8s ease-out both}
+.vs-mb{--in:k-pop .35s 3.9s var(--ease) both}
+.vs-pc{--dx:-8.6cqw;--in:k-hit .9s 4.9s cubic-bezier(.4,0,.6,1) both}
+.vs-rc{--in:k-ring .6s 5.5s ease-out both}
+.vs-mc{--in:k-pop .35s 5.6s var(--ease) both}
+.vs-was{opacity:0}
+
+/* 4. Sync: the phone writes to the server; the laptop reads it when it
+   renders, not before. */
+.vy-phone{left:4cqw;top:5cqw;width:21cqw;height:52cqw;border-radius:3.2cqw}
+.vy-th{padding:1.8cqw 1.8cqw 1cqw;font-size:2.4cqw}
+.vy-row{margin:.9cqw 1.6cqw 0;height:4.6cqw;padding:0 1.4cqw;overflow:hidden;border-radius:.8cqw;background:#F1F2EF;font-size:2.3cqw;line-height:4.6cqw}
+.vy-new,.vy-got{background:#E1EAF6;color:#23559E}
+.vy-btn{position:absolute;left:1.6cqw;right:1.6cqw;bottom:2.4cqw;height:5.4cqw;border-radius:2.7cqw;background:#23559E;color:#fff;font-size:2.2cqw;line-height:5.4cqw;text-align:center}
+.vy-ring{position:absolute;left:50%;bottom:2.1cqw;width:6cqw;height:6cqw;margin-left:-3cqw;border:.45cqw solid #FAE317;border-radius:50%;opacity:0}
+.vy-wire{position:absolute;height:0;border-top:.4cqw dashed var(--ink-3)}
+.vy-w1{left:25cqw;top:30.8cqw;width:12cqw}
+.vy-srv{left:37cqw;top:17cqw;width:26cqw;height:18cqw}
+.vy-sth{padding:1.6cqw 2cqw;font-size:2.4cqw;border-bottom:.3cqw solid #E3E5E0}
+.vy-val{width:max-content;margin:2cqw 2cqw 0;padding:.8cqw 1.4cqw;border-radius:.8cqw;background:#E1EAF6;color:#23559E;font-size:2.4cqw;font-weight:600}
+.vy-w2{left:63cqw;top:20cqw;width:7.5cqw}
+.vy-lap{left:70.5cqw;top:9cqw;width:26cqw;height:19cqw;border-radius:1.2cqw 1.2cqw .4cqw .4cqw}
+.vy-lap .vy-th{padding:1.3cqw 1.8cqw .4cqw}
+.vy-lap .vy-row{margin-top:.8cqw}
+.vy-dark{position:absolute;inset:0;background:#2A303A;opacity:0}
+.vy-base{position:absolute;left:67.5cqw;top:28cqw;width:32cqw;height:2.4cqw;border-radius:0 0 1.4cqw 1.4cqw;background:var(--ink)}
+.vy-pk{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:.4cqw;background:#23559E;opacity:0}
+.vy-p1{left:23cqw;top:29.6cqw}
+.vy-p2{left:60.5cqw;top:18.8cqw}
+.vy-btn{--in:k-tap .3s .5s both}
+.vy-ring{--in:k-ring .6s .55s ease-out both}
+.vy-new{--in:k-open .45s .8s var(--ease) both}
+.vy-p1{--dx:15cqw;--in:k-go 1s 1.3s cubic-bezier(.4,0,.6,1) both}
+.vy-val{--in:k-pop .4s 2.3s var(--ease) both}
+.vy-dark{--in:k-was .5s 4.2s both}
+.vy-p2{--dx:11.5cqw;--in:k-go .9s 4.9s cubic-bezier(.4,0,.6,1) both}
+.vy-got{--in:k-open .45s 5.75s var(--ease) both}
+
+/* 5. The card: the tool moves on, the card keeps what it drew until the
+   library renders it again. */
+.vw-tool{left:4cqw;top:5cqw;width:48cqw;height:52cqw}
+.vw-th{padding:1.8cqw 2.4cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
+.vw-book{margin:3cqw 2.4cqw 0;font-size:3.1cqw;font-weight:700;line-height:1.18}
+.vw-meter{height:1.8cqw;margin:3cqw 2.4cqw 0;border-radius:.9cqw;background:#E6E7EA;overflow:hidden}
+.vw-meter i{display:block;width:84%;height:100%;background:#23559E}
+.vw-pages{margin:1.6cqw 2.4cqw 0;font-size:2.4cqw;font-weight:500;color:#585F69}
+.vw-pages .sw{font-weight:700;color:#16181C}
+.vw-plus{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;
+  display:grid;place-items:center;background:#23559E;color:#fff;font-size:4cqw;font-weight:500}
+.vw-ring{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border:.45cqw solid #16181C;border-radius:50%;opacity:0}
+.vw-card{left:58cqw;top:14.5cqw;width:38cqw;height:33cqw;border-radius:1.8cqw}
+.vw-face{position:relative;height:25cqw;padding:2.2cqw 2.4cqw;overflow:hidden;border-bottom:.3cqw solid #E3E5E0}
+.vw-ct{font-size:2.4cqw;font-weight:700;line-height:1.2}
+.vw-card .vw-meter{height:1.4cqw;margin:2.4cqw 0 0}
+.vw-cp{margin-top:1.4cqw;font-size:2.2cqw;font-weight:500;color:#6E757E}
+.view .vw-sweep{position:absolute;inset:0;width:auto;height:auto;background:linear-gradient(90deg,transparent,rgba(35,85,158,.22) 50%,transparent);opacity:0}
+.vw-plate{padding:1.8cqw 2.4cqw;font-size:2.6cqw;color:#23559E}
+.vw-was,.vw-was2{opacity:0}
+.vw-plus{--in:k-tap .3s .8s both}
+.vw-ring{--in:k-ring .6s .85s ease-out both}
+.vw-was{--in:k-was .25s 1.05s both}
+.vw-now{--in:k-fade .3s 1.05s both}
+.vw-fill{--w0:75%;--in:k-width .5s 1.05s var(--ease) both}
+.vw-sweep{--in:k-sweep .7s 4.3s ease-in-out both}
+.vw-was2{--in:k-was .25s 4.75s both}
+.vw-now2{--in:k-fade .3s 4.75s both}
+.vw-fill2{--w0:75%;--in:k-width .5s 4.75s var(--ease) both}
+
+/* 6. Take the file: it lands on your computer and runs in a plain browser. */
+.vd-ex{left:4cqw;top:4cqw;width:46cqw;height:26cqw}
+.vd-bar{display:flex;align-items:center;justify-content:space-between;padding:1.4cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
+.vd-dl{display:inline-block;font-size:2.2cqw;color:#23559E}
+.vd-ghost{position:absolute;left:2cqw;right:2cqw;top:8.4cqw;height:13.2cqw;
+  background:repeating-linear-gradient(90deg,#ECEDEA 0 3.6cqw,transparent 3.6cqw 4.6cqw);
+  -webkit-mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw);
+          mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw)}
+.vd-icon{position:absolute;left:7cqw;top:41.5cqw;width:16cqw;text-align:center}
+.vd-icon b{position:relative;display:block;width:7.5cqw;height:9.5cqw;margin:0 auto;border:.45cqw solid var(--ink);border-radius:.6cqw;background:linear-gradient(#DE281D 0 32%,#fff 0)}
+.vd-icon span{display:block;margin-top:.8cqw;font-size:2.1cqw;color:var(--ink-2)}
+.vd-sel{position:absolute;inset:-1cqw -.5cqw;border-radius:1cqw;background:rgba(35,85,158,.18)}
+.vd-fly{position:absolute;left:28cqw;top:13.5cqw;opacity:0}
+.vd-chip{padding:1.2cqw 1.8cqw;white-space:nowrap;background:#fff;color:#16181C;border:.45cqw solid var(--ink);border-radius:1cqw;font-size:2.2cqw}
+.vd-br{left:52cqw;top:21cqw;width:45cqw;height:38cqw}
+.vd-url{margin:1.6cqw 1.8cqw;padding:.9cqw 1.4cqw;border-radius:2cqw;background:#F1F2EF;font-size:2cqw;color:#585F69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-grid{position:relative;height:21cqw;margin:0 1.8cqw;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,1fr);gap:.7cqw}
+.vd-grid i{border-radius:.4cqw;background:#ECEDEA}
+.vd-grid .h1{background:#16181C}
+.vd-grid .h2{background:#DE281D}
+.vd-grid .h3{background:#FAE317}
+.vd-grid .h4{background:#23559E}
+.vd-head{position:absolute;top:-.6cqw;bottom:-.6cqw;left:0;width:calc((100% - 4.9cqw) / 8);border-radius:.6cqw;
+  background:rgba(35,85,158,.14);box-shadow:inset 0 0 0 .35cqw #23559E}
+.vd-cur{position:absolute;left:17.5cqw;top:47cqw;width:3.4cqw;height:5.1cqw;transform-origin:0 0;overflow:visible}
+@keyframes vd-play{to{translate:calc(800% + 5.6cqw) 0}}
+.vd-dl{--in:k-tap .3s .4s both}
+.vd-fly .vd-chip{--in:k-pop .35s .6s var(--ease) both}
+.vd-fly{--dx:-22cqw;--dy:29.8cqw;--ds:.5;--in:k-fly .9s 1.2s cubic-bezier(.5,0,.3,1) both}
+.vd-icon{--in:k-pop .4s 2s var(--ease) both}
+.vd-cur{--fx:18cqw;--fy:8cqw;--in:k-from .7s 2.5s var(--ease) both,k-dbl .5s 3.25s both}
+.vd-sel{--in:k-fade .2s 3.4s both}
+.vd-br{--in:k-rise .5s 3.9s var(--ease) both}
+.vd-head{--in:vd-play 1.6s 4.4s steps(8) infinite both}
+
+.end{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-block:clamp(48px,8vw,104px) clamp(44px,6vw,80px);
+}
+.end h2{
+  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 125,"wght" 850;
+  font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.9;letter-spacing:-.03em;
+}
+.end p{margin:18px 0 26px;max-width:54ch;font-size:clamp(1.06rem,1.3vw,1.15rem);color:var(--ink-2)}
+.end .end-list{margin:clamp(44px,5.5vw,64px) 0 0}
+.end .join-say{margin:10px 0 0;font-size:.94rem;color:var(--ink-3)}
+.end .join-box.is-fail .join-say{color:var(--red)}
+.end .join-box.is-done .join-say{margin:0;font-size:1.1rem;color:var(--ink)}
+
+footer{border-top:1.5px solid var(--hair)}
+.foot{
+  max-width:1120px;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 36px;
+  display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;
+  font:500 .8rem/1.4 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-3);
+}
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
+.foot a:hover{color:var(--ink);border-bottom-color:var(--red)}
+
+/* ── the sheet a tool opens in ──────────────────────────────────────────────
+   A <dialog>, so focus stays inside and Escape reaches it. The sheet grows out
+   of the card that was clicked and shrinks back into it on close. Its insides
+   stay hidden while it travels, because a tool scaled mid-flight is a smear.
+   ──────────────────────────────────────────────────────────────────────── */
+.viewer{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;color:#16181C;overflow:hidden;
+}
+.viewer::backdrop{background:transparent}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .26s ease}
+.viewer.in .scrim{opacity:1}
+
+.sheet{
+  position:absolute;
+  inset:max(24px,calc((100dvh - 860px) / 2)) max(16px,calc((100vw - 1120px) / 2));
+  display:flex;flex-direction:column;
+  background:#fff;border:2px solid #16181C;border-radius:3px;box-shadow:var(--sheet-shadow);
+  transform-origin:0 0;overflow:hidden;
+}
+.sheet > *{opacity:0;transition:opacity .12s ease}
+.viewer.ready .sheet > *{opacity:1;transition-duration:.24s}
+@media (max-width:639.98px){
+  .sheet{inset:0;border:0;border-radius:0;box-shadow:none}
+}
+
+.bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
+  padding:9px 10px 9px 16px;border-bottom:1px solid #E0E0E0;
+  font:500 13px/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#585F69;
+}
+.v-title{
+  margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:inherit;font-variation-settings:"wdth" 108,"wght" 760;font-size:1.06rem;color:#16181C;
+}
+.v-posture{display:inline-flex;align-items:center;gap:5px}
+.v-posture svg{width:13px;height:13px}
+.v-size{margin-right:auto;font-variant-numeric:tabular-nums}
+.v-dl{display:inline-flex;align-items:center;gap:6px;color:#23559E;text-decoration:none;padding:6px 4px}
+.v-dl:hover{text-decoration:underline}
+.v-dl svg{width:14px;height:14px}
+.v-close{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  font:inherit;font-variation-settings:"wdth" 105,"wght" 650;color:#16181C;
+  padding:7px 10px 7px 12px;background:#fff;border:1.5px solid #16181C;border-radius:2px;
+}
+.v-close:hover{background:#16181C;color:#fff}
+.v-close kbd{font:500 10.5px/1 ui-monospace,Menlo,monospace;color:#888;border:1px solid #DDD;border-radius:3px;padding:2px 4px}
+.v-close:hover kbd{color:#ccc;border-color:#555}
+@media (hover:none){.v-close kbd{display:none}}
+
+.v-body{position:relative;flex:1;min-height:0;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.v-note{
+  margin:0;padding:8px 16px 9px;border-top:1px solid #E0E0E0;
+  font:italic 400 .9rem/1.45 Spectral,Georgia,serif;color:#585F69;
+}
+@media (max-width:639.98px){.v-note{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.btn,.scrim,.sheet > *{transition:none!important}
+  .card:hover,.card.fresh,.card:has(.title:focus-visible){transform:none}
+  .wall.pre .card{transform:none}
+  /* No swing, but the mark still hangs crooked — same as the 404 page. */
+  .name .mark{animation:none;rotate:-3deg}
+}
+</style>
+
+<main>
+  <section class="wall pre" id="wall" aria-labelledby="name">
+    <div class="masthead" id="masthead">
+      <h1 class="name" id="name">
+        <svg class="mark" viewBox="0 0 40.316795 49.983387" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ex-lg2"><stop stop-color="#808080" stop-opacity="1" offset="0.39322534"/><stop stop-color="#808080" stop-opacity="0" offset="1"/></linearGradient>
+            <linearGradient id="ex-lg3"><stop stop-color="#808080" stop-opacity="1" offset="0"/><stop stop-color="#000000" stop-opacity="0" offset="1"/></linearGradient>
+            <filter id="ex-shadow" x="-.0192" y="-.0195" width="1.0758" height="1.0757" color-interpolation-filters="sRGB">
+              <feFlood result="flood" in="SourceGraphic" flood-opacity=".498039" flood-color="#000"/>
+              <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation=".3"/>
+              <feOffset result="offset" in="blur" dx="1.4" dy="1.359517"/>
+              <feComposite result="c1" operator="in" in="flood" in2="offset"/>
+              <feComposite operator="over" in="SourceGraphic" in2="c1"/>
+            </filter>
+            <radialGradient xlink:href="#ex-lg2" id="ex-rg2" cx="64.152313" cy="38.879951" fx="64.152313" fy="38.879948" r=".90295792" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.9795058,0,0,2.9795058,-132.5485,-75.425508)"/>
+            <radialGradient xlink:href="#ex-lg3" id="ex-rg3" cx="60.668537" cy="43.098862" fx="60.668537" fy="43.098862" r="4.7164111" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.5026119,5.749967,-1.9159477,-0.50068562,235.03101,-297.57977)"/>
+          </defs>
+          <g transform="translate(-36.08545,-36.625489)">
+            <rect fill="#808080" width="37.476799" height="36.98209" x="36.80545" y="47.547268" filter="url(#ex-shadow)"/>
+            <path fill="url(#ex-rg3)" d="M 58.467752,40.747145 45.560307,58.310204 a 0.26725721,0.26725721 0 0 0 0.05701,0.375298 0.26725721,0.26725721 0 0 0 0.375301,-0.05701 L 58.41075,41.72577 67.950003,58.376709 a 0.26725721,0.26725721 0 0 0 0.3658,0.09977 0.26725721,0.26725721 0 0 0 0.09977,-0.365799 z"/>
+            <rect fill="#ffffff" stroke="#000000" stroke-width="1.00649" stroke-linecap="round" width="37.476799" height="36.98209" x="36.80545" y="47.547268"/>
+            <rect fill="#23559e" stroke="#000000" stroke-width="1.99229" stroke-linecap="round" paint-order="stroke markers fill" width="12.447359" height="16.068565" x="61.341995" y="67.967896"/>
+            <circle fill="url(#ex-rg2)" cx="58.593651" cy="40.417534" r="2.6903682"/>
+            <path fill="#de281d" stroke="#000000" stroke-width="1.98523" stroke-linecap="round" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
+            <path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" d="m 50.96285,47.859368 5.356268,-7.874052 4.90919,8.007163"/>
+            <rect fill="#fae317" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
+            <circle fill="#000000" cx="56.133476" cy="38.734268" r="2.1087794"/>
+          </g>
+        </svg><span data-copy="wall.h1">Exhibit</span>
+      </h1>
+      <div class="lede" id="lede">
+        <p class="sub" data-copy="wall.sub">Curate your gallery. Own your software.</p>
+        <div class="join-box">
+          <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+            <label class="sr" for="join-top">Email address</label>
+            <input id="join-top" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <button type="submit" data-copy="wall.joinBtn">Join the list</button>
+          </form>
+          <p class="join-say" role="status" aria-live="polite"></p>
+        </div>
+        <div class="acts">
+          <a class="quiet" href="https://github.com/momja/Exhibit" data-copy="wall.cta">Self-host it</a>
+          <a class="quiet" href="https://github.com/momja/Exhibit" data-copy="wall.src">Read the source</a>
+        </div>
+        <p class="hint" data-copy="wall.hint">Every card on this wall is a real artifact. Open one.</p>
+      </div>
+    </div>
+    <!-- The cards are drawn from WALL in the script at the bottom. -->
+  </section>
+
+  <section class="details" aria-label="About Exhibit">
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.fileH">Each artifact is one HTML file.</h2>
+        <div class="view vf" style="--loop:8s" aria-hidden="true">
+          <div class="ob vf-file">
+            <div class="vf-name vm">run-log.html</div>
+            <div class="vf-blk vf-style"><span class="vm">&lt;style&gt;</span><i class="k"></i><i class="k"></i></div>
+            <div class="vf-blk vf-body"><span class="vm">&lt;body&gt;</span><i class="k"></i><i class="k"></i></div>
+            <div class="vf-blk vf-script"><span class="vm">&lt;script&gt;</span><i class="k"></i><i class="k"></i></div>
+          </div>
+          <span class="vf-arrow k"></span>
+          <div class="ob vf-tool k">
+            <div class="vf-th">Run Log</div>
+            <div class="vf-big">109.8<small>km</small></div>
+            <div class="vf-bars"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+          </div>
+        </div>
+      </div>
+      <p data-copy="wall.fileP">A run log, a reading list, a mortgage calculator. The small tools you ask a model for and lose when the chat scrolls away. Exhibit keeps them in a library on your own server and runs each one the moment you open it. Nothing gets built and nothing gets deployed. <a href="#pulse">Pulse</a> is a drum machine in 7&nbsp;KB.</p>
+    </div>
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.askH">Describe it, or paste it in.</h2>
+        <div class="view va" style="--loop:9s" aria-hidden="true">
+          <div class="ob va-ask"><span class="vm va-type k">a log for my runs</span></div>
+          <div class="va-fly1 k"><div class="va-chip vm k"><i></i>run-log.html</div></div>
+          <div class="ob va-key vm k">&#8984;V</div>
+          <div class="va-fly2 k"><div class="va-chip vm k"><i></i>&lt;!doctype html&gt;</div></div>
+          <div class="ob va-card va-c1"><b></b></div>
+          <div class="ob va-card va-c2"><b></b></div>
+          <div class="ob va-card va-c3"><b></b></div>
+          <div class="ob va-card va-c4"><b></b></div>
+          <div class="ob va-card va-new1 k"><b></b></div>
+          <div class="ob va-card va-new2 k"><b></b></div>
+        </div>
+      </div>
+      <p data-copy="wall.askP">Tell Exhibit&rsquo;s agent what you want and it writes the file, and a widget for its card if you ask. Already have a file? Paste it in. When a tool needs to change, ask for the change, or open the source and make it yourself.</p>
+    </div>
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.sandH">Run code nobody read.</h2>
+        <div class="view vs" style="--loop:8s" aria-hidden="true">
+          <div class="vs-wall"></div>
+          <div class="ob vs-art">
+            <div class="vs-th">Board</div>
+            <div class="vs-read"><span class="sw"><span class="vs-was k">&hellip;</span><span class="vs-now k">14&deg;</span></span></div>
+          </div>
+          <span class="vs-host vs-ha vm">api.open-meteo.com</span>
+          <span class="vs-host vs-hb vm">tracker.example</span>
+          <span class="vs-host vs-hc vm">your session</span>
+          <b class="vs-mark vs-ok vs-ma k">&#10003;</b>
+          <b class="vs-mark vs-no vs-mb k">&#10005;</b>
+          <b class="vs-mark vs-no vs-mc k">&#10005;</b>
+          <i class="vs-pk vs-pa k"></i>
+          <i class="vs-pk vs-pr k"></i>
+          <i class="vs-pk vs-pb k"></i>
+          <i class="vs-ring vs-rb k"></i>
+          <i class="vs-pk vs-pc k"></i>
+          <i class="vs-ring vs-rc k"></i>
+        </div>
+      </div>
+      <p data-copy="wall.sandP">Every artifact runs on its own origin, in a sandbox, under a content security policy written for that one file. It can&rsquo;t see your session, and it can&rsquo;t reach a host you haven&rsquo;t approved. That matters when a model wrote the code. <a href="#board">Board</a> may call one weather service and two font hosts, and nothing else.</p>
+    </div>
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.syncH">Log it on your phone. Read it on your laptop.</h2>
+        <div class="view vy" style="--loop:9s" aria-hidden="true">
+          <div class="ob vy-phone">
+            <div class="vy-th">Run Log</div>
+            <div class="vy-row vy-new k">5.2 km</div>
+            <div class="vy-row">6.8 km</div>
+            <div class="vy-row">9.7 km</div>
+            <div class="vy-btn k">+ Log a run</div>
+            <i class="vy-ring k"></i>
+          </div>
+          <span class="vy-wire vy-w1"></span>
+          <div class="ob vy-srv">
+            <div class="vy-sth">Your server</div>
+            <div class="vy-val vm k">5.2 km</div>
+          </div>
+          <span class="vy-wire vy-w2"></span>
+          <div class="ob vy-lap">
+            <div class="vy-th">Run Log</div>
+            <div class="vy-row vy-got k">5.2 km</div>
+            <div class="vy-row">6.8 km</div>
+            <i class="vy-dark k"></i>
+          </div>
+          <span class="vy-base"></span>
+          <i class="vy-pk vy-p1 k"></i>
+          <i class="vy-pk vy-p2 k"></i>
+        </div>
+      </div>
+      <p data-copy="wall.syncP">A tool that saves to <code>localStorage</code> saves to one browser on one machine. Exhibit swaps that storage for your server before the tool&rsquo;s first line runs, so the same data is waiting on every device you sign in from. The tool never knows.</p>
+    </div>
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.cardH">The card shows what&rsquo;s inside.</h2>
+        <div class="view vw" style="--loop:8s" aria-hidden="true">
+          <div class="ob vw-tool">
+            <div class="vw-th">Reading List</div>
+            <div class="vw-book">A Philosophy of Software Design</div>
+            <div class="vw-meter"><i class="vw-fill k"></i></div>
+            <div class="vw-pages"><span class="sw"><span class="vw-was k">142</span><span class="vw-now k">160</span></span> of 190 pages</div>
+            <b class="vw-plus k">+</b>
+            <i class="vw-ring k"></i>
+          </div>
+          <div class="ob vw-card">
+            <div class="vw-face">
+              <div class="vw-ct">A Philosophy of Software Design</div>
+              <div class="vw-meter"><i class="vw-fill2 k"></i></div>
+              <div class="vw-cp"><span class="sw"><span class="vw-was2 k">142</span><span class="vw-now2 k">160</span></span> of 190</div>
+              <i class="vw-sweep k"></i>
+            </div>
+            <div class="vw-plate">Reading List</div>
+          </div>
+        </div>
+      </div>
+      <p data-copy="wall.cardP">An artifact can carry a widget, a second small file that reads the tool&rsquo;s saved data and puts one fact on its card. The book you&rsquo;re halfway through. Kilometres this month. Open <a href="#ramp">Ramp</a>, drag it to another colour and close it. Its card redraws with the colour you left.</p>
+    </div>
+    <div class="point">
+      <div class="pt">
+        <h2 data-copy="wall.takeH">Take the file with you.</h2>
+        <div class="view vd" style="--loop:9s" aria-hidden="true">
+          <div class="ob vd-ex">
+            <div class="vd-bar"><b>Pulse</b><span class="vd-dl k">&darr; Download file</span></div>
+            <div class="vd-ghost"></div>
+          </div>
+          <div class="vd-icon k"><i class="vd-sel k"></i><b></b><span class="vm">pulse.html</span></div>
+          <div class="vd-fly k"><div class="vd-chip vm k">pulse.html</div></div>
+          <div class="ob vd-br k">
+            <div class="vd-url vm">file:///&hellip;/pulse.html</div>
+            <div class="vd-grid">
+              <i class="h1"></i><i></i><i></i><i class="h1"></i><i></i><i></i><i class="h1"></i><i></i>
+              <i></i><i></i><i class="h2"></i><i></i><i></i><i></i><i class="h2"></i><i></i>
+              <i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i>
+              <span class="vd-head k"></span>
+            </div>
+          </div>
+          <svg class="vd-cur k" viewBox="0 0 12 18" aria-hidden="true"><path d="M1.2 1.2v13.6l3.5-3.3 2.5 5.4 2.3-1-2.5-5.3h4.8z" fill="#fff" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <p data-copy="wall.takeP">Download any artifact and you get the single file it is. Double-click it and it runs in any browser, with no Exhibit anywhere. Every tool on this wall has a Download link in the bar above it.</p>
+    </div>
+
+    <div class="end">
+      <h2 data-copy="wall.endH">Run your own.</h2>
+      <p data-copy="wall.endP">Exhibit is open source: a Go server, a SQLite file and a folder of blobs, and Docker Compose starts one. It is early software with breaking changes still to come, so keep your own copy of anything that matters.</p>
+      <a class="btn" href="https://github.com/momja/Exhibit" data-copy="wall.endCta">Self-host it</a>
+      <p class="end-list" data-copy="wall.listP">Not ready to run a server? Leave your email and hear about new releases.</p>
+      <div class="join-box">
+        <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+          <label class="sr" for="join-end">Email address</label>
+          <input id="join-end" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit" data-copy="wall.joinBtn">Join the list</button>
+        </form>
+        <p class="join-say" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span data-copy="wall.foot">Exhibit</span>
+    <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet">
+    <div class="bar">
+      <h2 class="v-title" id="v-title"></h2>
+      <span class="v-posture" id="v-posture"></span>
+      <span class="v-size" id="v-size"></span>
+      <a class="v-dl" id="v-dl" href="#">
+        <svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.8v7.4M3.8 6.2 7 9.4l3.2-3.2M2 12.2h10"/></svg><span data-copy="wall.dl">Download file</span>
+      </a>
+      <button type="button" class="v-close" id="v-close" autofocus><span data-copy="wall.close">Close</span><kbd>esc</kbd></button>
+    </div>
+    <div class="v-body"><iframe id="v-frame" sandbox="allow-scripts" title="The artifact, running"></iframe></div>
+    <p class="v-note" data-copy="wall.note">Rendered by this page the way Exhibit renders it, in its own sandbox under its own policy. What you change stays in this browser, and the card redraws when you close this.</p>
+  </div>
+</dialog>
+
+<script src="copy.js"></script>
+<script>
+/* The words come from copy.json when it is there, and the markup's own text
+   stands when it is not. edit.html previews by posting words in. */
+(function () {
+  fetch("copy.json").then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (v) {
+    if (v) window.copyApply(document, v);
+  }, function () {});
+  addEventListener("message", function (e) {
+    if (e.data && e.data.__copy) window.copyApply(document, e.data.__copy);
+  });
+})();
+</script>
+
+<script>
+/* ── the list ─────────────────────────────────────────────────────────────
+   Both join forms post to SIGNUP. With no url set they say so rather than
+   pretend. The endpoint gets one urlencoded field, named by `field`, from a
+   page on another origin, so it has to allow a cross-origin POST and send
+   Access-Control-Allow-Origin back, or a successful join reads as a failure.
+   Any 2xx answer counts as joined.
+   ──────────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+  var SIGNUP = { url: "", field: "email" };
+
+  [].forEach.call(document.querySelectorAll(".join"), function (form) {
+    var box = form.parentNode;
+    var say = box.querySelector(".join-say");
+    var input = form.querySelector("input");
+    var button = form.querySelector("button");
+
+    function tell(text, state) {
+      say.textContent = text;
+      box.classList.toggle("is-done", state === "done");
+      box.classList.toggle("is-fail", state === "fail");
+    }
+
+    // The browser has already checked the address by the time this runs.
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!SIGNUP.url) {
+        tell("This form isn't connected to a list yet.", "fail");
+        return;
+      }
+      var body = new URLSearchParams();
+      body.set(SIGNUP.field || "email", input.value.trim());
+      button.disabled = true;
+      tell("Sending…");
+      fetch(SIGNUP.url, { method: "POST", body: body, headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          tell(form.dataset.done, "done");
+        })
+        .catch(function () {
+          button.disabled = false;
+          tell(form.dataset.fail, "fail");
+        });
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── what hangs on the wall ─────────────────────────────────────────────
+     One line per card, in the order the wall fills: left to right, top row
+     first, flowing around the name. The first twenty-two are the ones on screen
+     before anyone scrolls, so the strongest widgets go there.
+
+       id       artifacts/<id>.html is the tool. With `widget`, the card wears
+                artifacts/widgets/<id>.html. A row under <id> in
+                artifacts/widgets/state.json is the demo state both start from.
+       name     the title on the card and on the sheet
+       mono     the monogram a card shows with no widget, or a failed one
+       hue      the monogram's tint
+       origins  the approved network allowlist. It becomes the policy for the
+                tool and for its widget, the same one for both.
+       fake     a placeholder until the real artifact arrives. Nothing is
+                fetched for it. The page draws `face` itself (see FACES), or
+                the monogram when there is no face, and opening it says it is
+                a placeholder.
+     ─────────────────────────────────────────────────────────────────────── */
+  var WALL = [
+    { id: "run-tracker",         name: "Run Log",                mono: "RL", hue: 140, widget: true },
+    { id: "ramp",                name: "Ramp",                   mono: "R",  hue: 262, widget: true },
+    { id: "reading-list",        name: "Reading List",           mono: "RL", hue: 36,  widget: true },
+    { id: "pulse",               name: "Pulse",                  mono: "P",  hue: 8,   widget: true },
+    { id: "marathon-plan",       name: "Marathon Training Plan", mono: "MT", hue: 320, widget: true },
+    { id: "field",               name: "Field",                  mono: "F",  hue: 214, widget: true },
+    { id: "mortgage-calculator", name: "Mortgage Calculator",    mono: "MC", hue: 196, widget: true },
+    { id: "board",               name: "Board",                  mono: "B",  hue: 172,
+      origins: ["https://api.open-meteo.com", "https://fonts.googleapis.com", "https://fonts.gstatic.com"] },
+    { id: "unit-converter",      name: "Unit Converter",         mono: "UC", hue: 128 },
+
+    /* Placeholders, until the real ones arrive. */
+    { id: "habit-tracker", name: "Habit Tracker", mono: "HT", hue: 210, fake: true,
+      face: { kind: "cells", label: "Stretch", value: "12", unit: "days running", cells: "001101100111111111111", sub: "2 of 3 habits done today" } },
+    { id: "groceries", name: "Groceries", mono: "G", hue: 150, fake: true,
+      face: { kind: "note", label: "Groceries", value: "8", unit: "to get", text: "Oat milk, lemons, rye bread, eggs and 4 more" } },
+    { id: "sleep-log", name: "Sleep Log", mono: "SL", hue: 250, fake: true,
+      face: { kind: "bars", label: "Last 7 nights", value: "7h 12m", unit: "average", bars: [6.5, 7.2, 5.9, 7.8, 8.1, 6.9, 7.4], sub: "In bed by 11:10 pm on average" } },
+    { id: "lisbon-trip", name: "Lisbon Trip", mono: "LT", hue: 18, fake: true,
+      face: { kind: "stat", label: "Lisbon", value: "41", unit: "days to go", sub: "Flight leaves Oct 24 at 7:40 am" } },
+    { id: "budget", name: "Budget", mono: "B", hue: 95, fake: true,
+      face: { kind: "meter", title: "September groceries", sub: "$412 of $600", pct: 69, foot: "17 days left this month" } },
+    { id: "pixel-editor", name: "Pixel Editor", mono: "PE", hue: 330, fake: true,
+      face: { kind: "sprite", label: "mushroom", value: "4", unit: "colours", sub: "16 by 16",
+        colors: { "0": "#1B1B1F", "7": "#FFF1E8", "8": "#E0342F", "f": "#F2C9A0" },
+        rows: ["................", ".....000000.....", "...0088888800...", "..088877888880..",
+               ".08887777888880.", ".08887777887780.", "0888887788877780", "0877888888887780",
+               "0877788888888880", ".08888888888880.", "..000ffffff000..", "....0f7ffff0....",
+               "....0f7ffff0....", "....0ffffff0....", ".....000000.....", "................"] } },
+    { id: "spanish-flashcards", name: "Spanish Flashcards", mono: "SF", hue: 48, fake: true,
+      face: { kind: "stat", label: "Due today", value: "14", unit: "cards", sub: "91% remembered this week" } },
+    { id: "recipe-box", name: "Recipe Box", mono: "RB", hue: 24, fake: true },
+    { id: "chess-puzzles", name: "Chess Puzzles", mono: "CP", hue: 200, fake: true,
+      face: { kind: "bars", label: "Puzzle rating", value: "1,486", bars: [1402, 1420, 1415, 1441, 1450, 1464, 1486], sub: "Up 22 this week" } },
+    { id: "focus-timer", name: "Focus Timer", mono: "FT", hue: 0, fake: true,
+      face: { kind: "cells", label: "Focused today", value: "2h 5m", cells: "11111000", sub: "5 of 8 sessions" } },
+    { id: "password-generator", name: "Password Generator", mono: "PG", hue: 280, fake: true },
+    { id: "mood-journal", name: "Mood Journal", mono: "MJ", hue: 300, fake: true,
+      face: { kind: "cells", label: "Last 14 days", value: "Mostly good", cells: "34432444523443", sub: "Best day was Tuesday",
+        colors: { "1": "#D9534F", "2": "#EBA94A", "3": "#A9CDB0", "4": "#5C9E73", "5": "#2F7A4E" } } },
+    { id: "invoices", name: "Invoices", mono: "I", hue: 170, fake: true,
+      face: { kind: "stat", label: "Unpaid", value: "$3,240", sub: "2 invoices, 1 overdue" } },
+    { id: "guitar-chords", name: "Guitar Chords", mono: "GC", hue: 32, fake: true },
+    { id: "plant-watering", name: "Plant Watering", mono: "PW", hue: 120, fake: true,
+      face: { kind: "note", label: "Water next", value: "Monstera", unit: "tomorrow", text: "Then the ferns on Sunday and the fig next Wednesday" } },
+    { id: "book-club", name: "Book Club", mono: "BC", hue: 12, fake: true,
+      face: { kind: "meter", title: "Piranesi", sub: "Susanna Clarke", pct: 58, foot: "Read to page 158 by Thursday" } },
+    { id: "tip-splitter", name: "Tip Splitter", mono: "TS", hue: 60, fake: true }
+  ];
+
+  /* How the wall frays, per column count. `solid` cards fill every cell they
+     reach, flowing around the name. At six columns the lines under the name
+     span two rows, so solid runs through the full row below that pair.
+     After them each mask is one row: 1 is a card, 0 is a hole. Cards past
+     the last mask are not shown at that width. */
+  var PLAN = {
+    6: { solid: 22, rows: ["110111", "010110"] },
+    4: { solid: 16, rows: ["1101", "0110", "0100"] },
+    2: { solid: 8,  rows: ["10", "01"] }
+  };
+
+  var WIDGET_W = 272;                            // the size widgets are written for
+  var DEADLINE = 6000;                           // silence past this sends a card back to its monogram
+  var STORE = "exhibit.wall.v1";                 // this visitor's rows, in this browser
+  var NOLIVE = /[?&]nolive\b/.test(location.search);
+  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var BY_ID = {};
+  WALL.forEach(function (a) { BY_ID[a.id] = a; });
+  function $(id) { return document.getElementById(id); }
+
+  var TEXT = {};
+  function loadText(path) {
+    return TEXT[path] || (TEXT[path] = fetch(path).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
+      return r.text();
+    }));
+  }
+
+  /* ── state ──────────────────────────────────────────────────────────────
+     A row is what the shim holds for one artifact: every value a string, the
+     way localStorage has it. Demo rows come from state.json with their date
+     tokens rolled forward to today, as Exhibit's seeder does. Once a visitor
+     writes, their row replaces the demo row for good, in this browser only.
+     ─────────────────────────────────────────────────────────────────────── */
+  function pad(n) { return ("0" + n).slice(-2); }
+  function rollDates(text) {
+    var now = new Date();
+    return text.replace(/\{\{(date|monday):(-?\d+)\}\}/g, function (m, unit, n) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (unit === "monday") d.setDate(d.getDate() - (d.getDay() + 6) % 7 + 7 * Number(n));
+      else d.setDate(d.getDate() + Number(n));
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    });
+  }
+  function rowOf(obj) {
+    var bag = {};
+    Object.keys(obj || {}).forEach(function (k) {
+      bag[k] = typeof obj[k] === "string" ? obj[k] : JSON.stringify(obj[k]);
+    });
+    return bag;
+  }
+
+  var mine = {};
+  try {
+    var kept = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (kept && typeof kept === "object") mine = kept;
+  } catch (e) { /* private window or blocked storage: demo rows only */ }
+  function persist() {
+    try { localStorage.setItem(STORE, JSON.stringify(mine)); } catch (e) {}
+  }
+
+  var rows = {};
+  var ready = loadText("artifacts/widgets/state.json").then(function (t) {
+    return JSON.parse(rollDates(t));
+  }).catch(function () { return {}; }).then(function (demo) {
+    WALL.forEach(function (a) {
+      rows[a.id] = mine[a.id] && typeof mine[a.id] === "object" ? mine[a.id] : rowOf(demo[a.id]);
+    });
+  });
+
+  /* ── the render preamble ────────────────────────────────────────────────
+     Injected ahead of the document's first line, in none of the stored files.
+     The storage shim hands the row over synchronously and posts every write
+     back. A widget gets the same shim with the post cut out, so a tile's
+     setItem lives and dies inside the tile.
+     ─────────────────────────────────────────────────────────────────────── */
+  function shim(id, row, widget) {
+    var send = widget ? "" :
+      'parent.postMessage({x:"exhibit",id:' + JSON.stringify(id) + ',k:k,v:v},"*");';
+    return "<scr" + "ipt>(function(){var c=" + JSON.stringify(row).replace(/</g, "\\u003c") + ";" +
+      "function w(k,v){" + send + "}" +
+      "var s={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(c,k)?c[k]:null}," +
+      "setItem:function(k,v){k=String(k);c[k]=String(v);w(k,c[k])}," +
+      "removeItem:function(k){k=String(k);delete c[k];w(k,null)}," +
+      "clear:function(){Object.keys(c).forEach(function(k){delete c[k];w(k,null)})}," +
+      "key:function(i){return Object.keys(c)[i]||null}};" +
+      'Object.defineProperty(s,"length",{get:function(){return Object.keys(c).length}});' +
+      'try{Object.defineProperty(window,"localStorage",{value:s,configurable:true})}catch(e){}' +
+      "})();</scr" + "ipt>";
+  }
+
+  /* Shaped like Exhibit's buildCSP (internal/render/render.go): one allowlist,
+     appended to every directive an artifact can reach through. */
+  var DIRECTIVES = [
+    ["default-src", ["'none'"], false],
+    ["script-src", ["'unsafe-inline'", "'unsafe-eval'", "blob:", "data:"], true],
+    ["worker-src", ["blob:", "data:"], true],
+    ["style-src", ["'unsafe-inline'"], true],
+    ["img-src", ["data:"], true],
+    ["font-src", ["data:"], true],
+    ["media-src", ["blob:"], true],
+    ["connect-src", ["blob:", "data:"], true],
+    ["form-action", ["'self'"], true]
+  ];
+  function cspMeta(list) {
+    var p = DIRECTIVES.map(function (d) {
+      return d[0] + " " + d[1].concat(d[2] ? list : []).join(" ");
+    }).join("; ");
+    return '<meta http-equiv="Content-Security-Policy" content="' + p.replace(/"/g, "&quot;") + '">';
+  }
+
+  /* A document whose doctype is not first lands in quirks mode, so the
+     preamble goes in after the charset rather than on the front. */
+  function inject(body, head) {
+    var mark = '<meta charset="utf-8">';
+    var i = body.indexOf(mark);
+    return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
+  }
+
+  /* A widget vouches for itself from inside its frame, because from out here
+     a blank tile and a healthy one fire the same load event. */
+  var WIDGET_BASE = "<style>html,body{margin:0;height:100%;background:transparent}" +
+    "body{font-family:system-ui,sans-serif}</style>";
+  var HEALTH = "<scr" + "ipt>(function(){var sent=false;" +
+    'function post(s){if(sent)return;sent=true;parent.postMessage({__avWidget:true,status:s},"*");}' +
+    'addEventListener("error",function(){post("error")});' +
+    'addEventListener("unhandledrejection",function(){post("error")});' +
+    'addEventListener("load",function(){requestAnimationFrame(function(){var b=document.body;' +
+    'post(b&&(b.children.length||(b.textContent||"").trim())?"ready":"error");});});' +
+    "})();</scr" + "ipt>";
+
+  /* ── cards ──────────────────────────────────────────────────────────────── */
+  var SHIELD = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>';
+  var GLOBE = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.7"/><path d="M1.3 6h9.4M6 1.3c1.3 1.3 2 3 2 4.7s-.7 3.4-2 4.7c-1.3-1.3-2-3-2-4.7s.7-3.4 2-4.7z"/></svg>';
+  function posture(a) {
+    var n = (a.origins || []).length;
+    return n ? GLOBE + "<span>" + n + (n === 1 ? " origin" : " origins") + "</span>"
+             : SHIELD + "<span>Sandboxed</span>";
+  }
+
+  /* A placeholder's face, drawn from its entry. No frame, no state, nothing
+     that can fail. */
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+  function pfLabel(t) { return '<div class="pf-lbl">' + esc(t) + "</div>"; }
+  function pfBig(f) {
+    return '<div class="pf-big"><b>' + esc(f.value) + "</b>" + (f.unit ? "<span>" + esc(f.unit) + "</span>" : "") + "</div>";
+  }
+  function pfSub(t) { return t ? '<div class="pf-sub">' + esc(t) + "</div>" : ""; }
+  var FACES = {
+    stat: function (f) { return pfLabel(f.label) + pfBig(f) + pfSub(f.sub); },
+    note: function (f) { return pfLabel(f.label) + pfBig(f) + '<div class="pf-note">' + esc(f.text) + "</div>"; },
+    bars: function (f) {
+      var lo = Math.min.apply(null, f.bars), hi = Math.max.apply(null, f.bars);
+      var base = lo - ((hi - lo) || 1) * 0.4;
+      return pfLabel(f.label) + pfBig(f) + '<div class="pf-bars">' + f.bars.map(function (v) {
+        return '<i style="height:' + Math.round((v - base) / (hi - base) * 100) + '%"></i>';
+      }).join("") + "</div>" + pfSub(f.sub);
+    },
+    meter: function (f) {
+      var pct = Math.max(0, Math.min(100, Number(f.pct) || 0));
+      return '<div class="pf-title">' + esc(f.title) + "</div>" + pfLabel(f.sub) +
+        '<div class="pf-meter"><span><i style="width:' + pct + '%"></i></span><b>' + pct + "%</b></div>" + pfSub(f.foot);
+    },
+    cells: function (f) {
+      var colors = f.colors || { "0": "#E8EAED", "1": "#23559e" };
+      return pfLabel(f.label) + pfBig(f) +
+        '<div class="pf-cells" style="grid-template-columns:repeat(' + f.cells.length + ',minmax(0,1fr))">' +
+        f.cells.split("").map(function (c) {
+          return '<i style="background:' + esc(colors[c] || "#E8EAED") + '"></i>';
+        }).join("") + "</div>" + pfSub(f.sub);
+    },
+    sprite: function (f) {
+      var px = f.rows.join(""), cells = "";
+      for (var i = 0; i < px.length; i++) {
+        var c = px.charAt(i);
+        cells += c === "." ? "<i></i>" : '<i style="background:' + esc(f.colors[c]) + '"></i>';
+      }
+      return '<div class="pf-split"><div class="pf-sprite">' + cells + '</div><div class="pf-side">' +
+        pfLabel(f.label) + pfBig(f) + pfSub(f.sub) + "</div></div>";
+    }
+  };
+  var FAKE_DOC = '<!doctype html><meta charset="utf-8"><style>html,body{height:100%;margin:0}' +
+    "body{display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#F6F7F4;color:#585F69;" +
+    "font:15px/1.5 system-ui,sans-serif;text-align:center}b{display:block;margin-bottom:4px;font-size:20px;color:#16181C}</style>" +
+    "<p><b>%s</b>A placeholder. The real artifact will render here.</p>";
+
+  var wall = $("wall");
+  var nameEl = $("name");
+  var lede = $("lede");
+  var cards = WALL.map(function (a) {
+    var el = document.createElement("article");
+    el.className = "card";
+    el.dataset.art = a.id;
+    el.style.setProperty("--tile-hue", a.hue);
+    el.innerHTML =
+      '<div class="face"><div class="face-in"><div class="tile"><span class="mono"></span></div></div></div>' +
+      '<div class="plate"><a class="title" href="#' + a.id + '"></a><span class="posture">' + posture(a) + "</span></div>";
+    el.querySelector(".mono").textContent = a.mono;
+    el.querySelector(".title").textContent = a.name;
+    if (a.face && FACES[a.face.kind]) {
+      el.querySelector(".face-in").insertAdjacentHTML("beforeend",
+        '<div class="pf">' + FACES[a.face.kind](a.face) + "</div>");
+      el.classList.add("has-face");
+    }
+    wall.appendChild(el);
+    return el;
+  });
+  function cardOf(id) {
+    for (var i = 0; i < cards.length; i++) if (cards[i].dataset.art === id) return cards[i];
+    return null;
+  }
+
+  function renderWidget(card) {
+    var a = BY_ID[card.dataset.art];
+    if (!a.widget) return;
+    Promise.all([loadText("artifacts/widgets/" + a.id + ".html"), ready]).then(function (got) {
+      var face = card.querySelector(".face-in");
+      var frame = face.querySelector("iframe");
+      if (!frame) {
+        frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.setAttribute("tabindex", "-1");
+        frame.setAttribute("scrolling", "no");
+        frame.setAttribute("aria-hidden", "true");
+        face.appendChild(frame);
+        card.classList.add("has-frame");
+      }
+      card.classList.remove("failed");
+      frame.heard = false;
+      clearTimeout(frame.deadline);
+      frame.srcdoc = inject(got[0], cspMeta(a.origins || []) + HEALTH + WIDGET_BASE +
+        shim(a.id, rows[a.id] || {}, true));
+      frame.deadline = setTimeout(function () {
+        if (!frame.heard) card.classList.add("failed");
+      }, DEADLINE);
+    }, function () {});                          // no widget file: the monogram stays
+  }
+
+  // A card nobody can see yet has not failed, so its clock starts on arrival.
+  var arrive = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      arrive.unobserve(en.target);
+      renderWidget(en.target);
+    });
+  }, { rootMargin: "240px 0px" }) : null;
+  cards.forEach(function (c) { if (arrive) arrive.observe(c); else renderWidget(c); });
+
+  /* ── layout ─────────────────────────────────────────────────────────────
+     Holes go in when the column count changes. Nothing is ever moved: moving
+     an iframe reloads it, and inserting a sibling does not.
+     ─────────────────────────────────────────────────────────────────────── */
+  var holes = [];
+  var laidFor = 0;
+  function layout() {
+    var cols = parseInt(getComputedStyle(wall).getPropertyValue("--cols"), 10) || 2;
+    var plan = PLAN[cols] || PLAN[2];
+    if (cols !== laidFor) {
+      laidFor = cols;
+      holes.forEach(function (h) { h.remove(); });
+      holes = [];
+      cards.forEach(function (c) { c.hidden = false; });
+      var i = Math.min(plan.solid, cards.length);
+      plan.rows.forEach(function (mask) {
+        for (var k = 0; k < mask.length && i < cards.length; k++) {
+          if (mask.charAt(k) === "1") { i++; continue; }
+          var h = document.createElement("div");
+          h.setAttribute("aria-hidden", "true");
+          wall.insertBefore(h, cards[i]);
+          holes.push(h);
+        }
+      });
+      for (; i < cards.length; i++) cards[i].hidden = true;
+    }
+
+    var w = cards.length ? cards[0].getBoundingClientRect().width : 0;
+    if (w) wall.style.setProperty("--s", (w / WIDGET_W).toFixed(4));
+
+    // Solid down to the middle of the last full row, fading out from there,
+    // and never starting above the bottom of the name.
+    var last = cards[Math.min(plan.solid, cards.length) - 1];
+    var fadeAt = lede.offsetTop + lede.offsetHeight;
+    if (last) fadeAt = Math.max(fadeAt, last.offsetTop + last.offsetHeight * 0.5);
+    wall.style.setProperty("--solid", Math.round(fadeAt) + "px");
+  }
+  layout();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () { requestAnimationFrame(layout); }).observe(wall);
+  } else {
+    addEventListener("resize", layout);
+  }
+
+  /* The arrival: nearest the name first. */
+  (function arrival() {
+    if (!MOTION) { wall.classList.remove("pre"); return; }
+    var n = nameEl.getBoundingClientRect(), l = lede.getBoundingClientRect();
+    var mx = n.left + n.width / 2, my = (n.top + l.bottom) / 2;
+    cards.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var dist = Math.hypot((r.left + r.width / 2 - mx) / (r.width || 1), (r.top + r.height / 2 - my) / (r.height || 1));
+      c.style.setProperty("--d", Math.round(dist * 70) + "ms");
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        wall.classList.add("arriving");
+        wall.classList.remove("pre");
+        setTimeout(function () {
+          wall.classList.remove("arriving");
+          cards.forEach(function (c) { c.style.removeProperty("--d"); });
+        }, 1500);
+      });
+    });
+  })();
+
+  /* ── the sheet ──────────────────────────────────────────────────────────── */
+  var viewer = $("viewer");
+  var sheet = $("sheet");
+  var vFrame = $("v-frame");
+  var vTitle = $("v-title");
+  var vPosture = $("v-posture");
+  var vSize = $("v-size");
+  var vDl = $("v-dl");
+  var open = null;                               // { a, card, wrote, closing }
+
+  function onScreen(card) {
+    if (!card || card.hidden) return false;
+    var r = card.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+  }
+  // The transform that puts the sheet exactly over the card.
+  function overCard(card) {
+    var r0 = card.getBoundingClientRect();
+    var r1 = sheet.getBoundingClientRect();
+    return "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) " +
+      "scale(" + (r0.width / r1.width) + "," + (r0.height / r1.height) + ")";
+  }
+  function kb(text) {
+    return (new Blob([text]).size / 1024).toFixed(1) + " KB";
+  }
+
+  function openArt(id) {
+    var a = BY_ID[id];
+    if (!a || open) return;
+    var card = cardOf(id);
+    open = { a: a, card: card, wrote: false, closing: false };
+
+    vTitle.textContent = a.name;
+    vPosture.innerHTML = posture(a);
+    vSize.textContent = "";
+    vDl.href = "artifacts/" + a.id + ".html";
+    vDl.setAttribute("download", a.id + ".html");
+    vDl.hidden = !!a.fake;
+    vFrame.title = a.name + ", running";
+
+    viewer.showModal();
+    history.replaceState(null, "", "#" + a.id);
+
+    var from = MOTION && onScreen(card) ? overCard(card) : null;
+    var flight = from
+      ? sheet.animate([{ transform: from }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.75,.2,1)" })
+      : sheet.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: MOTION ? 200 : 1 });
+    requestAnimationFrame(function () { viewer.classList.add("in"); });
+    flight.finished.then(function () {
+      if (open && open.a === a && !open.closing) viewer.classList.add("ready");
+    }, function () {});
+
+    if (a.fake) {
+      vFrame.srcdoc = FAKE_DOC.replace("%s", esc(a.name));
+      return;
+    }
+    Promise.all([loadText("artifacts/" + a.id + ".html"), ready]).then(function (got) {
+      if (!open || open.a !== a) return;
+      vSize.textContent = kb(got[0]);
+      vFrame.srcdoc = inject(got[0], cspMeta(a.origins || []) + shim(a.id, rows[a.id] || {}, false));
+    }, function (err) {
+      if (!open || open.a !== a) return;
+      vFrame.srcdoc = '<p style="font:14px/1.5 system-ui,sans-serif;padding:24px;color:#585F69">' +
+        String(err.message).replace(/[&<>]/g, "") + "</p>";
+    });
+  }
+
+  function closeArt() {
+    if (!open || open.closing) return;
+    var o = open;
+    o.closing = true;
+    viewer.classList.remove("ready", "in");
+    var to = MOTION && onScreen(o.card) ? overCard(o.card) : null;
+    var flight = to
+      ? sheet.animate([{ transform: "none" }, { transform: to }], { duration: 320, delay: 60, easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards" })
+      : sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: MOTION ? 160 : 1, fill: "forwards" });
+
+    function done() {
+      viewer.close();
+      flight.cancel();
+      vFrame.removeAttribute("srcdoc");          // ends the tool, and any sound it was making
+      history.replaceState(null, "", location.pathname + location.search);
+      open = null;
+      if (!o.card) return;
+      o.card.querySelector(".title").focus({ preventScroll: true });
+      // Back in the library, the card renders again from the row as it now is.
+      if (o.wrote) {
+        renderWidget(o.card);
+        o.card.classList.add("fresh");
+        setTimeout(function () { o.card.classList.remove("fresh"); }, 1800);
+      }
+    }
+    flight.finished.then(done, done);
+  }
+
+  $("v-close").addEventListener("click", closeArt);
+  $("scrim").addEventListener("click", closeArt);
+  viewer.addEventListener("cancel", function (e) { e.preventDefault(); closeArt(); });
+
+  /* Every link to #<id> opens that artifact: the card titles, and the ones in
+     the words under the wall. */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = link.getAttribute("href").slice(1);
+    if (!BY_ID[id]) return;
+    e.preventDefault();
+    openArt(id);
+  });
+
+  /* The one channel back: a message from the open tool's own frame, naming
+     its own id. Widgets report health on the other key. Anything else is
+     ignored. */
+  addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d) return;
+    if (d.__avWidget === true) {
+      cards.forEach(function (c) {
+        var f = c.querySelector(".face iframe");
+        if (!f || f.contentWindow !== e.source) return;
+        f.heard = true;
+        clearTimeout(f.deadline);
+        c.classList.toggle("failed", d.status !== "ready");
+      });
+      return;
+    }
+    if (d.x !== "exhibit" || !open || e.source !== vFrame.contentWindow || d.id !== open.a.id) return;
+    var row = rows[open.a.id] || (rows[open.a.id] = {});
+    var was = Object.prototype.hasOwnProperty.call(row, d.k) ? row[d.k] : null;
+    var now = d.v === null ? null : String(d.v);
+    // Plenty of tools write their state back as they draw it. Only a change
+    // makes the row the visitor's, and only a change redraws the card.
+    if (was === now) return;
+    if (now === null) delete row[d.k];
+    else row[d.k] = now;
+    mine[open.a.id] = row;
+    persist();
+    open.wrote = true;
+  });
+
+  /* ── the pictures beside the words ─────────────────────────────────────
+     A picture plays while it is on screen and starts over by losing .play
+     and getting it back. Off screen, or with reduced motion, it holds its
+     last frame, which is what its plain styles draw.
+     ─────────────────────────────────────────────────────────────────────── */
+  if (MOTION && "IntersectionObserver" in window) {
+    [].forEach.call(document.querySelectorAll(".view"), function (view) {
+      var every = (parseFloat(getComputedStyle(view).getPropertyValue("--loop")) || 8) * 1000;
+      var timer = 0;
+      function play() {
+        view.classList.remove("play");
+        void view.offsetWidth;
+        view.classList.add("play");
+      }
+      new IntersectionObserver(function (entries) {
+        clearInterval(timer);
+        if (entries[entries.length - 1].isIntersecting) {
+          play();
+          timer = setInterval(play, every);
+        } else {
+          view.classList.remove("play");
+        }
+      }, { threshold: 0.4 }).observe(view);
+    });
+  }
+
+  if (!NOLIVE && location.hash.length > 1 && BY_ID[location.hash.slice(1)]) {
+    ready.then(function () { openArt(location.hash.slice(1)); });
+  }
+})();
+</script>
+
+<script>
+/* ── hero mark knock ──────────────────────────────────────────────────────
+   Stolen from the 404 page (web/gallery/notfound.js in artifact_viewer),
+   kept as its own script the way the 404 keeps it as its own file: the
+   mark's one knock on load is pure CSS, and poking it knocks it again.
+   Restarting a CSS animation needs the animation removed, a reflow to
+   commit that, then the declaration handed back. A knock already in flight
+   is left alone, so sweeping the pointer across the mark doesn't stutter
+   it back to the start.
+   ─────────────────────────────────────────────────────────────────────── */
+(function () {
+  var mark = document.querySelector(".name .mark");
+  if (!mark) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var knocking = true; // the load-time knock is already running
+  mark.addEventListener("animationend", function () { knocking = false; });
+
+  function replay() {
+    if (knocking) return;
+    knocking = true;
+    mark.style.animation = "none";
+    void mark.getBoundingClientRect(); // reflow, so the restart takes
+    mark.style.animation = "";
+  }
+
+  mark.addEventListener("click", replay);
+  mark.addEventListener("mouseenter", replay);
+})();
+</script>
