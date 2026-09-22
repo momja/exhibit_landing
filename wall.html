@@ -41,6 +41,11 @@
   --scrim:rgba(226,228,222,.88);
   --dim:.32;               /* how far a card sits back until you point at it */
   --sheet-shadow:14px 30px 80px rgba(22,24,28,.30);
+  /* Archival paper: laid + chain lines and gallery top-light. The two
+     grain tiles live on body; these three adapt to the theme. */
+  --paper-laid:repeating-linear-gradient(0deg,rgba(22,24,28,.022) 0 1px,transparent 1px 5px);
+  --paper-chain:repeating-linear-gradient(90deg,rgba(22,24,28,.014) 0 1px,transparent 1px 88px);
+  --paper-glow:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 62%,rgba(22,24,28,.10));
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -53,6 +58,9 @@
     --sh-card:8px 16px 36px rgba(0,0,0,.55);
     --scrim:rgba(17,20,25,.86); --dim:.24;
     --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+    --paper-laid:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 5px);
+    --paper-chain:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 88px);
+    --paper-glow:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.38));
     color-scheme:dark;
   }
 }
@@ -65,6 +73,9 @@
   --sh-card:8px 16px 36px rgba(0,0,0,.55);
   --scrim:rgba(17,20,25,.86); --dim:.24;
   --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+  --paper-laid:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 5px);
+  --paper-chain:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 88px);
+  --paper-glow:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.38));
   color-scheme:dark;
 }
 
@@ -75,9 +86,18 @@ html:has(.viewer[open]){overflow:hidden}
 
 body{
   margin:0;
-  background:var(--wall);
-  background-image:radial-gradient(circle at 1px 1px,var(--hair) .5px,transparent 0);
-  background-size:4px 4px;
+  background-color:var(--wall);
+  /* The wall is archival paper, not a dot grid: fine tooth on top, broad
+     cotton unevenness beneath it, faint laid + chain lines, and a gallery
+     top-light so it reads as a lit surface. The grain tiles are neutral
+     gray at low alpha, so the same tiles work in light and dark. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)' opacity='0.06'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.017' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)' opacity='0.055'/%3E%3C/svg%3E"),
+    var(--paper-laid),
+    var(--paper-chain),
+    var(--paper-glow);
+  background-size:180px 180px,900px 900px,auto,auto,100% 100%;
   color:var(--ink);
   font:400 1.0625rem/1.68 Spectral,Iowan Old Style,Palatino,Georgia,serif;
   -webkit-font-smoothing:antialiased;
@@ -128,7 +148,9 @@ a{color:inherit}
    takes the middle four cells of its row and the lines under it take the
    middle two of the next two rows, which leaves a card either side of them.
    The lines span two rows so their height never stretches a single card row:
-   every card row stays card-height and the gaps between cards stay uniform. */
+   every card row stays card-height and the gaps between cards stay uniform.
+   The name fills its four cells: the script sizes it (--name-fit) to their
+   width or a card's height, whichever runs out first. */
 .masthead{display:contents}
 .name{
   grid-column:1 / -1;grid-row:2;justify-self:center;align-self:end;
@@ -165,7 +187,7 @@ a{color:inherit}
   padding-bottom:clamp(26px,5vw,52px);
 }
 @media (min-width:1024px){
-  .name{grid-column:2 / 6;padding-top:0;font-size:clamp(2.6rem,5.2vw,5rem)}
+  .name{grid-column:2 / 6;align-self:center;padding-top:0;font-size:var(--name-fit,clamp(2.6rem,5.2vw,5rem))}
   /* Span two rows: the lines get a two-card-tall track to live in, so rows 3
      and 4 both stay card-height and the vertical gaps match the horizontal. */
   .lede{grid-column:3 / 5;grid-row:3 / span 2;align-self:center;padding-bottom:0}
@@ -899,15 +921,16 @@ footer{border-top:1.5px solid var(--hair)}
 
 <script>
 /* ── the list ─────────────────────────────────────────────────────────────
-   Both join forms post to SIGNUP. With no url set they say so rather than
-   pretend. The endpoint gets one urlencoded field, named by `field`, from a
-   page on another origin, so it has to allow a cross-origin POST and send
-   Access-Control-Allow-Origin back, or a successful join reads as a failure.
-   Any 2xx answer counts as joined.
+   Both join forms post { email } as JSON to SIGNUP, the Cloudflare Worker
+   that adds the address to the Resend audience (first_name and last_name are
+   optional and the forms don't ask). With no url set they say so rather than
+   pretend. A JSON body from another origin triggers a preflight, so the
+   Worker has to answer OPTIONS and send Access-Control-Allow-Origin on both,
+   or a successful join reads as a failure. Any 2xx answer counts as joined.
    ──────────────────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
-  var SIGNUP = { url: "", field: "email" };
+  var SIGNUP = { url: "https://resend-audience-updater.mjomdal.workers.dev" };
 
   [].forEach.call(document.querySelectorAll(".join"), function (form) {
     var box = form.parentNode;
@@ -928,11 +951,13 @@ footer{border-top:1.5px solid var(--hair)}
         tell("This form isn't connected to a list yet.", "fail");
         return;
       }
-      var body = new URLSearchParams();
-      body.set(SIGNUP.field || "email", input.value.trim());
       button.disabled = true;
       tell("Sending…");
-      fetch(SIGNUP.url, { method: "POST", body: body, headers: { Accept: "application/json" } })
+      fetch(SIGNUP.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: input.value.trim() })
+      })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           tell(form.dataset.done, "done");
@@ -969,54 +994,53 @@ footer{border-top:1.5px solid var(--hair)}
                 a placeholder.
      ─────────────────────────────────────────────────────────────────────── */
   var WALL = [
-    { id: "run-tracker",         name: "Run Log",                mono: "RL", hue: 140, widget: true },
-    { id: "ramp",                name: "Ramp",                   mono: "R",  hue: 262, widget: true },
-    { id: "reading-list",        name: "Reading List",           mono: "RL", hue: 36,  widget: true },
-    { id: "pulse",               name: "Pulse",                  mono: "P",  hue: 8,   widget: true },
-    { id: "marathon-plan",       name: "Marathon Training Plan", mono: "MT", hue: 320, widget: true },
-    { id: "field",               name: "Field",                  mono: "F",  hue: 214, widget: true },
-    { id: "mortgage-calculator", name: "Mortgage Calculator",    mono: "MC", hue: 196, widget: true },
-    { id: "board",               name: "Board",                  mono: "B",  hue: 172,
-      origins: ["https://api.open-meteo.com", "https://fonts.googleapis.com", "https://fonts.gstatic.com"] },
-    { id: "unit-converter",      name: "Unit Converter",         mono: "UC", hue: 128 },
+    { id: "run-tracker",         name: "Top Links",       mono: "TL", hue: 140, widget: true,
+      origins: ["https://hacker-news.firebaseio.com"] },
+    { id: "ramp",                name: "Counter",         mono: "C",  hue: 262, widget: true },
+    { id: "reading-list",        name: "Bones",           mono: "B",  hue: 36, widget: true,
+      origins: ["https://cdnjs.cloudflare.com", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "pulse",               name: "Board",           mono: "B",  hue: 8, widget: true,
+      origins: ["https://api.open-meteo.com", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "marathon-plan",       name: "Pulse",           mono: "P",  hue: 320, widget: true },
+    { id: "field",               name: "Table Converter", mono: "TC", hue: 214, widget: true },
+    { id: "mortgage-calculator", name: "Double Feature",  mono: "DF", hue: 196, widget: true,
+      origins: ["https://en.wikipedia.org", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com", "https://thumb.wikimedia.org",
+                "https://upload.wikimedia.org", "https://www.wikidata.org"] },
+    { id: "board",               name: "Field",           mono: "F",  hue: 172 },
+    { id: "unit-converter",      name: "Ramp",            mono: "R",  hue: 128 },
 
-    /* Placeholders, until the real ones arrive. */
-    { id: "habit-tracker", name: "Habit Tracker", mono: "HT", hue: 210, fake: true,
-      face: { kind: "cells", label: "Stretch", value: "12", unit: "days running", cells: "001101100111111111111", sub: "2 of 3 habits done today" } },
-    { id: "groceries", name: "Groceries", mono: "G", hue: 150, fake: true,
-      face: { kind: "note", label: "Groceries", value: "8", unit: "to get", text: "Oat milk, lemons, rye bread, eggs and 4 more" } },
-    { id: "sleep-log", name: "Sleep Log", mono: "SL", hue: 250, fake: true,
-      face: { kind: "bars", label: "Last 7 nights", value: "7h 12m", unit: "average", bars: [6.5, 7.2, 5.9, 7.8, 8.1, 6.9, 7.4], sub: "In bed by 11:10 pm on average" } },
-    { id: "lisbon-trip", name: "Lisbon Trip", mono: "LT", hue: 18, fake: true,
-      face: { kind: "stat", label: "Lisbon", value: "41", unit: "days to go", sub: "Flight leaves Oct 24 at 7:40 am" } },
-    { id: "budget", name: "Budget", mono: "B", hue: 95, fake: true,
-      face: { kind: "meter", title: "September groceries", sub: "$412 of $600", pct: 69, foot: "17 days left this month" } },
-    { id: "pixel-editor", name: "Pixel Editor", mono: "PE", hue: 330, fake: true,
-      face: { kind: "sprite", label: "mushroom", value: "4", unit: "colours", sub: "16 by 16",
-        colors: { "0": "#1B1B1F", "7": "#FFF1E8", "8": "#E0342F", "f": "#F2C9A0" },
-        rows: ["................", ".....000000.....", "...0088888800...", "..088877888880..",
-               ".08887777888880.", ".08887777887780.", "0888887788877780", "0877888888887780",
-               "0877788888888880", ".08888888888880.", "..000ffffff000..", "....0f7ffff0....",
-               "....0f7ffff0....", "....0ffffff0....", ".....000000.....", "................"] } },
-    { id: "spanish-flashcards", name: "Spanish Flashcards", mono: "SF", hue: 48, fake: true,
-      face: { kind: "stat", label: "Due today", value: "14", unit: "cards", sub: "91% remembered this week" } },
-    { id: "recipe-box", name: "Recipe Box", mono: "RB", hue: 24, fake: true },
-    { id: "chess-puzzles", name: "Chess Puzzles", mono: "CP", hue: 200, fake: true,
-      face: { kind: "bars", label: "Puzzle rating", value: "1,486", bars: [1402, 1420, 1415, 1441, 1450, 1464, 1486], sub: "Up 22 this week" } },
-    { id: "focus-timer", name: "Focus Timer", mono: "FT", hue: 0, fake: true,
-      face: { kind: "cells", label: "Focused today", value: "2h 5m", cells: "11111000", sub: "5 of 8 sessions" } },
-    { id: "password-generator", name: "Password Generator", mono: "PG", hue: 280, fake: true },
-    { id: "mood-journal", name: "Mood Journal", mono: "MJ", hue: 300, fake: true,
-      face: { kind: "cells", label: "Last 14 days", value: "Mostly good", cells: "34432444523443", sub: "Best day was Tuesday",
-        colors: { "1": "#D9534F", "2": "#EBA94A", "3": "#A9CDB0", "4": "#5C9E73", "5": "#2F7A4E" } } },
-    { id: "invoices", name: "Invoices", mono: "I", hue: 170, fake: true,
-      face: { kind: "stat", label: "Unpaid", value: "$3,240", sub: "2 invoices, 1 overdue" } },
-    { id: "guitar-chords", name: "Guitar Chords", mono: "GC", hue: 32, fake: true },
-    { id: "plant-watering", name: "Plant Watering", mono: "PW", hue: 120, fake: true,
-      face: { kind: "note", label: "Water next", value: "Monstera", unit: "tomorrow", text: "Then the ferns on Sunday and the fig next Wednesday" } },
-    { id: "book-club", name: "Book Club", mono: "BC", hue: 12, fake: true,
-      face: { kind: "meter", title: "Piranesi", sub: "Susanna Clarke", pct: 58, foot: "Read to page 158 by Thursday" } },
-    { id: "tip-splitter", name: "Tip Splitter", mono: "TS", hue: 60, fake: true }
+    /* No file in artifacts/ backs these. Each renders from its share and
+       nothing else, so clearing one leaves the monogram and a note. */
+    { id: "habit-tracker",       name: "Visitors",        mono: "V",  hue: 210, fake: true,
+      origins: ["https://dizzard.goatcounter.com"] },
+    { id: "groceries",           name: "List",            mono: "L",  hue: 150, fake: true },
+    { id: "sleep-log",           name: "House Chores",    mono: "HC", hue: 250, fake: true },
+    { id: "lisbon-trip",         name: "Redliner",        mono: "R",  hue: 18, fake: true },
+    { id: "budget",              name: "GIF Maker",       mono: "GM", hue: 95, fake: true },
+    { id: "pixel-editor",        name: "Meadow",          mono: "M",  hue: 330, fake: true },
+    { id: "spanish-flashcards",  name: "Diz Flow",        mono: "DF", hue: 48, fake: true,
+      origins: ["https://fonts.googleapis.com", "https://fonts.gstatic.com",
+                "https://raw.githubusercontent.com"] },
+    { id: "recipe-box",          name: "Mileage",         mono: "M",  hue: 24, fake: true },
+    { id: "chess-puzzles",       name: "Pixel Editor",    mono: "PE", hue: 200, fake: true },
+    { id: "focus-timer",         name: "Pomodoro",        mono: "P",  hue: 0, fake: true },
+    { id: "password-generator",  name: "Book Club",       mono: "BC", hue: 280, fake: true,
+      origins: ["https://archive.org", "https://covers.openlibrary.org",
+                "https://ia600404.us.archive.org", "https://ia600505.us.archive.org",
+                "https://openlibrary.org"] },
+    { id: "mood-journal",        name: "Laya",            mono: "L",  hue: 300, fake: true,
+      origins: ["https://cdn.jsdelivr.net", "https://huggingface.co",
+                "https://us.aws.cdn.hf.co"] },
+    { id: "invoices",            name: "Photo Booth",     mono: "PB", hue: 170, fake: true },
+    { id: "guitar-chords",       name: "Draft Studio",    mono: "DS", hue: 32, fake: true },
+    { id: "plant-watering",      name: "Snip & Stick",    mono: "SS", hue: 120, fake: true },
+    { id: "book-club",           name: "SCAD Bench",      mono: "SB", hue: 12, fake: true,
+      origins: ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "tip-splitter",        name: "Road to Hāna",    mono: "RH", hue: 60, fake: true }
   ];
 
   /* How the wall frays, per column count. `solid` cards fill every cell they
@@ -1035,6 +1059,70 @@ footer{border-top:1.5px solid var(--hair)}
   var STORE = "exhibit.wall.v1";                 // this visitor's rows, in this browser
   var NOLIVE = /[?&]nolive\b/.test(location.search);
   var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── the live library ───────────────────────────────────────────────────
+     shares.json says which cards render from a real Exhibit instance rather
+     than from the files in artifacts/. The panel this page opens when it is
+     served locally writes that file, and it looks like this:
+
+       { "origin": "https://exhibit.dizzard.net",
+         "shares": { "field": { "tool": "/s/<uuid>", "widget": "" } } }
+
+     `tool` renders when the card is opened, and the card's face renders from
+     that same URL with /widget on the end. So one share lights a card up in
+     both places. `widget` is for the exception, a tile that lives somewhere
+     else, and it wins wherever it is set. Either may be a bare path against
+     `origin` or a full URL, and with neither set the card renders from the
+     local file, so the page runs with no shares.json at all.
+
+     What a share brings with it is the point: the sandbox, the CSP and the
+     storage all belong to the instance. So a share-backed card is read-only
+     from here. Its writes go to the instance's own API, not to the row this
+     page holds, which is why nothing below tries to redraw a card from one.
+
+     Never in the copy editor's preview. Several artifacts running in a
+     preview, most of them remote, is enough to wedge the tab.
+     ─────────────────────────────────────────────────────────────────────── */
+  var SHARES = { origin: "", shares: {} };
+  function shareUrl(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    return String(SHARES.origin || "").replace(/\/+$/, "") +
+      (v.charAt(0) === "/" ? v : "/" + v);
+  }
+  function shareOf(id, kind) {
+    if (NOLIVE) return "";
+    var e = SHARES.shares && SHARES.shares[id];
+    if (!e) return "";
+    var tool = shareUrl(e.tool);
+    if (kind !== "widget") return tool;
+    // The tile is the tool's own URL with /widget on the end, unless this
+    // card names one of its own.
+    return shareUrl(e.widget) || (tool ? tool.replace(/\/+$/, "") + "/widget" : "");
+  }
+
+  /* What a card calls itself, and what its policy lets it reach. A configured
+     share knows both better than this file does: the name is the share
+     document's own title, and the origins are the allowlist the instance
+     built its CSP from. Neither can be read from here, because a share
+     answers with no Access-Control-Allow-Origin and a sandboxed frame's
+     document is closed to its parent, so serve.py reads them when the share
+     is pasted in and they are kept in shares.json. With none of that, the
+     entry in WALL stands. */
+  function nameOf(a) {
+    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
+    return (e && e.name) || a.name;
+  }
+  function originsOf(a) {
+    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
+    /* A configured share speaks for itself, and an empty allowlist is an
+       answer: it means sandboxed. Falling back to WALL there would put a
+       borrowed origin count under an artifact that reaches nowhere, so the
+       list in this file only stands for a card with no share at all. */
+    if (e && shareOf(a.id, "tool")) return e.origins || [];
+    return a.origins || [];
+  }
 
   var BY_ID = {};
   WALL.forEach(function (a) { BY_ID[a.id] = a; });
@@ -1082,13 +1170,26 @@ footer{border-top:1.5px solid var(--hair)}
   }
 
   var rows = {};
-  var ready = loadText("artifacts/widgets/state.json").then(function (t) {
+  var seeded = loadText("artifacts/widgets/state.json").then(function (t) {
     return JSON.parse(rollDates(t));
   }).catch(function () { return {}; }).then(function (demo) {
     WALL.forEach(function (a) {
       rows[a.id] = mine[a.id] && typeof mine[a.id] === "object" ? mine[a.id] : rowOf(demo[a.id]);
     });
   });
+
+  // Nothing mounts before the shares are known. A card that rendered its
+  // local file first and swapped to the instance a moment later would flash,
+  // and the swap would cost a second render of the same artifact.
+  var told = fetch("shares.json").then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (v) {
+    if (!v || typeof v !== "object") return;
+    SHARES.origin = v.origin || "";
+    SHARES.shares = v.shares && typeof v.shares === "object" ? v.shares : {};
+  }, function () { /* no shares.json: everything renders from artifacts/ */ });
+
+  var ready = Promise.all([seeded, told]);
 
   /* ── the render preamble ────────────────────────────────────────────────
      Injected ahead of the document's first line, in none of the stored files.
@@ -1155,7 +1256,7 @@ footer{border-top:1.5px solid var(--hair)}
   var SHIELD = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>';
   var GLOBE = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.7"/><path d="M1.3 6h9.4M6 1.3c1.3 1.3 2 3 2 4.7s-.7 3.4-2 4.7c-1.3-1.3-2-3-2-4.7s.7-3.4 2-4.7z"/></svg>';
   function posture(a) {
-    var n = (a.origins || []).length;
+    var n = originsOf(a).length;
     return n ? GLOBE + "<span>" + n + (n === 1 ? " origin" : " origins") + "</span>"
              : SHIELD + "<span>Sandboxed</span>";
   }
@@ -1220,7 +1321,7 @@ footer{border-top:1.5px solid var(--hair)}
       '<div class="face"><div class="face-in"><div class="tile"><span class="mono"></span></div></div></div>' +
       '<div class="plate"><a class="title" href="#' + a.id + '"></a><span class="posture">' + posture(a) + "</span></div>";
     el.querySelector(".mono").textContent = a.mono;
-    el.querySelector(".title").textContent = a.name;
+    el.querySelector(".title").textContent = nameOf(a);
     if (a.face && FACES[a.face.kind]) {
       el.querySelector(".face-in").insertAdjacentHTML("beforeend",
         '<div class="pf">' + FACES[a.face.kind](a.face) + "</div>");
@@ -1234,30 +1335,64 @@ footer{border-top:1.5px solid var(--hair)}
     return null;
   }
 
+  /* The frame a card wears, made once and kept. Replacing it would reload
+     the widget, and a reload is a flicker. */
+  function widgetFrame(card) {
+    var face = card.querySelector(".face-in");
+    var frame = face.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-scripts");
+      frame.setAttribute("tabindex", "-1");
+      frame.setAttribute("scrolling", "no");
+      frame.setAttribute("aria-hidden", "true");
+      face.appendChild(frame);
+      card.classList.add("has-frame");
+    }
+    card.classList.remove("failed");
+    frame.heard = false;
+    clearTimeout(frame.deadline);
+    return frame;
+  }
+
   function renderWidget(card) {
     var a = BY_ID[card.dataset.art];
-    if (!a.widget) return;
-    Promise.all([loadText("artifacts/widgets/" + a.id + ".html"), ready]).then(function (got) {
-      var face = card.querySelector(".face-in");
-      var frame = face.querySelector("iframe");
-      if (!frame) {
-        frame = document.createElement("iframe");
-        frame.setAttribute("sandbox", "allow-scripts");
-        frame.setAttribute("tabindex", "-1");
-        frame.setAttribute("scrolling", "no");
-        frame.setAttribute("aria-hidden", "true");
-        face.appendChild(frame);
-        card.classList.add("has-frame");
+    ready.then(function () {
+      var live = shareOf(a.id, "widget");
+
+      // Nothing to wear. Said plainly because the panel can take a widget
+      // share away again, and the frame it leaves behind has to go with it.
+      if (!live && !a.widget) {
+        var gone = card.querySelector(".face iframe");
+        if (gone) {
+          gone.remove();
+          card.classList.remove("has-frame", "failed");
+        }
+        return;
       }
-      card.classList.remove("failed");
-      frame.heard = false;
-      clearTimeout(frame.deadline);
-      frame.srcdoc = inject(got[0], cspMeta(a.origins || []) + HEALTH + WIDGET_BASE +
-        shim(a.id, rows[a.id] || {}, true));
-      frame.deadline = setTimeout(function () {
-        if (!frame.heard) card.classList.add("failed");
-      }, DEADLINE);
-    }, function () {});                          // no widget file: the monogram stays
+
+      /* A widget share renders from the instance: its policy, its storage,
+         its state. From out here a cross-origin frame cannot be looked into,
+         so the health report never arrives and the deadline would fail a tile
+         that is drawing perfectly. Its load event is all there is to go on. */
+      if (live) {
+        var f = widgetFrame(card);
+        f.addEventListener("load", function () { f.heard = true; }, { once: true });
+        f.removeAttribute("srcdoc");
+        f.src = live;
+        return;
+      }
+
+      return loadText("artifacts/widgets/" + a.id + ".html").then(function (text) {
+        var frame = widgetFrame(card);
+        frame.removeAttribute("src");
+        frame.srcdoc = inject(text, cspMeta(a.origins || []) + HEALTH + WIDGET_BASE +
+          shim(a.id, rows[a.id] || {}, true));
+        frame.deadline = setTimeout(function () {
+          if (!frame.heard) card.classList.add("failed");
+        }, DEADLINE);
+      }, function () {});                        // no widget file: the monogram stays
+    });
   }
 
   // A card nobody can see yet has not failed, so its clock starts on arrival.
@@ -1269,6 +1404,16 @@ footer{border-top:1.5px solid var(--hair)}
     });
   }, { rootMargin: "240px 0px" }) : null;
   cards.forEach(function (c) { if (arrive) arrive.observe(c); else renderWidget(c); });
+
+  /* The names and postures above are the ones in WALL, because a card is
+     built before shares.json has arrived. Whatever a share knows better is
+     written over them once it has. */
+  function relabel(card) {
+    var a = BY_ID[card.dataset.art];
+    card.querySelector(".title").textContent = nameOf(a);
+    card.querySelector(".posture").innerHTML = posture(a);
+  }
+  ready.then(function () { cards.forEach(relabel); });
 
   /* ── layout ─────────────────────────────────────────────────────────────
      Holes go in when the column count changes. Nothing is ever moved: moving
@@ -1300,6 +1445,18 @@ footer{border-top:1.5px solid var(--hair)}
     var w = cards.length ? cards[0].getBoundingClientRect().width : 0;
     if (w) wall.style.setProperty("--s", (w / WIDGET_W).toFixed(4));
 
+    // At six columns the name fills the four cells between the cards beside
+    // it, as wide as those cells and no taller than a card, so its row stays
+    // card-height. Its box scales with its font size, so one measurement says
+    // how far to scale. Whole pixels, so a re-measure lands on the same size.
+    if (cols === 6 && w) {
+      var gap = parseFloat(getComputedStyle(wall).columnGap) || 0;
+      var size = parseFloat(getComputedStyle(nameEl).fontSize);
+      var box = nameEl.getBoundingClientRect();
+      var fit = size * Math.min((w * 4 + gap * 3) / box.width, cards[0].offsetHeight / box.height);
+      if (fit) wall.style.setProperty("--name-fit", Math.floor(fit) + "px");
+    }
+
     // Solid down to the middle of the last full row, fading out from there,
     // and never starting above the bottom of the name.
     var last = cards[Math.min(plan.solid, cards.length) - 1];
@@ -1309,7 +1466,10 @@ footer{border-top:1.5px solid var(--hair)}
   }
   layout();
   if ("ResizeObserver" in window) {
-    new ResizeObserver(function () { requestAnimationFrame(layout); }).observe(wall);
+    // The name too: its width moves when Archivo arrives or copy.json renames it.
+    var ro = new ResizeObserver(function () { requestAnimationFrame(layout); });
+    ro.observe(wall);
+    ro.observe(nameEl);
   } else {
     addEventListener("resize", layout);
   }
@@ -1368,13 +1528,13 @@ footer{border-top:1.5px solid var(--hair)}
     var card = cardOf(id);
     open = { a: a, card: card, wrote: false, closing: false };
 
-    vTitle.textContent = a.name;
+    vTitle.textContent = nameOf(a);
     vPosture.innerHTML = posture(a);
     vSize.textContent = "";
     vDl.href = "artifacts/" + a.id + ".html";
     vDl.setAttribute("download", a.id + ".html");
     vDl.hidden = !!a.fake;
-    vFrame.title = a.name + ", running";
+    vFrame.title = nameOf(a) + ", running";
 
     viewer.showModal();
     history.replaceState(null, "", "#" + a.id);
@@ -1388,18 +1548,41 @@ footer{border-top:1.5px solid var(--hair)}
       if (open && open.a === a && !open.closing) viewer.classList.add("ready");
     }, function () {});
 
-    if (a.fake) {
-      vFrame.srcdoc = FAKE_DOC.replace("%s", esc(a.name));
-      return;
-    }
-    Promise.all([loadText("artifacts/" + a.id + ".html"), ready]).then(function (got) {
+    mountSheet(a);
+  }
+
+  /* What goes in the sheet: the instance's own render when this card has a
+     tool share, the file in artifacts/ otherwise. Both wait on `ready`,
+     because which one it is is a thing shares.json knows. Kept apart from
+     openArt so the panel can swap a card's source without the sheet having
+     to close and fly open again. */
+  function mountSheet(a) {
+    ready.then(function () {
       if (!open || open.a !== a) return;
-      vSize.textContent = kb(got[0]);
-      vFrame.srcdoc = inject(got[0], cspMeta(a.origins || []) + shim(a.id, rows[a.id] || {}, false));
-    }, function (err) {
-      if (!open || open.a !== a) return;
-      vFrame.srcdoc = '<p style="font:14px/1.5 system-ui,sans-serif;padding:24px;color:#585F69">' +
-        String(err.message).replace(/[&<>]/g, "") + "</p>";
+      var live = shareOf(a.id, "tool");
+
+      if (live) {
+        vSize.textContent = "";                  // the bytes are the instance's to know
+        vFrame.removeAttribute("srcdoc");
+        vFrame.src = live;
+        return;
+      }
+      if (a.fake) {
+        vFrame.removeAttribute("src");
+        vFrame.srcdoc = FAKE_DOC.replace("%s", esc(a.name));
+        return;
+      }
+      return loadText("artifacts/" + a.id + ".html").then(function (text) {
+        if (!open || open.a !== a) return;
+        vSize.textContent = kb(text);
+        vFrame.removeAttribute("src");
+        vFrame.srcdoc = inject(text, cspMeta(a.origins || []) + shim(a.id, rows[a.id] || {}, false));
+      }, function (err) {
+        if (!open || open.a !== a) return;
+        vFrame.removeAttribute("src");
+        vFrame.srcdoc = '<p style="font:14px/1.5 system-ui,sans-serif;padding:24px;color:#585F69">' +
+          String(err.message).replace(/[&<>]/g, "") + "</p>";
+      });
     });
   }
 
@@ -1417,6 +1600,7 @@ footer{border-top:1.5px solid var(--hair)}
       viewer.close();
       flight.cancel();
       vFrame.removeAttribute("srcdoc");          // ends the tool, and any sound it was making
+      vFrame.src = "about:blank";                // a share arrives as a src, and only a navigation ends one
       history.replaceState(null, "", location.pathname + location.search);
       open = null;
       if (!o.card) return;
@@ -1504,6 +1688,306 @@ footer{border-top:1.5px solid var(--hair)}
 
   if (!NOLIVE && location.hash.length > 1 && BY_ID[location.hash.slice(1)]) {
     ready.then(function () { openArt(location.hash.slice(1)); });
+  }
+
+  /* ── the shares panel ───────────────────────────────────────────────────
+     A serving-time tool rather than part of the page. It appears when the
+     wall is served from localhost, or when ?shares is asked for, and nowhere
+     else, so a deployed wall never carries it and its styles cost a visitor
+     nothing. Every card gets two boxes. Fill one and that card renders from
+     the instance; empty it and the card goes back to the file in artifacts/,
+     as the wall has always done. Save writes shares.json through serve.py,
+     the way edit.html writes copy.json, and falls back to downloading the
+     file when whatever is serving this does not accept a write.
+     ─────────────────────────────────────────────────────────────────────── */
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var ASKED = /[?&]shares\b/.test(location.search);
+  if (!NOLIVE && (LOCAL || ASKED)) ready.then(sharesPanel);
+
+  function sharesPanel() {
+    var style = document.createElement("style");
+    style.textContent =
+      ".sp-btn{position:fixed;right:16px;bottom:16px;z-index:60;padding:9px 14px;" +
+      "font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;" +
+      "background:#fff;color:#16181C;border:1.5px solid #16181C;border-radius:2px;cursor:pointer;" +
+      "box-shadow:4px 7px 16px rgba(22,24,28,.28)}" +
+      ".sp-btn:hover{background:#16181C;color:#E2E4DE}" +
+      ".sp{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:61;display:none;" +
+      "flex-direction:column;background:#fff;color:#16181C;border-left:1.5px solid #16181C;" +
+      "box-shadow:-14px 0 60px rgba(22,24,28,.24);font:400 12px/1.5 ui-monospace,Menlo,monospace}" +
+      ".sp.on{display:flex}" +
+      ".sp-top{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#E2E4DE;" +
+      "border-bottom:1.5px solid #16181C;flex:0 0 auto}" +
+      ".sp-top h2{margin:0;font:800 14px Archivo,Helvetica Neue,Arial,sans-serif;letter-spacing:.02em}" +
+      ".sp-said{margin-left:auto;color:#23559E;font-size:11px;letter-spacing:.06em}" +
+      ".sp-top button{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;" +
+      "text-transform:uppercase;padding:8px 10px;border:1.5px solid #16181C;border-radius:2px;" +
+      "background:#fff;color:#16181C;cursor:pointer}" +
+      ".sp-top button:hover:not(:disabled){background:#16181C;color:#E2E4DE}" +
+      ".sp-top button:disabled{opacity:.4;cursor:default}" +
+      ".sp-top button.go{background:#23559E;border-color:#23559E;color:#fff}" +
+      ".sp-top button.go:hover:not(:disabled){background:#1A4076;color:#fff}" +
+      ".sp-org{padding:10px 14px;border-bottom:1.5px solid #16181C;background:#F7F8F5}" +
+      ".sp-list{flex:1;min-height:0;overflow:auto}" +
+      ".sp-row{padding:10px 14px;border-bottom:1px solid #EDEFEA}" +
+      ".sp-row:focus-within{background:#F7F8F5}" +
+      ".sp-h{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}" +
+      ".sp-n{font-weight:500}" +
+      ".sp-tag{margin-left:auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9AA0A8}" +
+      ".sp-tag.on{color:#23559E}" +
+      ".sp-slot{color:#9AA0A8;font-weight:400}" +
+      ".sp-lbl{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9AA0A8}" +
+      ".sp-lbl + .sp-lbl{margin-top:6px}" +
+      ".sp input{width:100%;display:block;margin-top:3px;padding:6px 8px;" +
+      "font:400 11px/1.4 ui-monospace,Menlo,monospace;color:#16181C;" +
+      "border:1.5px solid #DFE1DC;border-radius:2px;background:#fff}" +
+      ".sp input:focus{outline:2px solid #DE281D;outline-offset:1px;border-color:#16181C}" +
+      ".sp-row.changed .sp-n::before{content:'';display:inline-block;width:6px;height:6px;" +
+      "background:#DE281D;margin-right:6px}" +
+      ".sp-foot{flex:0 0 auto;padding:9px 14px;background:#16181C;color:#E2E4DE;" +
+      "font-size:11px;letter-spacing:.04em}";
+    document.head.appendChild(style);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sp-btn";
+    btn.textContent = "Shares";
+
+    var box = document.createElement("div");
+    box.className = "sp";
+    box.innerHTML =
+      '<div class="sp-top"><h2>Shares</h2><span class="sp-said"></span>' +
+      '<button type="button" class="sp-revert" disabled>Revert</button>' +
+      '<button type="button" class="go sp-save" disabled>Save</button>' +
+      '<button type="button" class="sp-close">Close</button></div>' +
+      '<div class="sp-org"><label class="sp-lbl">Instance origin' +
+      '<input class="sp-origin" type="url" spellcheck="false" placeholder="https://exhibit.dizzard.net">' +
+      "</label></div>" +
+      '<div class="sp-list"></div><div class="sp-foot"></div>';
+    document.body.appendChild(btn);
+    document.body.appendChild(box);
+
+    var list = box.querySelector(".sp-list");
+    var said = box.querySelector(".sp-said");
+    var save = box.querySelector(".sp-save");
+    var revert = box.querySelector(".sp-revert");
+    var foot = box.querySelector(".sp-foot");
+    var originBox = box.querySelector(".sp-origin");
+    var rowsEl = {};
+    var disk = "";                               // the baseline, taken once the rows exist
+
+    function snap() { return JSON.stringify(SHARES); }
+    function entry(id) {
+      var s = SHARES.shares || (SHARES.shares = {});
+      var e = s[id] || (s[id] = { tool: "", widget: "" });
+      if (typeof e.tool !== "string") e.tool = "";
+      if (typeof e.widget !== "string") e.widget = "";
+      return e;
+    }
+    function tell(text) {
+      said.textContent = text;
+      clearTimeout(tell._t);
+      if (text) tell._t = setTimeout(function () { said.textContent = ""; }, 6000);
+    }
+
+    originBox.value = SHARES.origin || "";
+    originBox.addEventListener("change", function () {
+      SHARES.origin = originBox.value.trim();
+      // Every bare path hangs off the origin, so all of them just moved.
+      WALL.forEach(function (a) { apply(a.id); });
+      mark();
+    });
+
+    WALL.forEach(function (a) {
+      var e = entry(a.id);
+      var row = document.createElement("div");
+      row.className = "sp-row";
+      row.innerHTML =
+        '<div class="sp-h"><span class="sp-n"></span><span class="sp-slot"></span>' +
+        '<span class="sp-tag"></span></div>' +
+        '<label class="sp-lbl">Tool<input data-k="tool" type="text" spellcheck="false" ' +
+        'placeholder="/s/&hellip; or a full URL"></label>' +
+        '<label class="sp-lbl">Widget<input data-k="widget" type="text" spellcheck="false" ' +
+        'placeholder="empty takes the share above, plus /widget"></label>';
+      row.querySelector(".sp-n").textContent = nameOf(a);
+      [].forEach.call(row.querySelectorAll("input"), function (i) {
+        i.value = e[i.dataset.k] || "";
+        // On change rather than on input: every keystroke would reload a frame.
+        i.addEventListener("change", function () {
+          var was = shareUrl(e.tool);
+          e[i.dataset.k] = i.value.trim();
+          apply(a.id);
+          mark();
+          // Another tool share is another artifact, so whatever the last one
+          // called itself is now the wrong name on the card. Ask about this one.
+          if (i.dataset.k === "tool" && shareUrl(e.tool) !== was) {
+            delete e.name;
+            delete e.origins;
+            peek(a);
+          }
+        });
+      });
+      list.appendChild(row);
+      rowsEl[a.id] = row;
+    });
+
+    /* Ask the server what a share calls itself, and what its policy lets it
+       reach. The page cannot look for itself: a share sends no
+       Access-Control-Allow-Origin, and its frame is sandboxed and
+       cross-origin, so its document is shut to us. serve.py is under no such
+       rule, and hands back a title and an allowlist. */
+    function peek(a) {
+      var e = entry(a.id);
+      var url = shareUrl(e.tool);
+      if (!url) {
+        delete e.name;
+        delete e.origins;
+        var bare = cardOf(a.id);
+        if (bare) relabel(bare);
+        mark();
+        return;
+      }
+      tell("reading " + (nameOf(a) || a.id));
+      fetch("peek?url=" + encodeURIComponent(url)).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (got) {
+        if (shareUrl(entry(a.id).tool) !== url) return;   // the box has moved on
+        if (got.name) e.name = got.name;
+        if (got.origins && got.origins.length) e.origins = got.origins;
+        else delete e.origins;
+
+        var card = cardOf(a.id);
+        if (card) relabel(card);
+        if (open && open.a.id === a.id) {                 // the sheet is showing it
+          vTitle.textContent = nameOf(a);
+          vPosture.innerHTML = posture(a);
+        }
+        mark();
+        tell(got.name ? "read " + got.name : "that share has no title");
+      }, function (err) {
+        tell("could not read that share: " + err.message);
+      });
+    }
+
+    /* A share nobody has read yet gives its name up now. This is what fills
+       the wall in when shares.json was written by hand. */
+    WALL.forEach(function (a) {
+      var seeded = entry(a.id);
+      if (shareUrl(seeded.tool) && !seeded.name) peek(a);
+    });
+
+    // One card's source changed. Redraw its face, and the sheet too if that
+    // is the artifact standing open.
+    function apply(id) {
+      var card = cardOf(id);
+      if (card) renderWidget(card);
+      if (open && open.a.id === id) mountSheet(open.a);
+    }
+
+    function mark() {
+      var live = 0;
+      WALL.forEach(function (a) {
+        var e = entry(a.id), row = rowsEl[a.id], tag = row.querySelector(".sp-tag");
+        // Through shareOf, so a derived tile counts as the live tile it is.
+        var tool = !!shareOf(a.id, "tool"), tile = !!shareOf(a.id, "widget");
+        if (tool || tile) live++;
+        tag.textContent = tool && tile ? "live, live tile"
+          : tool ? "live"
+          : tile ? "live tile"
+          : a.fake ? "placeholder"
+          : a.widget ? "local" : "local, no tile";
+        tag.classList.toggle("on", tool || tile);
+        // The share's own name leads once it is known, with the slot it fills
+        // beside it, because the two disagree more often than they agree.
+        var shown = nameOf(a);
+        row.querySelector(".sp-n").textContent = shown;
+        row.querySelector(".sp-slot").textContent = shown === a.name ? "" : a.name;
+      });
+      var dirty = snap() !== disk;
+      save.disabled = revert.disabled = !dirty;
+      foot.textContent = live + (live === 1 ? " card" : " cards") + " from the instance, " +
+        (WALL.length - live) + " from artifacts/" + (dirty ? ", unsaved" : "") + ".";
+    }
+
+    save.addEventListener("click", function () {
+      save.disabled = true;
+      tell("saving");
+      var settled = false;
+      var giveUp = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        mark();
+        tell("no answer from the server");
+      }, 8000);
+
+      var body = JSON.stringify(SHARES, null, 2) + "\n";
+      fetch("shares.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: body
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        if (settled) return;
+        settled = true;
+        clearTimeout(giveUp);
+        disk = snap();
+        mark();
+        tell("saved to shares.json");
+      }).catch(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(giveUp);
+        mark();
+        tell("no writer here, downloading instead");
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+        a.download = "shares.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    });
+
+    revert.addEventListener("click", function () {
+      var was = JSON.parse(disk);
+      SHARES.origin = was.origin || "";
+      SHARES.shares = was.shares || {};
+      originBox.value = SHARES.origin;
+      WALL.forEach(function (a) {
+        var e = entry(a.id);
+        [].forEach.call(rowsEl[a.id].querySelectorAll("input"), function (i) {
+          i.value = e[i.dataset.k] || "";
+        });
+        apply(a.id);
+      });
+      mark();
+      tell("reverted");
+    });
+
+    function show(on) {
+      box.classList.toggle("on", on);
+      btn.hidden = on;
+      if (on) originBox.focus();
+    }
+    btn.addEventListener("click", function () { show(true); });
+    box.querySelector(".sp-close").addEventListener("click", function () { show(false); });
+    addEventListener("keydown", function (e) {
+      // The sheet owns Escape while a tool is open; the dialog closes first.
+      if (e.key === "Escape" && !open && box.classList.contains("on")) show(false);
+    });
+    addEventListener("beforeunload", function (e) {
+      if (snap() === disk) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    /* Building the rows gave every card an entry, including the placeholders
+       shares.json has never mentioned. That is a change to SHARES, so the
+       baseline belongs here and not above them, or the panel opens already
+       insisting it has something to save. */
+    disk = snap();
+    mark();
+    show(ASKED);
   }
 })();
 </script>
