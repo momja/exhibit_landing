@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 
 <style>
 /* ── Exhibit, the wall ──────────────────────────────────────────────────────
@@ -129,7 +129,9 @@ a{color:inherit}
    A grid of --cols columns. The name takes the middle of rows two and three,
    so no card ever sits behind it. The script fills the rest in order, cuts a
    few holes into the rows under the name so the wall frays instead of
-   stopping, and fades everything past --solid into the plaster.
+   stopping, and hands each card its own --fade so the bottom rows go into
+   the plaster one card at a time. No gradient runs across the grid: a
+   gradient cuts cards in half at whatever height it reaches.
    ──────────────────────────────────────────────────────────────────────── */
 .wall{
   --cols:2;
@@ -138,8 +140,6 @@ a{color:inherit}
   gap:clamp(10px,1.05vw,16px);
   max-width:1560px;margin-inline:auto;
   padding:clamp(16px,2.2vw,30px) clamp(16px,2.2vw,30px) 0;
-  -webkit-mask-image:linear-gradient(to bottom,#000 var(--solid,70%),transparent 100%);
-          mask-image:linear-gradient(to bottom,#000 var(--solid,70%),transparent 100%);
 }
 @media (min-width:640px){.wall{--cols:4}}
 @media (min-width:1024px){.wall{--cols:6}}
@@ -191,7 +191,14 @@ a{color:inherit}
   /* Span two rows: the lines get a two-card-tall track to live in, so rows 3
      and 4 both stay card-height and the vertical gaps match the horizontal. */
   .lede{grid-column:3 / 5;grid-row:3 / span 2;align-self:center;padding-bottom:0}
-  .lede .sub{font-size:clamp(1.02rem,1.25vw,1.2rem);line-height:1.28;max-width:32ch}
+  /* Two stacked sentences that fill the two cells they sit in rather than
+     floating in the middle of them: no max-width, and a size tied to the
+     column. text-wrap:balance breaks at the full stop on its own, because
+     the two sentences are nearly the same length. The column is ~31% of the
+     viewport until the wall hits its 1560px max-width, where two cells and a
+     gap settle at 489px; the clamp's ceiling is the size that still lands
+     two lines inside that, with a third never earned. */
+  .lede .sub{font-size:clamp(1.7rem,3.33vw,3.27rem);line-height:1.12;max-width:none}
   .lede .join-box{max-width:360px;margin-top:12px}
   .lede .join input{padding:10px 12px;font-size:.92rem}
   .lede .join button{padding:0 16px;font-size:.9rem}
@@ -239,12 +246,14 @@ a{color:inherit}
   container-type:inline-size;
   background:#fff;color:#111;border-radius:10px;overflow:hidden;
   box-shadow:0 1px 3px rgba(0,0,0,.08);
-  opacity:var(--dim);filter:grayscale(.55);
+  opacity:calc(var(--dim) * var(--fade,1));filter:grayscale(.55);
   transition:opacity .2s ease,filter .2s ease,transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease;
 }
 @media (hover:none){.card{--dim:.72;filter:none}}
+/* Pointing at a card lifts it to its own ceiling, not past it: one in the
+   fray brightens as far as it has left. */
 .card:hover,.card:has(.title:focus-visible),.card.fresh{
-  opacity:1;filter:none;transform:translate(-3px,-3px);box-shadow:var(--sh-card);
+  opacity:var(--fade,1);filter:none;transform:translate(-3px,-3px);box-shadow:var(--sh-card);
 }
 .card:has(.title:focus-visible){outline:2.5px solid var(--red);outline-offset:3px}
 .card.fresh{transition-duration:.12s}
@@ -328,6 +337,15 @@ a{color:inherit}
 .point p a:hover{color:var(--ink);text-decoration-color:var(--red)}
 .point code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace}
 .pt{min-width:0}
+.pc p+p{margin-top:1em}
+/* The first point leads with its picture: the picture takes the wide column
+   and drops the 420px cap the others keep, and on a wide screen it stays in
+   view while the three paragraphs beside it scroll past. */
+.lead .view{max-width:none}
+@media (min-width:860px){
+  .point.lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+  .lead .pt{position:sticky;top:clamp(16px,4vh,48px)}
+}
 
 /* ── the pictures beside the words ──────────────────────────────────────────
    One small loop per point, in HTML and CSS. Every length is in cqw, a
@@ -371,49 +389,237 @@ a{color:inherit}
 @keyframes k-type{from{width:0}}
 @keyframes k-from{from{translate:var(--fx,0) var(--fy,0)}}
 @keyframes k-sweep{0%{opacity:1;translate:-100% 0}100%{opacity:1;translate:100% 0}}
+@keyframes k-pulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes k-blink{0%,100%{opacity:1}46%,54%{opacity:.12}}
 
-/* 1. One file: three parts written into one sheet, then it runs. */
-.vf-file{left:4cqw;top:5cqw;width:39cqw;height:52cqw}
-.vf-name{padding:1.8cqw 2.4cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
-.vf-blk{margin:2.2cqw 2.4cqw 0;padding:1.3cqw 1.8cqw 1.5cqw;border-radius:.7cqw;font-size:2.3cqw}
-.vf-blk span{display:block}
-.vf-blk i{display:block;width:78%;height:1.1cqw;margin-top:.9cqw;border-radius:.55cqw;background:rgba(22,24,28,.32);transform-origin:left}
-.vf-blk i + i{width:50%}
-.vf-style{background:#FAE317}
-.vf-body{background:#23559E;color:#fff}
-.vf-script{background:#DE281D;color:#fff}
-.vf-body i,.vf-script i{background:rgba(255,255,255,.6)}
-.vf-arrow{position:absolute;left:46cqw;top:31cqw;width:9.5cqw;height:.5cqw;background:var(--ink);transform-origin:left}
-.vf-arrow::after{content:"";position:absolute;right:.1cqw;top:50%;width:2.2cqw;height:2.2cqw;margin-top:-1.1cqw;
-  border-top:.5cqw solid var(--ink);border-right:.5cqw solid var(--ink);transform:rotate(45deg)}
-.vf-tool{left:58cqw;top:11cqw;width:38cqw;height:42cqw}
-.vf-th{padding:1.6cqw 2.2cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
-.vf-big{padding:1.8cqw 2.2cqw 0;font-size:6.4cqw;font-weight:700;letter-spacing:-.03em;line-height:1}
-.vf-big small{margin-left:.8cqw;font-size:2.4cqw;font-weight:500;letter-spacing:0;color:#6E757E}
-.vf-bars{position:absolute;left:2.2cqw;right:2.2cqw;bottom:2.2cqw;height:13cqw;display:flex;align-items:flex-end;gap:1.1cqw}
-.vf-bars i{flex:1;background:#BFCDE3;border-radius:.4cqw .4cqw 0 0;transform-origin:bottom}
-.vf-bars i:last-child{background:#23559E}
-.vf-style i{--in:k-grow-x .45s .3s var(--ease) both}
-.vf-style i + i{--in:k-grow-x .35s .6s var(--ease) both}
-.vf-body i{--in:k-grow-x .45s 1s var(--ease) both}
-.vf-body i + i{--in:k-grow-x .35s 1.3s var(--ease) both}
-.vf-script i{--in:k-grow-x .45s 1.7s var(--ease) both}
-.vf-script i + i{--in:k-grow-x .35s 2s var(--ease) both}
-.vf-arrow{--in:k-grow-x .5s 2.7s var(--ease) both}
-.vf-tool{--in:k-rise .5s 3.4s var(--ease) both}
-.vf-bars i:nth-child(1){height:34%;--in:k-grow-y .6s 3.9s var(--ease) both}
-.vf-bars i:nth-child(2){height:22%;--in:k-grow-y .6s 3.96s var(--ease) both}
-.vf-bars i:nth-child(3){height:48%;--in:k-grow-y .6s 4.02s var(--ease) both}
-.vf-bars i:nth-child(4){height:41%;--in:k-grow-y .6s 4.08s var(--ease) both}
-.vf-bars i:nth-child(5){height:60%;--in:k-grow-y .6s 4.14s var(--ease) both}
-.vf-bars i:nth-child(6){height:52%;--in:k-grow-y .6s 4.2s var(--ease) both}
-.vf-bars i:nth-child(7){height:92%;--in:k-grow-y .6s 4.26s var(--ease) both}
+/* 1. Built for someone: "A ___ for ___", and a list only that owner would
+   keep. The kind of artifact sits on a fixed blank between "A" and "for", so
+   the two words never move; "for" sits on the card's center line. Each owner
+   stays 5.5s, a click skips to the next, and the loop never fades out: the
+   last owner leaves the way the others do and the first comes straight back.
+   The first owner is also the resting frame. The picture's own script picks
+   an item or two to check off on every pass. Generated from the workshop's
+   gen9.py; every rule is scoped to .vo. */
+.vo .pc{border-radius:1.6cqw}
+.vo .ch{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw;padding:1.6cqw 2.2cqw;font-size:2.6cqw;font-weight:700;border-bottom:.3cqw solid #E3E5E0}
+.vo .ch small{font-size:1.6cqw;font-weight:500;color:#6E757E;white-space:nowrap}
+.vo .sec{height:3.4cqw;margin:0 2.2cqw;padding-top:1.3cqw;font-size:1.4cqw;font-weight:600;color:#8A9098;text-transform:uppercase;letter-spacing:.05em;overflow:hidden;white-space:nowrap}
+.vo .it{display:flex;align-items:center;gap:1.3cqw;min-height:4.6cqw;margin:0 2.2cqw;border-bottom:.25cqw solid #EEEFEC;font-size:2.1cqw;font-weight:500}
+.vo .it:last-child{border-bottom:0}
+.vo .it > span{position:relative;white-space:nowrap}
+.vo .bx{position:relative;flex:none;width:2.7cqw;height:2.7cqw;border:.35cqw solid var(--ink);border-radius:.55cqw}
+.vo .bx b{position:absolute;inset:-.35cqw;border-radius:.55cqw;background:#23559E}
+.vo .bx b::after{content:"";position:absolute;left:.95cqw;top:.4cqw;width:.8cqw;height:1.45cqw;border:solid #fff;border-width:0 .4cqw .4cqw 0;rotate:45deg}
+.vo .it u{position:absolute;left:-.3cqw;right:-.3cqw;top:50%;height:.3cqw;margin-top:-.15cqw;background:#6E757E;transform-origin:left}
+.vo .nt{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#23559E;font-size:2cqw;white-space:nowrap}
+.vo .it .nt{margin-left:auto}
+.vo .mk{position:relative;isolation:isolate}
+.vo .mk > i{position:absolute;left:-.4cqw;right:-.4cqw;top:12%;bottom:4%;z-index:-1;border-radius:.4cqw;background:rgba(250,227,23,.6);transform-origin:left}
+@keyframes sec-open{from{height:0;padding-top:0;opacity:0}}
+.vo .tag2{position:absolute;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em;text-align:center}
+.vo .amt{margin-left:auto;font-weight:700}
+.vo .who{min-width:5.5cqw;text-align:right;font-size:1.6cqw;color:#6E757E}
+.vo .owe{margin:1.4cqw 2.2cqw 0;padding:.9cqw 1.2cqw;border-radius:.8cqw;background:#FFF2C2;font-size:1.8cqw;font-weight:600}
+.vo .joe .ch{font-size:3.4cqw}
+.vo .joe .it{min-height:6.2cqw;font-size:3cqw;font-weight:600}
+.vo .joe .bx{width:3.6cqw;height:3.6cqw}
+.vo .callb{margin:1.8cqw 2.2cqw 0;padding:1.2cqw;border-radius:1.2cqw;background:#23559E;color:#fff;font-size:2.8cqw;font-weight:700;text-align:center}
+.vo .lbl{position:absolute;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em;text-align:center}
+.vo .c3{top:5cqw;width:29.6cqw;height:43cqw}
+.vo .c3 .ch{font-size:2.1cqw;padding:1.3cqw 1.6cqw}
+.vo .c3 .ch small{font-size:1.4cqw}
+.vo .c3 .sec,.vo .c3 .it{margin-left:1.6cqw;margin-right:1.6cqw}
+.vo .c3 .sec{font-size:1.25cqw;height:3cqw;padding-top:1.1cqw}
+.vo .c3 .it{min-height:4cqw;font-size:1.75cqw;gap:1cqw}
+.vo .c3 .bx{width:2.3cqw;height:2.3cqw}
+.vo .c3 .bx b::after{left:.75cqw;top:.3cqw;width:.7cqw;height:1.2cqw}
+.vo .c3 .nt{font-size:1.6cqw}
+.vo .c3 .who{min-width:4.4cqw;font-size:1.4cqw}
+.vo .c3 .owe{margin:1.2cqw 1.6cqw 0;font-size:1.6cqw}
+.vo .c3.joe .ch{font-size:2.9cqw}
+.vo .c3.joe .it{min-height:5.6cqw;font-size:2.6cqw}
+.vo .c3.joe .bx{width:3.1cqw;height:3.1cqw}
+.vo .c3.joe .callb{margin:1.6cqw 1.6cqw 0;font-size:2.4cqw}
+.vo .x1{left:3cqw}
+.vo .x2{left:35.2cqw}
+.vo .x3{left:67.4cqw}
+.vo .c3l{top:50cqw;width:29.6cqw}
+.vo .avs{display:block;width:100%;height:100%}
+.vo .ob.mia{background:#FFF6E9;border-color:#8C3A1E}
+.vo .mia .ch{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#8C3A1E;border-color:#F0DCC4}
+.vo .mia .it{border-color:#F0DCC4}
+.vo .mia .bx{border-color:#8C3A1E;border-radius:50%}
+.vo .mia .nt{color:#B4452A}
+.vo .ob.dog{background:#FFF2C2;border-color:#8C5A2B;border-width:.6cqw;border-radius:3cqw}
+.vo .dog .ch{font-weight:900;color:#8C5A2B;border-color:#F0DDA0}
+.vo .dog .it{font-weight:800;border-color:#F0DDA0}
+.vo .dog .bx{border-color:#8C5A2B;border-radius:1cqw}
+.vo .dog .nt{font-family:Archivo,sans-serif;font-style:normal;font-weight:700;color:#C4552D}
+.vo .walk{margin:1.4cqw 1.6cqw 0;padding:.9cqw;border-radius:5cqw;background:#FF7A1A;color:#fff;font-weight:900;text-align:center;border:.35cqw solid #8C5A2B}
+.vo .ob.zorp{background:#1F2530;border-color:#7ED957;color:#7ED957}
+.vo .zorp .ch,.vo .zorp .it,.vo .zorp .amt,.vo .zorp .beam{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.vo .zorp .ch{border-color:#2F3A48;letter-spacing:.06em}
+.vo .zorp .ch small{color:#9FE38A}
+.vo .zorp .it{border-color:#2F3A48}
+.vo .zorp .bx{border-color:#7ED957;border-radius:0}
+.vo .zorp .nt{color:#FAE317}
+.vo .beam{margin:1.4cqw 1.6cqw 0;padding:.9cqw;border-radius:.4cqw;background:#7ED957;color:#1F2530;font-weight:800;text-align:center;box-shadow:0 0 2cqw rgba(126,217,87,.55)}
+.vo .ob.cat{background:#F5F0FD;border-color:#6B4FB3;border-radius:3cqw}
+.vo .cat .ch{color:#6B4FB3;border-color:#E3D8F7}
+.vo .cat .it{border-color:#E3D8F7}
+.vo .cat .bx{border-color:#6B4FB3;border-radius:50%}
+.vo .cat .nt{color:#6B4FB3}
+.vo .ob.bot{background:#E9EDF1;border-color:#4A5A6A;border-radius:.3cqw}
+.vo .bot .ch,.vo .bot .it,.vo .bot .amt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.vo .bot .ch{color:#2F3E4E;letter-spacing:.05em;background:#D5DDE5;border-color:#B8C4D0}
+.vo .bot .it{border-color:#C9D2DB}
+.vo .bot .bx{border-radius:0;border-color:#4A5A6A}
+.vo .bot .nt{font-family:ui-monospace,Menlo,monospace;font-style:normal;color:#4A7A9A}
+.vo .ob.boo{background:rgba(255,255,255,.78);border:.45cqw dashed #6E86A8}
+.vo .boo .ch{color:#4F6788;border-color:#DCE5F2}
+.vo .boo .it{color:#4F6788;border-color:#E8EEF6}
+.vo .boo .bx{border-color:#6E86A8;border-style:dashed}
+.vo .boo .nt{color:#8AA0BE}
+.vo .ob.fern{background:#EEF8EF;border-color:#2E7A4A;border-radius:2.4cqw}
+.vo .fern .ch{color:#2E7A4A;border-color:#D2EAD6}
+.vo .fern .it{border-color:#D2EAD6}
+.vo .fern .bx{border-color:#2E7A4A;border-radius:50% 0 50% 0}
+.vo .fern .nt{color:#3E8E5C}
+.vo .ob.octo{background:#FFF1EE;border-color:#C4452A;border-radius:2.6cqw}
+.vo .octo .ch{color:#C4452A;border-color:#FAD2CA}
+.vo .octo .it{border-color:#FAD2CA}
+.vo .octo .bx{border-color:#C4452A;border-radius:50%}
+.vo .octo .nt{color:#C4452A}
+.vo .rose .ch{font-size:3.3cqw;font-weight:900}
+.vo .rose .it{min-height:6cqw;font-size:2.7cqw;font-weight:700;border-bottom:.35cqw solid #16181C}
+.vo .rose .bx{width:3.3cqw;height:3.3cqw;border-width:.5cqw}
+.vo .rose{border-width:.7cqw}
+.vo .rose .nt{font-size:2.2cqw;color:#7B4FD8}
+.vo .ob.leo{background:#FFFBEA;border-color:#DE281D}
+.vo .leo .ch,.vo .leo .it{font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",cursive;color:#DE281D}
+.vo .leo .it{color:#23559E}
+.vo .leo .bx{border-color:#DE281D;border-radius:1cqw;rotate:-6deg}
+.vo .leo .nt{color:#E3A100;font-family:inherit;font-style:normal}
+.vo .ob.sam{border-color:#23559E}
+.vo .sam .ch{color:#23559E;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:2.4cqw}
+.vo .big2{margin:1.6cqw 2.2cqw 0;font-size:5.2cqw;font-weight:800;letter-spacing:-.02em;line-height:1}
+.vo .big2 small{margin-left:.8cqw;font-size:2cqw;font-weight:500;color:#6E757E;letter-spacing:0}
+.vo .bars2{display:flex;align-items:flex-end;gap:.9cqw;height:8cqw;margin:1.6cqw 2.2cqw 0}
+.vo .bars2 i{flex:1;border-radius:.4cqw .4cqw 0 0;background:#BFCDE3}
+.vo .bars2 i:last-child{background:#23559E}
+.vo .meter{height:1.6cqw;margin:1.4cqw 2.2cqw 0;border-radius:.8cqw;background:#D5DDE5;overflow:hidden}
+.vo .meter i{display:block;height:100%;background:#2E9E5B}
+.vo .dots{display:flex;gap:.6cqw;margin-left:auto}
+.vo .dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;border:.3cqw solid currentColor;opacity:.9}
+.vo .dots i.f{background:currentColor}
+.vo .foot{margin:1.4cqw 2.2cqw 0;font-size:1.9cqw;font-weight:600;color:#6E757E}
+@keyframes vo-in{from{opacity:0;translate:0 2cqw}to{opacity:1;translate:0 0}}
+@keyframes vo-out{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -2cqw}}
+.view.vo.play .k{animation:var(--in)}
+.vo .hl{position:absolute;left:0;right:0;top:2.4cqw;display:flex;justify-content:center;align-items:center;gap:1.1cqw;font-size:3.5cqw;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.view.vo{cursor:pointer}
+.vo .stage{position:absolute;left:0;top:0;width:80cqw;height:50cqw;transform:scale(1.25);transform-origin:0 0}
+.vo .gw{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:1.6cqw 2.2cqw .6cqw}
+.vo .fr{margin:0}
+.vo .fr svg{display:block;width:100%;height:auto;aspect-ratio:1;border:.7cqw solid #6B3A2A;outline:.25cqw solid #16181C;box-shadow:0 .5cqw 1cqw rgba(22,24,28,.2)}
+.vo .fr figcaption{margin-top:.9cqw;font-size:1.5cqw;font-weight:700;line-height:1.2;color:#C4452A}
+.vo .fr figcaption i{display:block;font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#8A5A50}
+.vo .hl{left:4cqw;right:auto;justify-content:flex-start}
+.vo .lft{display:flex;align-items:center;gap:1.1cqw}
+.vo .ks{justify-items:center;padding:.74cqw .8cqw .35cqw;border-bottom:.45cqw solid #16181C}
+.vo .ns{justify-items:start;justify-self:start}
+.vo .ns > *{display:flex;align-items:center;gap:1.1cqw}
+.vo .amp{font-weight:800;color:#16181C}
+.vo .rav{display:block;flex:none;width:3.2cqw;height:3.2cqw;margin-left:1cqw}
+.vo .it .nt + .rav{margin-left:1cqw}
+.vo .it > span:not(.nt) + .rav{margin-left:auto}
+.vo .ob.duo{border-color:#16181C}
+.vo .duo{--ck:#23559E}
+.vo .kw{position:relative}
+.vo .ku{position:absolute;left:0;right:0;bottom:-.5cqw;height:.45cqw;border-radius:.25cqw;background:#16181C;transform-origin:left}
+.vo .who2{color:#23559E}
+.vo .avi{display:block;flex:none;width:6cqw;height:6cqw}
+.vo .tcd{left:4cqw;top:12cqw;width:48cqw;height:auto;padding-bottom:1.4cqw;transform-origin:50% 0}
+.vo .tcd .ch{font-size:3cqw}
+.vo .tcd .it{min-height:5.7cqw;font-size:2.5cqw}
+.vo .tcd .nt{font-size:2.25cqw}
+.vo .tcd .walk,.vo .tcd .beam{margin:2cqw 2.2cqw 0;font-size:2.5cqw}
+.vo .rose.tcd .ch{font-size:3.4cqw}
+.vo .rose.tcd .it{font-size:2.8cqw;min-height:6.4cqw}
+.vo .bx b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat,var(--ck,#23559E);border-radius:inherit}
+.vo .bx b::after{content:none}
+.vo .mia{--ck:#8C3A1E}
+.vo .dog{--ck:#8C5A2B}
+.vo .zorp{--ck:#7ED957}
+.vo .cat{--ck:#6B4FB3}
+.vo .bot{--ck:#4A5A6A}
+.vo .boo{--ck:#6E86A8}
+.vo .fern{--ck:#2E7A4A}
+.vo .octo{--ck:#C4452A}
+.vo .rose{--ck:#16181C}
+.vo .leo{--ck:#DE281D}
+.vo .zorp .bx b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%231F2530' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat,var(--ck)}
+.vo .zorp .it u{background:#7ED957}
+.vo .cd0 .late1{--in:k-open .45s 1.60s var(--ease) both}
+.vo .cd0 .late2{--in:k-open .45s 3.10s var(--ease) both}
+.vo .kd0{opacity:1;--in:vo-in 0.35s 0.00s var(--ease) both,vo-out .28s 5.20s ease-in forwards}
+.vo .nm0{opacity:1;--in:vo-in 0.35s 0.00s var(--ease) both,vo-out .28s 5.20s ease-in forwards}
+.vo .cd0{opacity:1;--in:vo-in 0.45s 0.10s var(--ease) both,vo-out .28s 5.25s ease-in forwards}
+.vo .cd1 .late1{--in:k-open .45s 7.10s var(--ease) both}
+.vo .cd1 .late2{--in:k-open .45s 8.60s var(--ease) both}
+.vo .kd1{opacity:0;--in:vo-in 0.35s 5.50s var(--ease) both,vo-out .28s 10.70s ease-in forwards}
+.vo .nm1{opacity:0;--in:vo-in 0.35s 5.50s var(--ease) both,vo-out .28s 10.70s ease-in forwards}
+.vo .cd1{opacity:0;--in:vo-in 0.45s 5.60s var(--ease) both,vo-out .28s 10.75s ease-in forwards}
+.vo .cd2 .late1{--in:k-open .45s 12.60s var(--ease) both}
+.vo .cd2 .late2{--in:k-open .45s 14.10s var(--ease) both}
+.vo .kd2{opacity:0;--in:vo-in 0.35s 11.00s var(--ease) both,vo-out .28s 16.20s ease-in forwards}
+.vo .nm2{opacity:0;--in:vo-in 0.35s 11.00s var(--ease) both,vo-out .28s 16.20s ease-in forwards}
+.vo .cd2{opacity:0;--in:vo-in 0.45s 11.10s var(--ease) both,vo-out .28s 16.25s ease-in forwards}
+.vo .cd3 .late1{--in:k-open .45s 18.10s var(--ease) both}
+.vo .cd3 .late2{--in:k-open .45s 19.60s var(--ease) both}
+.vo .kd3{opacity:0;--in:vo-in 0.35s 16.50s var(--ease) both,vo-out .28s 21.70s ease-in forwards}
+.vo .nm3{opacity:0;--in:vo-in 0.35s 16.50s var(--ease) both,vo-out .28s 21.70s ease-in forwards}
+.vo .cd3{opacity:0;--in:vo-in 0.45s 16.60s var(--ease) both,vo-out .28s 21.75s ease-in forwards}
+.vo .cd4 .late1{--in:k-open .45s 23.60s var(--ease) both}
+.vo .cd4 .late2{--in:k-open .45s 25.10s var(--ease) both}
+.vo .kd4{opacity:0;--in:vo-in 0.35s 22.00s var(--ease) both,vo-out .28s 27.20s ease-in forwards}
+.vo .nm4{opacity:0;--in:vo-in 0.35s 22.00s var(--ease) both,vo-out .28s 27.20s ease-in forwards}
+.vo .cd4{opacity:0;--in:vo-in 0.45s 22.10s var(--ease) both,vo-out .28s 27.25s ease-in forwards}
+.vo .cd5 .late1{--in:k-open .45s 29.10s var(--ease) both}
+.vo .cd5 .late2{--in:k-open .45s 30.60s var(--ease) both}
+.vo .kd5{opacity:0;--in:vo-in 0.35s 27.50s var(--ease) both,vo-out .28s 32.70s ease-in forwards}
+.vo .nm5{opacity:0;--in:vo-in 0.35s 27.50s var(--ease) both,vo-out .28s 32.70s ease-in forwards}
+.vo .cd5{opacity:0;--in:vo-in 0.45s 27.60s var(--ease) both,vo-out .28s 32.75s ease-in forwards}
+.vo .cd6 .late1{--in:k-open .45s 34.60s var(--ease) both}
+.vo .cd6 .late2{--in:k-open .45s 36.10s var(--ease) both}
+.vo .kd6{opacity:0;--in:vo-in 0.35s 33.00s var(--ease) both,vo-out .28s 38.20s ease-in forwards}
+.vo .nm6{opacity:0;--in:vo-in 0.35s 33.00s var(--ease) both,vo-out .28s 38.20s ease-in forwards}
+.vo .cd6{opacity:0;--in:vo-in 0.45s 33.10s var(--ease) both,vo-out .28s 38.25s ease-in forwards}
+.vo .cd7 .late1{--in:k-open .45s 40.10s var(--ease) both}
+.vo .cd7 .late2{--in:k-open .45s 41.60s var(--ease) both}
+.vo .kd7{opacity:0;--in:vo-in 0.35s 38.50s var(--ease) both,vo-out .28s 43.70s ease-in forwards}
+.vo .nm7{opacity:0;--in:vo-in 0.35s 38.50s var(--ease) both,vo-out .28s 43.70s ease-in forwards}
+.vo .cd7{opacity:0;--in:vo-in 0.45s 38.60s var(--ease) both,vo-out .28s 43.75s ease-in forwards}
+.vo .cd8 .late1{--in:k-open .45s 45.60s var(--ease) both}
+.vo .cd8 .late2{--in:k-open .45s 47.10s var(--ease) both}
+.vo .kd8{opacity:0;--in:vo-in 0.35s 44.00s var(--ease) both,vo-out .28s 49.20s ease-in forwards}
+.vo .nm8{opacity:0;--in:vo-in 0.35s 44.00s var(--ease) both,vo-out .28s 49.20s ease-in forwards}
+.vo .cd8{opacity:0;--in:vo-in 0.45s 44.10s var(--ease) both,vo-out .28s 49.25s ease-in forwards}
+.vo .cd9 .late1{--in:k-open .45s 51.10s var(--ease) both}
+.vo .cd9 .late2{--in:k-open .45s 52.60s var(--ease) both}
+.vo .kd9{opacity:0;--in:vo-in 0.35s 49.50s var(--ease) both,vo-out .28s 54.70s ease-in forwards}
+.vo .nm9{opacity:0;--in:vo-in 0.35s 49.50s var(--ease) both,vo-out .28s 54.70s ease-in forwards}
+.vo .cd9{opacity:0;--in:vo-in 0.45s 49.60s var(--ease) both,vo-out .28s 54.75s ease-in forwards}
 
 /* 2. Describe it or paste it: both end as a card in the library. */
 .va-ask{left:4cqw;top:5cqw;width:46cqw;height:10.5cqw;border-radius:2.6cqw;display:flex;align-items:center;padding:0 2.6cqw}
 .va-type{display:inline-block;overflow:hidden;white-space:nowrap;width:17ch;font-size:2.8cqw}
+/* The agent stands between the sentence and the file: the prompt lands, it
+   lights up, and the chip leaves from its shoulder. */
+.view .va-bot{position:absolute;left:5cqw;top:18.5cqw;width:13cqw;height:13cqw}
+.va-ring{position:absolute;left:8.5cqw;top:22.5cqw;width:6cqw;height:6cqw;border:.45cqw solid #FAE317;border-radius:50%;opacity:0}
 .va-fly1,.va-fly2{position:absolute;opacity:0}
-.va-fly1{left:12cqw;top:18.5cqw}
+.va-fly1{left:19cqw;top:21cqw}
 .va-fly2{left:17cqw;top:36cqw}
 .va-chip{display:flex;align-items:center;gap:1.2cqw;height:7.5cqw;padding:0 2.2cqw;white-space:nowrap;
   background:#fff;color:#16181C;border:.45cqw solid var(--ink);border-radius:1.2cqw;font-size:2.4cqw}
@@ -435,8 +641,12 @@ a{color:inherit}
 .va-new2{left:78cqw;top:35cqw}
 .va-new2 b{background:#FAE317}
 .va-type{--in:k-type 1.3s .3s steps(17) both}
-.va-fly1 .va-chip{--in:k-pop .4s 1.9s var(--ease) both}
-.va-fly1{--dx:42cqw;--dy:19cqw;--ds:.6;--in:k-fly .8s 2.7s cubic-bezier(.5,0,.3,1) both}
+.va-bot{--in:k-pop .4s 1.5s var(--ease) both}
+.va-spark{--in:k-pulse .45s 1.9s 2 both}
+.va-eyes{--in:k-blink .5s 1.95s 2 both}
+.va-ring{--in:k-ring .7s 2s ease-out both}
+.va-fly1 .va-chip{--in:k-pop .4s 2.05s var(--ease) both}
+.va-fly1{--dx:35cqw;--dy:16.5cqw;--ds:.6;--in:k-fly .8s 2.7s cubic-bezier(.5,0,.3,1) both}
 .va-new1{--in:k-pop .45s 3.4s var(--ease) both}
 .va-key{--in:k-tap .3s 4.5s both}
 .va-fly2 .va-chip{--in:k-pop .4s 4.8s var(--ease) both}
@@ -449,26 +659,27 @@ a{color:inherit}
 .vs-th{padding:1.5cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
 .vs-read{margin:2.6cqw 2cqw 0;font-size:7.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1}
 .vs-host{position:absolute;white-space:nowrap;font-size:2.2cqw;color:var(--ink-2)}
-.vs-ha{left:72cqw;top:19cqw}
-.vs-hb{left:72cqw;top:36cqw}
+.vs-ha{left:70.1cqw;top:19cqw;display:flex;align-items:center;gap:.7cqw;margin-top:-.6cqw}
+.vs-hb{left:70.1cqw;top:36cqw;display:flex;align-items:center;gap:.7cqw;margin-top:-.6cqw}
+.view .vs-ico{flex:none;width:3.8cqw;height:3.8cqw}
 .vs-hc{left:2cqw;top:27.6cqw}
 .vs-mark{position:absolute;width:3.4cqw;height:3.4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.1cqw;font-weight:800;color:#fff}
 .vs-ok{background:#23559E}
 .vs-no{background:#DE281D}
-.vs-ma{left:67.5cqw;top:18.4cqw}
-.vs-mb{left:67.5cqw;top:35.4cqw}
+.vs-ma{left:65.6cqw;top:18.4cqw}
+.vs-mb{left:65.6cqw;top:35.4cqw}
 .vs-mc{left:21.5cqw;top:27cqw}
 .vs-pk{position:absolute;width:2.2cqw;height:2.2cqw;background:var(--ink);opacity:0}
 .vs-pa{left:52cqw;top:19.5cqw}
-.vs-pr{left:66cqw;top:19.5cqw;background:#23559E}
+.vs-pr{left:63.4cqw;top:19.5cqw;background:#23559E}
 .vs-pb{left:52cqw;top:36.5cqw}
 .vs-pc{left:36cqw;top:28cqw}
 .vs-ring{position:absolute;width:5cqw;height:5cqw;border:.45cqw solid #DE281D;border-radius:50%;opacity:0}
 .vs-rb{left:60.5cqw;top:35.1cqw}
 .vs-rc{left:24.7cqw;top:26.6cqw}
-.vs-pa{--dx:14cqw;--in:k-go 1s .4s cubic-bezier(.4,0,.6,1) both}
+.vs-pa{--dx:11.4cqw;--in:k-go 1s .4s cubic-bezier(.4,0,.6,1) both}
 .vs-ma{--in:k-pop .35s 1.35s var(--ease) both}
-.vs-pr{--dx:-14cqw;--in:k-go .9s 1.6s cubic-bezier(.4,0,.6,1) both}
+.vs-pr{--dx:-11.4cqw;--in:k-go .9s 1.6s cubic-bezier(.4,0,.6,1) both}
 .vs-was{--in:k-was .25s 2.45s both}
 .vs-now{--in:k-fade .3s 2.45s both}
 .vs-pb{--dx:8.4cqw;--in:k-hit 1s 3.1s cubic-bezier(.4,0,.6,1) both}
@@ -481,7 +692,7 @@ a{color:inherit}
 
 /* 4. Sync: the phone writes to the server; the laptop reads it when it
    renders, not before. */
-.vy-phone{left:4cqw;top:5cqw;width:21cqw;height:52cqw;border-radius:3.2cqw}
+.vy-phone{left:4cqw;top:11cqw;width:21cqw;height:40cqw;border-radius:3.2cqw}
 .vy-th{padding:1.8cqw 1.8cqw 1cqw;font-size:2.4cqw}
 .vy-row{margin:.9cqw 1.6cqw 0;height:4.6cqw;padding:0 1.4cqw;overflow:hidden;border-radius:.8cqw;background:#F1F2EF;font-size:2.3cqw;line-height:4.6cqw}
 .vy-new,.vy-got{background:#E1EAF6;color:#23559E}
@@ -510,46 +721,72 @@ a{color:inherit}
 .vy-p2{--dx:11.5cqw;--in:k-go .9s 4.9s cubic-bezier(.4,0,.6,1) both}
 .vy-got{--in:k-open .45s 5.75s var(--ease) both}
 
-/* 5. The card: the tool moves on, the card keeps what it drew until the
-   library renders it again. */
-.vw-tool{left:4cqw;top:5cqw;width:48cqw;height:52cqw}
-.vw-th{padding:1.8cqw 2.4cqw;font-size:2.7cqw;border-bottom:.3cqw solid #E3E5E0}
-.vw-book{margin:3cqw 2.4cqw 0;font-size:3.1cqw;font-weight:700;line-height:1.18}
-.vw-meter{height:1.8cqw;margin:3cqw 2.4cqw 0;border-radius:.9cqw;background:#E6E7EA;overflow:hidden}
+/* 5. The glance: the artifact is the page you work in, the glance is the
+   card on the wall that reads the same data. The card is the wall's own
+   shape, a 272 by 132 face over a name plate, and it catches up a beat
+   after the artifact changes. */
+.vw-tool{left:4cqw;top:2.5cqw;width:46cqw;height:54.5cqw;border-radius:1.6cqw}
+.vw-th{display:flex;align-items:center;gap:2cqw;padding:1.5cqw 2.2cqw;font-size:2.6cqw;background:#F1F2EF;border-bottom:.3cqw solid #E3E5E0}
+/* A cover beside the title, so the tool reads as a book and not a bar. The
+   cover is drawn, not photographed: a blue board, a darker spine, a white
+   whale and two rules where a subtitle would sit. */
+.vw-shelf{display:flex;align-items:flex-start;gap:2.4cqw;margin:3cqw 2.4cqw 0}
+.vw-shelf > :last-child{min-width:0}
+.view .vw-cover{flex:none;display:block;width:8.6cqw;height:12.6cqw;border-radius:.3cqw .7cqw .7cqw .3cqw}
+.vw-book{font-size:2.9cqw;font-weight:700;line-height:1.18}
+/* The artifact holds more than its glance shows: who wrote it, your notes,
+   what comes after it. The glance keeps only the book and how far in. */
+.vw-by{margin-top:.8cqw;font-size:1.9cqw;font-weight:500;color:#6E757E}
+.vw-note{margin:2.2cqw 2.4cqw 0;padding:1.1cqw 1.5cqw;border:.3cqw solid #D5D7D2;border-radius:.8cqw;background:#FAFAF8;
+  font-size:1.85cqw;font-weight:500;line-height:1.35;color:#3A404A}
+.vw-note b,.vw-next b{display:block;margin-bottom:.5cqw;font-size:1.5cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A9098}
+.vw-next{margin:2cqw 2.4cqw 0;font-size:1.85cqw;font-weight:500}
+.vw-next b{margin-bottom:.7cqw}
+.vw-next span{display:inline-block;margin-right:1cqw;padding:.5cqw 1.2cqw;border-radius:.7cqw;background:#F1F2EF}
+.vw-meter{height:1.6cqw;margin:2.4cqw 2.4cqw 0;border-radius:.9cqw;background:#E6E7EA;overflow:hidden}
 .vw-meter i{display:block;width:84%;height:100%;background:#23559E}
-.vw-pages{margin:1.6cqw 2.4cqw 0;font-size:2.4cqw;font-weight:500;color:#585F69}
+.vw-pages{margin:1.2cqw 2.4cqw 0;font-size:2.2cqw;font-weight:500;color:#585F69}
 .vw-pages .sw{font-weight:700;color:#16181C}
 .vw-plus{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;
-  display:grid;place-items:center;background:#23559E;color:#fff;font-size:4cqw;font-weight:500}
+  background:#23559E}
+/* The plus is two bars, not a glyph, so it sits on the circle's true center. */
+.vw-plus::before,.vw-plus::after{content:"";position:absolute;left:50%;top:50%;width:2.8cqw;height:.5cqw;margin:-.25cqw 0 0 -1.4cqw;border-radius:.25cqw;background:#fff}
+.vw-plus::after{rotate:90deg}
 .vw-ring{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border:.45cqw solid #16181C;border-radius:50%;opacity:0}
-.vw-card{left:58cqw;top:14.5cqw;width:38cqw;height:33cqw;border-radius:1.8cqw}
-.vw-face{position:relative;height:25cqw;padding:2.2cqw 2.4cqw;overflow:hidden;border-bottom:.3cqw solid #E3E5E0}
-.vw-ct{font-size:2.4cqw;font-weight:700;line-height:1.2}
-.vw-card .vw-meter{height:1.4cqw;margin:2.4cqw 0 0}
-.vw-cp{margin-top:1.4cqw;font-size:2.2cqw;font-weight:500;color:#6E757E}
+.view .vw-card{left:56cqw;top:16cqw;width:40cqw;border-width:.3cqw;border-color:#D5D7D2;border-radius:1.5cqw;box-shadow:0 .5cqw 1.6cqw rgba(22,24,28,.14)}
+.vw-face{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:272 / 132;padding:0 2.6cqw;overflow:hidden;border-bottom:.25cqw solid #E3E5E0}
+.vw-ct{font-size:2.3cqw;font-weight:700;line-height:1.2}
+.vw-card .vw-shelf{margin:0;gap:2.2cqw;align-items:center}
+.vw-card .vw-shelf > div{flex:1}
+.view .vw-card .vw-cover{width:8.4cqw;height:12.3cqw}
+.vw-card .vw-meter{height:1.1cqw;margin:1.8cqw 0 0}
+.vw-cp{margin-top:.8cqw;font-size:1.9cqw;font-weight:500;color:#6E757E}
 .view .vw-sweep{position:absolute;inset:0;width:auto;height:auto;background:linear-gradient(90deg,transparent,rgba(35,85,158,.22) 50%,transparent);opacity:0}
-.vw-plate{padding:1.8cqw 2.4cqw;font-size:2.6cqw;color:#23559E}
+.vw-plate{padding:1.2cqw 2.2cqw 1.3cqw;font:600 2.1cqw/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#23559E}
+.vw-tag{position:absolute;top:58.6cqw;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em}
+.vw-tag-a{left:4.4cqw}
+.vw-tag-g{left:56.4cqw;top:44cqw}
 .vw-was,.vw-was2{opacity:0}
 .vw-plus{--in:k-tap .3s .8s both}
 .vw-ring{--in:k-ring .6s .85s ease-out both}
 .vw-was{--in:k-was .25s 1.05s both}
 .vw-now{--in:k-fade .3s 1.05s both}
 .vw-fill{--w0:75%;--in:k-width .5s 1.05s var(--ease) both}
-.vw-sweep{--in:k-sweep .7s 4.3s ease-in-out both}
-.vw-was2{--in:k-was .25s 4.75s both}
-.vw-now2{--in:k-fade .3s 4.75s both}
-.vw-fill2{--w0:75%;--in:k-width .5s 4.75s var(--ease) both}
+.vw-sweep{--in:k-sweep .6s 1.6s ease-in-out both}
+.vw-was2{--in:k-was .25s 1.95s both}
+.vw-now2{--in:k-fade .3s 1.95s both}
+.vw-fill2{--w0:75%;--in:k-width .5s 1.95s var(--ease) both}
 
 /* 6. Take the file: it lands on your computer and runs in a plain browser. */
 .vd-ex{left:4cqw;top:4cqw;width:46cqw;height:26cqw}
 .vd-bar{display:flex;align-items:center;justify-content:space-between;padding:1.4cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
 .vd-dl{display:inline-block;font-size:2.2cqw;color:#23559E}
-.vd-ghost{position:absolute;left:2cqw;right:2cqw;top:8.4cqw;height:13.2cqw;
+.vd-ghost{position:absolute;left:2.35cqw;width:40.4cqw;top:8.4cqw;height:13.2cqw;
   background:repeating-linear-gradient(90deg,#ECEDEA 0 3.6cqw,transparent 3.6cqw 4.6cqw);
   -webkit-mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw);
           mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw)}
 .vd-icon{position:absolute;left:7cqw;top:41.5cqw;width:16cqw;text-align:center}
-.vd-icon b{position:relative;display:block;width:7.5cqw;height:9.5cqw;margin:0 auto;border:.45cqw solid var(--ink);border-radius:.6cqw;background:linear-gradient(#DE281D 0 32%,#fff 0)}
+.view .vd-doc{position:relative;display:block;width:6.9cqw;height:8.4cqw;margin:0 auto}
 .vd-icon span{display:block;margin-top:.8cqw;font-size:2.1cqw;color:var(--ink-2)}
 .vd-sel{position:absolute;inset:-1cqw -.5cqw;border-radius:1cqw;background:rgba(35,85,158,.18)}
 .vd-fly{position:absolute;left:28cqw;top:13.5cqw;opacity:0}
@@ -564,7 +801,7 @@ a{color:inherit}
 .vd-grid .h4{background:#23559E}
 .vd-head{position:absolute;top:-.6cqw;bottom:-.6cqw;left:0;width:calc((100% - 4.9cqw) / 8);border-radius:.6cqw;
   background:rgba(35,85,158,.14);box-shadow:inset 0 0 0 .35cqw #23559E}
-.vd-cur{position:absolute;left:17.5cqw;top:47cqw;width:3.4cqw;height:5.1cqw;transform-origin:0 0;overflow:visible}
+.vd-cur{position:absolute;left:16.4cqw;top:44cqw;width:3.4cqw;height:5.1cqw;transform-origin:0 0;overflow:visible}
 @keyframes vd-play{to{translate:calc(800% + 5.6cqw) 0}}
 .vd-dl{--in:k-tap .3s .4s both}
 .vd-fly .vd-chip{--in:k-pop .35s .6s var(--ease) both}
@@ -597,6 +834,11 @@ footer{border-top:1.5px solid var(--hair)}
 }
 .foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
 .foot a:hover{color:var(--ink);border-bottom-color:var(--red)}
+/* The signature sits at the far end of the same footnote line, at the same
+   size. Its heart is the mark's own three blocks cut to a heart, rather than
+   an emoji the page has no other use for. */
+.made{margin-left:auto;display:inline-flex;align-items:center;gap:.36em}
+.foot .heart{width:1.3em;height:1.2em;flex:none}
 
 /* ── the sheet a tool opens in ──────────────────────────────────────────────
    A <dialog>, so focus stays inside and Escape reaches it. The sheet grows out
@@ -695,54 +937,139 @@ footer{border-top:1.5px solid var(--hair)}
             <rect fill="#fae317" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
             <circle fill="#000000" cx="56.133476" cy="38.734268" r="2.1087794"/>
           </g>
-        </svg><span data-copy="wall.h1">Exhibit</span>
+        </svg><span>Exhibit</span>
       </h1>
       <div class="lede" id="lede">
-        <p class="sub" data-copy="wall.sub">Curate your gallery. Own your software.</p>
+        <p class="sub">Curate your gallery. Own your software.</p>
         <div class="join-box">
           <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
             <label class="sr" for="join-top">Email address</label>
             <input id="join-top" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-            <button type="submit" data-copy="wall.joinBtn">Join the list</button>
+            <button type="submit">Receive Updates</button>
           </form>
           <p class="join-say" role="status" aria-live="polite"></p>
         </div>
         <div class="acts">
-          <a class="quiet" href="https://github.com/momja/Exhibit" data-copy="wall.cta">Self-host it</a>
-          <a class="quiet" href="https://github.com/momja/Exhibit" data-copy="wall.src">Read the source</a>
+          <a class="quiet" href="https://github.com/momja/Exhibit">Self-host it</a>
+          <a class="quiet" href="https://github.com/momja/Exhibit">Read the source</a>
         </div>
-        <p class="hint" data-copy="wall.hint">Every card on this wall is a real artifact. Open one.</p>
+        <p class="hint">Every card on this wall is a real artifact. Open one.</p>
       </div>
     </div>
     <!-- The cards are drawn from WALL in the script at the bottom. -->
   </section>
 
   <section class="details" aria-label="About Exhibit">
-    <div class="point">
+    <div class="point lead">
       <div class="pt">
-        <h2 data-copy="wall.fileH">Each artifact is one HTML file.</h2>
-        <div class="view vf" style="--loop:8s" aria-hidden="true">
-          <div class="ob vf-file">
-            <div class="vf-name vm">run-log.html</div>
-            <div class="vf-blk vf-style"><span class="vm">&lt;style&gt;</span><i class="k"></i><i class="k"></i></div>
-            <div class="vf-blk vf-body"><span class="vm">&lt;body&gt;</span><i class="k"></i><i class="k"></i></div>
-            <div class="vf-blk vf-script"><span class="vm">&lt;script&gt;</span><i class="k"></i><i class="k"></i></div>
-          </div>
-          <span class="vf-arrow k"></span>
-          <div class="ob vf-tool k">
-            <div class="vf-th">Run Log</div>
-            <div class="vf-big">109.8<small>km</small></div>
-            <div class="vf-bars"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
-          </div>
-        </div>
+        <h2>Get Started With Personal Artifacts</h2>
+        <div class="view vo" aria-hidden="true" style="--loop:55.0s" data-p="5.50" data-n="10"><div class="stage"><div class="hl">
+          <span class="lft">
+          <span class="a1">A</span>
+          <span class="sw ks">
+          <span class="kd0 k">grocery list</span>
+          <span class="kd1 k">reading list</span>
+          <span class="kd2 k">walk journal</span>
+          <span class="kd3 k">weekly plan</span>
+          <span class="kd4 k">packing list</span>
+          <span class="kd5 k">movie lineup</span>
+          <span class="kd6 k">habit chart</span>
+          <span class="kd7 k">gallery wall</span>
+          <span class="kd8 k">budget sheet</span>
+          <span class="kd9 k">service log</span></span></span>
+          <span class="for">for</span>
+          <span class="sw ns">
+          <span class="nm0 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i><b class="who2" style="color:#8C3A1E">Mia</b></span>
+          <span class="nm1 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F6D8D2" stroke="#16181C" stroke-width="1.4"/><clipPath id="c57127"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c57127)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#7B4FD8"/><circle cx="20" cy="9.5" r="3.6" fill="#DADCD7"/><circle cx="20" cy="18" r="7.6" fill="#E8B894"/><path d="M12.4 17.5C12 10 28 10 27.6 17.5C25 14 15 14 12.4 17.5Z" fill="#DADCD7"/><circle cx="17" cy="19" r="2.3" fill="none" stroke-width="1.1"/><circle cx="23" cy="19" r="2.3" fill="none" stroke-width="1.1"/><path d="M19.3 19H20.7" stroke-width="1"/><path d="M17.8 22.6Q20 24.2 22.2 22.6" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="color:#7B4FD8">Rose</b></span>
+          <span class="nm2 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FFF2C2" stroke="#16181C" stroke-width="1.4"/><path d="M11.5 13C5.5 13 4.5 25 8.5 29C11 27.5 12.5 21 13.8 16Z" fill="#8C5A2B" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round"/><path d="M28.5 13C34.5 13 35.5 25 31.5 29C29 27.5 27.5 21 26.2 16Z" fill="#8C5A2B" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="20" cy="21" rx="9.2" ry="9.6" fill="#D9A15B" stroke="#16181C" stroke-width="1.4"/><ellipse cx="20" cy="26" rx="5" ry="4" fill="#F3D3A6" stroke="#16181C" stroke-width="1.2"/><ellipse cx="20" cy="23.7" rx="2.1" ry="1.5" fill="#16181C"/><circle cx="16.2" cy="18.6" r="1.2" fill="#16181C"/><circle cx="23.8" cy="18.6" r="1.2" fill="#16181C"/><path d="M18.9 27.9Q20.2 32.6 21.5 27.9Z" fill="#E86A6A" stroke="#16181C" stroke-width="1" stroke-linejoin="round"/><path d="M18 27.4Q20 28.8 22 27.4" fill="none" stroke="#16181C" stroke-width="1" stroke-linecap="round"/></svg></i><b class="who2" style="color:#8C5A2B">Biscuit</b></span>
+          <span class="nm3 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EFE8FB" stroke="#16181C" stroke-width="1.4"/><clipPath id="c11092"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c11092)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16L11 6L17 12Z M30 16L29 6L23 12Z" fill="#E8A04F"/><circle cx="20" cy="21" r="10" fill="#E8A04F"/><path d="M15 20Q16.5 21.3 18 20M22 20Q23.5 21.3 25 20" fill="none"/><path d="M19 23.5H21L20 24.8Z" fill="#E86A6A" stroke-width="1"/><path d="M6 23H13M6 26L13 25M34 23H27M34 26L27 25" stroke-width=".9"/><path d="M14 33C14 29 26 29 26 33V42H14Z" fill="#E8A04F"/></g></svg></i><b class="who2" style="color:#6B4FB3">Miso</b></span>
+          <span class="nm4 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i><b class="who2" style="color:#3E8E26">Zorp</b></span>
+          <span class="nm5 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i><b class="who2" style="color:#8C3A1E">Mia</b>
+          <span class="amp">&amp;</span><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i><b class="who2" style="color:#3E8E26">Zorp</b></span>
+          <span class="nm6 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E7F3EA" stroke="#16181C" stroke-width="1.4"/><clipPath id="c48918"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c48918)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 20C14 16 12 9 14 6C18 9 20 14 20 20Z" fill="#6CBF6A"/><path d="M20 20C26 16 28 9 26 6C22 9 20 14 20 20Z" fill="#6CBF6A"/><path d="M20 20C16 18 9 18 7 20C10 23 16 23 20 20Z M20 20C24 18 31 18 33 20C30 23 24 23 20 20Z" fill="#4FA34C"/><path d="M12 22H28L26 34H14Z" fill="#C4552D"/><path d="M11 22H29V25H11Z" fill="#D9774F"/><circle cx="17" cy="28.5" r=".9" fill="#16181C"/><circle cx="23" cy="28.5" r=".9" fill="#16181C"/><path d="M18.5 30.6Q20 31.8 21.5 30.6" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="color:#2E7A4A">Fern</b></span>
+          <span class="nm7 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FFE3DE" stroke="#16181C" stroke-width="1.4"/><clipPath id="c46281"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c46281)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 26C8 30 6 32 8 35M15 28C14 32 12 35 14 38M20 28V38M25 28C26 32 28 35 26 38M29 26C32 30 34 32 32 35" fill="none" stroke="#C4452A" stroke-width="2.4"/><path d="M9.5 21C9.5 13 14 8 20 8S30.5 13 30.5 21C30.5 26 26 29 20 29S9.5 26 9.5 21Z" fill="#F08A7A"/><circle cx="16" cy="19" r="2.2" fill="#fff"/><circle cx="24" cy="19" r="2.2" fill="#fff"/><circle cx="16.4" cy="19.4" r="1" fill="#16181C" stroke="none"/><circle cx="24.4" cy="19.4" r="1" fill="#16181C" stroke="none"/><path d="M18 24Q20 25.5 22 24" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="color:#C4452A">Ollie</b></span>
+          <span class="nm8 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCE5F2" stroke="#16181C" stroke-width="1.4"/><clipPath id="c26617"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c26617)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 34V18C10 11 14.5 7 20 7S30 11 30 18V34L27 31L23.5 34L20 31L16.5 34L13 31Z" fill="#fff"/><ellipse cx="16.4" cy="18" rx="1.7" ry="2.4" fill="#16181C"/><ellipse cx="23.6" cy="18" rx="1.7" ry="2.4" fill="#16181C"/><ellipse cx="20" cy="24" rx="1.6" ry="2" fill="#16181C"/></g></svg></i><b class="who2" style="color:#4F6788">Boo</b></span>
+          <span class="nm9 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E9EDF1" stroke="#16181C" stroke-width="1.4"/><clipPath id="c16305"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c16305)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 5V9" /><circle cx="20" cy="4.6" r="1.6" fill="#DE281D"/><rect x="10" y="9" width="20" height="17" rx="3" fill="#B8C4D0"/><rect x="13.5" y="13" width="4.5" height="4.5" rx="1" fill="#5BC0EB"/><rect x="22" y="13" width="4.5" height="4.5" rx="1" fill="#5BC0EB"/><path d="M15 21.5H25M15 23.5H25" stroke-width="1"/><path d="M8 17H10M30 17H32" /><path d="M12 42V30H28V42" fill="#B8C4D0"/><circle cx="20" cy="34" r="1.6" fill="#FAE317"/></g></svg></i><b class="who2" style="color:#4A5A6A">R-7</b></span></span></div>
+          <div class="ob pc tcd cd0 mia k" data-t="0.00" data-p="5.5"><div class="ch">Mia&rsquo;s list</div><div class="it"><i class="bx"></i>
+          <span>Oat milk</span>
+          <span class="nt">the one I like</span></div><div class="it"><i class="bx"></i>
+          <span>Sourdough</span>
+          <span class="nt">not the crunchy kind</span></div><div class="it"><i class="bx"></i>
+          <span>Apples</span></div><div class="it"><i class="bx"></i>
+          <span>Coffee</span></div></div>
+          <div class="ob pc tcd cd1 rose k" data-t="5.50" data-p="5.5"><div class="ch">Rose&rsquo;s books</div><div class="it"><i class="bx"></i>
+          <span>Anne of Green Gables</span>
+          <span class="nt">again</span></div><div class="it"><i class="bx"></i>
+          <span>Thursday Murder Club</span></div><div class="it"><i class="bx"></i>
+          <span>Large print only</span></div></div>
+          <div class="ob pc tcd cd2 dog k" data-t="11.00" data-p="5.5"><div class="ch">Biscuit&rsquo;s walks</div><div class="big2">3<small>walks today</small></div><div class="it"><i class="bx"></i>
+          <span>Squirrels chased</span>
+          <span class="amt">11</span></div><div class="it"><i class="bx"></i>
+          <span>Sticks found</span>
+          <span class="nt">kept the best one</span></div></div>
+          <div class="ob pc tcd cd3 cat k" data-t="16.50" data-p="5.5"><div class="ch">Miso&rsquo;s week</div><div class="it"><i class="bx"></i>
+          <span>Mon&ndash;Sun &middot; Nap</span></div><div class="it"><i class="bx"></i>
+          <span>3pm &middot; Stare at wall</span></div><div class="it"><i class="bx"></i>
+          <span>Always</span>
+          <span class="nt">knock things off table</span></div></div>
+          <div class="ob pc tcd cd4 zorp k" data-t="22.00" data-p="5.5"><div class="ch">PACKING: EARTH</div><div class="it"><i class="bx"></i>
+          <span>Human disguise</span>
+          <span class="nt">hat + mustache</span></div><div class="it"><i class="bx"></i>
+          <span>Translator</span></div><div class="it"><i class="bx"></i>
+          <span>Snacks</span>
+          <span class="amt">&times;40</span></div></div>
+          <div class="ob pc tcd cd5 duo k" data-t="27.50" data-p="5.5"><div class="ch">Movie night<small>Mia + Zorp</small></div><div class="it"><i class="bx"></i>
+          <span>Paddington 2</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i></div><div class="it"><i class="bx"></i>
+          <span>E.T.</span>
+          <span class="nt">documentary</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i></div><div class="it late late1 k"><i class="bx"></i>
+          <span>Up</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i></div><div class="it late late2 k"><i class="bx"></i>
+          <span>Arrival</span>
+          <span class="nt">also a documentary</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i></div></div>
+          <div class="ob pc tcd cd6 fern k" data-t="33.00" data-p="5.5"><div class="ch">Fern&rsquo;s habits</div><div class="it"><i class="bx"></i>
+          <span>Water</span>
+          <span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="it"><i class="bx"></i>
+          <span>6h of sun</span>
+          <span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div><div class="it"><i class="bx"></i>
+          <span>Get talked to</span>
+          <span class="nt">Mia does</span></div></div>
+          <div class="ob pc tcd cd7 octo k" data-t="38.50" data-p="5.5"><div class="ch">Ollie&rsquo;s wall<small>4 of 8 hung</small></div><div class="gw"><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F4EFE6"/><path d="M12 22C12 13 28 13 28 22C28 26 25 27 20 27S12 26 12 22Z" fill="#16181C"/><path d="M14 26C12 31 10 32 11 35M18 27C17 31 16 34 17 36M22 27C23 31 24 34 23 36M26 26C28 31 30 32 29 35" fill="none" stroke="#16181C" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="20" r="1.6" fill="#F4EFE6"/><circle cx="23" cy="20" r="1.6" fill="#F4EFE6"/></svg><figcaption>Self-portrait<i>in my own ink</i></figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#DCE9F5"/><path d="M0 24Q5 19 10 24T20 24T30 24T40 24V40H0Z" fill="#23559E"/><path d="M0 30Q5 25 10 30T20 30T30 30T40 30V40H0Z" fill="#1A4076"/></svg><figcaption>Tide</figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#FFF2C2"/><circle cx="20" cy="20" r="9" fill="#F2A33A"/><path d="M20 5V8M20 32V35M5 20H8M32 20H35M9.4 9.4L11.5 11.5M28.5 28.5L30.6 30.6M9.4 30.6L11.5 28.5M28.5 11.5L30.6 9.4" stroke="#F2A33A" stroke-width="2.2" stroke-linecap="round"/></svg><figcaption>Sun<i>again</i></figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F6D8D2"/><path d="M8 25C8 14 32 14 32 25Z" fill="#E8B894" stroke="#16181C" stroke-width="1.4"/><path d="M8 25H32C32 30 8 30 8 25Z" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><path d="M14 18L20 25M20 16V25M26 18L20 25" stroke="#16181C" stroke-width="1"/><circle cx="17" cy="21" r=".9" fill="#16181C"/><circle cx="23" cy="21" r=".9" fill="#16181C"/></svg><figcaption>Clam<i>a friend</i></figcaption></figure></div><div class="it"><i class="bx"></i>
+          <span>Hang <i>Tide</i> by the window</span></div></div>
+          <div class="ob pc tcd cd8 boo k" data-t="44.00" data-p="5.5"><div class="ch">Boo&rsquo;s budget</div><div class="it"><i class="bx"></i>
+          <span>New sheets</span>
+          <span class="amt">$12</span></div><div class="it"><i class="bx"></i>
+          <span>Chains</span>
+          <span class="nt">borrowed</span></div><div class="it"><i class="bx"></i>
+          <span>Haunting</span>
+          <span class="amt">free</span></div></div>
+          <div class="ob pc tcd cd9 bot k" data-t="49.50" data-p="5.5"><div class="ch">UNIT R-7 LOG<small>v2.1</small></div><div class="it"><i class="bx"></i>
+          <span>Oil change</span>
+          <span class="nt">14 days ago</span></div><div class="it"><i class="bx"></i>
+          <span>Battery</span>
+          <span class="amt">88%</span></div><div class="meter"><i style="width:88%"></i></div><div class="it"><i class="bx"></i>
+          <span>Steps</span>
+          <span class="nt">0 (wheels)</span></div></div></div></div>
       </div>
-      <p data-copy="wall.fileP">A run log, a reading list, a mortgage calculator. The small tools you ask a model for and lose when the chat scrolls away. Exhibit keeps them in a library on your own server and runs each one the moment you open it. Nothing gets built and nothing gets deployed. <a href="#pulse">Pulse</a> is a drum machine in 7&nbsp;KB.</p>
+      <div class="pc">
+        <p>The internet is a big place. Sometimes it&rsquo;s too big! Many apps are built for millions, sometimes billions of users. They can&rsquo;t be designed with you in mind because there&rsquo;s too many people to design for. This results in countless features, details, and settings that you are never going to use because none of it was designed for you. The noise adds up.</p>
+        <p>Exhibit gives you a safer, calmer option, where you build your own apps tailored specifically around your needs. The grocery list for how your family shops, the reading list specifically for your book club, the running tracker built for your goals. These are personal Artifacts.</p>
+        <p>Personal Artifacts are small and flexible. Artifacts can be built with AI, remixed from another project, or written by hand. Artifacts use foundational web technologies that don&rsquo;t depend on Exhibit to be useful. If you want to take your Artifacts elsewhere, you can! Exhibit&rsquo;s mission is to be the most convenient place to build, use, and share your Artifacts.</p>
+      </div>
     </div>
     <div class="point">
       <div class="pt">
-        <h2 data-copy="wall.askH">Describe it, or paste it in.</h2>
+        <h2>Describe it, or paste it in</h2>
         <div class="view va" style="--loop:9s" aria-hidden="true">
           <div class="ob va-ask"><span class="vm va-type k">a log for my runs</span></div>
+          <svg class="va-bot k" viewBox="0 0 26 26" aria-hidden="true">
+            <path d="M13 6.4V3.4" fill="none" stroke="#16181C" stroke-width="1.4" stroke-linecap="round"/>
+            <circle class="va-spark k" cx="13" cy="2.2" r="1.9" fill="#FAE317" stroke="#16181C" stroke-width="1.2"/>
+            <rect x="1.3" y="11.4" width="2.6" height="6" rx="1.3" fill="#fff" stroke="#16181C" stroke-width="1.3"/>
+            <rect x="22.1" y="11.4" width="2.6" height="6" rx="1.3" fill="#fff" stroke="#16181C" stroke-width="1.3"/>
+            <rect x="3.7" y="6.4" width="18.6" height="15.4" rx="3.4" fill="#fff" stroke="#16181C" stroke-width="1.5"/>
+            <g class="va-eyes k"><circle cx="9.6" cy="12.6" r="1.9" fill="#23559E"/><circle cx="16.4" cy="12.6" r="1.9" fill="#23559E"/></g>
+            <path d="M9.6 17.6h6.8" fill="none" stroke="#16181C" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <i class="va-ring k"></i>
           <div class="va-fly1 k"><div class="va-chip vm k"><i></i>run-log.html</div></div>
           <div class="ob va-key vm k">&#8984;V</div>
           <div class="va-fly2 k"><div class="va-chip vm k"><i></i>&lt;!doctype html&gt;</div></div>
@@ -754,19 +1081,19 @@ footer{border-top:1.5px solid var(--hair)}
           <div class="ob va-card va-new2 k"><b></b></div>
         </div>
       </div>
-      <p data-copy="wall.askP">Tell Exhibit&rsquo;s agent what you want and it writes the file, and a widget for its card if you ask. Already have a file? Paste it in. When a tool needs to change, ask for the change, or open the source and make it yourself.</p>
+      <p>Exhibit can build Artifacts for you, and you can modify them later. Build from scratch or remix another website. Everything uses standard web technologies.</p>
     </div>
     <div class="point">
       <div class="pt">
-        <h2 data-copy="wall.sandH">Run code nobody read.</h2>
+        <h2>Control who sees your data</h2>
         <div class="view vs" style="--loop:8s" aria-hidden="true">
           <div class="vs-wall"></div>
           <div class="ob vs-art">
-            <div class="vs-th">Board</div>
+            <div class="vs-th">Weather</div>
             <div class="vs-read"><span class="sw"><span class="vs-was k">&hellip;</span><span class="vs-now k">14&deg;</span></span></div>
           </div>
-          <span class="vs-host vs-ha vm">api.open-meteo.com</span>
-          <span class="vs-host vs-hb vm">tracker.example</span>
+          <span class="vs-host vs-ha vm"><svg class="vs-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="10.2" cy="5.6" r="3.2" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path fill="#fff" stroke="#16181C" stroke-width="1" stroke-linejoin="round" d="M4.4 14h7.4a2.6 2.6 0 0 0 .2-5.2 3.6 3.6 0 0 0-6.9-.4A2.8 2.8 0 0 0 4.4 14Z"/></svg>api.open-meteo.com</span>
+          <span class="vs-host vs-hb vm"><svg class="vs-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="#16181C" d="M8 1C5 1 3.2 3.4 3.2 6.4V9L1.6 15h12.8L12.8 9V6.4C12.8 3.4 11 1 8 1Z"/><ellipse cx="8" cy="7.6" rx="2.8" ry="3" fill="#3A404A"/><circle cx="6.9" cy="7.4" r=".6" fill="#fff"/><circle cx="9.1" cy="7.4" r=".6" fill="#fff"/></svg>data-grabber.xyz</span>
           <span class="vs-host vs-hc vm">your session</span>
           <b class="vs-mark vs-ok vs-ma k">&#10003;</b>
           <b class="vs-mark vs-no vs-mb k">&#10005;</b>
@@ -779,11 +1106,11 @@ footer{border-top:1.5px solid var(--hair)}
           <i class="vs-ring vs-rc k"></i>
         </div>
       </div>
-      <p data-copy="wall.sandP">Every artifact runs on its own origin, in a sandbox, under a content security policy written for that one file. It can&rsquo;t see your session, and it can&rsquo;t reach a host you haven&rsquo;t approved. That matters when a model wrote the code. <a href="#board">Board</a> may call one weather service and two font hosts, and nothing else.</p>
+      <p>Every Artifact has its own security rules that are simple enough for anyone to understand. By default, Artifacts cannot communicate with other websites. You can open it up to websites you are comfortable with. Unlike most websites you&rsquo;ll visit, with Exhibit you have a say in where your data goes.</p>
     </div>
     <div class="point">
       <div class="pt">
-        <h2 data-copy="wall.syncH">Log it on your phone. Read it on your laptop.</h2>
+        <h2>Log it on your phone. Read it on your laptop</h2>
         <div class="view vy" style="--loop:9s" aria-hidden="true">
           <div class="ob vy-phone">
             <div class="vy-th">Run Log</div>
@@ -795,7 +1122,7 @@ footer{border-top:1.5px solid var(--hair)}
           </div>
           <span class="vy-wire vy-w1"></span>
           <div class="ob vy-srv">
-            <div class="vy-sth">Your server</div>
+            <div class="vy-sth">Exhibit</div>
             <div class="vy-val vm k">5.2 km</div>
           </div>
           <span class="vy-wire vy-w2"></span>
@@ -810,42 +1137,81 @@ footer{border-top:1.5px solid var(--hair)}
           <i class="vy-pk vy-p2 k"></i>
         </div>
       </div>
-      <p data-copy="wall.syncP">A tool that saves to <code>localStorage</code> saves to one browser on one machine. Exhibit swaps that storage for your server before the tool&rsquo;s first line runs, so the same data is waiting on every device you sign in from. The tool never knows.</p>
+      <p>Artifacts keep state stored on Exhibit&rsquo;s servers, so you get the same view everywhere. You can even share the Artifact with another person and they get the same state. Want to share a view of your artifact with the world? You can create a read-only public link. Anyone can use your artifact, but their data will stay local, keeping your Artifact clean.</p>
     </div>
     <div class="point">
       <div class="pt">
-        <h2 data-copy="wall.cardH">The card shows what&rsquo;s inside.</h2>
-        <div class="view vw" style="--loop:8s" aria-hidden="true">
+        <h2>The Glance shows what&rsquo;s inside</h2>
+        <div class="view vw" style="--loop:6s" aria-hidden="true">
           <div class="ob vw-tool">
             <div class="vw-th">Reading List</div>
-            <div class="vw-book">A Philosophy of Software Design</div>
+            <div class="vw-shelf">
+              <svg class="vw-cover" viewBox="0 0 30 44" aria-hidden="true">
+                <rect width="30" height="44" fill="#23559E"/><rect width="2.6" height="44" fill="#1A4076"/>
+                <g transform="translate(16.3 22.2) scale(.84) translate(-15.5 -22.2)">
+                  <path fill="#fff" d="M20.6 22.2 29.6 16.4Q25.8 20 25 23.4 25.8 26.8 29.6 30.4L20.6 24.8Z"/>
+                  <path fill="#fff" d="M1.4 23.6c0-3 3.8-5.2 9.4-5.2 4.4 0 7.6 1.8 10.2 4.2v2.6c-2.8 2.4-6.2 3.8-10.4 3.8-5.4 0-9.2-1.4-9.2-3.8Z"/>
+                  <path fill="#fff" d="M11 27.4q3.4.4 5.8 3.6-3.6.3-6.4-1.6Z"/>
+                  <path fill="none" stroke="#23559E" stroke-width=".9" stroke-linecap="round" d="M2.2 25.2q2.8 1 5.4.8"/>
+                  <circle cx="5.8" cy="23" r="1" fill="#23559E"/>
+                  <path fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" d="M9 19 8.6 13.4M9 19 6.2 15.2M9 19 12 15"/>
+                </g>
+                <rect x="5" y="34" width="20" height="1.5" fill="#fff" opacity=".75"/>
+                <rect x="5" y="38" width="13" height="1.5" fill="#fff" opacity=".5"/>
+              </svg>
+              <div>
+                <div class="vw-book">Moby-Dick; or, The Whale</div>
+                <div class="vw-by">Herman Melville &middot; started Sep 2</div>
+              </div>
+            </div>
             <div class="vw-meter"><i class="vw-fill k"></i></div>
             <div class="vw-pages"><span class="sw"><span class="vw-was k">142</span><span class="vw-now k">160</span></span> of 190 pages</div>
-            <b class="vw-plus k">+</b>
+            <div class="vw-note"><b>Notes</b>Ch. 99: Ahab nails the doubloon to the mast. Ask the club about the chapter on whiteness.</div>
+            <div class="vw-next"><b>Up next</b><span>Middlemarch</span><span>Beloved</span></div>
+            <b class="vw-plus k"></b>
             <i class="vw-ring k"></i>
           </div>
           <div class="ob vw-card">
             <div class="vw-face">
-              <div class="vw-ct">A Philosophy of Software Design</div>
-              <div class="vw-meter"><i class="vw-fill2 k"></i></div>
-              <div class="vw-cp"><span class="sw"><span class="vw-was2 k">142</span><span class="vw-now2 k">160</span></span> of 190</div>
+              <div class="vw-shelf">
+                <svg class="vw-cover" viewBox="0 0 30 44" aria-hidden="true">
+                  <rect width="30" height="44" fill="#23559E"/><rect width="2.6" height="44" fill="#1A4076"/>
+                  <g transform="translate(16.3 22.2) scale(.84) translate(-15.5 -22.2)">
+                    <path fill="#fff" d="M20.6 22.2 29.6 16.4Q25.8 20 25 23.4 25.8 26.8 29.6 30.4L20.6 24.8Z"/>
+                    <path fill="#fff" d="M1.4 23.6c0-3 3.8-5.2 9.4-5.2 4.4 0 7.6 1.8 10.2 4.2v2.6c-2.8 2.4-6.2 3.8-10.4 3.8-5.4 0-9.2-1.4-9.2-3.8Z"/>
+                    <path fill="#fff" d="M11 27.4q3.4.4 5.8 3.6-3.6.3-6.4-1.6Z"/>
+                    <path fill="none" stroke="#23559E" stroke-width=".9" stroke-linecap="round" d="M2.2 25.2q2.8 1 5.4.8"/>
+                    <circle cx="5.8" cy="23" r="1" fill="#23559E"/>
+                    <path fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" d="M9 19 8.6 13.4M9 19 6.2 15.2M9 19 12 15"/>
+                  </g>
+                  <rect x="5" y="34" width="20" height="1.5" fill="#fff" opacity=".75"/>
+                  <rect x="5" y="38" width="13" height="1.5" fill="#fff" opacity=".5"/>
+                </svg>
+                <div>
+                  <div class="vw-ct">Moby-Dick; or, The Whale</div>
+                  <div class="vw-meter"><i class="vw-fill2 k"></i></div>
+                  <div class="vw-cp"><span class="sw"><span class="vw-was2 k">142</span><span class="vw-now2 k">160</span></span> of 190</div>
+                </div>
+              </div>
               <i class="vw-sweep k"></i>
             </div>
             <div class="vw-plate">Reading List</div>
           </div>
+          <span class="vw-tag vw-tag-a vm">Artifact</span>
+          <span class="vw-tag vw-tag-g vm">Glance</span>
         </div>
       </div>
-      <p data-copy="wall.cardP">An artifact can carry a widget, a second small file that reads the tool&rsquo;s saved data and puts one fact on its card. The book you&rsquo;re halfway through. Kilometres this month. Open <a href="#ramp">Ramp</a>, drag it to another colour and close it. Its card redraws with the colour you left.</p>
+      <p>A Glance shares the same data as the Artifact, and displays an overview of the Artifact&rsquo;s state. The book you&rsquo;re halfway through, your packing list status, you can decide what&rsquo;s most important to display, or let AI decide for you.</p>
     </div>
     <div class="point">
       <div class="pt">
-        <h2 data-copy="wall.takeH">Take the file with you.</h2>
+        <h2>Take it with you</h2>
         <div class="view vd" style="--loop:9s" aria-hidden="true">
           <div class="ob vd-ex">
             <div class="vd-bar"><b>Pulse</b><span class="vd-dl k">&darr; Download file</span></div>
             <div class="vd-ghost"></div>
           </div>
-          <div class="vd-icon k"><i class="vd-sel k"></i><b></b><span class="vm">pulse.html</span></div>
+          <div class="vd-icon k"><i class="vd-sel k"></i><svg class="vd-doc" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 1.5h15.5L25 8v24.5H3Z" fill="#fff" stroke="#16181C" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 1.5V8H25" fill="none" stroke="#16181C" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.6 16.2 7.6 19.7l3 3.5M17.4 16.2l3 3.5-3 3.5M15.4 15.2l-2.8 9" fill="none" stroke="#23559E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vm">pulse.html</span></div>
           <div class="vd-fly k"><div class="vd-chip vm k">pulse.html</div></div>
           <div class="ob vd-br k">
             <div class="vd-url vm">file:///&hellip;/pulse.html</div>
@@ -859,19 +1225,19 @@ footer{border-top:1.5px solid var(--hair)}
           <svg class="vd-cur k" viewBox="0 0 12 18" aria-hidden="true"><path d="M1.2 1.2v13.6l3.5-3.3 2.5 5.4 2.3-1-2.5-5.3h4.8z" fill="#fff" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/></svg>
         </div>
       </div>
-      <p data-copy="wall.takeP">Download any artifact and you get the single file it is. Double-click it and it runs in any browser, with no Exhibit anywhere. Every tool on this wall has a Download link in the bar above it.</p>
+      <p>Download an Artifact. Double-click it and it runs in any browser, with no Exhibit anywhere. Exhibit provides a home for your artifacts. If you need to move, we won&rsquo;t stop you.</p>
     </div>
 
     <div class="end">
-      <h2 data-copy="wall.endH">Run your own.</h2>
-      <p data-copy="wall.endP">Exhibit is open source: a Go server, a SQLite file and a folder of blobs, and Docker Compose starts one. It is early software with breaking changes still to come, so keep your own copy of anything that matters.</p>
-      <a class="btn" href="https://github.com/momja/Exhibit" data-copy="wall.endCta">Self-host it</a>
-      <p class="end-list" data-copy="wall.listP">Not ready to run a server? Leave your email and hear about new releases.</p>
+      <h2>Run your own.</h2>
+      <p>Exhibit is open source: a Go server, a SQLite file and a folder of blobs, and Docker Compose starts one. It is early software with breaking changes still to come, so keep your own copy of anything that matters.</p>
+      <a class="btn" href="https://github.com/momja/Exhibit">Self-host it</a>
+      <p class="end-list">Not ready to run a server? Leave your email and hear about new releases.</p>
       <div class="join-box">
         <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
           <label class="sr" for="join-end">Email address</label>
           <input id="join-end" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-          <button type="submit" data-copy="wall.joinBtn">Join the list</button>
+          <button type="submit">Receive Updates</button>
         </form>
         <p class="join-say" role="status" aria-live="polite"></p>
       </div>
@@ -881,8 +1247,17 @@ footer{border-top:1.5px solid var(--hair)}
 
 <footer>
   <div class="foot">
-    <span data-copy="wall.foot">Exhibit</span>
+    <span>Exhibit</span>
     <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
+    <span class="made"><span>Made with</span> <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
+      <defs><clipPath id="ex-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
+      <g clip-path="url(#ex-heart)">
+        <rect width="24" height="24" fill="#DE281D"/>
+        <rect x="12" width="12" height="24" fill="#23559E"/>
+        <rect y="14.6" width="24" height="10" fill="#FAE317"/>
+      </g>
+      <path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg> <span>by <a href="https://dizzard.net">Dizzard</a></span></span>
   </div>
 </footer>
 
@@ -894,30 +1269,14 @@ footer{border-top:1.5px solid var(--hair)}
       <span class="v-posture" id="v-posture"></span>
       <span class="v-size" id="v-size"></span>
       <a class="v-dl" id="v-dl" href="#">
-        <svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.8v7.4M3.8 6.2 7 9.4l3.2-3.2M2 12.2h10"/></svg><span data-copy="wall.dl">Download file</span>
+        <svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.8v7.4M3.8 6.2 7 9.4l3.2-3.2M2 12.2h10"/></svg><span>Download file</span>
       </a>
-      <button type="button" class="v-close" id="v-close" autofocus><span data-copy="wall.close">Close</span><kbd>esc</kbd></button>
+      <button type="button" class="v-close" id="v-close" autofocus><span>Close</span><kbd>esc</kbd></button>
     </div>
     <div class="v-body"><iframe id="v-frame" sandbox="allow-scripts" title="The artifact, running"></iframe></div>
-    <p class="v-note" data-copy="wall.note">Rendered by this page the way Exhibit renders it, in its own sandbox under its own policy. What you change stays in this browser, and the card redraws when you close this.</p>
+    <p class="v-note">Rendered by this page the way Exhibit renders it, in its own sandbox under its own policy. What you change stays in this browser, and the card redraws when you close this.</p>
   </div>
 </dialog>
-
-<script src="copy.js"></script>
-<script>
-/* The words come from copy.json when it is there, and the markup's own text
-   stands when it is not. edit.html previews by posting words in. */
-(function () {
-  fetch("copy.json").then(function (r) {
-    return r.ok ? r.json() : null;
-  }).then(function (v) {
-    if (v) window.copyApply(document, v);
-  }, function () {});
-  addEventListener("message", function (e) {
-    if (e.data && e.data.__copy) window.copyApply(document, e.data.__copy);
-  });
-})();
-</script>
 
 <script>
 /* ── the list ─────────────────────────────────────────────────────────────
@@ -1054,9 +1413,19 @@ footer{border-top:1.5px solid var(--hair)}
     2: { solid: 8,  rows: ["10", "01"] }
   };
 
+  /* How the bottom rows go out. A card's distance is counted in rows up from
+     the last row, so the dissolve lands on the wall's bottom edge whatever
+     the column count leaves there, and its own column adds a head start, so
+     the rows leave ragged rather than on a line. FRAY is how many rows it
+     takes to go from full to gone. */
+  var FRAY = 3;
+  var HEADSTART = [.08, .64, .22, .92, .40, .74];   // rows, by column
+
   var WIDGET_W = 272;                            // the size widgets are written for
   var DEADLINE = 6000;                           // silence past this sends a card back to its monogram
   var STORE = "exhibit.wall.v1";                 // this visitor's rows, in this browser
+  /* ?nolive leaves every card on its monogram and the sheet empty, the same
+     as it does on index.html: the words and layout with no artifact running. */
   var NOLIVE = /[?&]nolive\b/.test(location.search);
   var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1079,9 +1448,6 @@ footer{border-top:1.5px solid var(--hair)}
      storage all belong to the instance. So a share-backed card is read-only
      from here. Its writes go to the instance's own API, not to the row this
      page holds, which is why nothing below tries to redraw a card from one.
-
-     Never in the copy editor's preview. Several artifacts running in a
-     preview, most of them remote, is enough to wedge the tab.
      ─────────────────────────────────────────────────────────────────────── */
   var SHARES = { origin: "", shares: {} };
   function shareUrl(v) {
@@ -1356,6 +1722,7 @@ footer{border-top:1.5px solid var(--hair)}
   }
 
   function renderWidget(card) {
+    if (NOLIVE) return;                          // the monogram the card is built with stands
     var a = BY_ID[card.dataset.art];
     ready.then(function () {
       var live = shareOf(a.id, "widget");
@@ -1457,16 +1824,54 @@ footer{border-top:1.5px solid var(--hair)}
       if (fit) wall.style.setProperty("--name-fit", Math.floor(fit) + "px");
     }
 
-    // Solid down to the middle of the last full row, fading out from there,
-    // and never starting above the bottom of the name.
-    var last = cards[Math.min(plan.solid, cards.length) - 1];
-    var fadeAt = lede.offsetTop + lede.offsetHeight;
-    if (last) fadeAt = Math.max(fadeAt, last.offsetTop + last.offsetHeight * 0.5);
-    wall.style.setProperty("--solid", Math.round(fadeAt) + "px");
+    // Every card gets its own --fade. Read the whole grid first, then write,
+    // so one pass costs one reflow.
+    var lit = [];
+    for (var n = 0; n < cards.length; n++) if (!cards[n].hidden) lit.push(cards[n]);
+    if (!lit.length) return;
+
+    var step = (w || lit[0].offsetWidth) + (parseFloat(getComputedStyle(wall).columnGap) || 0);
+    var read = lit.map(function (c) {
+      return {
+        c: c,
+        mid: c.offsetTop + c.offsetHeight / 2,
+        band: c.offsetHeight * 0.6,
+        col: step ? Math.round(c.offsetLeft / step) : 0
+      };
+    });
+    var floor = lede.offsetTop;                    // rows above this sit beside the name
+
+    // Rows, by where a card's middle falls. Cards are centred in their cells,
+    // so a shared row is a band one card tall, not one exact offsetTop.
+    var mids = [];
+    read.forEach(function (r) {
+      for (var i = 0; i < mids.length; i++) {
+        if (Math.abs(mids[i] - r.mid) < r.band) { r.row = i; return; }
+      }
+      r.row = mids.length;
+      mids.push(r.mid);
+    });
+    var rank = [];
+    mids.map(function (mid, i) { return i; })
+        .sort(function (a, b) { return mids[a] - mids[b]; })
+        .forEach(function (row, i) { rank[row] = i; });
+
+    // Counted up from the last row, so the bottom row is the one that is
+    // nearly gone. Anything more than FRAY rows up clamps back to whole on
+    // its own; the floor is the guard for a wall too short to have them, so
+    // a row level with the name never dissolves.
+    var bottom = mids.length - 1;
+    read.forEach(function (r) {
+      var f = 1;
+      if (r.mid > floor) {
+        f = (bottom - rank[r.row] + 1 - HEADSTART[r.col % HEADSTART.length]) / FRAY;
+      }
+      r.c.style.setProperty("--fade", (f > 1 ? 1 : f < 0 ? 0 : f).toFixed(3));
+    });
   }
   layout();
   if ("ResizeObserver" in window) {
-    // The name too: its width moves when Archivo arrives or copy.json renames it.
+    // The name too: its width moves when Archivo arrives.
     var ro = new ResizeObserver(function () { requestAnimationFrame(layout); });
     ro.observe(wall);
     ro.observe(nameEl);
@@ -1557,6 +1962,7 @@ footer{border-top:1.5px solid var(--hair)}
      openArt so the panel can swap a card's source without the sheet having
      to close and fly open again. */
   function mountSheet(a) {
+    if (NOLIVE) return;                          // the sheet opens, the tool does not run
     ready.then(function () {
       if (!open || open.a !== a) return;
       var live = shareOf(a.id, "tool");
@@ -1664,25 +2070,79 @@ footer{border-top:1.5px solid var(--hair)}
      A picture plays while it is on screen and starts over by losing .play
      and getting it back. Off screen, or with reduced motion, it holds its
      last frame, which is what its plain styles draw.
+     A picture may set view.beforePlay, run before every start, and may call
+     view.skipTo(ms) to jump its loop to a moment and time the next start
+     from there.
      ─────────────────────────────────────────────────────────────────────── */
+  owners();
   if (MOTION && "IntersectionObserver" in window) {
     [].forEach.call(document.querySelectorAll(".view"), function (view) {
       var every = (parseFloat(getComputedStyle(view).getPropertyValue("--loop")) || 8) * 1000;
       var timer = 0;
       function play() {
+        if (view.beforePlay) view.beforePlay();
         view.classList.remove("play");
         void view.offsetWidth;
         view.classList.add("play");
       }
+      function again(after) {
+        clearTimeout(timer);
+        timer = setTimeout(function () { play(); again(every); }, after);
+      }
+      view.skipTo = function (ms) {
+        if (!view.classList.contains("play")) return;
+        if (ms >= every) { play(); again(every); return; }
+        view.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = ms; });
+        again(every - ms);
+      };
       new IntersectionObserver(function (entries) {
-        clearInterval(timer);
+        clearTimeout(timer);
         if (entries[entries.length - 1].isIntersecting) {
           play();
-          timer = setInterval(play, every);
+          again(every);
         } else {
           view.classList.remove("play");
         }
       }, { threshold: 0.4 }).observe(view);
+    });
+  }
+
+  /* The owners picture. Before each pass it checks off an item or two on
+     every list, at a random moment while that list is showing, skipping rows
+     that arrive later. A click jumps to the moment the current owner starts
+     to leave, so a skip plays the same exit and entrance as an ordinary
+     change; a click on the last owner starts a fresh pass. */
+  function owners() {
+    var v = document.querySelector(".view.vo");
+    if (!v) return;
+    var P = parseFloat(v.dataset.p) * 1000, n = parseInt(v.dataset.n, 10);
+    v.beforePlay = function () {
+      [].forEach.call(v.querySelectorAll(".tcd"), function (card) {
+        [].forEach.call(card.querySelectorAll(".rnd"), function (e) { e.remove(); });
+        var rows = [].filter.call(card.querySelectorAll(".it"), function (r) {
+          return r.querySelector(".bx + span") && !r.classList.contains("late");
+        });
+        rows.sort(function () { return Math.random() - 0.5; });
+        var picks = Math.min(Math.random() < 0.35 ? 2 : 1, rows.length);
+        var t0 = parseFloat(card.dataset.t), p = parseFloat(card.dataset.p);
+        for (var i = 0; i < picks; i++) {
+          var t = t0 + 1 + Math.random() * (p - 2) + i * 0.6;
+          var b = document.createElement("b");
+          b.className = "rnd k";
+          b.style.setProperty("--in", "k-pop .3s " + t.toFixed(2) + "s var(--ease) both");
+          rows[i].querySelector(".bx").appendChild(b);
+          var u = document.createElement("u");
+          u.className = "rnd k";
+          u.style.setProperty("--in", "k-grow-x .35s " + (t + 0.15).toFixed(2) + "s var(--ease) both");
+          rows[i].querySelector(".bx + span").appendChild(u);
+        }
+      });
+    };
+    if (!MOTION) return;
+    v.addEventListener("click", function () {
+      var a = v.querySelector(".cd0").getAnimations()[0];
+      var j = Math.floor(((a ? a.currentTime : 0) + 320) / P) + 1;
+      if (v.skipTo) v.skipTo(j >= n ? Infinity : j * P - 300);
     });
   }
 
@@ -1697,8 +2157,7 @@ footer{border-top:1.5px solid var(--hair)}
      nothing. Every card gets two boxes. Fill one and that card renders from
      the instance; empty it and the card goes back to the file in artifacts/,
      as the wall has always done. Save writes shares.json through serve.py,
-     the way edit.html writes copy.json, and falls back to downloading the
-     file when whatever is serving this does not accept a write.
+     and falls back to downloading the file when whatever is serving this does not accept a write.
      ─────────────────────────────────────────────────────────────────────── */
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var ASKED = /[?&]shares\b/.test(location.search);

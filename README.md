@@ -17,37 +17,10 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Rewrite the copy
+## Edit the words
 
-```sh
-python3 serve.py 8000
-```
-
-Then open <http://localhost:8000/edit.html>. Every string in the page is a
-field on the left, the page itself is on the right, and it updates as you
-type. Save writes `copy.json`.
-
-`index.html` reads `copy.json` at load and falls back to the text in its own
-markup when the file is missing, so the page never depends on it. The two stay
-in step through `copy.js`, which names each slot once and is read by both.
-
-Values are HTML, so `<b>` and `<code>` survive an edit. Adding a slot means
-adding a line to `copy.js`; a key that no element matches is ignored, and an
-element with no key keeps whatever the markup says. A slot fills every element
-it matches, which is how one artifact name sits on two devices at once. `attr`
-puts the words in a `data-` attribute, for a second string the script swaps in,
-and `prop` puts them in a DOM property, which is how a placeholder is written.
-
-The preview loads `index.html?nolive=1`, which leaves the artifact frames
-empty. Four artifacts running inside a preview, three of them remote, is enough
-to wedge the tab, and none of them is words. The notes tool in Continuity is
-drawn by the page rather than mounted, so it still runs in the preview, where
-its words can be edited against the thing itself.
-
-Saving needs `serve.py` rather than `python3 -m http.server`, because
-something has to accept the write. It is a static file server with one
-writable path. Served any other way, Save falls back to downloading
-`copy.json` for you to drop in yourself.
+The words live in the markup of `index.html` and `wall.html`. Edit them there.
+`?nolive=1` on either page shows the words and layout with no artifact running.
 
 ## Point it at a real library
 
@@ -137,11 +110,12 @@ after that fray: `PLAN` holds a mask per row for 6, 4 and 2 columns, with 0
 for a hole, and a card past the last mask is not shown at that width. Add
 masks there when the wall gets longer.
 
-Everything on the wall renders from the files in `artifacts/`, never from a
-share, because the card has to read the row the tool writes. A visitor's writes
-stay in their own browser under `exhibit.wall.v1`. A tool that writes back
-what it already holds, as Ramp does on every draw, changes nothing and the
-card is left alone.
+By default everything on the wall renders from the files in `artifacts/`,
+because a card has to read the row its tool writes. A visitor's writes stay in
+their own browser under `exhibit.wall.v1`. A tool that writes back what it
+already holds, as Ramp does on every draw, changes nothing and the card is
+left alone. `shares.json` is how you point individual cards at a real instance
+instead; see below for what that trades away.
 
 Widgets lay out at 272 by 132, the size Exhibit's are written for, and scale
 to the column, so a narrow column shows the same tile smaller.
@@ -160,7 +134,7 @@ script adds `.play` while a picture is on screen and restarts it every
 when it renders, and the card keeps its old numbers until it renders again.
 
 There are two join forms, one under the name and one under "Run your own", and
-both post to `SIGNUP` in the small script after the copy loader. It is empty,
+both post to `SIGNUP` in the small script near the end of the page. It is empty,
 and an empty `SIGNUP` makes a submitted form say it isn't connected to a list.
 Set `url` to the list's endpoint and `field` to the name it expects the
 address under (`email` for most, `EMAIL` for Mailchimp, `email_address` for
@@ -169,9 +143,80 @@ endpoint has to allow a cross-origin POST and answer with
 `Access-Control-Allow-Origin`, or a join that worked shows as a failure. Any
 2xx counts as joined.
 
-The wall's words are copy slots marked `page: "wall.html"` in `copy.js`, and
-they live in the same `copy.json`. Open `edit.html?page=wall.html` to edit
-them against the page.
+## Swap the wall's widgets for a real instance
+
+```sh
+python3 serve.py 8000
+```
+
+Open <http://localhost:8000/wall.html> and a **Shares** button sits in the
+corner. It opens a panel with two boxes per card. Put the artifact's share in
+the first one and that whole card comes from the instance: the tool when the
+card is opened, and the card's own face from the same URL with `/widget` on
+the end. The second box is for a tile that lives somewhere else, and it is
+usually empty. Clear the first and the card goes back to the file in
+`artifacts/`. Save writes `shares.json`.
+
+The panel only appears when the wall is served from localhost, or when
+`?shares` is in the URL, so a deployed wall never carries it and its styles
+cost a visitor nothing.
+
+`shares.json` is a plain file if you would rather type it:
+
+```json
+{
+  "origin": "https://exhibit.dizzard.net",
+  "shares": {
+    "field": { "tool": "/s/8d0a03e0-…", "widget": "" }
+  }
+}
+```
+
+Leaving `widget` empty is the normal case: the tile is `tool` plus `/widget`.
+Set it only for a card whose tile lives at some other URL. Either may be a
+bare path against `origin` or a full URL, and with neither set the card
+renders from the local file, so the page runs with no `shares.json` at all.
+
+### The name on the card
+
+A share knows what it is called and this file does not, so the card takes the
+name from the share rather than from `WALL`. Paste a share and the panel asks
+the server about it, then writes two more fields:
+
+```json
+"mortgage-calculator": {
+  "tool": "https://artifacts.dizzard.net/s/f23dd860-…",
+  "widget": "",
+  "name": "Double Feature",
+  "origins": ["https://en.wikipedia.org", "https://fonts.googleapis.com"]
+}
+```
+
+`name` is the share document's own `<title>`, and `origins` is the allowlist
+the instance built its policy from, which is what the card's posture line
+counts. Both are read once and kept. Clear the share and both go with it, and
+the card falls back to the name and origins in `WALL`. Open the panel against
+a hand-written `shares.json` and every share that has no name yet is read
+right then, which is the quickest way to correct a wall whose labels have
+drifted from what the shares actually hold.
+
+The page cannot do this reading itself. A share answers with no
+`Access-Control-Allow-Origin`, so `fetch` is refused, and its frame is
+sandboxed and cross-origin, so the document is closed to the page. `serve.py`
+is under no such rule, so it fetches on the page's behalf at `/peek?url=…`.
+It will only read from the instance `origin` names, matched on the last two
+labels of the host so that the API host and the render host both count and
+nothing else does. Anything else comes back 403. That restriction is the
+whole difference between this and a general proxy, so keep it.
+
+One thing is worth knowing before you fill the boxes in. A share brings its
+own sandbox, its own CSP and its own storage, all decided by the instance. So
+a share-backed card is **read-only from this page**. Its writes go to the
+instance's API, not to the row the wall holds, which is why nothing tries to
+redraw a card from one. The card and the tool still agree, because both are
+now the instance's own renders of the same artifact, but the local
+going-back-to-the-gallery demonstration is what you trade for that. Cards you
+leave on `artifacts/` keep it.
 
 ## The two demonstrations that are not artifacts
 

@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exhibit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,16 +605,11 @@ html{scroll-behavior:smooth}
 
   <!-- ── hero ──────────────────────────────────────────────────────────── -->
   <section class="wrap hero">
-    <p class="tag hero-eyebrow rise"><span class="bar"></span><span data-copy="hero.eyebrow">A library for single-file web tools</span></p>
-    <h1 class="display rise"><span class="h1-said">You made a tool.</span><span class="h1-turn">Then the chat scrolled away.</span></h1>
+    <p class="tag hero-eyebrow rise"><span class="bar"></span><span>You Ask, Agents Build</span></p>
+    <h1 class="display rise"><span class="h1-said">Make software simple</span><span class="h1-turn">Curate your gallery</span></h1>
     <div class="hero-cols rise">
       <div>
-        <p class="hero-body">
-          Exhibit is a library you host for the small HTML files you keep generating. It
-          runs each one live in its own sandbox, keeps its state in step across every
-          device you open it on, and hands the whole thing back as <b>one file</b>
-          whenever you ask.
-        </p>
+        <p class="hero-body">Exhibit builds personal software at your command. Build a gallery of tools, games, lists, whatever you want. You can create an artifact and have it in use in minutes.</p>
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://github.com/momja/Exhibit">Self-host it</a>
@@ -622,7 +621,7 @@ html{scroll-behavior:smooth}
   <section class="wrap">
     <div class="library rise" id="library">
       <div class="rail">
-        <span class="tag rail-title"><span class="dot"></span><span data-copy="lib.title">Your library</span></span>
+        <span class="tag rail-title"><span class="dot"></span><span>Your library</span></span>
         <span class="tag rail-stat"><b>8</b> artifacts &middot; <b>7</b> widgets</span>
       </div>
       <div class="wall" id="wall">
@@ -659,11 +658,7 @@ html{scroll-behavior:smooth}
           <div class="glance-plate"><span class="glance-name">Mortgage Calculator</span><span class="glance-kind"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>sandboxed</span></div>
         </div>
       </div>
-      <p class="cab-foot" id="libfoot">
-        Your library, as Exhibit draws it. Each card&rsquo;s face is a widget, a second small
-        file that reads the saved state of the tool under it. The first four run on this
-        page. Board carries no widget, so it wears a monogram.
-      </p>
+      <p class="cab-foot" id="libfoot">Your library, as Exhibit draws it. Each card&rsquo;s face is a widget, a second small file that reads the saved state of the tool under it. The first four run on this page. Board carries no widget, so it wears a monogram.</p>
     </div>
   </section>
 
@@ -671,7 +666,7 @@ html{scroll-behavior:smooth}
   <section class="wrap">
     <div class="cabinet" id="cabinet">
       <div class="rail">
-        <span class="tag rail-title"><span class="dot"></span><span data-copy="shelf.title">The shelf</span></span>
+        <span class="tag rail-title"><span class="dot"></span><span>The shelf</span></span>
         <span class="tag rail-stat"><b>3</b> artifacts &middot; <b>14.6 KB</b></span>
         <div class="switch" role="group" aria-label="Show the artifacts running, or show their source">
           <button type="button" id="m-run" aria-pressed="true">Running</button>
@@ -710,33 +705,19 @@ html{scroll-behavior:smooth}
           </div>
         </div>
       </div>
-      <p class="cab-foot" id="cabfoot" data-copy="shelf.footRunning"
-         data-files="This is what the library stores: three documents, byte for byte. The shim, the policy and the sandbox are all somewhere else. &lt;b&gt;Download one and it runs by double-clicking it.&lt;/b&gt;">
-        These are not screenshots. <b>Drag the field, drag the colour, tap the grid and
-        turn the sound on.</b> Switch to <b>Source</b> to read one, or to take it with you.
-      </p>
+      <p class="cab-foot" id="cabfoot"
+         data-files="Exhibit uses the basic building blocks in the web to define artifacts, which each run in their own sandbox. You can download and double-click to run directly without Exhibit as intermediary. The sandbox allows you to run untrusted code, such as that written by LLMs, with protections against where your data can go and what the artifact has access to on your device.">These are demos created in Exhibit. Exhibit has an integrated agent, which allows you to build your own artifacts at super-speed. Or import from somewhere else and remix it the way you like it.</p>
     </div>
   </section>
 
   <!-- ── durability ────────────────────────────────────────────────────── -->
   <section class="wrap section" id="durability">
     <div class="sec-head">
-      <p class="tag sec-label is-blue rise"><span class="sq"></span><span data-copy="dur.label">Durability</span></p>
-      <div class="rise"><h2 class="display">Nothing here is a deployment.</h2></div>
+      <p class="tag sec-label is-blue rise"><span class="sq"></span><span>Durability</span></p>
+      <div class="rise"><h2 class="display">No need to publish</h2></div>
       <div class="sec-text rise">
-        <p class="sec-copy">
-          An artifact is one HTML document with its dependencies inside it. Exhibit stores
-          the bytes and serves the bytes back. It never runs your tool on the server, so
-          there is no build to break, no key to expire, and no dependency that can go
-          missing three years from now.
-        </p>
-        <p class="sec-copy">
-          The sequencer above synthesises every sound it makes from arithmetic. It ships no
-          samples, fetches nothing, and weighs less than a small photograph.
-          <b>Export writes it back out as a single file.</b> Flip the shelf above to
-          <b>Source</b> and every label offers you exactly that: 7 KB that plays in any
-          browser, on any machine, with nothing else installed.
-        </p>
+        <p class="sec-copy">Artifacts are small web applications . Exhibit takes the radical stance that small software is better than big software. And when you make software smaller, there are fewer points of failure, meaning the users building it can spend less time debugging, and more time crafting.</p>
+        <p class="sec-copy">The sequencer above synthesizes every sound it makes. Flip the shelf above to <b>Source</b> and and download the 7 KB file and it plays in any browser, on any machine, with nothing else installed. Run it in Exhibit for a clean place to remix, sync across devices, and share with others.</p>
       </div>
     </div>
   </section>
@@ -744,21 +725,11 @@ html{scroll-behavior:smooth}
   <!-- ── containment ───────────────────────────────────────────────────── -->
   <section class="wrap section" id="containment">
     <div class="sec-head">
-      <p class="tag sec-label is-red rise"><span class="sq"></span><span data-copy="con.label">Containment</span></p>
+      <p class="tag sec-label is-red rise"><span class="sq"></span><span>Containment</span></p>
       <div class="rise"><h2 class="display">A tool you didn&rsquo;t write is code you didn&rsquo;t read.</h2></div>
       <div class="sec-text rise">
-        <p class="sec-copy">
-          Every artifact renders on a separate origin, in a sandbox with no access to your
-          session, under a policy written for that one file. The three on the shelf reach
-          nothing at all. Board is different. It wants one host, and until you say so it
-          does not get one.
-        </p>
-        <p class="sec-copy">
-          The policy on the right is not a picture of a header. It is stamped into that
-          document and enforced by your browser. Allow the first origin and real readings
-          land. Take it away and the artifact tells you which directive refused it, using
-          the browser&rsquo;s own violation event, and carries on without them.
-        </p>
+        <p class="sec-copy">Every artifact renders on a separate origin, in a sandbox with no access to your session, under a policy written for that one file. The three on the shelf reach nothing at all. Board is different. It wants one host, and until you say so it does not get one.</p>
+        <p class="sec-copy">The policy on the right is not a picture of a header. It is stamped into that document and enforced by your browser. Allow the first origin and real readings land. Take it away and the artifact tells you which directive refused it, using the browser&rsquo;s own violation event, and carries on without them.</p>
       </div>
     </div>
 
@@ -775,15 +746,15 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="bench-pane">
-        <p class="bench-h"><span data-copy="con.originsLabel">Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 2 allowed</p>
+        <p class="bench-h"><span>Origins the scan found</span> &middot; <span class="n" id="allowed-n">0</span> of 2 allowed</p>
         <div class="orig" id="origins"></div>
       </div>
       <details class="more bench-more">
-        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="con.more">Policy details</span></summary>
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span>Policy details</span></summary>
         <div class="bench-pane headers more-body">
-          <h3>Content-Security-Policy <em data-copy="con.cspNote">enforced on the frame above</em></h3>
+          <h3>Content-Security-Policy <em>enforced on the frame above</em></h3>
           <pre id="csp"></pre>
-          <h3>Permissions-Policy <em data-copy="con.ppNote">sent on a direct open</em></h3>
+          <h3>Permissions-Policy <em>sent on a direct open</em></h3>
           <pre id="pp"></pre>
         </div>
       </details>
@@ -793,41 +764,28 @@ html{scroll-behavior:smooth}
   <!-- ── continuity ────────────────────────────────────────────────────── -->
   <section class="wrap section" id="continuity">
     <div class="sec-head">
-      <p class="tag sec-label is-yellow rise"><span class="sq"></span><span data-copy="cnt.label">Continuity</span></p>
+      <p class="tag sec-label is-yellow rise"><span class="sq"></span><span>Continuity</span></p>
       <div class="rise"><h2 class="display">Your phone writes. Your laptop reads.</h2></div>
       <div class="sec-text rise">
-        <p class="sec-copy">
-          A tool that saves to <code>localStorage</code> saves to one browser on one
-          machine. Exhibit swaps that storage out before your tool&rsquo;s first line runs, so
-          every write lands on your server under your account, and comes back stamped into
-          the document the next time the artifact renders anywhere else.
-        </p>
-        <p class="sec-copy">
-          Below is <b>Slate</b>, a notes tool. This page is drawing the trip rather than
-          taking it: the real one needs a server holding a row for an account, and a
-          visitor reading this page has neither. The shapes are the real ones. Both panels
-          are the same tool, so write on whichever you like. The other one does not move.
-          It holds what the row said when it rendered, and tells you which revision that
-          was, until you render it again. <b>Nothing is ever pushed into a running
-          artifact.</b>
-        </p>
+        <p class="sec-copy">A tool that saves to <code>localStorage</code> saves to one browser on one machine. Exhibit swaps that storage out before your tool&rsquo;s first line runs, so every write lands on your server under your account, and comes back stamped into the document the next time the artifact renders anywhere else.</p>
+        <p class="sec-copy">Below is <b>Slate</b>, a notes tool. This page is drawing the trip rather than taking it: the real one needs a server holding a row for an account, and a visitor reading this page has neither. The shapes are the real ones. Both panels are the same tool, so write on whichever you like. The other one does not move. It holds what the row said when it rendered, and tells you which revision that was, until you render it again. <b>Nothing is ever pushed into a running artifact.</b></p>
       </div>
     </div>
 
     <div class="devices rise">
       <div class="device" id="dev-phone">
-        <p class="device-h"><span class="who" data-copy="cnt.phone">iPhone</span><span class="st" id="phone-status">open</span></p>
+        <p class="device-h"><span class="who">iPhone</span><span class="st" id="phone-status">open</span></p>
         <div class="device-stage">
           <div class="stale-veil"><span class="txt"
                data-stale="Something wrote after this render. Open it again."
                >Something wrote after this render. Open it again.</span></div>
           <div class="app">
-            <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="phone-count"></span></p>
+            <p class="app-bar"><span class="nm">Slate</span><span class="ct" id="phone-count"></span></p>
             <ul class="notes" id="phone-notes"></ul>
             <form class="note-form" id="phone-form">
               <input id="phone-input" type="text" maxlength="46" autocomplete="off"
                      aria-label="New note" placeholder="New note">
-              <button class="btn-sm" type="submit" data-copy="cnt.write">Write</button>
+              <button class="btn-sm" type="submit">Write</button>
             </form>
           </div>
         </div>
@@ -839,18 +797,18 @@ html{scroll-behavior:smooth}
       </div>
 
       <div class="device is-stale" id="dev-mac">
-        <p class="device-h"><span class="who" data-copy="cnt.mac">MacBook</span><span class="st" id="mac-status">not open</span></p>
+        <p class="device-h"><span class="who">MacBook</span><span class="st" id="mac-status">not open</span></p>
         <div class="device-stage">
           <div class="stale-veil"><span class="txt" id="mac-veil"
                data-stale="Something wrote after this render. Open it again."
                >Closed. It will inline whatever the server holds when you open it.</span></div>
           <div class="app">
-            <p class="app-bar"><span class="nm" data-copy="cnt.name">Slate</span><span class="ct" id="mac-count"></span></p>
+            <p class="app-bar"><span class="nm">Slate</span><span class="ct" id="mac-count"></span></p>
             <ul class="notes" id="mac-notes"></ul>
             <form class="note-form" id="mac-form">
               <input id="mac-input" type="text" maxlength="46" autocomplete="off"
                      aria-label="New note" placeholder="New note">
-              <button class="btn-sm" type="submit" data-copy="cnt.write">Write</button>
+              <button class="btn-sm" type="submit">Write</button>
             </form>
           </div>
         </div>
@@ -862,13 +820,13 @@ html{scroll-behavior:smooth}
       </div>
 
       <details class="more ledger-more">
-        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="cnt.more">Server details</span></summary>
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span>Server details</span></summary>
         <div class="ledger headers more-body">
-          <h3><span data-copy="cnt.rowLabel">The row on your server</span>
-              <em data-copy="cnt.rowNote">one per artifact, per account</em></h3>
+          <h3><span>The row on your server</span>
+              <em>one per artifact, per account</em></h3>
           <pre id="row"></pre>
-          <h3><span data-copy="cnt.preLabel">Stamped into the next render</span>
-              <em data-copy="cnt.preNote">ahead of the artifact&rsquo;s first line</em></h3>
+          <h3><span>Stamped into the next render</span>
+              <em>ahead of the artifact&rsquo;s first line</em></h3>
           <pre id="preamble"></pre>
         </div>
       </details>
@@ -879,37 +837,24 @@ html{scroll-behavior:smooth}
   <!-- ── glances ───────────────────────────────────────────────────────── -->
   <section class="wrap section" id="glances">
     <div class="sec-head">
-      <p class="tag sec-label is-ink rise"><span class="sq"></span><span data-copy="glc.label">Glances</span></p>
+      <p class="tag sec-label is-ink rise"><span class="sq"></span><span>Glances</span></p>
       <div class="rise"><h2 class="display">Know what&rsquo;s inside before you open it.</h2></div>
       <div class="sec-text rise">
-        <p class="sec-copy">
-          An artifact can carry a widget. It is a second small HTML file, and Exhibit draws
-          it as the face of the artifact&rsquo;s card in your library. Exhibit stamps the
-          artifact&rsquo;s saved state into it before its first line runs, the same as for the
-          tool, so the widget reads the keys the tool writes and shows one of them. The book
-          you&rsquo;re halfway through. The kilometres this month. The colour you left Ramp on.
-        </p>
-        <p class="sec-copy">
-          A widget can do less than its artifact, never more. It renders under the
-          artifact&rsquo;s policy, so it reaches no host the artifact wasn&rsquo;t granted, and it
-          gets no camera or microphone. Its writes stop inside its own frame. The frame takes
-          no clicks, so a click lands on the card and opens the tool. Leave the widget out and
-          the card shows a monogram. <b>Nothing is pushed into a tile.</b> Drag the ramp below
-          and the card keeps the colour it rendered with until the library renders it again.
-        </p>
+        <p class="sec-copy">An artifact can carry a widget. It is a second small HTML file, and Exhibit draws it as the face of the artifact&rsquo;s card in your library. Exhibit stamps the artifact&rsquo;s saved state into it before its first line runs, the same as for the tool, so the widget reads the keys the tool writes and shows one of them. The book you&rsquo;re halfway through. The kilometres this month. The colour you left Ramp on.</p>
+        <p class="sec-copy">A widget can do less than its artifact, never more. It renders under the artifact&rsquo;s policy, so it reaches no host the artifact wasn&rsquo;t granted, and it gets no camera or microphone. Its writes stop inside its own frame. The frame takes no clicks, so a click lands on the card and opens the tool. Leave the widget out and the card shows a monogram. <b>Nothing is pushed into a tile.</b> Drag the ramp below and the card keeps the colour it rendered with until the library renders it again.</p>
       </div>
     </div>
 
     <div class="gbench rise">
       <div class="gbench-pane">
-        <p class="stage-bar"><span class="nm">Ramp</span><span class="id" data-copy="glc.toolNote">the tool, running</span></p>
+        <p class="stage-bar"><span class="nm">Ramp</span><span class="id">the tool, running</span></p>
         <div class="stage-frame">
           <iframe id="glance-tool" sandbox="allow-scripts"
                   title="Ramp, running, writing the row its card reads"></iframe>
         </div>
       </div>
       <div class="gbench-pane">
-        <p class="stage-bar"><span class="nm" data-copy="glc.card">Its card</span><span class="id" data-copy="glc.cardNote">as the library draws it</span><span id="glance-state" class="live">current</span></p>
+        <p class="stage-bar"><span class="nm">Its card</span><span class="id">as the library draws it</span><span id="glance-state" class="live">current</span></p>
         <div class="gbench-well">
           <div class="glance" id="glance-card" data-glance="ramp" data-widget="ramp">
             <div class="glance-tile" style="--tile-hue:262"><div class="glance-default"><span class="glance-mono">R</span></div></div>
@@ -917,19 +862,19 @@ html{scroll-behavior:smooth}
           </div>
         </div>
         <p class="device-foot">
-          <button class="btn-sm" type="button" id="glance-again" data-copy="glc.again" hidden>Render the tile again</button>
+          <button class="btn-sm" type="button" id="glance-again" hidden>Render the tile again</button>
           <span id="glance-note"></span>
         </p>
       </div>
       <details class="more">
-        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span data-copy="glc.more">Widget details</span></summary>
+        <summary class="more-sum"><span class="more-box" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path class="bar-h" d="M2 6h8"/><path class="bar-v" d="M6 2v8"/></svg></span><span>Widget details</span></summary>
         <div class="headers more-body">
-          <h3><span data-copy="glc.preLabel">Stamped into the tile</span>
-              <em data-copy="glc.preNote">the tool&rsquo;s shim, with writes cut off</em></h3>
+          <h3><span>Stamped into the tile</span>
+              <em>the tool&rsquo;s shim, with writes cut off</em></h3>
           <pre id="glance-pre"></pre>
-          <h3>Content-Security-Policy <em data-copy="glc.cspNote">the artifact&rsquo;s own, unchanged</em></h3>
+          <h3>Content-Security-Policy <em>the artifact&rsquo;s own, unchanged</em></h3>
           <pre id="glance-csp"></pre>
-          <h3>Permissions-Policy <em data-copy="glc.ppNote">denied to every tile</em></h3>
+          <h3>Permissions-Policy <em>denied to every tile</em></h3>
           <pre id="glance-pp"></pre>
         </div>
       </details>
@@ -940,28 +885,10 @@ html{scroll-behavior:smooth}
 
 <footer>
   <div class="wrap foot-in">
-    <span data-copy="foot.name">Exhibit</span>
+    <span>Exhibit</span>
     <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
   </div>
 </footer>
-
-<script src="copy.js"></script>
-<script>
-/* The words come from copy.json when it is there. Absent, the markup's own
-   text stands, so the page never depends on the file existing. edit.html
-   previews changes by posting them in, which is why this listens. */
-(function () {
-  fetch("copy.json").then(function (r) {
-    return r.ok ? r.json() : null;
-  }).then(function (v) {
-    if (v) window.copyApply(document, v);
-  }, function () {});
-
-  addEventListener("message", function (e) {
-    if (e.data && e.data.__copy) window.copyApply(document, e.data.__copy);
-  });
-})();
-</script>
 
 <script>
 /* ═══ the host frame ═══════════════════════════════════════════════════════
@@ -1053,10 +980,8 @@ html{scroll-behavior:smooth}
     return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
   }
 
-  /* ?nolive leaves every compartment empty. The copy editor previews this
-     page in an iframe, and six artifacts running inside that preview, three of
-     them remote and two of them animating, is enough to wedge the tab. Words
-     are all that view needs. */
+  /* ?nolive leaves every compartment empty: the words and layout with no
+     artifact running, for a quick look at the page. */
   var NOLIVE = /[?&]nolive\b/.test(location.search);
 
   function mount(frame, id, extraHead, forceLocal) {

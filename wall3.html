@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit</title>
+<meta name="description" content="Exhibit is a home for the small apps you make for yourself. Describe one and it gets built, keep its data on every device, and take it with you as one HTML file.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+
+<style>
+/* ── Exhibit, the library at every size ─────────────────────────────────────
+   The page is the product. Under the words is one person's real library,
+   every piece a working Artifact wearing its real Glance, at the size its
+   owner gave it: Closed, Medium, Large or XL, the four the library offers.
+   Nothing sits on a grid. The pieces are packed by size, the way you would
+   hang a wall, and they repack when you change one.
+
+   After the library, one idea per section, each shown by a real Artifact
+   running on the page rather than a drawing of one.
+
+   Two vocabularies. Anything the product draws (an Artifact's card, the
+   size menu, the sheet a tool opens in) uses the product's own: white, 10px
+   corners, system type. Everything that belongs to the page uses the site's:
+   Archivo for display, Spectral for reading, the mark's three colours.
+   ──────────────────────────────────────────────────────────────────────── */
+
+:root{
+  --bg:#F3F3EF;
+  --ink:#16181C;
+  --ink-2:#434951;
+  --ink-3:#5C636D;
+  --line:rgba(22,24,28,.12);
+  --line-2:rgba(22,24,28,.22);
+  --card:#FFFFFF;
+  --blue:#23559E;
+  --blue-deep:#1A4076;
+  --red:#DE281D;
+  --yellow:#FAE317;
+  --link:#23559E;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh-card:0 1px 2px rgba(22,24,28,.06),0 8px 22px -10px rgba(22,24,28,.22);
+  --sh-lift:0 2px 4px rgba(22,24,28,.08),0 18px 36px -12px rgba(22,24,28,.32);
+  --scrim:rgba(243,243,239,.86);
+  --sheet-shadow:0 30px 80px -20px rgba(22,24,28,.40);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111317; --ink:#ECEDE8; --ink-2:#B6BCC5; --ink-3:#8E959F;
+    --line:rgba(236,237,232,.12); --line-2:rgba(236,237,232,.24);
+    --card:#F4F4F0; --link:#8FB3EA;
+    --sh-card:0 1px 2px rgba(0,0,0,.4),0 10px 26px -10px rgba(0,0,0,.7);
+    --sh-lift:0 2px 4px rgba(0,0,0,.4),0 20px 40px -12px rgba(0,0,0,.8);
+    --scrim:rgba(17,19,23,.88); --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111317; --ink:#ECEDE8; --ink-2:#B6BCC5; --ink-3:#8E959F;
+  --line:rgba(236,237,232,.12); --line-2:rgba(236,237,232,.24);
+  --card:#F4F4F0; --link:#8FB3EA;
+  --sh-card:0 1px 2px rgba(0,0,0,.4),0 10px 26px -10px rgba(0,0,0,.7);
+  --sh-lift:0 2px 4px rgba(0,0,0,.4),0 20px 40px -12px rgba(0,0,0,.8);
+  --scrim:rgba(17,19,23,.88); --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+html:has(.viewer[open]){overflow:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 1.0625rem/1.66 Spectral,Iowan Old Style,Palatino,Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link)}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* ── the top of the page ─────────────────────────────────────────────────── */
+.wrap{max-width:1400px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.top{display:flex;align-items:center;gap:24px;padding-block:22px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  font:900 1.35rem/1 Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 122,"wght" 880;letter-spacing:-.02em}
+.brand svg{height:1.45em;width:auto}
+.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+.top nav a{font:600 .95rem/1 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.top nav .cta{padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.top nav .cta:hover{color:var(--bg);background:var(--blue)}
+@media (max-width:520px){.top nav .gh{display:none}}
+
+.hero{display:grid;gap:clamp(20px,3vw,40px);padding-block:clamp(28px,6vw,72px) clamp(28px,4vw,48px)}
+@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end}}
+.hero h1{
+  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 116,"wght" 880;
+  font-size:clamp(2.6rem,6.1vw,6rem);line-height:.95;letter-spacing:-.035em;text-wrap:balance;
+}
+.lead{margin:0 0 20px;max-width:32em;color:var(--ink-2);text-wrap:pretty}
+
+.join-box{width:100%;max-width:440px}
+.join{display:flex;border-radius:10px;background:var(--card);box-shadow:0 0 0 1.5px var(--ink),var(--sh-card);overflow:hidden}
+.join input{flex:1;min-width:0;margin:0;padding:13px 14px;border:0;background:transparent;color:#16181C;
+  font:500 1rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.join input::placeholder{color:#6B727C}
+.join input:focus-visible{outline:none}
+.join:focus-within{box-shadow:0 0 0 2.5px var(--red),var(--sh-card)}
+.join button{flex:none;margin:0;padding:0 18px;border:0;cursor:pointer;background:var(--blue);color:#fff;
+  font:700 1rem/1 Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 720}
+.join button:hover{background:var(--blue-deep)}
+.join button:disabled{cursor:progress;opacity:.7}
+.join-say{margin:10px 0 0;font-style:italic;font-size:.95rem;color:var(--ink-3)}
+.join-say:empty{display:none}
+.join-box.is-fail .join-say{color:var(--red)}
+.join-box.is-done .join{display:none}
+.join-box.is-done .join-say{margin:0;font-style:normal;font-size:1.1rem;color:var(--ink)}
+.small-print{margin:12px 0 0;font-size:.95rem;color:var(--ink-3)}
+
+/* ── the library ────────────────────────────────────────────────────────────
+   Every piece is placed by the script: the lowest spot along the top edge
+   of what is already down that its width fits, leftmost first. Big pieces
+   leave notches that small ones fill, which is how a wall gets hung.
+   Positions move with transforms, never by moving elements, because moving
+   an iframe reloads it.
+   ──────────────────────────────────────────────────────────────────────── */
+.lib-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-block:8px 18px;border-top:1.5px solid var(--line-2)}
+.lib-head h2{margin:0;font:800 1.15rem/1.3 Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 110,"wght" 800}
+.lib-head p{margin:0;font-size:1rem;color:var(--ink-3)}
+.lib-head .dots{display:inline-grid;place-items:center;width:1.7em;height:1.25em;border:1px solid var(--line-2);border-radius:5px;font:700 .8rem/1 system-ui,sans-serif;color:var(--ink-2);vertical-align:.1em}
+.skip{display:inline-block;margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 .95rem/1 Archivo,Helvetica Neue,Arial,sans-serif;text-decoration:none}
+.skip:not(:focus){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.floor{position:relative;height:640px;transition:height .5s var(--ease)}
+.ex{position:absolute;left:0;top:0;transition:transform .5s var(--ease),width .5s var(--ease)}
+.ex-face{
+  position:relative;display:block;width:100%;padding:0;margin:0;border:0;cursor:pointer;overflow:hidden;
+  background:var(--card);border-radius:10px;box-shadow:var(--sh-card);
+  transition:height .5s var(--ease),box-shadow .2s,transform .2s var(--ease);
+}
+.ex-face:hover{box-shadow:var(--sh-lift);transform:translateY(-2px)}
+.ex-face iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:transparent;transition:transform .5s var(--ease)}
+.ex-mono{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font:900 2.2rem/1 Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 118,"wght" 860;
+  color:hsl(var(--hue,210) 42% 36%);background:hsl(var(--hue,210) 50% 94%);
+}
+.ex.framed .ex-mono{display:none}
+.ex.failed .ex-mono{display:grid}
+.ex.failed iframe{visibility:hidden}
+.ex-plate{display:flex;align-items:center;gap:8px;height:42px;padding:0 2px 0 4px;font:500 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-3)}
+.ex-ico{display:none;flex:none;width:24px;height:24px;border-radius:6px;place-items:center;font:700 10px/1 system-ui,sans-serif;color:hsl(var(--hue,210) 42% 32%);background:hsl(var(--hue,210) 50% 92%)}
+.ex-name{flex:none;max-width:60%;padding:0;margin:0;border:0;background:none;cursor:pointer;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ex-name:hover{text-decoration:underline;text-underline-offset:3px}
+.ex-post{display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+.ex-post svg,.v-posture svg{width:12px;height:12px;flex:none}
+.ex-more{
+  flex:none;margin-left:auto;width:32px;height:26px;padding:0;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:700 13px/1 system-ui,sans-serif;letter-spacing:.05em;
+}
+.ex-more:hover,.ex-more[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* Closed: no Glance, just the row the library draws for it. */
+.ex.closed .ex-face{display:none}
+.ex.closed .ex-plate{height:46px;padding:0 8px 0 10px;border-radius:10px;background:var(--card);box-shadow:var(--sh-card)}
+.ex.closed .ex-ico{display:grid}
+.ex.closed .ex-name{color:#16181C}
+.ex.closed .ex-post{color:#5C636D}
+.ex.closed .ex-more{color:#434951;border-color:rgba(22,24,28,.22)}
+.ex.closed .ex-more:hover,.ex.closed .ex-more[aria-expanded="true"]{background:#16181C;border-color:#16181C;color:#fff}
+.ex.fresh .ex-face,.ex.fresh.closed .ex-plate{box-shadow:0 0 0 3px var(--yellow),var(--sh-lift)}
+
+.more-lib{display:block;width:100%;margin-top:14px;padding:13px;border-radius:10px;border:1.5px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.more-lib:hover{border-color:var(--ink)}
+
+/* The size menu, drawn the way the library draws it. */
+.pop{
+  position:absolute;z-index:20;width:268px;padding:12px;border-radius:12px;
+  background:#fff;color:#16181C;box-shadow:0 0 0 1px rgba(22,24,28,.12),0 18px 40px -12px rgba(22,24,28,.4);
+  font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.pop-name{margin:0 0 10px;font-weight:650;font-size:14px}
+.pop fieldset{margin:0;padding:0;border:0;min-width:0}
+.pop legend{padding:0;margin-bottom:6px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E757E}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:7px 0;text-align:center;border:1px solid #D9DCE0;border-radius:6px;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#434951;background:#fff}
+.seg input:checked + span{background:#23559E;border-color:#23559E;color:#fff}
+.seg input:focus-visible + span{outline:2.5px solid #DE281D;outline-offset:2px}
+.pop-open{display:flex;justify-content:space-between;width:100%;margin-top:12px;padding:9px 2px 2px;border:0;border-top:1px solid #ECECEA;background:none;cursor:pointer;font:600 13.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#16181C}
+.pop-open:hover{color:#23559E}
+.pop-open kbd{font:500 11px/1 system-ui,sans-serif;color:#8A9099}
+
+/* ── the sections ─────────────────────────────────────────────────────────── */
+.sec{padding-block:clamp(80px,11vw,150px) 0}
+.sec h2{
+  margin:0 0 .4em;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 116,"wght" 860;
+  font-size:clamp(2rem,4.3vw,3.5rem);line-height:1;letter-spacing:-.03em;text-wrap:balance;
+}
+.sec p{margin:0 0 1em;max-width:34em;color:var(--ink-2);text-wrap:pretty}
+.sec .note{font-style:italic;font-size:.95rem;color:var(--ink-3)}
+.pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(28px,5vw,72px)}
+.pair > .words{flex:0 1 31rem;min-width:min(100%,300px)}
+.pair > .show{flex:1 1 460px;min-width:0}
+
+/* A stand: one Artifact running, with the plate the library puts under it. */
+.stand{border-radius:12px;background:var(--card);box-shadow:var(--sh-card);overflow:hidden;color:#16181C}
+.stand-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E6E7E3;font:500 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#5C636D}
+.stand-bar b{font-weight:650;font-size:14px;color:#16181C}
+.stand-bar .v-posture{margin-left:auto}
+.stand iframe{display:block;width:100%;border:0;background:#fff}
+
+/* describe it */
+.sec .ask{max-width:520px;margin:0 0 14px auto;padding:12px 16px;border-radius:14px 14px 4px 14px;background:var(--ink);color:var(--bg);font:500 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ask small{display:block;margin-bottom:3px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.sec .paste{max-width:none;display:flex;align-items:center;gap:10px;margin-top:14px;font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-3)}
+.paste kbd{padding:3px 7px;border:1px solid var(--line-2);border-radius:6px;font:600 12px/1 system-ui,sans-serif;color:var(--ink-2)}
+
+/* what it can reach */
+.list{display:flex;flex-direction:column;gap:10px;margin:1.6em 0 0;padding:0;border:0;min-width:0}
+.site{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--card);box-shadow:var(--sh-card);cursor:pointer;color:#16181C;font:500 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site input{position:absolute;opacity:0;width:1px;height:1px}
+.site .sw{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:#D9DCE0;transition:background .15s}
+.site .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s var(--ease)}
+.site input:checked + .sw{background:#2E8B57}
+.site input:checked + .sw::after{transform:translateX(16px)}
+.site input:focus-visible + .sw{outline:2.5px solid #DE281D;outline-offset:3px}
+.site b{display:block;font-weight:650;font-size:14px}
+.site span span{color:#5C636D}
+.policy{padding:12px 14px;border-radius:12px;border:1px dashed var(--line-2);font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-3)}
+.policy summary{cursor:pointer;color:var(--ink-2);font-weight:600}
+.policy pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font:500 11px/1.55 ui-monospace,Menlo,monospace;color:var(--ink-2)}
+
+/* two devices, one row */
+.devices{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.device{position:relative;flex:none}
+.device-name{margin:12px 0 0;text-align:center;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-3)}
+.phone{width:300px;max-width:calc(100vw - 32px);padding:12px;border-radius:40px;background:#16181C;box-shadow:var(--sh-lift)}
+.phone .screen{position:relative;height:560px;border-radius:30px;overflow:hidden;background:#fff}
+.laptop{width:min(740px,100%)}
+.laptop .lid{padding:14px 14px 18px;border-radius:16px 16px 0 0;background:#16181C;box-shadow:var(--sh-lift)}
+.laptop .screen{position:relative;height:430px;border-radius:4px;overflow:hidden;background:#fff}
+.laptop .base{height:16px;margin:0 -5%;border-radius:0 0 14px 14px;background:linear-gradient(#C9CCD1,#9CA1A8);box-shadow:var(--sh-card)}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.behind{
+  position:absolute;left:10px;right:10px;top:10px;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;background:#16181C;color:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);
+  font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.behind button{margin-left:auto;flex:none;padding:6px 10px;border:0;border-radius:7px;background:var(--yellow);color:#16181C;cursor:pointer;font:700 13px/1 system-ui,sans-serif}
+@media (max-width:760px){.laptop .screen{height:300px}.phone .screen{height:480px}}
+
+/* the Glance beside its tool */
+.glance-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(28px,5vw,72px)}
+.glance-row .stand{flex:1 1 460px;min-width:0}
+.glance-side{flex:0 1 31rem;min-width:min(100%,300px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.glance-side h2,.glance-side p{margin-bottom:0}
+@media (min-width:900px){.glance-row .stand{order:-1}}
+.gl-sizes{margin:0;padding:0;border:0;min-width:0;width:100%;max-width:340px}
+.gl-sizes legend{padding:0;margin-bottom:8px;font:600 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.glance-card{position:relative;overflow:hidden;border-radius:10px;background:var(--card);box-shadow:var(--sh-card);transition:width .45s var(--ease),height .45s var(--ease)}
+.glance-card iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;transition:transform .45s var(--ease),opacity .2s}
+.glance-card .gl-row{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 12px;opacity:0;transition:opacity .2s;
+  font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#5C636D;white-space:nowrap;overflow:hidden}
+.glance-card .gl-row b{font-weight:650;color:#16181C}
+.glance-card.is-closed iframe{opacity:0}
+.glance-card.is-closed .gl-row{opacity:1}
+.glance-say{margin:0!important;font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--ink-3)!important;min-height:1.3em}
+
+/* take it with you */
+.file{border-radius:12px;background:#16181C;color:#D8DBE0;box-shadow:var(--sh-lift);overflow:hidden}
+.file-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);font:500 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#9AA1AA}
+.file-bar b{color:#fff;font-weight:650}
+.file-bar span{margin-left:auto}
+.file pre{margin:0;padding:14px 16px 18px;max-height:360px;overflow:auto;font:500 12px/1.6 ui-monospace,Menlo,monospace;color:#C9CDD3;white-space:pre}
+.dl{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;
+  font:700 1rem/1 Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 720}
+.dl:hover{background:var(--blue);color:#fff}
+.dl svg{width:16px;height:16px}
+
+/* the waitlist */
+.last{margin-top:clamp(96px,12vw,160px);background:var(--blue);color:#fff}
+.last .wrap{display:grid;gap:28px;padding-block:clamp(56px,8vw,96px)}
+@media (min-width:900px){.last .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}}
+.last h2{margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 122,"wght" 900;font-size:clamp(2.6rem,6vw,5.4rem);line-height:.92;letter-spacing:-.04em}
+.last p{margin:0 0 18px;max-width:30em;color:rgba(255,255,255,.86)}
+.last .join{box-shadow:none}
+.last .join:focus-within{box-shadow:0 0 0 3px var(--yellow)}
+.last .join button{background:var(--yellow);color:#16181C}
+.last .join button:hover{background:#fff}
+.last .join-say,.last .join-box.is-done .join-say{color:#fff}
+.last .join-box.is-fail .join-say{color:var(--yellow)}
+.last .own{margin:18px 0 0;font-size:1rem;color:rgba(255,255,255,.8)}
+.last .own a{color:#fff}
+
+footer .foot{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-block:22px 36px;font:500 .82rem/1.4 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-3)}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+footer a:hover{color:var(--ink)}
+.made{margin-left:auto;display:inline-flex;align-items:center;gap:.36em}
+.heart{width:1.3em;height:1.2em;flex:none}
+
+/* ── the sheet a tool opens in ──────────────────────────────────────────────
+   A <dialog>, so focus stays inside and Escape reaches it. It grows out of
+   the piece that was opened and shrinks back into it on close.
+   ──────────────────────────────────────────────────────────────────────── */
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#16181C;overflow:hidden}
+.viewer::backdrop{background:transparent}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .26s ease}
+.viewer.in .scrim{opacity:1}
+.sheet{
+  position:absolute;inset:max(24px,calc((100dvh - 860px) / 2)) max(16px,calc((100vw - 1120px) / 2));
+  display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--sheet-shadow),0 0 0 1px rgba(22,24,28,.1);
+  transform-origin:0 0;overflow:hidden;
+}
+.sheet > *{opacity:0;transition:opacity .12s ease}
+.viewer.ready .sheet > *{opacity:1;transition-duration:.24s}
+@media (max-width:639.98px){.sheet{inset:0;border-radius:0}}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:10px 10px 10px 16px;border-bottom:1px solid #E6E7E3;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#5C636D}
+.v-title{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:650 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#16181C}
+.v-posture{display:inline-flex;align-items:center;gap:5px}
+.v-size{margin-right:auto;font-variant-numeric:tabular-nums}
+.v-dl{display:inline-flex;align-items:center;gap:6px;color:#23559E;text-decoration:none;padding:6px 4px;font-weight:600}
+.v-dl:hover{text-decoration:underline}
+.v-dl svg{width:14px;height:14px}
+.v-close{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:7px 10px 7px 12px;border-radius:8px;border:1px solid #D9DCE0;background:#fff;color:#16181C;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.v-close:hover{background:#16181C;border-color:#16181C;color:#fff}
+.v-close kbd{font:500 10.5px/1 ui-monospace,Menlo,monospace;color:#888;border:1px solid #DDD;border-radius:3px;padding:2px 4px}
+@media (hover:none){.v-close kbd{display:none}}
+.v-body{position:relative;flex:1;min-height:0;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.v-note{margin:0;padding:8px 16px 9px;border-top:1px solid #E6E7E3;font:italic 400 .9rem/1.45 Spectral,Georgia,serif;color:#585F69}
+@media (max-width:639.98px){.v-note{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .floor,.ex,.ex-face,.ex-face iframe,.glance-card,.glance-card iframe,.scrim,.sheet > *{transition:none!important}
+  .ex-face:hover{transform:none}
+}
+</style>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Exhibit">
+    <svg viewBox="0 0 40.316795 49.983387" aria-hidden="true" focusable="false">
+      <g transform="translate(-36.08545,-36.625489)">
+        <rect fill="#ffffff" stroke="#000000" stroke-width="1.00649" width="37.476799" height="36.98209" x="36.80545" y="47.547268"/>
+        <rect fill="#23559e" stroke="#000000" stroke-width="1.99229" paint-order="stroke markers fill" width="12.447359" height="16.068565" x="61.341995" y="67.967896"/>
+        <path fill="#de281d" stroke="#000000" stroke-width="1.98523" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" d="m 50.96285,47.859368 5.356268,-7.874052 4.90919,8.007163"/>
+        <rect fill="#fae317" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
+        <circle fill="currentColor" cx="56.133476" cy="38.734268" r="2.1087794"/>
+      </g>
+    </svg><span>Exhibit</span>
+  </a>
+  <nav aria-label="Site">
+    <a class="gh" href="https://github.com/momja/Exhibit">Self-host</a>
+    <a class="cta" href="#join">Join the waitlist</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">A home for the small apps you make for yourself.</h1>
+    <div>
+      <p class="lead">Describe what you need, like a grocery list for how your family shops or a log for your runs, and Exhibit builds it. Everything you make sits in one library, keeps its data on every device, and downloads as a single HTML file.</p>
+      <div class="join-box">
+        <form class="join" method="post" data-done="You&rsquo;re on the list. We&rsquo;ll write when Exhibit opens." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+          <label class="sr" for="join-top">Email address</label>
+          <input id="join-top" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <p class="join-say" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="lib-h">
+    <div class="lib-head">
+      <h2 id="lib-h">Dizzard&rsquo;s library, running on this page</h2>
+      <p>Every piece is a working Artifact. Open one to use it, or press <span class="dots" aria-hidden="true">&middot;&middot;&middot;</span><span class="sr">the options button</span> to change its size.</p>
+    </div>
+    <a class="skip" href="#make">Skip past the library</a>
+    <div class="floor" id="floor"></div>
+    <button type="button" class="more-lib" id="more-lib" hidden></button>
+  </section>
+
+  <section class="wrap sec" id="make" aria-labelledby="make-h">
+    <div class="pair">
+      <div class="words">
+        <h2 id="make-h">Describe it, or paste it in</h2>
+        <p>Tell Exhibit&rsquo;s agent what you want in a sentence or two and it writes the app. Ask for changes the same way. Already have an HTML file, or found a page worth remixing? Paste it in.</p>
+        <p>What you get is plain web code, HTML, CSS and JavaScript in one file, so nothing about it depends on Exhibit.</p>
+      </div>
+      <div class="show">
+        <p class="ask"><small>You</small>A training plan for my first marathon. Sixteen weeks, four runs a week, and let me tick them off.</p>
+        <div class="stand">
+          <div class="stand-bar"><b>Marathon Training Plan</b><span class="v-posture" id="make-posture"></span></div>
+          <iframe id="make-frame" sandbox="allow-scripts allow-forms" title="Marathon Training Plan, running" style="height:520px"></iframe>
+        </div>
+        <p class="paste"><kbd>&#8984;V</kbd><span>Or paste in an HTML file you already have.</span></p>
+        <p class="note">This plan is a real Artifact, running here. Tick a run and it stays ticked in this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="reach" aria-labelledby="reach-h">
+    <div class="pair">
+      <div class="words">
+        <h2 id="reach-h">You decide which websites it can reach</h2>
+        <p>Every Artifact starts sealed. It can&rsquo;t load anything from another website, or send your data to one, until you add that site to its list. Each Artifact has its own list, written as plain website names.</p>
+        <p>Board is a weather Artifact. It needs one website for the forecast and two for its typeface. Turn them on and watch what changes. Your browser enforces the list, so turning a site off really does stop it.</p>
+        <fieldset class="list" id="sites">
+          <legend class="sr">Websites Board may reach</legend>
+          <label class="site"><input type="checkbox" data-site="0"><span class="sw" aria-hidden="true"></span><span><b>api.open-meteo.com</b><span>The forecast</span></span></label>
+          <label class="site"><input type="checkbox" data-site="1"><span class="sw" aria-hidden="true"></span><span><b>fonts.googleapis.com, fonts.gstatic.com</b><span>The typeface</span></span></label>
+          <details class="policy">
+            <summary>What the browser enforces</summary>
+            <pre id="csp"></pre>
+          </details>
+        </fieldset>
+      </div>
+      <div class="show">
+        <div class="stand">
+          <div class="stand-bar"><b>Board</b><span class="v-posture" id="board-state">Sealed</span></div>
+          <iframe id="board-frame" sandbox="allow-scripts allow-forms" title="Board, running under the list beside it" style="height:400px"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="sync" aria-labelledby="sync-h">
+    <div class="pair">
+      <div class="words">
+        <h2 id="sync-h">Log it on your phone. Read it on your laptop.</h2>
+        <p>Exhibit keeps each Artifact&rsquo;s data on its server, so every device opens to the same state. Share an Artifact with someone and you both work on the same data. Or make a read-only public link: anyone can use it, and what they type stays in their own browser.</p>
+      </div>
+      <p class="words note" style="align-self:end">Both screens run the same Run Log. Add a run on one, then bring the other up to date.</p>
+    </div>
+    <div class="devices">
+      <div class="device">
+        <div class="phone"><div class="screen" id="phone-screen"><iframe id="phone-frame" sandbox="allow-scripts allow-forms" title="Run Log on a phone"></iframe></div></div>
+        <p class="device-name">Phone</p>
+      </div>
+      <div class="device laptop">
+        <div class="lid"><div class="screen" id="laptop-screen"><iframe id="laptop-frame" sandbox="allow-scripts allow-forms" title="Run Log on a laptop"></iframe></div></div>
+        <div class="base"></div>
+        <p class="device-name">Laptop</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="glances" aria-labelledby="glance-h">
+    <div class="glance-row">
+      <div class="glance-side">
+        <h2 id="glance-h">A Glance shows what&rsquo;s inside</h2>
+        <p>A Glance is a small live view of an Artifact&rsquo;s data. It sits in your library, so you see the book you&rsquo;re halfway through without opening anything. You choose what it shows, or let the AI decide, and how much room it gets.</p>
+        <fieldset class="gl-sizes" id="gl-sizes">
+          <legend>Glance size</legend>
+          <div class="seg">
+            <label><input type="radio" name="glsize" value="closed"><span>Closed</span></label>
+            <label><input type="radio" name="glsize" value="m" checked><span>Medium</span></label>
+            <label><input type="radio" name="glsize" value="l"><span>Large</span></label>
+            <label><input type="radio" name="glsize" value="xl"><span>XL</span></label>
+          </div>
+        </fieldset>
+        <div class="glance-card" id="gl-card" aria-hidden="true">
+          <div class="gl-row"><b>Reading List</b><span>A Philosophy of Software Design, 142 of 190</span></div>
+          <iframe sandbox="allow-scripts" tabindex="-1" scrolling="no" title="Reading List Glance"></iframe>
+        </div>
+        <p class="glance-say" id="gl-say" aria-live="polite">Log some pages in the list. The Glance picks them up.</p>
+      </div>
+      <div class="stand">
+        <div class="stand-bar"><b>Reading List</b><span class="v-posture" id="rl-posture"></span></div>
+        <iframe id="rl-frame" sandbox="allow-scripts allow-forms" title="Reading List, running" style="height:520px"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="take" aria-labelledby="take-h">
+    <div class="pair">
+      <div class="words">
+        <h2 id="take-h">Take it with you</h2>
+        <p>An Artifact is one HTML file. Download it, double-click it, and it runs in any browser, with no Exhibit anywhere. Exhibit gives your Artifacts a home, and if you ever move, they come with you.</p>
+        <a class="dl" href="artifacts/pulse.html" download="pulse.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download Pulse, a drum machine</a>
+      </div>
+      <div class="show">
+        <div class="file">
+          <div class="file-bar"><b>pulse.html</b><span id="file-size">7.4 KB, one file</span></div>
+          <pre id="file-src" aria-label="The start of pulse.html">&lt;!doctype html&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="last" id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <h2 id="join-h">Be first in line</h2>
+      <div>
+        <p>A public version of Exhibit is on the way. Leave your email and we&rsquo;ll tell you when it opens.</p>
+        <div class="join-box">
+          <form class="join" method="post" data-done="You&rsquo;re on the list. We&rsquo;ll write when Exhibit opens." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+            <label class="sr" for="join-end">Email address</label>
+            <input id="join-end" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <button type="submit">Join the waitlist</button>
+          </form>
+          <p class="join-say" role="status" aria-live="polite"></p>
+        </div>
+        <p class="own">Exhibit is open source. You can also <a href="https://github.com/momja/Exhibit">host it yourself</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Exhibit</span>
+    <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
+    <span class="made"><span>Made with</span> <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
+      <defs><clipPath id="ex-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
+      <g clip-path="url(#ex-heart)"><rect width="24" height="24" fill="#DE281D"/><rect x="12" width="12" height="24" fill="#23559E"/><rect y="14.6" width="24" height="10" fill="#FAE317"/></g>
+      <path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg> <span>by <a href="https://dizzard.net">Dizzard</a></span></span>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="dialog" aria-labelledby="pop-name" hidden>
+  <p class="pop-name" id="pop-name"></p>
+  <fieldset>
+    <legend>Size in the library</legend>
+    <div class="seg">
+      <label><input type="radio" name="psize" value="closed"><span>Closed</span></label>
+      <label><input type="radio" name="psize" value="m"><span>Medium</span></label>
+      <label><input type="radio" name="psize" value="l"><span>Large</span></label>
+      <label><input type="radio" name="psize" value="xl"><span>XL</span></label>
+    </div>
+  </fieldset>
+  <button type="button" class="pop-open" id="pop-open"><span>Open</span><kbd aria-hidden="true">&#8629;</kbd></button>
+</div>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet">
+    <div class="bar">
+      <h2 class="v-title" id="v-title"></h2>
+      <span class="v-posture" id="v-posture"></span>
+      <span class="v-size" id="v-size"></span>
+      <a class="v-dl" id="v-dl" href="#"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download file</span></a>
+      <button type="button" class="v-close" id="v-close" autofocus><span>Close</span><kbd>esc</kbd></button>
+    </div>
+    <div class="v-body"><iframe id="v-frame" sandbox="allow-scripts allow-forms" title="The artifact, running"></iframe></div>
+    <p class="v-note">Rendered by this page the way Exhibit renders it, in its own sandbox under its own policy.</p>
+  </div>
+</dialog>
+
+<script>
+/* ── the list ─────────────────────────────────────────────────────────────
+   Both join forms post { email } as JSON to SIGNUP, the Cloudflare Worker
+   that adds the address to the Resend audience. With no url set they say so
+   rather than pretend. Any 2xx answer counts as joined.
+   ──────────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+  var SIGNUP = { url: "https://resend-audience-updater.mjomdal.workers.dev" };
+  [].forEach.call(document.querySelectorAll(".join"), function (form) {
+    var box = form.parentNode, say = box.querySelector(".join-say");
+    var input = form.querySelector("input"), button = form.querySelector("button");
+    function tell(text, state) {
+      say.textContent = text;
+      box.classList.toggle("is-done", state === "done");
+      box.classList.toggle("is-fail", state === "fail");
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!SIGNUP.url) { tell("This form isn't connected to a list yet.", "fail"); return; }
+      button.disabled = true;
+      tell("Sending…");
+      fetch(SIGNUP.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: input.value.trim() })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        tell(form.dataset.done, "done");
+      }).catch(function () {
+        button.disabled = false;
+        tell(form.dataset.fail, "fail");
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ?nolive leaves every piece on its monogram and every frame empty: the
+     words and the layout with no artifact running. */
+  var NOLIVE = /[?&]nolive\b/.test(location.search);
+  function $(id) { return document.getElementById(id); }
+
+  /* ── the library ────────────────────────────────────────────────────────
+     The same entries wall.html hangs. `id` names artifacts/<id>.html and its
+     widget, `widget` says it has one, `origins` is the allowlist its policy
+     is built from, and `fake` marks a card with no file here, which renders
+     from its share or not at all. shares.json can rename a card and replace
+     its origins.
+     ─────────────────────────────────────────────────────────────────────── */
+  var WALL = [
+    { id: "run-tracker",         name: "Top Links",       mono: "TL", hue: 140, widget: true,
+      origins: ["https://hacker-news.firebaseio.com"] },
+    { id: "ramp",                name: "Counter",         mono: "C",  hue: 262, widget: true },
+    { id: "reading-list",        name: "Bones",           mono: "B",  hue: 36, widget: true,
+      origins: ["https://cdnjs.cloudflare.com", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "pulse",               name: "Board",           mono: "B",  hue: 8, widget: true,
+      origins: ["https://api.open-meteo.com", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "marathon-plan",       name: "Pulse",           mono: "P",  hue: 320, widget: true },
+    { id: "field",               name: "Table Converter", mono: "TC", hue: 214, widget: true },
+    { id: "mortgage-calculator", name: "Double Feature",  mono: "DF", hue: 196, widget: true,
+      origins: ["https://en.wikipedia.org", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com", "https://thumb.wikimedia.org",
+                "https://upload.wikimedia.org", "https://www.wikidata.org"] },
+    { id: "board",               name: "Field",           mono: "F",  hue: 172 },
+    { id: "unit-converter",      name: "Ramp",            mono: "R",  hue: 128 },
+    { id: "habit-tracker",       name: "Visitors",        mono: "V",  hue: 210, fake: true,
+      origins: ["https://dizzard.goatcounter.com"] },
+    { id: "groceries",           name: "List",            mono: "L",  hue: 150, fake: true },
+    { id: "sleep-log",           name: "House Chores",    mono: "HC", hue: 250, fake: true },
+    { id: "lisbon-trip",         name: "Redliner",        mono: "R",  hue: 18, fake: true },
+    { id: "budget",              name: "GIF Maker",       mono: "GM", hue: 95, fake: true },
+    { id: "pixel-editor",        name: "Meadow",          mono: "M",  hue: 330, fake: true },
+    { id: "spanish-flashcards",  name: "Diz Flow",        mono: "DF", hue: 48, fake: true,
+      origins: ["https://fonts.googleapis.com", "https://fonts.gstatic.com",
+                "https://raw.githubusercontent.com"] },
+    { id: "recipe-box",          name: "Mileage",         mono: "M",  hue: 24, fake: true },
+    { id: "chess-puzzles",       name: "Pixel Editor",    mono: "PE", hue: 200, fake: true },
+    { id: "focus-timer",         name: "Pomodoro",        mono: "P",  hue: 0, fake: true },
+    { id: "password-generator",  name: "Book Club",       mono: "BC", hue: 280, fake: true,
+      origins: ["https://archive.org", "https://covers.openlibrary.org",
+                "https://ia600404.us.archive.org", "https://ia600505.us.archive.org",
+                "https://openlibrary.org"] },
+    { id: "mood-journal",        name: "Laya",            mono: "L",  hue: 300, fake: true,
+      origins: ["https://cdn.jsdelivr.net", "https://huggingface.co",
+                "https://us.aws.cdn.hf.co"] },
+    { id: "invoices",            name: "Photo Booth",     mono: "PB", hue: 170, fake: true },
+    { id: "guitar-chords",       name: "Draft Studio",    mono: "DS", hue: 32, fake: true },
+    { id: "plant-watering",      name: "Snip & Stick",    mono: "SS", hue: 120, fake: true },
+    { id: "book-club",           name: "SCAD Bench",      mono: "SB", hue: 12, fake: true,
+      origins: ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com"] },
+    { id: "tip-splitter",        name: "Road to Hāna",    mono: "RH", hue: 60, fake: true }
+  ];
+
+  /* The order the library is hung in and the size each piece starts at. A
+     visitor's own changes are kept in this browser under SIZE_STORE and win
+     over these. */
+  var FLOOR = [
+    ["pulse", "xl"], ["marathon-plan", "l"], ["reading-list", "m"], ["run-tracker", "m"],
+    ["habit-tracker", "closed"], ["groceries", "closed"], ["mortgage-calculator", "l"],
+    ["ramp", "m"], ["field", "m"], ["unit-converter", "closed"], ["budget", "l"],
+    ["board", "m"], ["focus-timer", "m"], ["pixel-editor", "closed"], ["chess-puzzles", "m"],
+    ["sleep-log", "closed"], ["password-generator", "m"], ["lisbon-trip", "closed"],
+    ["spanish-flashcards", "m"], ["recipe-box", "closed"], ["invoices", "m"],
+    ["mood-journal", "closed"], ["book-club", "m"], ["guitar-chords", "closed"],
+    ["plant-watering", "closed"], ["tip-splitter", "closed"]
+  ];
+
+  /* What each size means. `w` is the width a piece takes on a wide screen,
+     and a Glance lays out in a frame vw by vh and is scaled to fill it. Each
+     step up gives the Glance more room as well as more size, the way a
+     bigger slot in the library does. On a narrow screen every open piece is
+     as wide as the column and only the height tells the sizes apart. */
+  var SIZES = {
+    m:  { w: 272, vw: 272, vh: 132 },
+    l:  { w: 384, vw: 320, vh: 190 },
+    xl: { w: 520, vw: 360, vh: 260 }
+  };
+  var SIZE_NAMES = { closed: "Closed", m: "Medium", l: "Large", xl: "XL" };
+  var PLATE = 42, CLOSED_H = 46, CLOSED_W = 304;
+
+  var DEADLINE = 6000;                 // silence past this sends a Glance back to its monogram
+  var STORE = "exhibit.wall.v1";       // the visitor's rows, shared with wall.html
+  var SIZE_STORE = "exhibit.sizes.v1"; // the visitor's sizes
+  var BY_ID = {};
+  WALL.forEach(function (a) { BY_ID[a.id] = a; });
+
+  /* ── the live library (see the README on shares.json) ─────────────────── */
+  var SHARES = { origin: "", shares: {} };
+  function shareUrl(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    return String(SHARES.origin || "").replace(/\/+$/, "") + (v.charAt(0) === "/" ? v : "/" + v);
+  }
+  function shareOf(id, kind) {
+    if (NOLIVE) return "";
+    var e = SHARES.shares && SHARES.shares[id];
+    if (!e) return "";
+    var tool = shareUrl(e.tool);
+    if (kind !== "widget") return tool;
+    return shareUrl(e.widget) || (tool ? tool.replace(/\/+$/, "") + "/widget" : "");
+  }
+  function nameOf(a) {
+    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
+    return (e && e.name) || a.name;
+  }
+  function originsOf(a) {
+    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
+    if (e && shareOf(a.id, "tool")) return e.origins || [];
+    return a.origins || [];
+  }
+
+  var TEXT = {};
+  function loadText(path) {
+    return TEXT[path] || (TEXT[path] = fetch(path).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
+      return r.text();
+    }));
+  }
+
+  /* ── state: one row per artifact, the way localStorage holds it ────────── */
+  function pad(n) { return ("0" + n).slice(-2); }
+  function rollDates(text) {
+    var now = new Date();
+    return text.replace(/\{\{(date|monday):(-?\d+)\}\}/g, function (m, unit, n) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (unit === "monday") d.setDate(d.getDate() - (d.getDay() + 6) % 7 + 7 * Number(n));
+      else d.setDate(d.getDate() + Number(n));
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    });
+  }
+  function rowOf(obj) {
+    var bag = {};
+    Object.keys(obj || {}).forEach(function (k) {
+      bag[k] = typeof obj[k] === "string" ? obj[k] : JSON.stringify(obj[k]);
+    });
+    return bag;
+  }
+  function readStore(key) {
+    try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && typeof v === "object" ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function writeStore(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  var mine = readStore(STORE);
+  var rows = {};
+  var seeded = loadText("artifacts/widgets/state.json").then(function (t) {
+    return JSON.parse(rollDates(t));
+  }).catch(function () { return {}; }).then(function (demo) {
+    WALL.forEach(function (a) {
+      rows[a.id] = mine[a.id] && typeof mine[a.id] === "object" ? mine[a.id] : rowOf(demo[a.id]);
+    });
+  });
+  var told = fetch("shares.json").then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (v) {
+    if (!v || typeof v !== "object") return;
+    SHARES.origin = v.origin || "";
+    SHARES.shares = v.shares && typeof v.shares === "object" ? v.shares : {};
+  }, function () {});
+  var ready = Promise.all([seeded, told]);
+
+  /* ── the render preamble (the same one wall.html writes) ─────────────────
+     The storage shim hands the row over synchronously and posts every write
+     back. A widget gets it with the post cut out, so a Glance's writes live
+     and die inside the Glance.
+     ─────────────────────────────────────────────────────────────────────── */
+  function shim(id, row, widget) {
+    var send = widget ? "" :
+      'parent.postMessage({x:"exhibit",id:' + JSON.stringify(id) + ',k:k,v:v},"*");';
+    return "<scr" + "ipt>(function(){var c=" + JSON.stringify(row).replace(/</g, "\\u003c") + ";" +
+      "function w(k,v){" + send + "}" +
+      "var s={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(c,k)?c[k]:null}," +
+      "setItem:function(k,v){k=String(k);c[k]=String(v);w(k,c[k])}," +
+      "removeItem:function(k){k=String(k);delete c[k];w(k,null)}," +
+      "clear:function(){Object.keys(c).forEach(function(k){delete c[k];w(k,null)})}," +
+      "key:function(i){return Object.keys(c)[i]||null}};" +
+      'Object.defineProperty(s,"length",{get:function(){return Object.keys(c).length}});' +
+      'try{Object.defineProperty(window,"localStorage",{value:s,configurable:true})}catch(e){}' +
+      "})();</scr" + "ipt>";
+  }
+  /* Shaped like Exhibit's buildCSP (internal/render/render.go): one
+     allowlist, appended to every directive an artifact can reach through. */
+  var DIRECTIVES = [
+    ["default-src", ["'none'"], false],
+    ["script-src", ["'unsafe-inline'", "'unsafe-eval'", "blob:", "data:"], true],
+    ["worker-src", ["blob:", "data:"], true],
+    ["style-src", ["'unsafe-inline'"], true],
+    ["img-src", ["data:"], true],
+    ["font-src", ["data:"], true],
+    ["media-src", ["blob:"], true],
+    ["connect-src", ["blob:", "data:"], true],
+    ["form-action", ["'self'"], true]
+  ];
+  function policy(list) {
+    return DIRECTIVES.map(function (d) { return d[0] + " " + d[1].concat(d[2] ? list : []).join(" "); }).join("; ");
+  }
+  function cspMeta(list) {
+    return '<meta http-equiv="Content-Security-Policy" content="' + policy(list).replace(/"/g, "&quot;") + '">';
+  }
+  function inject(body, head) {
+    var mark = '<meta charset="utf-8">';
+    var i = body.indexOf(mark);
+    return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
+  }
+  var WIDGET_BASE = "<style>html,body{margin:0;height:100%;background:transparent}" +
+    "body{font-family:system-ui,sans-serif}</style>";
+  var HEALTH = "<scr" + "ipt>(function(){var sent=false;" +
+    'function post(s){if(sent)return;sent=true;parent.postMessage({__avWidget:true,status:s},"*");}' +
+    'addEventListener("error",function(){post("error")});' +
+    'addEventListener("unhandledrejection",function(){post("error")});' +
+    'addEventListener("load",function(){requestAnimationFrame(function(){var b=document.body;' +
+    'post(b&&(b.children.length||(b.textContent||"").trim())?"ready":"error");});});' +
+    "})();</scr" + "ipt>";
+
+  var SHIELD = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>';
+  var GLOBE = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.7"/><path d="M1.3 6h9.4M6 1.3c1.3 1.3 2 3 2 4.7s-.7 3.4-2 4.7c-1.3-1.3-2-3-2-4.7s.7-3.4 2-4.7z"/></svg>';
+  function reachText(n) { return n ? "Reaches " + n + (n === 1 ? " website" : " websites") : "Sealed"; }
+  function postureOf(list) { return (list.length ? GLOBE : SHIELD) + "<span>" + reachText(list.length) + "</span>"; }
+  function posture(a) { return postureOf(originsOf(a)); }
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+  var FAKE_DOC = '<!doctype html><meta charset="utf-8"><style>html,body{height:100%;margin:0}' +
+    "body{display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#F6F7F4;color:#585F69;" +
+    "font:15px/1.5 system-ui,sans-serif;text-align:center}b{display:block;margin-bottom:4px;font-size:20px;color:#16181C}</style>" +
+    "<p><b>%s</b>This one isn&rsquo;t in this page&rsquo;s files. It renders from the live library when that is connected.</p>";
+
+  /* Every frame that can write registers here, with what to do when it
+     does. A write only counts when it changes the row. */
+  var writers = [];
+  var healthy = [];
+  function listen(frame, id, onWrite) { writers.push({ frame: frame, id: id, onWrite: onWrite }); }
+
+  /* The files here, rendered into a frame the way Exhibit renders them.
+     Every frame a tool runs in carries allow-forms as well as allow-scripts.
+     Without it a sandboxed frame drops a form submission before the submit
+     event fires, so Run Log's "Add run" and Reading List's "Add book" would
+     do nothing. Glances stay on allow-scripts alone: they only read. */
+  function mountLocal(frame, id, list) {
+    if (NOLIVE) return Promise.resolve();
+    return ready.then(function () { return loadText("artifacts/" + id + ".html"); }).then(function (text) {
+      frame.removeAttribute("src");
+      frame.srcdoc = inject(text, cspMeta(list || []) + shim(id, rows[id] || {}, false));
+      return text;
+    });
+  }
+  function mountWidget(frame, id, list, onFail) {
+    if (NOLIVE) return Promise.resolve();
+    return ready.then(function () { return loadText("artifacts/widgets/" + id + ".html"); }).then(function (text) {
+      frame.removeAttribute("src");
+      frame.heard = false;
+      frame.srcdoc = inject(text, cspMeta(list || []) + HEALTH + WIDGET_BASE + shim(id, rows[id] || {}, true));
+      clearTimeout(frame.deadline);
+      frame.deadline = setTimeout(function () { if (!frame.heard) onFail(); }, DEADLINE);
+    });
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
+     THE LIBRARY
+     ════════════════════════════════════════════════════════════════════════ */
+  var floorEl = $("floor");
+  var chosen = readStore(SIZE_STORE);
+  var pieces = FLOOR.map(function (f) {
+    var a = BY_ID[f[0]];
+    var p = { a: a, size: SIZES[chosen[a.id]] || chosen[a.id] === "closed" ? chosen[a.id] : f[1], rendered: false, seen: false };
+    var el = document.createElement("article");
+    el.className = "ex";
+    el.style.setProperty("--hue", a.hue);
+    el.innerHTML =
+      '<div class="ex-face" aria-hidden="true"><span class="ex-mono"></span></div>' +
+      '<div class="ex-plate"><span class="ex-ico" aria-hidden="true"></span><button type="button" class="ex-name"></button>' +
+      '<span class="ex-post"></span><button type="button" class="ex-more" aria-haspopup="dialog" aria-expanded="false">&middot;&middot;&middot;</button></div>';
+    el.querySelector(".ex-mono").textContent = a.mono;
+    el.querySelector(".ex-ico").textContent = a.mono;
+    p.el = el; p.face = el.querySelector(".ex-face"); p.nameBtn = el.querySelector(".ex-name");
+    p.post = el.querySelector(".ex-post"); p.more = el.querySelector(".ex-more");
+    p.face.addEventListener("click", function () { openArt(a.id, p.face); });
+    p.nameBtn.addEventListener("click", function () { openArt(a.id, p.size === "closed" ? el : p.face); });
+    p.more.addEventListener("click", function () { menu(p); });
+    floorEl.appendChild(el);
+    return p;
+  });
+  function label(p) {
+    p.nameBtn.textContent = nameOf(p.a);
+    p.nameBtn.setAttribute("aria-label", "Open " + nameOf(p.a));
+    p.post.innerHTML = posture(p.a);
+    p.more.setAttribute("aria-label", "Size and options for " + nameOf(p.a) + ", now " + SIZE_NAMES[p.size]);
+  }
+  pieces.forEach(label);
+
+  /* The Glance a piece wears, made once and kept: replacing a frame reloads
+     it. A shared piece renders from the instance, which cannot report its
+     own health, so its load event is all there is to go on. */
+  function glance(p) {
+    if (NOLIVE || p.size === "closed") return;
+    p.rendered = true;
+    var a = p.a;
+    ready.then(function () {
+      var live = shareOf(a.id, "widget");
+      if (!live && !a.widget) return;
+      var f = p.frame;
+      if (!f) {
+        f = p.frame = document.createElement("iframe");
+        f.setAttribute("sandbox", "allow-scripts");
+        f.setAttribute("tabindex", "-1");
+        f.setAttribute("scrolling", "no");
+        f.setAttribute("aria-hidden", "true");
+        p.face.appendChild(f);
+        healthy.push({ frame: f, tell: function (ok) { p.el.classList.toggle("failed", !ok); } });
+        fitFrame(p);
+      }
+      p.el.classList.add("framed");
+      p.el.classList.remove("failed");
+      if (live) { f.removeAttribute("srcdoc"); f.src = live; return; }
+      mountWidget(f, a.id, a.origins, function () { p.el.classList.add("failed"); }).catch(function () { p.el.classList.add("failed"); });
+    });
+  }
+  var near = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      var p = pieces.filter(function (q) { return q.el === e.target; })[0];
+      if (!p || !e.isIntersecting) return;
+      p.seen = true;
+      if (!p.rendered) glance(p);
+    });
+  }, { rootMargin: "300px 0px" }) : null;
+  pieces.forEach(function (p) { if (near) near.observe(p.el); else { p.seen = true; glance(p); } });
+
+  /* ── hanging it ───────────────────────────────────────────────────────── */
+  /* A phone gets the first few pieces and a button for the rest: the whole
+     library in one column is several screens of Glances before any words. */
+  var colW = 0, showAll = false, FIRST = 10;
+  var moreLib = $("more-lib");
+  moreLib.textContent = "Show the whole library (" + FLOOR.length + ")";
+  moreLib.addEventListener("click", function () {
+    showAll = true;
+    hang();
+    var next = pieces[FIRST];
+    if (next) next.nameBtn.focus({ preventScroll: true });
+  });
+  function dims(p) {
+    if (p.size === "closed") return { w: colW < 600 ? colW : Math.min(CLOSED_W, colW), h: CLOSED_H };
+    var s = SIZES[p.size], narrow = colW < 600;
+    var w = narrow ? colW : Math.min(s.w, colW);
+    var fh = Math.round(w * s.vh / s.vw);
+    return { w: w, h: fh + PLATE, fh: fh, k: w / s.vw, vw: s.vw, vh: s.vh };
+  }
+  function fitFrame(p) {
+    var d = p.d;
+    if (!d || !p.frame || !d.vw) return;
+    p.frame.style.width = d.vw + "px";
+    p.frame.style.height = d.vh + "px";
+    p.frame.style.transform = "scale(" + d.k.toFixed(4) + ")";
+  }
+  function hang() {
+    colW = floorEl.clientWidth;
+    if (!colW) return;
+    var gap = colW < 600 ? 14 : 20;
+    var sky = [{ x: 0, w: colW, y: 0 }], bottom = 0, right = 0;
+    var cut = colW < 600 && !showAll;
+    moreLib.hidden = !cut;
+    pieces.forEach(function (p, n) { p.el.hidden = cut && n >= FIRST; });
+    var hung = pieces.filter(function (p) { return !p.el.hidden; });
+    hung.forEach(function (p) {
+      var d = p.d = dims(p), best = null;
+      // Candidates: the left end of every stretch of the edge.
+      var xs = sky.map(function (s) { return s.x; });
+      xs.forEach(function (x) {
+        if (x < -.5 || x + d.w > colW + .5) return;
+        var y = 0;
+        for (var j = 0; j < sky.length; j++) if (sky[j].x < x + d.w - .5 && sky[j].x + sky[j].w > x + .5) y = Math.max(y, sky[j].y);
+        if (!best || y < best.y - .5 || (Math.abs(y - best.y) <= .5 && x < best.x)) best = { x: x, y: y };
+      });
+      if (!best) best = { x: 0, y: Math.max.apply(null, sky.map(function (s) { return s.y; })) };
+      p.x = best.x; p.y = best.y;
+      raise(sky, best.x, Math.min(colW, best.x + d.w + gap), best.y + d.h + gap);
+      bottom = Math.max(bottom, best.y + d.h);
+      right = Math.max(right, best.x + d.w);
+    });
+    // Whatever width the hang comes to, it sits in the middle of the room.
+    var shift = Math.max(0, Math.floor((colW - right) / 2));
+    hung.forEach(function (p) {
+      var d = p.d;
+      p.el.style.width = d.w + "px";
+      p.el.style.transform = "translate(" + Math.round(p.x + shift) + "px," + Math.round(p.y) + "px)";
+      p.el.classList.toggle("closed", p.size === "closed");
+      if (d.fh) p.face.style.height = d.fh + "px";
+      fitFrame(p);
+    });
+    floorEl.style.height = Math.ceil(bottom) + "px";
+  }
+  // The skyline: segments of the top edge of what has been hung so far.
+  function raise(sky, x0, x1, y) {
+    var out = [];
+    sky.forEach(function (s) {
+      var s0 = s.x, s1 = s.x + s.w;
+      if (s1 <= x0 || s0 >= x1) { out.push(s); return; }
+      if (s0 < x0) out.push({ x: s0, w: x0 - s0, y: s.y });
+      if (s1 > x1) out.push({ x: x1, w: s1 - x1, y: s.y });
+    });
+    out.push({ x: x0, w: x1 - x0, y: y });
+    out.sort(function (a, b) { return a.x - b.x; });
+    var merged = [];
+    out.forEach(function (s) {
+      var last = merged[merged.length - 1];
+      if (last && Math.abs(last.y - s.y) < .5 && Math.abs(last.x + last.w - s.x) < .5) last.w += s.w;
+      else merged.push({ x: s.x, w: s.w, y: s.y });
+    });
+    sky.length = 0;
+    merged.forEach(function (s) { sky.push(s); });
+  }
+  function resize(p, size) {
+    if (p.size === size) return;
+    p.size = size;
+    chosen[p.a.id] = size;
+    writeStore(SIZE_STORE, chosen);
+    label(p);
+    hang();
+    if (size !== "closed" && !p.rendered && p.seen) glance(p);
+  }
+  hang();
+  if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(hang); }).observe(floorEl);
+  else addEventListener("resize", hang);
+  ready.then(function () { pieces.forEach(label); });
+
+  /* ── the size menu ──────────────────────────────────────────────────────
+     One menu, moved to whichever piece asked for it. Choosing a size applies
+     it at once and leaves the menu open, so trying all four is four clicks.
+     ─────────────────────────────────────────────────────────────────────── */
+  var pop = $("pop"), popName = $("pop-name"), popFor = null;
+  var popRadios = [].slice.call(pop.querySelectorAll("input"));
+  function menu(p) {
+    if (popFor === p) { closeMenu(true); return; }
+    closeMenu(false);
+    popFor = p;
+    popName.textContent = nameOf(p.a);
+    popRadios.forEach(function (r) { r.checked = r.value === p.size; });
+    pop.hidden = false;
+    p.more.setAttribute("aria-expanded", "true");
+    placeMenu();
+    (popRadios.filter(function (r) { return r.checked; })[0] || popRadios[0]).focus({ preventScroll: true });
+  }
+  function placeMenu() {
+    if (!popFor) return;
+    var r = popFor.more.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = Math.min(Math.max(8, r.right - w), document.documentElement.clientWidth - w - 8);
+    var top = r.bottom + 8;
+    if (top + h > innerHeight - 8 && r.top - h - 8 > 0) top = r.top - h - 8;
+    pop.style.left = left + scrollX + "px";
+    pop.style.top = top + scrollY + "px";
+  }
+  function closeMenu(refocus) {
+    if (!popFor) return;
+    var p = popFor;
+    popFor = null;
+    pop.hidden = true;
+    p.more.setAttribute("aria-expanded", "false");
+    if (refocus) p.more.focus({ preventScroll: true });
+  }
+  popRadios.forEach(function (r) {
+    r.addEventListener("change", function () {
+      if (!popFor || !r.checked) return;
+      resize(popFor, r.value);
+      requestAnimationFrame(placeMenu);
+      setTimeout(placeMenu, 520);
+    });
+  });
+  $("pop-open").addEventListener("click", function () {
+    var p = popFor;
+    closeMenu(false);
+    if (p) openArt(p.a.id, p.size === "closed" ? p.el : p.face);
+  });
+  pop.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    if (e.key === "Enter" && e.target.type === "radio") { e.preventDefault(); $("pop-open").click(); }
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (popFor && !pop.contains(e.target) && e.target !== popFor.more) closeMenu(false);
+  });
+  pop.addEventListener("focusout", function (e) {
+    if (popFor && e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== popFor.more) closeMenu(false);
+  });
+  addEventListener("resize", function () { closeMenu(false); });
+
+  /* ════════════════════════════════════════════════════════════════════════
+     DESCRIBE IT: the marathon plan, running
+     ════════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var frame = $("make-frame");
+    $("make-posture").innerHTML = postureOf([]);
+    listen(frame, "marathon-plan");
+    lazy(frame, function () { mountLocal(frame, "marathon-plan", []); });
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════════
+     WHAT IT CAN REACH: Board under the list beside it
+     Always the file here, never a share: a share carries the policy the
+     instance decided, which this page cannot rewrite, so the switches would
+     do nothing. The two font hosts share one switch because either alone
+     changes nothing you can see.
+     ════════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var frame = $("board-frame"), state = $("board-state"), csp = $("csp");
+    var GROUPS = [["https://api.open-meteo.com"], ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]];
+    var on = [false, false];
+    var boxes = [].slice.call(document.querySelectorAll("#sites input"));
+    function list() {
+      var out = [];
+      GROUPS.forEach(function (g, i) { if (on[i]) out = out.concat(g); });
+      return out;
+    }
+    var started = false;
+    function paint() {
+      var l = list();
+      state.innerHTML = postureOf(l);
+      csp.textContent = policy(l).split("; ").join(";\n");
+      if (started) mountLocal(frame, "board", l);
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener("change", function () { on[+b.dataset.site] = b.checked; paint(); });
+    });
+    listen(frame, "board");
+    paint();
+    lazy(frame, function () { started = true; paint(); });
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════════
+     TWO DEVICES, ONE ROW
+     Both screens run the Run Log from the row this page keeps, the way two
+     devices render from the row Exhibit keeps. A write on one lands in the
+     row; the other keeps what it rendered with until it renders again, and
+     says so.
+     ════════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var devices = [
+      { name: "phone", other: "laptop", frame: $("phone-frame"), screen: $("phone-screen"), vw: 390, bar: null },
+      { name: "laptop", other: "phone", frame: $("laptop-frame"), screen: $("laptop-screen"), vw: 1024, bar: null }
+    ];
+    function fit(d) {
+      var w = d.screen.clientWidth, h = d.screen.clientHeight;
+      if (!w) return;
+      var k = w / d.vw;
+      d.frame.style.width = d.vw + "px";
+      d.frame.style.height = Math.ceil(h / k) + "px";
+      d.frame.style.transform = "scale(" + k.toFixed(4) + ")";
+    }
+    function render(d) {
+      if (d.bar) { d.bar.remove(); d.bar = null; }
+      mountLocal(d.frame, "run-tracker", []);
+    }
+    function behind(d, from) {
+      if (d.bar) return;
+      var bar = d.bar = document.createElement("div");
+      bar.className = "behind";
+      bar.setAttribute("role", "status");
+      bar.innerHTML = "<span>Changed on your " + from + ".</span>";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Reload";
+      b.setAttribute("aria-label", "Reload the " + d.name + " to see the change from your " + from);
+      b.addEventListener("click", function () { render(d); d.frame.focus(); });
+      bar.appendChild(b);
+      d.screen.appendChild(bar);
+    }
+    devices.forEach(function (d) {
+      fit(d);
+      listen(d.frame, "run-tracker", function () {
+        devices.forEach(function (o) { if (o !== d) behind(o, d.name); });
+      });
+    });
+    if ("ResizeObserver" in window) devices.forEach(function (d) { new ResizeObserver(function () { fit(d); }).observe(d.screen); });
+    lazy($("phone-frame"), function () { devices.forEach(render); });
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════════
+     THE GLANCE BESIDE ITS TOOL
+     The tool writes the row; the Glance renders from the row again a moment
+     after, which is what going back to the library does.
+     ════════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var tool = $("rl-frame"), card = $("gl-card"), frame = card.querySelector("iframe"), say = $("gl-say");
+    var a = { id: "reading-list", origins: ["https://cdnjs.cloudflare.com", "https://fonts.googleapis.com", "https://fonts.gstatic.com"] };
+    var size = "m", timer = 0;
+    $("rl-posture").innerHTML = postureOf(a.origins);
+    function fit() {
+      var room = card.parentNode.clientWidth;
+      if (size === "closed") {
+        card.classList.add("is-closed");
+        card.style.width = Math.min(360, room) + "px";
+        card.style.height = CLOSED_H + "px";
+        return;
+      }
+      card.classList.remove("is-closed");
+      var s = SIZES[size], w = Math.min(s.w, room), k = w / s.vw;
+      card.style.width = w + "px";
+      card.style.height = Math.round(s.vh * k) + "px";
+      frame.style.width = s.vw + "px";
+      frame.style.height = s.vh + "px";
+      frame.style.transform = "scale(" + k.toFixed(4) + ")";
+    }
+    [].forEach.call(document.querySelectorAll("#gl-sizes input"), function (r) {
+      r.addEventListener("change", function () { if (r.checked) { size = r.value; fit(); } });
+    });
+    healthy.push({ frame: frame, tell: function (ok) { frame.style.visibility = ok ? "" : "hidden"; } });
+    listen(tool, "reading-list", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        mountWidget(frame, a.id, a.origins, function () {});
+        say.textContent = "The Glance now shows what you logged.";
+      }, 500);
+    });
+    fit();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(card.parentNode);
+    lazy(tool, function () {
+      mountLocal(tool, "reading-list", a.origins);
+      mountWidget(frame, a.id, a.origins, function () { frame.style.visibility = "hidden"; });
+    });
+  })();
+
+  /* ════════════════════════════════════════════════════════════════════════
+     TAKE IT WITH YOU: the file itself, the start of it
+     ════════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var pre = $("file-src");
+    lazy(pre, function () {
+      loadText("artifacts/pulse.html").then(function (text) {
+        var lines = text.split("\n");
+        pre.textContent = lines.slice(0, 26).join("\n") + (lines.length > 26 ? "\n… " + (lines.length - 26) + " more lines" : "");
+        $("file-size").textContent = (new Blob([text]).size / 1024).toFixed(1) + " KB, one file";
+      }, function () {});
+    });
+  })();
+
+  /* A section's Artifact starts when it comes near the screen, so the page
+     does not run five tools before anyone scrolls. */
+  function lazy(el, go) {
+    if (!("IntersectionObserver" in window)) { go(); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      go();
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
+     THE SHEET: the tool itself, grown out of the piece that was opened
+     ════════════════════════════════════════════════════════════════════════ */
+  var viewer = $("viewer"), sheet = $("sheet"), vFrame = $("v-frame"), vTitle = $("v-title");
+  var vPosture = $("v-posture"), vSize = $("v-size"), vDl = $("v-dl");
+  var open = null;
+  function onScreen(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+  }
+  function overEl(el) {
+    var r0 = el.getBoundingClientRect(), r1 = sheet.getBoundingClientRect();
+    return "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) scale(" + (r0.width / r1.width) + "," + (r0.height / r1.height) + ")";
+  }
+  function kb(text) { return (new Blob([text]).size / 1024).toFixed(1) + " KB"; }
+
+  function openArt(id, from) {
+    var a = BY_ID[id];
+    if (!a || open) return;
+    open = { a: a, from: from, wrote: false, closing: false };
+    vTitle.textContent = nameOf(a);
+    vPosture.innerHTML = posture(a);
+    vSize.textContent = "";
+    vDl.hidden = true;
+    vFrame.title = nameOf(a) + ", running";
+    viewer.showModal();
+    history.replaceState(null, "", "#" + a.id);
+    var fly = MOTION && onScreen(from) ? overEl(from) : null;
+    var flight = fly
+      ? sheet.animate([{ transform: fly }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.75,.2,1)" })
+      : sheet.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: MOTION ? 200 : 1 });
+    requestAnimationFrame(function () { viewer.classList.add("in"); });
+    flight.finished.then(function () {
+      if (open && open.a === a && !open.closing) viewer.classList.add("ready");
+    }, function () {});
+    mountSheet(a);
+  }
+  /* A share renders from the instance, and its bytes are the instance's, so
+     only a piece rendered from the files here offers its file to download. */
+  function mountSheet(a) {
+    if (NOLIVE) return;
+    ready.then(function () {
+      if (!open || open.a !== a) return;
+      var live = shareOf(a.id, "tool");
+      if (live) { vFrame.removeAttribute("srcdoc"); vFrame.src = live; return; }
+      if (a.fake) { vFrame.removeAttribute("src"); vFrame.srcdoc = FAKE_DOC.replace("%s", esc(a.name)); return; }
+      return loadText("artifacts/" + a.id + ".html").then(function (text) {
+        if (!open || open.a !== a) return;
+        vSize.textContent = kb(text);
+        vDl.href = "artifacts/" + a.id + ".html";
+        vDl.setAttribute("download", a.id + ".html");
+        vDl.hidden = false;
+        vFrame.removeAttribute("src");
+        vFrame.srcdoc = inject(text, cspMeta(a.origins || []) + shim(a.id, rows[a.id] || {}, false));
+      }, function (err) {
+        if (!open || open.a !== a) return;
+        vFrame.removeAttribute("src");
+        vFrame.srcdoc = '<p style="font:14px/1.5 system-ui,sans-serif;padding:24px;color:#585F69">' + String(err.message).replace(/[&<>]/g, "") + "</p>";
+      });
+    });
+  }
+  function closeArt() {
+    if (!open || open.closing) return;
+    var o = open;
+    o.closing = true;
+    viewer.classList.remove("ready", "in");
+    var to = MOTION && onScreen(o.from) ? overEl(o.from) : null;
+    var flight = to
+      ? sheet.animate([{ transform: "none" }, { transform: to }], { duration: 320, delay: 60, easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards" })
+      : sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: MOTION ? 160 : 1, fill: "forwards" });
+    function done() {
+      viewer.close();
+      flight.cancel();
+      vFrame.removeAttribute("srcdoc");
+      vFrame.src = "about:blank";
+      history.replaceState(null, "", location.pathname + location.search);
+      open = null;
+      var p = pieces.filter(function (q) { return q.a === o.a; })[0];
+      if (p) p.nameBtn.focus({ preventScroll: true });
+      else if (o.from && o.from.focus) o.from.focus({ preventScroll: true });
+      // Back in the library, the piece renders again from the row as it now is.
+      if (o.wrote && p) {
+        if (p.rendered && p.size !== "closed") glance(p);
+        p.el.classList.add("fresh");
+        setTimeout(function () { p.el.classList.remove("fresh"); }, 1800);
+      }
+    }
+    flight.finished.then(done, done);
+  }
+  $("v-close").addEventListener("click", closeArt);
+  $("scrim").addEventListener("click", closeArt);
+  viewer.addEventListener("cancel", function (e) { e.preventDefault(); closeArt(); });
+
+  /* ── the one channel back from a frame ──────────────────────────────────
+     A Glance reports its health on one key. A tool posts its writes on the
+     other, naming its own id, and only the frame that was given that id is
+     believed. Anything else is ignored.
+     ─────────────────────────────────────────────────────────────────────── */
+  addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d) return;
+    if (d.__avWidget === true) {
+      healthy.forEach(function (h) {
+        if (h.frame.contentWindow !== e.source) return;
+        h.frame.heard = true;
+        clearTimeout(h.frame.deadline);
+        h.tell(d.status === "ready");
+      });
+      return;
+    }
+    if (d.x !== "exhibit" || typeof d.k !== "string") return;
+    var who = null;
+    if (open && e.source === vFrame.contentWindow && d.id === open.a.id) who = { id: open.a.id, onWrite: function () { open.wrote = true; } };
+    else writers.forEach(function (w) { if (w.frame.contentWindow === e.source && w.id === d.id) who = w; });
+    if (!who) return;
+    var row = rows[who.id] || (rows[who.id] = {});
+    var was = Object.prototype.hasOwnProperty.call(row, d.k) ? row[d.k] : null;
+    var now = d.v === null ? null : String(d.v);
+    if (was === now) return;
+    if (now === null) delete row[d.k];
+    else row[d.k] = now;
+    mine[who.id] = row;
+    writeStore(STORE, mine);
+    if (who.onWrite) who.onWrite();
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(hang);
+})();
+</script>
