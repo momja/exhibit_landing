@@ -1,0 +1,29 @@
+# Exhibit launch site, one static page (index.html).
+#
+# App names are unique across all of Fly. Change this before deploying.
+# Run `fly launch` from this directory to create the app; it will keep this
+# fly.toml and generate a Dockerfile for the static site.
+
+app = "exhibit-launch-site"
+
+# Set to the region closest to your users (fly platform regions to list them).
+# primary_region = "iad"
+
+[build]
+  # Image comes from the Dockerfile in this directory.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Stop the machine when nobody is visiting, start it on the next request.
+  # With min_machines_running = 0 a quiet launch site costs nothing in compute.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  # The smallest machine Fly sells: 1 shared CPU, 256 MB RAM (~$2/month
+  # while running, billed per second, nothing while stopped).
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
