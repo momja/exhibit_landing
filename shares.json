@@ -1,0 +1,181 @@
+{
+  "origin": "https://exhibit.dizzard.net",
+  "shares": {
+    "run-tracker": {
+      "tool": "https://artifacts.dizzard.net/s/e94fe215-21c0-4969-85d5-a2201c4af6a0",
+      "widget": "",
+      "name": "Top Links",
+      "origins": [
+        "https://hacker-news.firebaseio.com"
+      ]
+    },
+    "ramp": {
+      "tool": "https://artifacts.dizzard.net/s/1a872131-1a7f-4133-9b35-a7c05e860dac",
+      "widget": "",
+      "name": "Counter"
+    },
+    "reading-list": {
+      "tool": "https://artifacts.dizzard.net/s/0fae00cf-3632-4340-b49d-432a2436f3ef",
+      "widget": "https://artifacts.dizzard.net/s/0fae00cf-3632-4340-b49d-432a2436f3ef/widget",
+      "name": "Bones",
+      "origins": [
+        "https://cdnjs.cloudflare.com",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ]
+    },
+    "pulse": {
+      "tool": "https://artifacts.dizzard.net/s/82d28d33-548f-4ebe-9e1e-07a930d4a7d4",
+      "widget": "",
+      "name": "Board",
+      "origins": [
+        "https://api.open-meteo.com",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ]
+    },
+    "marathon-plan": {
+      "tool": "https://artifacts.dizzard.net/s/b059f9b5-4cc0-4e0f-b683-dbf179f5eae2",
+      "widget": "",
+      "name": "Pulse"
+    },
+    "field": {
+      "tool": "https://artifacts.dizzard.net/s/43d6f002-3786-45d9-95be-e45e61792f4f",
+      "widget": "",
+      "name": "Table Converter"
+    },
+    "mortgage-calculator": {
+      "tool": "https://artifacts.dizzard.net/s/f23dd860-ed6a-439d-8020-6f1fb1ee2fdf",
+      "widget": "https://artifacts.dizzard.net/s/f23dd860-ed6a-439d-8020-6f1fb1ee2fdf/widget",
+      "name": "Double Feature",
+      "origins": [
+        "https://en.wikipedia.org",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        "https://thumb.wikimedia.org",
+        "https://upload.wikimedia.org",
+        "https://www.wikidata.org"
+      ]
+    },
+    "board": {
+      "tool": "https://artifacts.dizzard.net/s/164aad94-5c25-42a9-a4b8-e7672468a31e",
+      "widget": "",
+      "name": "Field"
+    },
+    "unit-converter": {
+      "tool": "https://artifacts.dizzard.net/s/ed4ad9b5-7277-48a1-8bf9-6974bec73cc7",
+      "widget": "",
+      "name": "Ramp"
+    },
+    "habit-tracker": {
+      "tool": "https://artifacts.dizzard.net/s/503c15ee-cd14-4fba-9f0a-7ae3b431bbfc",
+      "widget": "",
+      "name": "Visitors",
+      "origins": [
+        "https://dizzard.goatcounter.com"
+      ]
+    },
+    "groceries": {
+      "tool": "https://artifacts.dizzard.net/s/f227f313-bd0b-45ae-8ae8-af459a6281ba",
+      "widget": "",
+      "name": "List"
+    },
+    "sleep-log": {
+      "tool": "https://artifacts.dizzard.net/s/b7ecbf33-da21-4308-bca4-54bbc3b09fc9",
+      "widget": "",
+      "name": "House Chores"
+    },
+    "lisbon-trip": {
+      "tool": "https://artifacts.dizzard.net/s/4deda740-1f96-436a-b800-43dc896cff1c",
+      "widget": "",
+      "name": "Redliner"
+    },
+    "budget": {
+      "tool": "https://artifacts.dizzard.net/s/5c56a85e-059a-49d5-b1f5-111d951588ef",
+      "widget": "",
+      "name": "GIF Maker"
+    },
+    "pixel-editor": {
+      "tool": "https://artifacts.dizzard.net/s/afa83369-526b-40e6-8e53-9c9861541bbf",
+      "widget": "",
+      "name": "Meadow"
+    },
+    "spanish-flashcards": {
+      "tool": "https://artifacts.dizzard.net/s/62b2f3d8-c4c1-457e-abc1-ad24a75e7801",
+      "widget": "",
+      "name": "Diz Flow",
+      "origins": [
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        "https://raw.githubusercontent.com"
+      ]
+    },
+    "recipe-box": {
+      "tool": "https://artifacts.dizzard.net/s/783f25e6-a1bd-4c2f-a288-88a742f04f2d",
+      "widget": "",
+      "name": "Mileage"
+    },
+    "chess-puzzles": {
+      "tool": "https://artifacts.dizzard.net/s/3e788a7c-b4bf-49fd-944f-f12be7d43c90",
+      "widget": "",
+      "name": "Pixel Editor"
+    },
+    "focus-timer": {
+      "tool": "https://artifacts.dizzard.net/s/12b36077-3bb9-4f7c-b5f4-0e88cbe7f285",
+      "widget": "",
+      "name": "Pomodoro"
+    },
+    "password-generator": {
+      "tool": "https://artifacts.dizzard.net/s/1646e39c-be18-4a1c-984b-873bd61cbb33",
+      "widget": "",
+      "name": "Book Club",
+      "origins": [
+        "https://archive.org",
+        "https://covers.openlibrary.org",
+        "https://ia600404.us.archive.org",
+        "https://ia600505.us.archive.org",
+        "https://openlibrary.org"
+      ]
+    },
+    "mood-journal": {
+      "tool": "https://artifacts.dizzard.net/s/6b8a278a-7982-4c37-b407-896c6cf8ef1e",
+      "widget": "",
+      "name": "Laya",
+      "origins": [
+        "https://cdn.jsdelivr.net",
+        "https://huggingface.co",
+        "https://us.aws.cdn.hf.co"
+      ]
+    },
+    "invoices": {
+      "tool": "https://artifacts.dizzard.net/s/e28ce1ba-a97c-4479-9a40-29dfc8076d08",
+      "widget": "",
+      "name": "Photo Booth"
+    },
+    "guitar-chords": {
+      "tool": "https://artifacts.dizzard.net/s/3ec8aa97-337d-4d2b-9460-86fe65be5cf7",
+      "widget": "",
+      "name": "Draft Studio"
+    },
+    "plant-watering": {
+      "tool": "https://artifacts.dizzard.net/s/64178242-734b-4b05-a9a9-6006cbee4339",
+      "widget": "",
+      "name": "Snip & Stick"
+    },
+    "book-club": {
+      "tool": "https://artifacts.dizzard.net/s/721b1512-b689-4578-b9c5-0c0d90b38410",
+      "widget": "",
+      "name": "SCAD Bench",
+      "origins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ]
+    },
+    "tip-splitter": {
+      "tool": "https://artifacts.dizzard.net/s/4018baca-9f97-4053-b29d-804ea8f99452",
+      "widget": "",
+      "name": "Road to Hāna"
+    }
+  }
+}
