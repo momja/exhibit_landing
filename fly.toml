@@ -6,8 +6,7 @@
 
 app = "exhibit-launch-site"
 
-# Set to the region closest to your users (fly platform regions to list them).
-# primary_region = "iad"
+primary_region = "sjc"
 
 [build]
   # Image comes from the Dockerfile in this directory.
