@@ -1019,7 +1019,7 @@ footer{border-top:1.5px solid var(--hair)}
       <div class="lede" id="lede">
         <p class="sub">Curate your gallery. Own your software.</p>
         <div class="join-box">
-          <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+          <form class="join" method="post" data-done="Check your inbox. Press the link there and you&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
             <label class="sr" for="join-top">Email address</label>
             <input id="join-top" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
             <button type="submit">Receive Updates</button>
@@ -1314,7 +1314,7 @@ footer{border-top:1.5px solid var(--hair)}
       <h2>Be first in line</h2>
       <p>A public version of Exhibit is on the way. Leave your email and we&rsquo;ll tell you when it opens.</p>
       <div class="join-box">
-        <form class="join" method="post" data-done="You&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
+        <form class="join" method="post" data-done="Check your inbox. Press the link there and you&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
           <label class="sr" for="join-end">Email address</label>
           <input id="join-end" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
           <button type="submit">Receive Updates</button>
@@ -1368,11 +1368,13 @@ footer{border-top:1.5px solid var(--hair)}
 <script>
 /* ── the list ─────────────────────────────────────────────────────────────
    Both join forms post { email } as JSON to SIGNUP, the Cloudflare Worker
-   that adds the address to the Resend audience (first_name and last_name are
-   optional and the forms don't ask). With no url set they say so rather than
-   pretend. A JSON body from another origin triggers a preflight, so the
-   Worker has to answer OPTIONS and send Access-Control-Allow-Origin on both,
-   or a successful join reads as a failure. Any 2xx answer counts as joined.
+   that emails the address a confirmation link. Only that link puts it on the
+   Resend list, which is why a join says to check the inbox (first_name and
+   last_name are optional and the forms don't ask). With no url set they say
+   so rather than pretend. A JSON body from another origin triggers a
+   preflight, so the Worker has to answer OPTIONS and send
+   Access-Control-Allow-Origin on both, or a successful join reads as a
+   failure. Any 2xx answer counts as joined.
    ──────────────────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
