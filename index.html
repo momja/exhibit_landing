@@ -250,6 +250,13 @@ a{color:inherit}
 .join-box.is-fail .join-say{color:var(--red)}
 .join-box.is-done .join{display:none}
 .join-box.is-done .join-say{margin:0;font-style:normal;font-size:1.1rem;color:var(--ink)}
+/* What the address is for, said where it is asked for. Two classes deep so
+   the closing section's own paragraph and link rules do not win. Once the
+   join lands the form is gone, and the line goes with it. */
+.join-box .join-fine{margin:10px 0 0;max-width:none;font-size:.88rem;line-height:1.5;color:var(--ink-3)}
+.join-box .join-fine a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
+.join-box .join-fine a:hover{color:var(--ink);border-bottom-color:var(--red)}
+.join-box.is-done .join-fine{display:none}
 
 /* A card, the way the gallery draws one. The widget is laid out at the size
    widgets are written for, 272 by 132, and scaled to the column (--s), so a
@@ -1018,6 +1025,7 @@ footer{border-top:1.5px solid var(--hair)}
             <button type="submit">Receive Updates</button>
           </form>
           <p class="join-say" role="status" aria-live="polite"></p>
+          <p class="join-fine">We&rsquo;ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
         </div>
         <div class="acts">
           <a class="quiet" href="https://github.com/momja/Exhibit">Self-host it</a>
@@ -1312,6 +1320,7 @@ footer{border-top:1.5px solid var(--hair)}
           <button type="submit">Receive Updates</button>
         </form>
         <p class="join-say" role="status" aria-live="polite"></p>
+        <p class="join-fine">We&rsquo;ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
       </div>
       <div class="end-own">
         <h3>Or run your own</h3>
