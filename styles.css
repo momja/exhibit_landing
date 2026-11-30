@@ -771,6 +771,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
   color:#f6efdc;
 }
 .threshold__scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0f1420}
+/* The sign-in's grain over its painting (.login-scene-grain, --grain-opacity:.2):
+   the same tile again, thinner here so the brushwork stays the subject. */
+.threshold__grain{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain-url);mix-blend-mode:overlay;opacity:.2}
 .threshold__scene img{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:74% 50%;
