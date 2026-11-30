@@ -80,6 +80,16 @@ The marks in the header, masthead, and stage are the app's `logo.svg` and
 `logo-hanging.svg`, with strokes on `currentColor` so they follow the page into
 dusk. Dark mode is the app's dusk palette under `prefers-color-scheme`.
 
+The paper's tooth is the app's grain, not a lookalike: `--grain-url` in
+`styles.css` is copied verbatim from Exhibit's `web/gallery/tokens.css`, and
+`body::before` paints it the way `.grain` in `web/gallery/components.css` paints
+the default gallery widget — a positioned layer with `mix-blend-mode: overlay`
+at the app's own opacities, `.55` on paper and `.4` on dusk. Content is lifted
+above it (`main`, `.site-foot`), so text is never textured; forced colors drops
+the layer. The demo window and the feature vignettes stay smooth on purpose:
+grain belongs to the wall, not to the app shown on it. If the app changes its
+tile or opacity, copy both again the way the fonts are copied.
+
 Feature vignettes (`.ui`) carry the app's own light *and* dusk tokens, so they
 stay recognizable in either scheme.
 
