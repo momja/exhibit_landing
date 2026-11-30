@@ -57,6 +57,13 @@
   --page:1264px;
   --plate-gap:clamp(26px,4.4vw,64px);
   --ease:cubic-bezier(.2,.7,.3,1);
+  /* Grain: the app's shared tile, copied verbatim from Exhibit's
+     web/gallery/tokens.css (--grain-url) — the same 160x160 fractal noise the
+     default gallery widget paints on its surface with mix-blend-mode: overlay
+     (.grain in web/gallery/components.css). The two opacities are the app's
+     own: .55 on paper, .4 on dusk. This is the texture, not a lookalike. */
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity:.55;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -75,6 +82,7 @@
     --blue:#9db6d6;
     --red:#f08670;
     --focus:#9db6d6;
+    --grain-opacity:.4;
     color-scheme:dark;
   }
 }
@@ -87,14 +95,12 @@ html{
   scroll-behavior:smooth;
 }
 body{
+  position:relative;
   margin:0;
   background-color:var(--paper);
-  /* Archival paper: fine tooth over a soft gallery light. Same grain family the
-     app uses on its ground and monogram tiles, held to a whisper here. */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)' opacity='0.05'/%3E%3C/svg%3E"),
-    radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%);
-  background-size:180px 180px,100% 100%;
+  /* Paper under a soft gallery light. The tooth is the app's grain, painted by
+     body::before below, so it can blend (overlay) instead of sitting flat. */
+  background-image:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%);
   background-attachment:fixed;
   color:var(--ink);
   font:400 1.0625rem/1.62 var(--sans);
@@ -102,15 +108,25 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
+/* The .grain layer from the app, one surface up: a fixed sheet of the shared
+   tile over the paper, below the page's content. Overlay blending is what gives
+   it tooth rather than a grey haze; at 160px the tile repeats without seams
+   (stitchTiles) and never needs to be re-encoded. */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:var(--grain-url);
+  mix-blend-mode:overlay;
+  opacity:var(--grain-opacity);
+}
+main,.site-foot{position:relative;z-index:1}
 @media (prefers-color-scheme:dark){
   body{
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)' opacity='0.05'/%3E%3C/svg%3E"),
-      radial-gradient(120% 70% at 50% -10%,rgba(157,182,214,.09),rgba(0,0,0,0) 62%);
+    background-image:radial-gradient(120% 70% at 50% -10%,rgba(157,182,214,.09),rgba(0,0,0,0) 62%);
   }
 }
 
 img,svg{max-width:100%}
+@media (forced-colors:active){body::before{display:none}}
 a{color:inherit}
 p{margin:0}
 h1,h2,h3{margin:0;text-wrap:balance}
