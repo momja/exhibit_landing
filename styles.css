@@ -745,3 +745,90 @@ h1,h2,h3{margin:0;text-wrap:balance}
   html{scroll-behavior:auto}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* ── experiment: the painted threshold (feature/painted-threshold only) ──── */
+.threshold{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:clamp(600px,88vh,820px);
+  padding-block:clamp(84px,15vh,150px) clamp(64px,11vh,110px);
+  scroll-margin-top:70px;
+  color:#f6efdc;
+}
+.threshold__scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0f1420}
+.threshold__scene img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:74% 50%;
+  transform:translate3d(0,var(--drift,0px),0) scale(1.08);
+  will-change:transform;
+}
+/* paper gives way to the painting, and a shade holds the cream type. */
+.threshold__scene::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,var(--paper) 0,color-mix(in srgb,var(--paper) 45%,transparent) 9%,transparent 30%);
+}
+.threshold__scene::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(80% 120% at 0% 42%,rgba(10,18,26,.72) 0,rgba(10,18,26,.5) 42%,transparent 78%),
+    linear-gradient(0deg,rgba(10,18,26,.34),transparent 42%);
+}
+.threshold__in{position:relative;z-index:1}
+.threshold__copy{max-width:31rem}
+.threshold__h{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.06;letter-spacing:-.02em;
+  text-shadow:0 2px 18px rgba(10,18,26,.45);
+}
+.threshold__h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.012em;
+  text-shadow:0 1px 12px rgba(10,18,26,.45);
+}
+.threshold__p{
+  margin-top:12px;font-size:1.0125rem;line-height:1.55;
+  color:rgba(246,239,220,.88);
+  text-shadow:0 1px 10px rgba(10,18,26,.5);
+}
+.threshold__p + .threshold__p{margin-top:.8em}
+.threshold .join-box{margin-top:22px;max-width:400px}
+.threshold .join{box-shadow:0 16px 34px -24px rgba(6,12,18,.9)}
+.threshold .join input{border-color:transparent;background:var(--panel);color:var(--ink)}
+.threshold .join button{border-color:var(--ink);background:var(--ink);color:var(--panel)}
+.threshold .join-say{color:rgba(246,239,220,.85)}
+.threshold .join-box .join-fine{color:rgba(246,239,220,.72)}
+.threshold .join-box .join-fine a{color:inherit;border-bottom-color:rgba(246,239,220,.4)}
+.threshold__host{
+  margin-top:clamp(34px,5vh,54px);padding-top:clamp(22px,3vh,30px);
+  border-top:1px solid rgba(246,239,220,.28);max-width:26rem;
+}
+.threshold__acts{margin-top:16px}
+.threshold .btn--quiet{color:#f6efdc;border-color:rgba(246,239,220,.5);background:rgba(12,22,32,.28)}
+.threshold .btn--quiet:hover{background:#f6efdc;color:var(--ink);border-color:#f6efdc}
+.threshold__fine{margin-top:10px;font-size:.8rem;color:rgba(246,239,220,.66)}
+/* Phone: the painting becomes the band the page ends on, and the copy returns
+   to the paper above it. Cream type over grass does not survive a 390px
+   column, and the wide crop loses the figure anyway. */
+@media (max-width:720px){
+  .threshold{
+    min-height:0;padding-block:clamp(44px,7vh,64px) 0;color:var(--ink);
+    --band:clamp(300px,46vh,420px);
+  }
+  .threshold__scene{
+    top:auto;bottom:0;height:var(--band);
+    -webkit-mask-image:linear-gradient(transparent 0,#000 34%);
+    mask-image:linear-gradient(transparent 0,#000 34%);
+  }
+  .threshold__scene img{object-position:50% 100%;transform:translate3d(0,var(--drift,0px),0) scale(1.06)}
+  .threshold__scene::before,.threshold__scene::after{display:none}
+  .threshold__in{padding-bottom:calc(var(--band) + 20px)}
+  .threshold__h,.threshold__h2,.threshold__p{text-shadow:none;color:inherit}
+  .threshold__p{color:var(--ink-soft)}
+  .threshold .join-say{color:var(--muted)}
+  .threshold .join-box .join-fine{color:var(--muted)}
+  .threshold .join-box .join-fine a{color:var(--ink-soft);border-bottom-color:var(--hair)}
+  .threshold__host{border-top-color:var(--hair)}
+  .threshold .btn--quiet{color:var(--ink);border-color:var(--hair-strong);background:transparent}
+  .threshold .btn--quiet:hover{background:var(--fill-subtle);border-color:var(--ink);color:var(--ink)}
+  .threshold__fine{color:var(--muted)}
+  .threshold__copy{max-width:none}
+}

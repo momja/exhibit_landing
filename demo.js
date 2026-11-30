@@ -80,6 +80,30 @@
     });
   }
 
+  /* ── the painted threshold drifts as it passes (experiment) ─────────────── */
+  var art = document.querySelector("[data-parallax]");
+  if (art && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var section = art.closest(".threshold");
+    var frame = 0;
+
+    function drift() {
+      frame = 0;
+      var box = section.getBoundingClientRect();
+      var span = window.innerHeight + box.height;
+      var progress = (window.innerHeight - box.top) / span;
+      progress = Math.min(1, Math.max(0, progress));
+      art.style.setProperty("--drift", (progress * -46).toFixed(1) + "px");
+    }
+
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(drift);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    drift();
+  }
+
   /* ── the list ──────────────────────────────────────────────────────────── */
   var SIGNUP = { url: "https://resend-cf-worker.mjomdal.workers.dev" };
 

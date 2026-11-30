@@ -418,11 +418,21 @@ exhibit_edit_artifact(…, patch)
 
   </div>
 
-  <section class="stay wrap" id="stay" aria-labelledby="stay-h">
-    <div class="stay__grid">
-      <div class="stay__block">
-        <h2 class="stay__h" id="stay-h">Be first in line</h2>
-        <p class="stay__p">A public version of Exhibit is on the way. Leave your email and we’ll tell you when it opens, including when the demo above goes live.</p>
+  <section class="threshold" id="stay" aria-labelledby="stay-h">
+    <div class="threshold__scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px) and (prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-phone-750.avif 750w" sizes="100vw">
+        <source media="(max-width: 720px)" type="image/avif" srcset="art/day-phone-750.avif 750w" sizes="100vw">
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-composite-960.avif 960w, art/dusk-composite-1600.avif 1600w, art/dusk-composite-2560.avif 2560w" sizes="100vw">
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="art/dusk-composite-1600.webp 1600w" sizes="100vw">
+        <source type="image/avif" srcset="art/day-composite-960.avif 960w, art/day-composite-1600.avif 1600w, art/day-composite-2560.avif 2560w" sizes="100vw">
+        <img src="art/day-composite-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax>
+      </picture>
+    </div>
+    <div class="wrap threshold__in">
+      <div class="threshold__copy">
+        <h2 class="threshold__h" id="stay-h">Be first in line</h2>
+        <p class="threshold__p">A public version of Exhibit is on the way. Leave your email and we’ll tell you when it opens, including when the demo above goes live.</p>
         <div class="join-box">
           <form class="join" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
             <label class="sr" for="email-stay">Email address</label>
@@ -432,14 +442,12 @@ exhibit_edit_artifact(…, patch)
           <p class="join-say" role="status"></p>
           <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
         </div>
-      </div>
-      <div class="stay__block stay__block--host">
-        <h2 class="stay__h">Or run your own</h2>
-        <p class="stay__p">Exhibit is open source and runs on your own server. Bring your own model key, or point it at the provider you already pay for.</p>
-        <p class="stay__acts">
-          <a class="btn btn--quiet" href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a>
-        </p>
-        <p class="stay__fine">Docker Compose, or straight from source.</p>
+        <div class="threshold__host">
+          <h2 class="threshold__h2">Or run your own</h2>
+          <p class="threshold__p">Exhibit is open source and runs on your own server. Bring your own model key, or point it at the provider you already pay for.</p>
+          <p class="threshold__acts"><a class="btn btn--quiet" href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a></p>
+          <p class="threshold__fine">Docker Compose, or straight from source.</p>
+        </div>
       </div>
     </div>
   </section>
