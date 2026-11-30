@@ -144,10 +144,16 @@ belong to an exported artifact or a self-hosted instance, not to this row.
 
 ## Third-party client marks
 
-The MCP row's marks — Anthropic, Cursor, OpenAI, Visual Studio Code, Zed — are
-Simple Icons paths (CC0 1.0), inlined in the page's sprite and drawn in ink like
-the rest of the page. Each mark is its owner's trademark, and the row names MCP
-clients the service is built against rather than partners. Add a client when the
-service docs or a tested connection backs it: the row already says any MCP
-client connects to the same address, so a longer logo wall buys little and costs
-accuracy.
+The MCP wall's marks — Anthropic, Cursor, OpenAI, Visual Studio Code, Zed,
+Windsurf, Cline, Google Gemini, Warp, and the Model Context Protocol itself —
+are Simple Icons paths (CC0 1.0), inlined in the page's sprite and drawn in ink,
+so a wall of brand colours does not fight the paper. Each mark is its owner's
+trademark; the wall names clients the server works with, not partners.
+
+The claim has to stay narrow enough to be true. Exhibit serves MCP over
+Streamable HTTP with OAuth and has no local connector, so the wall lists
+clients that can reach a remote server directly. Add one only when its own
+documentation says it can, or when a connection has been tested, and keep
+"Any MCP client" last: it is the claim the wall makes, and the note under it
+covers the token fallback for clients without browser sign-in. A longer wall
+buys little and costs accuracy.
