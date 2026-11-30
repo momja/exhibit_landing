@@ -1,0 +1,83 @@
+# Exhibit landing site
+
+One static page for Exhibit: the paper-and-ink wall the app's own gallery is
+drawn on, with a live demo hung in the middle of it.
+
+```
+index.html   the page
+styles.css   the site's type, palette, frame, plates, and vignettes
+demo.js      the demo brief picker and the mailing-list forms
+fonts/       Fraunces and Schibsted Grotesk, self-hosted, copied from Exhibit
+privacy.html, og-image.png, nginx.conf, Dockerfile, fly.toml
+```
+
+Nothing is built. Edit the files and serve the directory.
+
+```sh
+python3 -m http.server 8000
+```
+
+## The demo mount
+
+The hero reserves the demo's place and documents what will fill it. The demo
+is a separate build, and it owns everything inside the mount:
+
+| | |
+|---|---|
+| Element | `#demo-stage[data-demo-mount]` in `index.html` |
+| Current contents | the placeholder: a mounting plate, an invitation, and the brief picker |
+| Replaced by | the demo build, all children of `[data-demo-mount]` |
+| Minimum height | set by `.demo__window`; the demo may grow it |
+| Styles | the frame, chrome bar, and plate are the site's (`.demo__*`); the demo brings its own stylesheet and must not rely on `.ui`, which only draws the feature vignettes |
+
+The demo needs no knowledge of this page to run. Two conventions let the page
+and the demo meet without coupling:
+
+1. **The brief.** The picker stores the visitor's choice at
+   `localStorage["exhibit:demo-brief"]` and dispatches a bubbling
+   `exhibit:demo-brief` event on `[data-demo-mount]` with
+   `detail: { brief: string }`. The demo can read the key on load, or listen
+   for the event, and open with that brief.
+2. **Status.** The chrome chip reads `Demo · not mounted`. When the demo
+   mounts, change it to `Demo · live` (it is static markup, not script).
+
+Keep the frame proportions: the page reserves `min-height: clamp(430px, 52vh,
+584px)` for the window and stacks the placeholder down to 320px wide. A demo
+that needs more room can raise that number in `styles.css`.
+
+## Palette and type
+
+Taken from Exhibit itself, so the page reads as the product rather than as a
+site about it:
+
+| Token | Value | Source |
+|---|---|---|
+| paper | `#f1e9d6` | app ground (`--color-ground`) |
+| panel | `#fbf7ec` | app panel (`--color-panel`) |
+| ink | `#1f2a1c` | app ink (`--color-ink`) |
+| dusk | `#14182e` | app dark ground |
+| pigments | `#2f6fc4`, `#d9432b`, `#f2b63c` | `internal/color/brand.go` |
+
+Fraunces for display, Schibsted Grotesk for text — the app's own two faces,
+self-hosted from `web/fonts` in the Exhibit repo. The marks in the header,
+masthead, and stage are the app's `logo.svg` and `logo-hanging.svg`, with
+strokes on `currentColor` so they follow the page into dusk. Dark mode is the
+app's dusk palette under `prefers-color-scheme`.
+
+Feature vignettes (`.ui`) carry the app's own light *and* dusk tokens, so they
+stay recognizable in either scheme.
+
+## Writing
+
+Copy is borrowed from the brushstroke landing where it still says the right
+thing ("Curate your gallery. Own your software.", "Describe it, or paste it
+in", "Control who sees your data", "Take it with you"). The feature plates
+follow the release notes for v0.1.0 through v0.3.0; when a release changes
+what a plate claims, update the plate in the same change.
+
+Two running rules, inherited from the app's interface copy:
+
+- Name things by what a person does, not by how it is built. "Stored state",
+  "versions", "Glances", and "connected agents" are the product's own words.
+- A control says what happens when it is used. "Receive updates" produces
+  "Check your inbox for a confirmation link."
