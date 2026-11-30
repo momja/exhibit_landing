@@ -203,7 +203,20 @@ h1,h2,h3{margin:0;text-wrap:balance}
   color:var(--ink-soft);
 }
 .hero__acts{display:flex;flex-wrap:wrap;gap:12px;align-self:end}
-.hero__fine{grid-column:1 / -1;margin-top:14px;font-size:.82rem;color:var(--muted)}
+/* What every install gets: the claims the sections below prove. One row of
+   ticks and words, no chips and no green — the app's own line weight. */
+.claims{
+  grid-column:1 / -1;
+  display:flex;flex-wrap:wrap;gap:8px clamp(16px,2.6vw,34px);
+  margin:16px 0 0;padding:0;list-style:none;
+  font-size:.84rem;line-height:1.35;color:var(--muted);
+}
+.claims li{display:inline-flex;align-items:center;gap:7px}
+.claims__tick{
+  width:13px;height:13px;flex:none;fill:none;
+  stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.85;
+}
 
 /* ── the demo: one piece, hung ──────────────────────────────────────────── */
 .demo{grid-column:1 / -1;margin-top:clamp(26px,4.4vw,48px);scroll-margin-top:78px}
@@ -710,7 +723,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
 }
 @media (max-width:880px){
   .hero__say{grid-template-columns:minmax(0,1fr);gap:20px}
-  .hero__fine{margin-top:0}
   .stay__grid{grid-template-columns:minmax(0,1fr)}
   .stage__marks{opacity:.7}
   .vi-glance{grid-template-columns:minmax(0,1fr)}

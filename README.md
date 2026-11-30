@@ -107,3 +107,9 @@ Two running rules, inherited from the app's interface copy:
   "versions", "Glances", and "connected agents" are the product's own words.
 - A control says what happens when it is used. "Receive updates" produces
   "Check your inbox for a confirmation link."
+
+The four claims under the hero — Open source, Self-hostable, Bring your own
+model key, Download any artifact — are promises, not adjectives. Keep each one
+backed by a section below, and do not add one the product cannot keep: the
+hosted app needs a server and an account, so "Works offline" and "No account"
+belong to an exported artifact or a self-hosted instance, not to this row.
