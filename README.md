@@ -93,6 +93,19 @@ tile or opacity, copy both again the way the fonts are copied.
 Feature vignettes (`.ui`) carry the app's own light *and* dusk tokens, so they
 stay recognizable in either scheme.
 
+## The phone in the hero
+
+On desktop the demo frame carries a phone at its bottom-right corner: Exhibit's
+own mobile gallery, drawn at device scale (mark, Starred, three cards, the four
+space tabs) so the hero shows both sizes at once.
+
+It is the page's illustration, not the demo's. `[data-demo-mount]` is still the
+only place the demo build goes; the phone is `aria-hidden`, `pointer-events:
+none`, and hides at 1000px and below, where the page is already the mobile view. If the
+demo ever needs the phone's screen, give it its own mount rather than teaching
+the demo about `.demo-phone`. The device is CSS: bezel, island, status bar, and
+an 8px-radius screen; no image, no icon font, four inline SVG tab glyphs.
+
 ## Writing
 
 Copy is borrowed from the brushstroke landing where it still says the right
