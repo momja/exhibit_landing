@@ -113,3 +113,13 @@ model key, Download any artifact — are promises, not adjectives. Keep each one
 backed by a section below, and do not add one the product cannot keep: the
 hosted app needs a server and an account, so "Works offline" and "No account"
 belong to an exported artifact or a self-hosted instance, not to this row.
+
+## Third-party client marks
+
+The MCP row's marks — Anthropic, Cursor, OpenAI, Visual Studio Code, Zed — are
+Simple Icons paths (CC0 1.0), inlined in the page's sprite and drawn in ink like
+the rest of the page. Each mark is its owner's trademark, and the row names MCP
+clients the service is built against rather than partners. Add a client when the
+service docs or a tested connection backs it: the row already says any MCP
+client connects to the same address, so a longer logo wall buys little and costs
+accuracy.

@@ -335,7 +335,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .plates{border-top:1px solid var(--hair)}
 .plate{
   display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2.4fr);
-  gap:var(--plate-gap);align-items:start;
+  gap:var(--plate-gap) var(--plate-gap);align-items:start;
+  row-gap:clamp(18px,2.2vw,26px);
   padding-block:clamp(38px,6vw,72px);
   border-bottom:1px solid var(--hair);
   scroll-margin-top:80px;
@@ -356,6 +357,23 @@ h1,h2,h3{margin:0;text-wrap:balance}
 }
 .plate__body{margin-top:14px;max-width:44ch;color:var(--ink-soft);font-size:1.0125rem}
 .plate__body p + p{margin-top:.75em}
+
+/* The clients the MCP service is built against, named as marks rather than a
+   logo wall: the copy already says "MCP", these are the harnesses it means.
+   Monochrome ink, so a row of brand colours does not fight the paper. */
+.harnesses{
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:8px;margin-top:clamp(16px,2vw,22px);
+}
+.harnesses__row{
+  display:grid;grid-template-columns:repeat(3,max-content);
+  align-items:center;gap:9px clamp(14px,1.6vw,20px);
+  margin:0;padding:0;list-style:none;
+  font-size:.84rem;line-height:1.35;color:var(--ink-soft);
+}
+.harnesses__row li{display:inline-flex;align-items:center;gap:7px}
+.harness__mark{width:15px;height:15px;flex:none;color:var(--ink);opacity:.8}
+.harnesses__note{margin:0;font-size:.84rem;color:var(--muted)}
 
 .fig{margin:0;min-width:0}
 .fig figcaption{
