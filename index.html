@@ -77,111 +77,46 @@
 <main id="top">
 
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero__head">
-      <svg class="hero__mark" aria-hidden="true" focusable="false"><use href="#mark-hanging"/></svg>
-      <h1 class="hero__title" id="hero-title">Curate your gallery. Own your software.</h1>
-    </div>
-    <div class="hero__say">
-      <p class="hero__lede">Exhibit is a home for personal software. Ask for the app you actually want — a run log, a reading list, a grocery list shaped like your kitchen — and an agent builds it as a small web app you can keep, change, share, and take with you.</p>
-      <p class="hero__acts">
-        <a class="btn btn--primary" href="#demo">See the demo</a>
-        <a class="btn btn--quiet" href="https://github.com/momja/Exhibit">Read the source</a>
-      </p>
-      <ul class="claims" aria-label="What Exhibit includes">
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Open source</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Self-hostable</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Bring your own model key</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Download any artifact</li>
-      </ul>
+    <div class="hero__story">
+      <h1 class="hero__title" id="hero-title">
+        <span class="cut cut--first">A log</span>
+        <span class="cut cut--second">for my</span>
+        <span class="cut cut--last">runs.</span>
+      </h1>
+      <p class="hero__lede">Exhibit is a home for personal software. Describe the app you want and an agent builds it as an artifact you can use, change, and keep in your Gallery.</p>
     </div>
 
-    <div class="demo" id="demo">
+    <figure class="demo" id="demo">
       <div class="demo__frame">
         <div class="demo__window">
-          <!-- The signed-out gallery: a static build generated from the Exhibit
-               repo and published at /demo/. README.md has the build and publish
-               steps. Its own header is the app's, so the frame has no chrome. -->
-          <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit gallery"></iframe>
-        </div>
-        <div class="demo-phone" aria-hidden="true">
-          <div class="demo-phone__screen">
-            <div class="demo-phone__status">
-              <span class="demo-phone__time">9:41</span>
-              <span class="demo-phone__sys">
-                <span class="demo-phone__signal"><i></i><i></i><i></i></span>
-                <span class="demo-phone__battery"></span>
-              </span>
-            </div>
-            <div class="demo-phone__bar">
-              <svg class="demo-phone__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-              <span class="demo-phone__add">+</span>
-              <span class="demo-phone__me"></span>
-            </div>
-            <p class="demo-phone__title">Starred</p>
-            <div class="demo-phone__cards">
-              <article class="demo-phone__card">
-                <p class="demo-phone__cardtitle">A Philosophy of Software Design</p>
-                <p class="demo-phone__sub">John Ousterhout</p>
-                <div class="demo-phone__meter"><i></i></div>
-                <p class="demo-phone__meta">142 of 190 pages</p>
-                <div class="demo-phone__foot"><span>Reading List</span><span class="demo-phone__star">☆</span></div>
-              </article>
-              <article class="demo-phone__card">
-                <p class="demo-phone__cap">Last 30 days</p>
-                <p class="demo-phone__big">129.0 <small>km</small></p>
-                <div class="demo-phone__bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:50%"></i><i class="is-last" style="height:86%"></i></div>
-                <p class="demo-phone__meta">13 runs · last 5.2 km today</p>
-                <div class="demo-phone__foot"><span>Run Log</span><span class="demo-phone__star">☆</span></div>
-              </article>
-              <article class="demo-phone__card">
-                <p class="demo-phone__cardtitle">Mortgage Calculator</p>
-                <p class="demo-phone__sub">Payment, amortization &amp; total interest</p>
-              </article>
-            </div>
-            <nav class="demo-phone__tabs">
-              <span class="is-on">
-                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4l1.5 3 3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-                Starred
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M7.8 7.8L10.4 10.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Search
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="3" cy="6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="3" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="9" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.4 5.3L7.6 3.7M4.4 6.7L7.6 8.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Shared
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.4V6l1.9 1.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Activity
-              </span>
-            </nav>
-          </div>
+          <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit Gallery"></iframe>
         </div>
       </div>
+      <figcaption class="demo__plate">
+        <svg class="demo__arrow" viewBox="0 0 72 51" aria-hidden="true" focusable="false">
+          <path d="M69 47C46 52 17 42 10 12M4 21l4-17 13 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/demo/">Open the live Gallery
+          <svg viewBox="0 0 220 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M2 6Q55 1 98 3T218 2M97 5q66-3 117-2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <span>Three artifacts to try, no account needed.</span>
+      </figcaption>
+    </figure>
 
-      <div class="demo__plate">
-        <p class="plate__title">The live demo</p>
-        <p class="plate__note">Three artifacts, no account · <a href="/demo/">open it on its own</a></p>
-      </div>
-    </div>
+    <ul class="claims" aria-label="What Exhibit includes">
+      <li><a href="#self-host">Open source</a></li>
+      <li><a href="#self-host">Self-hostable</a></li>
+      <li><a href="#self-host">Bring your own model key</a></li>
+      <li><a href="#ownership">Download any artifact</a></li>
+    </ul>
   </section>
 
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <div class="intro__grid">
-      <h2 class="intro__h" id="intro-title">Software made for one person</h2>
-      <div class="intro__copy">
-        <p>The internet is a big place. Many apps are built for millions of users, so they can’t be designed around your needs or the way you think and work. You get features you never touch, settings you never open, and a product that drifts further from what you wanted.</p>
-        <p>Exhibit is a calmer option. Build the grocery list for how your family shops, the reading list for your book club, the tracker for your own goals. Artifacts are small, flexible, and yours: written in standard web technology, so nothing depends on Exhibit to keep working.</p>
-      </div>
-    </div>
-  </section>
+  <div class="plates wrap" id="features">
 
-  <div class="plates" id="features">
-
-    <section class="plate wrap" id="build" aria-labelledby="build-h">
+    <section class="plate" id="build" aria-labelledby="build-h">
       <div class="plate__text">
-        <p class="plate__label">Build with an agent</p>
         <h2 class="plate__h" id="build-h">Describe it, or paste it in</h2>
         <div class="plate__body">
           <p>Tell the agent what you want, in your own words, and it writes the app. Ask for a change and it edits the source instead of starting over.</p>
@@ -209,9 +144,8 @@
       </figure>
     </section>
 
-    <section class="plate wrap" id="history" aria-labelledby="history-h">
+    <section class="plate" id="history" aria-labelledby="history-h">
       <div class="plate__text">
-        <p class="plate__label">History</p>
         <h2 class="plate__h" id="history-h">Every change is a version</h2>
         <div class="plate__body">
           <p>Each save — yours or the agent’s — becomes a version. A version keeps the app’s source and the data it held at the time, so restoring one brings back both.</p>
@@ -220,7 +154,7 @@
       </div>
       <figure class="fig">
         <div class="ui vi-history">
-          <div class="ui-head">History · Run Log<span class="ui-head__act">Current</span></div>
+          <div class="ui-head">Run Log history<span class="ui-head__act">Current</span></div>
           <ol class="hist">
             <li class="hist__v is-now">
               <span class="hist__n">v12</span>
@@ -254,9 +188,8 @@
       </figure>
     </section>
 
-    <section class="plate wrap" id="privacy" aria-labelledby="privacy-h">
+    <section class="plate" id="privacy" aria-labelledby="privacy-h">
       <div class="plate__text">
-        <p class="plate__label">Privacy</p>
         <h2 class="plate__h" id="privacy-h">Control who sees your data</h2>
         <div class="plate__body">
           <p>Every artifact runs in its own sandbox. It can’t talk to other websites until you name one, and it can’t reach your camera, microphone, location, clipboard, or downloads without asking.</p>
@@ -265,7 +198,7 @@
       </div>
       <figure class="fig">
         <div class="ui vi-perms">
-          <div class="ui-head">Run Log · what it can reach</div>
+          <div class="ui-head">Run Log permissions</div>
           <ul class="caps">
             <li><span>Downloads</span><b class="cap cap--allow">Allowed</b></li>
             <li><span>Clipboard</span><b class="cap">Ask each time</b></li>
@@ -281,10 +214,9 @@
       </figure>
     </section>
 
-    <section class="plate wrap" id="sharing" aria-labelledby="sharing-h">
+    <section class="plate" id="sharing" aria-labelledby="sharing-h">
       <div class="plate__text">
-        <p class="plate__label">Sharing</p>
-        <h2 class="plate__h" id="sharing-h">Share the app, not the data</h2>
+        <h2 class="plate__h" id="sharing-h">Choose what you share</h2>
         <div class="plate__body">
           <p>Share an artifact with someone by username and choose whether they get the app alone or the app with your stored data.</p>
           <p>A public link is read-only, and each visitor’s changes stay in their own browser. Turn on a small made-with-Exhibit bar if you want the credit.</p>
@@ -302,7 +234,7 @@
             <span class="share__req">Can edit</span>
           </div>
           <div class="share__row">
-            <span class="avatar avatar--any" aria-hidden="true">◎</span>
+            <span class="avatar avatar--any" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.6" ry="6"/><path d="M2 8h12"/></svg></span>
             <span class="share__id">
               <span class="share__name">Anyone with the link</span>
               <span class="ck"><i aria-hidden="true"></i>Made with Exhibit</span>
@@ -319,15 +251,14 @@
       </figure>
     </section>
 
-    <section class="plate wrap" id="agents" aria-labelledby="agents-h">
+    <section class="plate" id="agents" aria-labelledby="agents-h">
       <div class="plate__text">
-        <p class="plate__label">MCP</p>
         <h2 class="plate__h" id="agents-h">Connect the agent you already use</h2>
         <div class="plate__body">
-          <p>Exhibit runs an MCP server, so the agent you already work in can search, create, and edit artifacts in your library. The tool you were going to reach for anyway becomes another way to build.</p>
-          <p>Sign-in is built in. Settings → Connected agents lists every connection and revokes one at any time; an agent’s edits arrive as versions you can restore.</p>
+          <p>Exhibit runs an MCP server, so the agent you already work in can search, create, and edit artifacts in your space.</p>
+          <p>See and revoke connections under Connected agents in Settings. An agent’s edits arrive as versions you can restore.</p>
         </div>
-        <p class="plate__spec">Streamable HTTP · OAuth sign-in · nothing to install</p>
+        <p class="plate__spec">Connect over Streamable HTTP and sign in with OAuth.</p>
       </div>
       <figure class="fig">
         <div class="ui vi-mcp">
@@ -353,7 +284,7 @@ exhibit_edit_artifact(…, patch)
   → v13 saved</pre>
           <p class="ui-note">The tools an agent gets, and the version its edit left behind.</p>
         </div>
-        <figcaption>Connected agents sign in through Exhibit, not through a pasted key.</figcaption>
+        <figcaption>Connected agents can find artifacts and save new versions.</figcaption>
       </figure>
 
       <div class="clients">
@@ -369,13 +300,12 @@ exhibit_edit_artifact(…, patch)
           <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-warp"/></svg><span>Warp</span></li>
           <li class="clients__any"><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-mcp"/></svg><span>Any MCP client</span></li>
         </ul>
-        <p class="clients__note">Every one of them signs in the same way. A client without browser sign-in can use a token instead.</p>
+        <p class="clients__note">Use any client that supports a remote MCP server. Clients without browser sign-in can use a token.</p>
       </div>
     </section>
 
-    <section class="plate wrap" id="devices" aria-labelledby="devices-h">
+    <section class="plate" id="devices" aria-labelledby="devices-h">
       <div class="plate__text">
-        <p class="plate__label">Every device</p>
         <h2 class="plate__h" id="devices-h">Log it on your phone. Read it on your laptop</h2>
         <div class="plate__body">
           <p>Artifacts keep their state on the server, so the same list opens on every device you sign in to, and the person you share with sees the same thing.</p>
@@ -394,7 +324,7 @@ exhibit_edit_artifact(…, patch)
             </ul>
           </div>
           <div class="ui device device--phone">
-            <div class="phone__top"><b>Run Log</b><span class="phone__star" aria-hidden="true">☆</span></div>
+            <div class="phone__top"><b>Run Log</b></div>
             <div class="phone__total">145.5 <small>km</small></div>
             <div class="phone__bars" aria-hidden="true"><i style="height:38%"></i><i style="height:54%"></i><i style="height:31%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i></div>
             <div class="phone__list">
@@ -409,13 +339,12 @@ exhibit_edit_artifact(…, patch)
       </figure>
     </section>
 
-    <section class="plate wrap" id="glance" aria-labelledby="glance-h">
+    <section class="plate" id="glance" aria-labelledby="glance-h">
       <div class="plate__text">
-        <p class="plate__label">Gallery</p>
         <h2 class="plate__h" id="glance-h">The Glance shows what’s inside</h2>
         <div class="plate__body">
-          <p>Every artifact carries a Glance: a small view of its state that sits on the card in your gallery, so you can read the number without opening the app.</p>
-          <p>Star what you use, search everything, filter by tag, and follow incoming and outgoing shares and recent agent runs in one place. The gallery follows your system between paper and dusk.</p>
+          <p>Every artifact carries a Glance: a small view of its state that sits on the card in your Gallery, so you can read the number without opening the app.</p>
+          <p>Star what you use, search everything, filter by tag, and follow incoming and outgoing shares and recent agent runs in one place.</p>
         </div>
       </div>
       <figure class="fig">
@@ -434,7 +363,7 @@ exhibit_edit_artifact(…, patch)
                 <div class="widget__bars" aria-hidden="true"><i style="height:26%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:62%"></i><i class="is-last" style="height:80%"></i></div>
                 <p class="widget__note">13 runs · last 5.2 km today</p>
               </div>
-              <div class="card__foot"><span>Run Log</span><span class="card__mark" aria-hidden="true">☆</span></div>
+              <div class="card__foot"><span>Run Log</span></div>
             </div>
             <div class="card">
               <p class="card__title">A Philosophy of Software Design</p>
@@ -442,7 +371,7 @@ exhibit_edit_artifact(…, patch)
               <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
               <p class="card__meta">142 of 190 pages</p>
               <p class="card__meta">3 finished this year</p>
-              <div class="card__foot"><span>Reading List</span><span class="card__mark" aria-hidden="true">☆</span></div>
+              <div class="card__foot"><span>Reading List</span></div>
             </div>
           </div>
         </div>
@@ -450,9 +379,8 @@ exhibit_edit_artifact(…, patch)
       </figure>
     </section>
 
-    <section class="plate wrap" id="ownership" aria-labelledby="ownership-h">
+    <section class="plate" id="ownership" aria-labelledby="ownership-h">
       <div class="plate__text">
-        <p class="plate__label">Ownership</p>
         <h2 class="plate__h" id="ownership-h">Take it with you</h2>
         <div class="plate__body">
           <p>Download any artifact as one HTML file. Double-click it and it runs in any browser with no Exhibit, no server, and no login.</p>
@@ -478,44 +406,32 @@ exhibit_edit_artifact(…, patch)
           <li><span>assets.zip</span><span class="exports__n">1.2 MB</span></li>
           <li><span>stored-state.json</span><span class="exports__n">6 KB</span></li>
         </ul>
-        <figcaption>Run Log, opened from the Downloads folder. No Exhibit involved.</figcaption>
+        <figcaption>Run Log, opened from the Downloads folder. It runs on its own.</figcaption>
       </figure>
     </section>
 
   </div>
 
-  <section class="threshold" id="stay" aria-labelledby="stay-h">
-    <div class="threshold__scene" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 720px) and (prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-phone-750.avif 750w" sizes="100vw">
-        <source media="(max-width: 720px)" type="image/avif" srcset="art/day-phone-750.avif 750w" sizes="100vw">
-        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-composite-960.avif 960w, art/dusk-composite-1600.avif 1600w, art/dusk-composite-2560.avif 2560w" sizes="100vw">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="art/dusk-composite-1600.webp 1600w" sizes="100vw">
-        <source type="image/avif" srcset="art/day-composite-960.avif 960w, art/day-composite-1600.avif 1600w, art/day-composite-2560.avif 2560w" sizes="100vw">
-        <img src="art/day-composite-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax>
-      </picture>
-      <div class="threshold__grain" aria-hidden="true"></div>
-    </div>
-    <div class="wrap threshold__in">
-      <div class="threshold__copy">
-        <h2 class="threshold__h" id="stay-h">Be first in line</h2>
-        <p class="threshold__p">A public version of Exhibit is on the way. Leave your email and we’ll tell you when it opens, including when the demo above goes live.</p>
-        <div class="join-box">
-          <form class="join" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
-            <label class="sr" for="email-stay">Email address</label>
+  <section class="threshold wrap" id="stay" aria-labelledby="stay-h">
+    <div class="threshold__copy">
+      <h2 class="threshold__h" id="stay-h">Hear when Exhibit opens</h2>
+      <p class="threshold__p">Leave your email for news about the public release.</p>
+      <div class="join-box">
+        <form class="join" action="/list/join" method="post" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
+          <label for="email-stay">Email address</label>
+          <div class="join__reply-line">
             <input id="email-stay" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
             <button type="submit">Receive updates</button>
-          </form>
-          <p class="join-say" role="status"></p>
-          <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
-        </div>
-        <div class="threshold__host">
-          <h2 class="threshold__h2">Or run your own</h2>
-          <p class="threshold__p">Exhibit is open source and runs on your own server. Bring your own model key, or point it at the provider you already pay for.</p>
-          <p class="threshold__acts"><a class="btn btn--quiet" href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a></p>
-          <p class="threshold__fine">Docker Compose, or straight from source.</p>
-        </div>
+          </div>
+        </form>
+        <p class="join-say" role="status"></p>
+        <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
       </div>
+    </div>
+    <div class="threshold__host" id="self-host">
+      <h2 class="threshold__h">Or run your own</h2>
+      <p class="threshold__p">Exhibit is open source. Run it on your server with Docker Compose or from source, using your own model key.</p>
+      <p class="threshold__acts"><a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a></p>
     </div>
   </section>
 </main>
@@ -524,7 +440,7 @@ exhibit_edit_artifact(…, patch)
   <div class="wrap site-foot__in">
     <p class="site-foot__brand">
       <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-      <span>Exhibit — a home for personal software.</span>
+      <span>Exhibit</span>
     </p>
     <nav class="site-foot__nav" aria-label="Footer">
       <a href="https://github.com/momja/Exhibit">GitHub</a>
