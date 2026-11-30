@@ -76,171 +76,138 @@
 
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="request session-line">
-      <div class="session-label">
-        <svg aria-hidden="true"><use href="#prompt"/></svg>
-        <span>You</span>
-      </div>
-      <div>
-        <h1 id="hero-title">Make me a log for my runs.</h1>
-        <p>Let me add a note to each run and see my weekly distance.</p>
-      </div>
-    </div>
-    <div class="reply session-line">
-      <div class="session-label">Exhibit</div>
-      <div>
-        <p><strong>Run Log is in your Gallery.</strong></p>
-        <p>An agent turns your request into a small web app. Exhibit calls it an artifact.</p>
-      </div>
+    <div class="request">
+      <h1 class="prompt" id="hero-title"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Make me a log for my runs.</h1>
+      <p class="request__detail">Let me add a note to each run and see my weekly distance.<span class="cursor" aria-hidden="true"></span></p>
     </div>
 
-    <figure class="demo" id="demo">
-      <figcaption class="demo__plate session-line">
-        <span class="session-label">Output</span>
-        <div class="demo__caption">
-          <strong>Live Gallery</strong>
-          <a href="/demo/">Open standalone demo</a>
-        </div>
-      </figcaption>
-      <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit gallery"></iframe>
-    </figure>
+    <div class="reply">
+      <p><strong>Run Log is in your Gallery.</strong></p>
+      <p>An agent turns your request into a small web app. Exhibit calls it an artifact.</p>
 
-    <ul class="claims" aria-label="What Exhibit includes">
-      <li><a href="#self-host">Open source</a></li>
-      <li><a href="#self-host">Self-hostable</a></li>
-      <li><a href="#self-host">Bring your own model key</a></li>
-      <li><a href="#ownership">Download any artifact</a></li>
-    </ul>
+      <figure class="demo" id="demo">
+        <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit gallery"></iframe>
+        <figcaption class="demo__caption"><strong>Live Gallery</strong> — three artifacts, no account needed — <a href="/demo/">open it on its own</a></figcaption>
+      </figure>
+    </div>
+
+    <aside class="ledger reply" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">Session ledger</h2>
+      <ul class="receipt">
+        <li><a href="#self-host">Open source</a></li>
+        <li><a href="#self-host">Self-hostable</a></li>
+        <li><a href="#self-host">Bring your own model key</a></li>
+        <li><a href="#ownership">Download any artifact</a></li>
+      </ul>
+    </aside>
   </section>
 
   <section class="transcript" id="features" aria-labelledby="features-title">
-    <header class="transcript__head session-line">
-      <span class="session-label">Run Log</span>
-      <h2 id="features-title">After the first run</h2>
-    </header>
+    <h2 id="features-title">After the first run</h2>
 
-    <section class="exchange session-line" id="build" aria-labelledby="build-h">
-      <div class="session-label">Build</div>
-      <div class="exchange__copy">
-        <h3 id="build-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Can I bring an app I already made?</h3>
+    <section class="exchange" id="build" aria-labelledby="build-h">
+      <h3 class="prompt" id="build-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Can I bring an app I already made?</h3>
+      <div class="reply">
         <p>Describe what you want, paste in your own HTML, or remix a site from its URL. Your conversation stays with the artifact so you can pick up where you left off.</p>
-      </div>
-      <dl class="receipt">
-        <div><dt>Artifact</dt><dd>Run Log</dd></div>
-        <div><dt>Saved in</dt><dd>Your Gallery</dd></div>
-      </dl>
-    </section>
-
-    <section class="exchange session-line" id="history" aria-labelledby="history-h">
-      <div class="session-label">Versions</div>
-      <div class="exchange__copy">
-        <h3 id="history-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Give the weekly chart thicker bars.</h3>
-        <p>Each save keeps a version of the source and the stored state. Preview an earlier version with its data, then restore both if you want to go back.</p>
-      </div>
-      <dl class="receipt">
-        <div><dt>Version 02</dt><dd>Thicker bars</dd></div>
-        <div><dt>Version 01</dt><dd>First chart</dd></div>
-      </dl>
-    </section>
-
-    <section class="exchange session-line" id="privacy" aria-labelledby="privacy-h">
-      <div class="session-label">Privacy</div>
-      <div class="exchange__copy">
-        <h3 id="privacy-h"><svg aria-hidden="true"><use href="#prompt"/></svg>What can Run Log access?</h3>
-        <p>Each artifact runs in its own sandbox. You choose which sites it can contact and whether it can use things like your camera, location, or clipboard.</p>
-      </div>
-      <dl class="receipt">
-        <div><dt>Network</dt><dd>Closed by default</dd></div>
-        <div><dt>Camera</dt><dd>Closed by default</dd></div>
-        <div><dt>Location</dt><dd>Closed by default</dd></div>
-      </dl>
-    </section>
-
-    <section class="exchange session-line" id="sharing" aria-labelledby="sharing-h">
-      <div class="session-label">Sharing</div>
-      <div class="exchange__copy">
-        <h3 id="sharing-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Can I share this without my run history?</h3>
-        <p>Share by username and choose whether to include your stored state. A public share link is read-only. Visitors’ changes stay in their own browsers.</p>
-      </div>
-      <dl class="receipt">
-        <div><dt>Share link</dt><dd>Read-only</dd></div>
-        <div><dt>Stored state</dt><dd>Excluded</dd></div>
-      </dl>
-    </section>
-
-    <section class="exchange session-line" id="agents" aria-labelledby="agents-h">
-      <div class="session-label">Agents</div>
-      <div class="exchange__copy">
-        <h3 id="agents-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Let me edit it from the agent I already use.</h3>
-        <p>Remote MCP lets an agent search, create, and edit artifacts in your library. Its edits become versions. Open Connected agents in Settings to manage or revoke access.</p>
-      </div>
-      <dl class="receipt">
-        <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
-        <div><dt>Sign-in</dt><dd>OAuth or token</dd></div>
-      </dl>
-      <div class="client-legend">
-        <h4>Clients that can connect</h4>
-        <ul class="clients__grid" aria-label="MCP clients">
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-anthropic"/></svg><span>Claude Code</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cursor"/></svg><span>Cursor</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-openai"/></svg><span>Codex</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-vscode"/></svg><span>VS Code</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-zed"/></svg><span>Zed</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-windsurf"/></svg><span>Windsurf</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cline"/></svg><span>Cline</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-gemini"/></svg><span>Gemini CLI</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-warp"/></svg><span>Warp</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-mcp"/></svg><span>Any MCP client</span></li>
+        <ul class="receipt">
+          <li><strong>Run Log</strong> saved in your Gallery</li>
         </ul>
-        <p>Use a token if your client can’t sign in through a browser. Any MCP client must support a remote server to connect.</p>
       </div>
     </section>
 
-    <section class="exchange session-line" id="devices" aria-labelledby="devices-h">
-      <div class="session-label">Devices</div>
-      <div class="exchange__copy">
-        <h3 id="devices-h"><svg aria-hidden="true"><use href="#prompt"/></svg>I’m back from a run. Can I log it here?</h3>
+    <section class="exchange" id="history" aria-labelledby="history-h">
+      <h3 class="prompt" id="history-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Give the weekly chart thicker bars.</h3>
+      <div class="reply">
+        <p>Each save keeps a version of the source and the stored state. Preview an earlier version with its data, then restore both if you want to go back.</p>
+        <ul class="receipt">
+          <li><strong>Version 02</strong> adds thicker bars</li>
+          <li><strong>Version 01</strong> keeps the first chart</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="exchange" id="privacy" aria-labelledby="privacy-h">
+      <h3 class="prompt" id="privacy-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>What can Run Log access?</h3>
+      <div class="reply">
+        <p>Each artifact runs in its own sandbox. You choose which sites it can contact and whether it can use things like your camera, location, or clipboard.</p>
+        <ul class="receipt">
+          <li><strong>Network, camera, and location</strong> closed by default</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="exchange" id="sharing" aria-labelledby="sharing-h">
+      <h3 class="prompt" id="sharing-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Can I share this without my run history?</h3>
+      <div class="reply">
+        <p>Share by username and choose whether to include your stored state. A public share link is read-only. Visitors’ changes stay in their own browsers.</p>
+        <ul class="receipt">
+          <li><strong>Read-only share link</strong> with stored state excluded</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="exchange" id="agents" aria-labelledby="agents-h">
+      <h3 class="prompt" id="agents-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Let me edit it from the agent I already use.</h3>
+      <div class="reply">
+        <p>Remote MCP lets an agent search, create, and edit artifacts in your library. Its edits become versions. Open Connected agents in Settings to manage or revoke access.</p>
+        <ul class="receipt">
+          <li><strong>Streamable HTTP</strong> with OAuth or token sign-in</li>
+        </ul>
+        <div class="client-legend">
+          <h4>Clients that can connect</h4>
+          <ul class="clients__grid" aria-label="MCP clients">
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-anthropic"/></svg><span>Claude Code</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cursor"/></svg><span>Cursor</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-openai"/></svg><span>Codex</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-vscode"/></svg><span>VS Code</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-zed"/></svg><span>Zed</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-windsurf"/></svg><span>Windsurf</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cline"/></svg><span>Cline</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-gemini"/></svg><span>Gemini CLI</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-warp"/></svg><span>Warp</span></li>
+            <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-mcp"/></svg><span>Any MCP client</span></li>
+          </ul>
+          <p>Use a token if your client can’t sign in through a browser. Any MCP client must support a remote server to connect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="exchange" id="devices" aria-labelledby="devices-h">
+      <h3 class="prompt" id="devices-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>I’m back from a run. Can I log it here?</h3>
+      <div class="reply">
         <p>Add the run on your phone and see it on your laptop. The artifact keeps its state on the server. On a phone, Exhibit gives you larger touch targets and a Search tab of its own.</p>
+        <ul class="receipt">
+          <li><strong>5.2 km</strong> logged on phone and visible on laptop</li>
+        </ul>
       </div>
-      <dl class="receipt">
-        <div><dt>Phone</dt><dd>Added 5.2 km</dd></div>
-        <div><dt>Laptop</dt><dd>5.2 km visible</dd></div>
-      </dl>
     </section>
 
-    <section class="exchange session-line" id="glance" aria-labelledby="glance-h">
-      <div class="session-label">Glance</div>
-      <div class="exchange__copy">
-        <h3 id="glance-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Put my distance on the Gallery card.</h3>
+    <section class="exchange" id="glance" aria-labelledby="glance-h">
+      <h3 class="prompt" id="glance-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Put my distance on the Gallery card.</h3>
+      <div class="reply">
         <p>A Glance is a small live view of an artifact’s stored state. Show the distance you ran or the page you’re on in Reading List. Ask the agent to change what the card shows.</p>
+        <ul class="receipt">
+          <li><strong>13 km</strong> across 3 runs this week</li>
+        </ul>
       </div>
-      <dl class="receipt">
-        <div><dt>This week</dt><dd>13 km</dd></div>
-        <div><dt>Runs</dt><dd>3</dd></div>
-      </dl>
     </section>
 
-    <section class="exchange session-line" id="ownership" aria-labelledby="ownership-h">
-      <div class="session-label">Export</div>
-      <div class="exchange__copy">
-        <h3 id="ownership-h"><svg aria-hidden="true"><use href="#prompt"/></svg>Save me a copy I can keep.</h3>
+    <section class="exchange" id="ownership" aria-labelledby="ownership-h">
+      <h3 class="prompt" id="ownership-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Save me a copy I can keep.</h3>
+      <div class="reply">
         <p>Download any artifact as a single HTML file and open it in your browser without Exhibit. Download the assets as a ZIP or the stored state as JSON.</p>
+        <ul class="receipt">
+          <li><strong>run-log.html</strong> for the app</li>
+          <li><strong>ZIP</strong> for assets</li>
+          <li><strong>JSON</strong> for stored state</li>
+        </ul>
       </div>
-      <dl class="receipt">
-        <div><dt>Artifact</dt><dd>run-log.html</dd></div>
-        <div><dt>Assets</dt><dd>ZIP</dd></div>
-        <div><dt>Stored state</dt><dd>JSON</dd></div>
-      </dl>
     </section>
   </section>
 
-  <section class="closing session-line" id="stay" aria-labelledby="stay-h">
-    <div class="session-label">
-      <svg aria-hidden="true"><use href="#prompt"/></svg>
-      <span>You</span>
-    </div>
-    <div class="closing__main">
-      <h2 id="stay-h">Tell me when Exhibit opens.</h2>
+  <section class="closing" id="stay" aria-labelledby="stay-h">
+    <h2 class="prompt" id="stay-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Tell me when Exhibit opens.</h2>
+    <div class="reply">
       <div class="join-box">
         <form class="join" method="post" action="https://resend-cf-worker.mjomdal.workers.dev" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
           <label class="sr" for="email-stay">Email address</label>
@@ -250,12 +217,19 @@
         <p class="join-say" role="status"></p>
         <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
       </div>
-      <div class="self-host" id="self-host">
-        <h3>Or run your own</h3>
-        <p>Exhibit is open source and runs on your own server with your own model key. Set it up with Docker Compose or run it from source.</p>
-        <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a>
-      </div>
     </div>
+
+    <section class="exchange self-host" id="self-host" aria-labelledby="host-h">
+      <h3 class="prompt" id="host-h"><svg class="prompt__mark" aria-hidden="true"><use href="#prompt"/></svg>Can I run Exhibit myself?</h3>
+      <div class="reply">
+        <p><strong>Or run your own.</strong> Exhibit is open source. Run it on your server with Docker Compose or build it from source.</p>
+        <ul class="receipt">
+          <li><a href="https://github.com/momja/Exhibit">Read the source on GitHub</a></li>
+          <li><a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Read the deployment guide</a></li>
+          <li><strong>Your own model key</strong> for the built-in agent</li>
+        </ul>
+      </div>
+    </section>
   </section>
 </main>
 
