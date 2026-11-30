@@ -6,7 +6,8 @@ drawn on, with a live demo hung in the middle of it.
 ```
 index.html   the page
 styles.css   the site's type, palette, frame, plates, and vignettes
-demo.js      the demo brief picker and the mailing-list forms
+demo.js      the mailing-list forms and the painting's scroll drift
+demo/        the published static demo, generated from the Exhibit repo
 fonts/       Exhibit's built Fraunces and Schibsted Grotesk, copied verbatim
 privacy.html, og-image.png, nginx.conf, Dockerfile, fly.toml
 ```
@@ -17,33 +18,46 @@ Nothing is built. Edit the files and serve the directory.
 python3 -m http.server 8000
 ```
 
-## The demo mount
+## The demo
 
-The hero reserves the demo's place and documents what will fill it. The demo
-is a separate build, and it owns everything inside the mount:
+The hero frames a real, signed-out Exhibit gallery. The demo is built from the
+Exhibit repository and published as static files under `demo/`; this page only
+embeds it and never scripts it.
 
-| | |
-|---|---|
-| Element | `#demo-stage[data-demo-mount]` in `index.html` |
-| Current contents | the placeholder: a mounting plate, an invitation, and the brief picker |
-| Replaced by | the demo build, all children of `[data-demo-mount]` |
-| Minimum height | set by `.demo__window`; the demo may grow it |
-| Styles | the frame, chrome bar, and plate are the site's (`.demo__*`); the demo brings its own stylesheet and must not rely on `.ui`, which only draws the feature vignettes |
+It is generated, not hand-written. From the Exhibit checkout:
 
-The demo needs no knowledge of this page to run. Two conventions let the page
-and the demo meet without coupling:
+```sh
+make build
+bin/server build --manifest examples/static-demo/manifest.json --output <staging>/demo
+```
 
-1. **The brief.** The picker stores the visitor's choice at
-   `localStorage["exhibit:demo-brief"]` and dispatches a bubbling
-   `exhibit:demo-brief` event on `[data-demo-mount]` with
-   `detail: { brief: string }`. The demo can read the key on load, or listen
-   for the event, and open with that brief.
-2. **Status.** The chrome chip reads `Demo · not mounted`. When the demo
-   mounts, change it to `Demo · live` (it is static markup, not script).
+Then replace the contents of `demo/` with `<staging>/demo` and publish in the
+same deployment. The manifest (`examples/static-demo/manifest.json`) sets
+`basePath: "/demo/"`, the title, and the three fixtures; every link inside the
+bundle is absolute, so publishing under another path means editing the manifest
+and rebuilding.
 
-Keep the frame proportions: the page reserves `min-height: clamp(430px, 52vh,
-584px)` for the window and stacks the placeholder down to 320px wide. A demo
-that needs more room can raise that number in `styles.css`.
+What the host has to keep:
+
+- `demo/` and `demo/artifacts/<id>/` are directories with their own
+  `index.html`. Serve directory indexes and keep the trailing slash; nginx gets
+  `location = /demo { return 301 /demo/; }` for the bare path.
+- Same origin is the simple case: nothing needs `frame-ancestors` or
+  `X-Frame-Options`, and the bundle is a plain static directory, so it stays
+  separate from the signed-in Exhibit origin without a second hostname.
+- Rollback is serving the previous bundle. Keep the last one.
+
+The page embeds it as `iframe.demo__embed` (`src="/demo/"`, title
+"Interactive Exhibit gallery") and sizes the window in `.demo__window`:
+`clamp(420px, 48vh, 540px)`, taller under 640px so the gallery's bottom tabs are
+not crushed. The plate under the frame holds the standalone link to the same
+path. If the bundle is missing the frame shows the host's 404; the page does not
+script a fallback, because a demo that silently disappears is worse than one
+that fails visibly. `demo.js` never reaches into the frame.
+
+The demo is the bundle's business, not this page's: it carries its own header,
+sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat,
+the plate, and the phone.
 
 ## Palette and type
 
@@ -99,11 +113,12 @@ On desktop the demo frame carries a phone at its bottom-right corner: Exhibit's
 own mobile gallery, drawn at device scale (mark, Starred, three cards, the four
 space tabs) so the hero shows both sizes at once.
 
-It is the page's illustration, not the demo's. `[data-demo-mount]` is still the
-only place the demo build goes; the phone is `aria-hidden`, `pointer-events:
-none`, and hides at 1000px and below, where the page is already the mobile view. If the
-demo ever needs the phone's screen, give it its own mount rather than teaching
-the demo about `.demo-phone`. The device is CSS: bezel, island, status bar, and
+It is the page's illustration, not the demo's: `aria-hidden`,
+`pointer-events: none`, outside the iframe, and hidden at 1000px and below,
+where the page is already the mobile view. It hangs low so it covers the
+gallery's empty band and the corner of the last card's label row, never the
+frame's own controls, and it is drawn in CSS — bezel, island, status bar, four
+inline SVG tab glyphs — so nothing about it depends on the bundle. The device is CSS: bezel, island, status bar, and
 an 8px-radius screen; no image, no icon font, four inline SVG tab glyphs.
 
 ## Writing

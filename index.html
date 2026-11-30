@@ -79,7 +79,7 @@
     <div class="hero__say">
       <p class="hero__lede">Exhibit is a home for personal software. Ask for the app you actually want — a run log, a reading list, a grocery list shaped like your kitchen — and an agent builds it as a small web app you can keep, change, share, and take with you.</p>
       <p class="hero__acts">
-        <a class="btn btn--primary" href="#demo" data-focus-demo>See the demo</a>
+        <a class="btn btn--primary" href="#demo">See the demo</a>
         <a class="btn btn--quiet" href="https://github.com/momja/Exhibit">Read the source</a>
       </p>
       <ul class="claims" aria-label="What Exhibit includes">
@@ -93,34 +93,10 @@
     <div class="demo" id="demo">
       <div class="demo__frame">
         <div class="demo__window">
-          <div class="demo__bar">
-            <svg class="demo__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-            <span class="demo__where">exhibit <span class="demo__slash">/</span> demo</span>
-            <span class="demo__chip"><i aria-hidden="true"></i>Demo · not mounted</span>
-          </div>
-
-          <!-- The demo mounts here. A separate build replaces the contents of
-               [data-demo-mount]; the contract is documented in README.md. -->
-          <div class="demo__stage" id="demo-stage" data-demo-mount data-demo-version="0">
-            <div class="stage__marks" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-
-            <div class="stage__inner" tabindex="-1" data-demo-focus>
-              <svg class="stage__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-              <p class="stage__title">The demo mounts here.</p>
-              <p class="stage__note">A real gallery with a working agent. Describe an app, watch it get built, then change your mind and watch it get rebuilt.</p>
-              <div class="briefs">
-                <p class="briefs__label" id="briefs-label">Pick the first thing it should build</p>
-                <div class="briefs__row" role="group" aria-labelledby="briefs-label" data-demo-briefs>
-                  <button class="brief" type="button" data-brief="a log for my runs">a log for my runs</button>
-                  <button class="brief" type="button" data-brief="a reading list for book club">a reading list for book club</button>
-                  <button class="brief" type="button" data-brief="a packing list for the weekend">a packing list for the weekend</button>
-                </div>
-                <p class="briefs__say" role="status" data-demo-say>Nothing is sent anywhere. Your pick stays in this browser.</p>
-              </div>
-            </div>
-          </div>
+          <!-- The signed-out gallery: a static build generated from the Exhibit
+               repo and published at /demo/. README.md has the build and publish
+               steps. Its own header is the app's, so the frame has no chrome. -->
+          <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit gallery"></iframe>
         </div>
         <div class="demo-phone" aria-hidden="true">
           <div class="demo-phone__screen">
@@ -181,7 +157,7 @@
 
       <div class="demo__plate">
         <p class="plate__title">The live demo</p>
-        <p class="plate__note">Mounts with the public beta · <a href="#stay">tell me when</a></p>
+        <p class="plate__note">Three artifacts, no account · <a href="/demo/">open it on its own</a></p>
       </div>
     </div>
   </section>

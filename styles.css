@@ -231,69 +231,20 @@ h1,h2,h3{margin:0;text-wrap:balance}
   transform-origin:50% -22px;
 }
 .demo__window{
-  display:flex;flex-direction:column;
-  min-height:clamp(430px,52vh,584px);
+  position:relative;
+  height:clamp(420px,48vh,540px);
   background:var(--panel);border-radius:2px;overflow:hidden;
 }
-.demo__bar{
-  display:flex;align-items:center;gap:10px;flex:none;
-  height:44px;padding:0 14px;
-  border-bottom:1px solid var(--hair);
-  background:var(--panel);
-}
 .demo__mark{width:15px;height:15px;color:var(--ink);flex:none}
-.demo__where{font-size:.8125rem;color:var(--muted);letter-spacing:.005em;white-space:nowrap}
-.demo__slash{margin-inline:2px;color:var(--hair-strong)}
-.demo__chip{
-  margin-left:auto;display:inline-flex;align-items:center;gap:7px;
-  padding:4px 11px;border:1px solid var(--hair);border-radius:999px;
-  font-size:.75rem;color:var(--muted);white-space:nowrap;
-}
-.demo__chip i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
 
-.demo__stage{
-  position:relative;flex:1;
-  display:grid;place-items:center;
-  padding:clamp(26px,4.4vw,54px);
-  background:radial-gradient(130% 100% at 50% 0%,var(--panel),var(--paper) 78%);
+/* The gallery is a static build, framed like a window: it fills the mat edge to
+   edge, and its own header is the app's. Below 640px it borrows height from the
+   page rather than squeezing the gallery's bottom tabs into a slit. */
+.demo__embed{
+  position:absolute;inset:0;display:block;
+  width:100%;height:100%;border:0;background:var(--panel);
 }
-
-/* Four crop marks: the stage is a mounting template, not a broken screen. */
-.stage__marks{position:absolute;inset:clamp(14px,2vw,26px);pointer-events:none}
-.stage__marks span{
-  position:absolute;width:clamp(12px,1.6vw,20px);height:clamp(12px,1.6vw,20px);
-  border:0 solid var(--hair-strong);
-}
-.stage__marks span:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
-.stage__marks span:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
-.stage__marks span:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
-.stage__marks span:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
-
-.stage__inner{
-  position:relative;z-index:1;
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  max-width:54ch;
-}
-.stage__mark{width:30px;height:30px;color:var(--ink);opacity:.9;margin-bottom:14px}
-.stage__title{
-  font-family:var(--serif);font-weight:600;
-  font-size:clamp(1.45rem,2.3vw,1.9rem);line-height:1.15;letter-spacing:-.012em;
-}
-.stage__note{margin-top:10px;max-width:46ch;font-size:.97rem;line-height:1.55;color:var(--muted)}
-
-.briefs{margin-top:clamp(20px,3vh,28px);display:flex;flex-direction:column;align-items:center}
-.briefs__label{font-size:.8125rem;color:var(--muted)}
-.briefs__row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.brief{
-  appearance:none;min-height:40px;padding:9px 15px;
-  border:1px solid var(--hair-strong);border-radius:999px;
-  background:var(--panel);color:var(--ink-soft);
-  font:400 .9rem/1.2 var(--sans);cursor:pointer;
-  transition:background .13s ease,color .13s ease,border-color .13s ease;
-}
-.brief:hover{border-color:var(--ink);color:var(--ink)}
-.brief[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
-.briefs__say{margin-top:12px;font-size:.8125rem;line-height:1.45;color:var(--muted);min-height:1.4em}
+@media (max-width:640px){.demo__window{height:clamp(460px,62vh,600px)}}
 
 /* The plate under the frame: a printed wall label, with its nail. */
 .demo__plate{
@@ -324,7 +275,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
   --phone-widget:#2e5482;
   position:absolute;z-index:2;
   right:-14px;
-  bottom:-56px;
+  /* Hung low and to the right, so the phone covers the gallery's empty band
+     and the corner of the last card's label row, never the frame's controls.
+     The hero's bottom padding is the only thing under it. */
+  bottom:-134px;
   width:clamp(196px,16.2vw,216px);
   aspect-ratio:240 / 488;
   padding:8px;

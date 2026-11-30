@@ -1,0 +1,22 @@
+/* The native title link covers the passive widget as well as its caption. */
+.static-demo-card .card-title {
+	mask-image: none;
+	overflow: visible;
+}
+.static-demo-card .card-title::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.static-demo-card .static-demo-capabilities {
+	pointer-events: none;
+}
+.app-header [aria-disabled="true"],
+.gallery-spaces [aria-disabled="true"],
+.pip [aria-disabled="true"] {
+	cursor: default;
+}
+/* The demo navigates inside a hero iframe using ordinary document links. */
+@view-transition {
+	navigation: none;
+}
