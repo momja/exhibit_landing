@@ -7,7 +7,7 @@ drawn on, with a live demo hung in the middle of it.
 index.html   the page
 styles.css   the site's type, palette, frame, plates, and vignettes
 demo.js      the demo brief picker and the mailing-list forms
-fonts/       Fraunces and Schibsted Grotesk, self-hosted, copied from Exhibit
+fonts/       Exhibit's built Fraunces and Schibsted Grotesk, copied verbatim
 privacy.html, og-image.png, nginx.conf, Dockerfile, fly.toml
 ```
 
@@ -58,11 +58,27 @@ site about it:
 | dusk | `#14182e` | app dark ground |
 | pigments | `#2f6fc4`, `#d9432b`, `#f2b63c` | `internal/color/brand.go` |
 
-Fraunces for display, Schibsted Grotesk for text — the app's own two faces,
-self-hosted from `web/fonts` in the Exhibit repo. The marks in the header,
-masthead, and stage are the app's `logo.svg` and `logo-hanging.svg`, with
-strokes on `currentColor` so they follow the page into dusk. Dark mode is the
-app's dusk palette under `prefers-color-scheme`.
+Fraunces for display, Schibsted Grotesk for text. The files in `fonts/` are the
+app's own built files, copied verbatim from `internal/api/assets/fonts` (built
+by Exhibit's `web/fonts/build.mjs`), licenses included:
+
+| File | What it is |
+|---|---|
+| `schibsted-grotesk.woff2` | one variable woff2, wght 400–800 |
+| `fraunces-600.woff2` | the brand's single static Fraunces instance: opsz 72, wght 600, SOFT 100, WONK 0 |
+| `fraunces-600-italic.woff2` | the same instance, italic |
+
+Fraunces here has no variation axes, exactly as in the app. Display text is
+always 600 and hierarchy comes from size, tracking, and color; the page never
+asks the face for another weight, and `font-synthesis: none` keeps the browser
+from faking one. A different Fraunces weight or setting means widening
+Exhibit's `web/fonts/build.mjs` first, then copying the new files here — do not
+reach for the variable package, or the headlines stop being the brand's
+drawing.
+
+The marks in the header, masthead, and stage are the app's `logo.svg` and
+`logo-hanging.svg`, with strokes on `currentColor` so they follow the page into
+dusk. Dark mode is the app's dusk palette under `prefers-color-scheme`.
 
 Feature vignettes (`.ui`) carry the app's own light *and* dusk tokens, so they
 stay recognizable in either scheme.
