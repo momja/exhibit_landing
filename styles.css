@@ -160,6 +160,13 @@ h1,h2,h3{margin:0;text-wrap:balance}
   padding:7px 14px;border:1px solid var(--hair-strong);border-radius:3px;color:var(--ink);
 }
 .site-nav .nav-cta:hover{border-color:var(--ink);text-decoration:none}
+/* The source link is a mark, not a word: same pill, square, so the nav keeps
+   its rhythm and the label moves to the accessible name. */
+.site-nav .nav-cta--icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;padding:0;
+}
+.nav-cta__mark{width:17px;height:17px;display:block}
 
 /* ── buttons ────────────────────────────────────────────────────────────── */
 .btn{
