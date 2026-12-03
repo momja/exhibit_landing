@@ -176,17 +176,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 /* ── hero ───────────────────────────────────────────────────────────────── */
 .hero{padding-block:clamp(26px,4.6vh,56px) clamp(22px,4.6vh,50px)}
-.hero__head{
-  display:grid;grid-template-columns:auto minmax(0,1fr);
-  align-items:start;column-gap:clamp(14px,2.4vw,30px);
-}
-.hero__mark{
-  position:relative;
-  width:clamp(44px,4.8vw,58px);aspect-ratio:40.9 / 49.983387;height:auto;flex:none;
-  color:var(--ink);margin-top:0;
-  transform-origin:49.7% 4.2%;
-  filter:drop-shadow(2px 5px 8px rgba(31,42,28,.22));
-}
+.hero__head{display:block}
 .hero__title{
   font-family:var(--serif);font-weight:600;
   font-size:clamp(2.4rem,5.8vw,4.4rem);line-height:1.05;letter-spacing:-.028em;
@@ -783,20 +773,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 /* ── the one orchestrated moment: the piece settles on its nail ─────────── */
 @media (prefers-reduced-motion:no-preference){
-  .hero__mark{animation:knock 2.1s var(--ease) .1s both}
   .demo__frame{animation:settle 2.4s var(--ease) .2s both}
   .demo__plate{animation:plate-in .8s ease 1.15s both}
 
-  @keyframes knock{
-    0%{rotate:0deg}
-    10%{rotate:-9deg}
-    26%{rotate:5.6deg}
-    42%{rotate:-3.4deg}
-    58%{rotate:2deg}
-    74%{rotate:-1deg}
-    88%{rotate:.4deg}
-    100%{rotate:0deg}
-  }
   @keyframes settle{
     0%{rotate:0deg}
     34%{rotate:-.55deg}
@@ -835,8 +814,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
   .site-nav{gap:16px;font-size:.86rem}
   .site-nav a[href="#features"],
   .site-nav a[href="#stay"]{display:none}
-  .hero__head{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .hero__mark{width:44px;margin-top:0}
   .hero__title{max-width:24ch}
   .demo__window{min-height:0}
   .demo__stage{padding:clamp(28px,5vw,36px) clamp(16px,4vw,28px) clamp(30px,5vw,36px)}

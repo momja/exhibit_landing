@@ -92,9 +92,17 @@ Exhibit's `web/fonts/build.mjs` first, then copying the new files here — do no
 reach for the variable package, or the headlines stop being the brand's
 drawing.
 
-The marks in the header, masthead, and stage are the app's `logo.svg` and
-`logo-hanging.svg`, with strokes on `currentColor` so they follow the page into
-dusk. Dark mode is the app's dusk palette under `prefers-color-scheme`.
+The marks are the app's `logo.svg` — the flat frame, no wire, no nail — with
+its strokes fixed at the brand ink (`#1f2a1c`) rather than `currentColor`. The
+artwork's field is paper, so in dark mode its outline must stay ink; a stroke
+that followed the page into dusk vanished into the field and left a pastel
+block. The hanging variant is retired: Exhibit keeps it for its 404 page only.
+Dark mode is the app's dusk palette under `prefers-color-scheme`.
+
+`og-image.png` is the same mark and the page's own type: `art/og-card.html` is
+its source, rendered at 1200x630 (`node` with Playwright, `deviceScaleFactor:
+1`). Re-render it when the mark, the palette, or the headline changes; do not
+hand-edit the PNG.
 
 The paper's tooth is the app's grain, not a lookalike: `--grain-url` in
 `styles.css` is copied verbatim from Exhibit's `web/gallery/tokens.css`, and
