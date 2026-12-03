@@ -219,7 +219,13 @@ h1,h2,h3{margin:0;text-wrap:balance}
 }
 
 /* ── the demo: one piece, hung ──────────────────────────────────────────── */
-.demo{grid-column:1 / -1;margin-top:clamp(26px,4.4vw,48px);scroll-margin-top:78px}
+/* A browser window, not a letterbox: 16:10 at a capped width, so the demo
+   reads as a desktop app at any page width instead of getting taller
+   with the browser. */
+.demo{
+  grid-column:1 / -1;width:100%;max-width:1040px;margin-inline:auto;
+  margin-top:clamp(26px,4.4vw,48px);scroll-margin-top:78px;
+}
 .demo__frame{
   position:relative;padding:clamp(8px,.9vw,14px);
   background:var(--mat);border-radius:4px;
@@ -232,7 +238,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 }
 .demo__window{
   position:relative;
-  height:clamp(420px,48vh,540px);
+  aspect-ratio:16 / 10;
   background:var(--panel);border-radius:2px;overflow:hidden;
 }
 .demo__mark{width:15px;height:15px;color:var(--ink);flex:none}
@@ -244,7 +250,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
   position:absolute;inset:0;display:block;
   width:100%;height:100%;border:0;background:var(--panel);
 }
-@media (max-width:640px){.demo__window{height:clamp(460px,62vh,600px)}}
+/* On a phone the gallery is the phone layout, so the window becomes a
+   portrait screen rather than a squashed desktop one. */
+@media (max-width:640px){.demo__window{aspect-ratio:auto;height:clamp(460px,62vh,600px)}}
 
 /* The plate under the frame: a printed wall label, with its nail. */
 .demo__plate{
@@ -275,10 +283,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
   --phone-widget:#2e5482;
   position:absolute;z-index:2;
   right:-14px;
-  /* Hung low and to the right, so the phone covers the gallery's empty band
-     and the corner of the last card's label row, never the frame's controls.
-     The hero's bottom padding is the only thing under it. */
-  bottom:-134px;
+  /* Hung low and to the right, over the gallery's empty band, never a card or
+     the frame's controls. It ends inside the hero's bottom padding. */
+  bottom:-120px;
   width:clamp(196px,16.2vw,216px);
   aspect-ratio:240 / 488;
   padding:8px;

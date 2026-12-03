@@ -48,9 +48,11 @@ What the host has to keep:
 - Rollback is serving the previous bundle. Keep the last one.
 
 The page embeds it as `iframe.demo__embed` (`src="/demo/"`, title
-"Interactive Exhibit gallery") and sizes the window in `.demo__window`:
-`clamp(420px, 48vh, 540px)`, taller under 640px so the gallery's bottom tabs are
-not crushed. The plate under the frame holds the standalone link to the same
+"Interactive Exhibit gallery"). `.demo` caps at 1040px and centers, and
+`.demo__window` holds a 16:10 window, so the demo reads as a desktop browser at
+any page width instead of growing a letterbox as the viewport widens. Under
+640px the window keeps a fixed height instead: there the gallery is the phone
+layout, and a 16:10 window would show it as a slit. The plate under the frame holds the standalone link to the same
 path. If the bundle is missing the frame shows the host's 404; the page does not
 script a fallback, because a demo that silently disappears is worse than one
 that fails visibly. `demo.js` never reaches into the frame.
