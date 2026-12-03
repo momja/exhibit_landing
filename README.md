@@ -52,14 +52,15 @@ The page embeds it as `iframe.demo__embed` (`src="/demo/"`, title
 `.demo__window` holds a 16:10 window, so the demo reads as a desktop browser at
 any page width instead of growing a letterbox as the viewport widens. Under
 640px the window keeps a fixed height instead: there the gallery is the phone
-layout, and a 16:10 window would show it as a slit. The plate under the frame holds the standalone link to the same
-path. If the bundle is missing the frame shows the host's 404; the page does not
+layout, and a 16:10 window would show it as a slit. The footer's Demo link is the
+standalone entry to the same path. If the bundle is missing the frame shows the
+host's 404; the page does not
 script a fallback, because a demo that silently disappears is worse than one
 that fails visibly. `demo.js` never reaches into the frame.
 
 The demo is the bundle's business, not this page's: it carries its own header,
-sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat,
-the plate, and the phone.
+sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat
+and the phone.
 
 ## Palette and type
 

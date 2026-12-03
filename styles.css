@@ -251,24 +251,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
    portrait screen rather than a squashed desktop one. */
 @media (max-width:640px){.demo__window{aspect-ratio:auto;height:clamp(460px,62vh,600px)}}
 
-/* The plate under the frame: a printed wall label, with its nail. */
-.demo__plate{
-  position:relative;width:fit-content;max-width:100%;
-  margin:clamp(18px,2.4vw,26px) auto 0;
-  padding:11px 24px;text-align:center;
-  background:linear-gradient(var(--panel),var(--panel-deep));
-  border:1px solid var(--hair-strong);border-radius:2px;
-  box-shadow:0 10px 22px -18px rgba(31,42,28,.6);
-}
-.demo__plate::before{
-  content:"";position:absolute;left:50%;top:-12px;
-  width:6px;height:6px;margin-left:-3px;border-radius:50%;
-  background:var(--ink);
-}
-.plate__title{font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.3}
-.plate__note{margin-top:2px;font-size:.8125rem;color:var(--muted)}
-.plate__note a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--hair-strong)}
-.plate__note a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
 
 /* ── the phone, hung off the demo's corner ────────────────────────────────
    Exhibit's own mobile gallery, drawn at device scale and anchored to the
@@ -281,8 +264,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
   position:absolute;z-index:2;
   right:-14px;
   /* Hung low and to the right, over the gallery's empty band, never a card or
-     the frame's controls. It ends inside the hero's bottom padding. */
-  bottom:-120px;
+     the frame's controls. .demo reserves the height it hangs into. */
+  bottom:-90px;
   width:clamp(196px,16.2vw,216px);
   aspect-ratio:240 / 488;
   padding:8px;
@@ -376,6 +359,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .demo-phone__tabs .is-on{color:var(--ink)}
 .demo-phone__tabs .is-on svg path{fill:currentColor}
 @media (max-width:1000px){.demo-phone{display:none}}
+/* The phone hangs off the frame's bottom edge; reserve that much paper
+   under the frame so it does not cross into the next section. */
+@media (min-width:1001px){.demo{padding-bottom:90px}}
 
 /* ── intro ──────────────────────────────────────────────────────────────── */
 .intro{
@@ -781,7 +767,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
 /* ── the one orchestrated moment: the piece settles on its nail ─────────── */
 @media (prefers-reduced-motion:no-preference){
   .demo__frame{animation:settle 2.4s var(--ease) .2s both}
-  .demo__plate{animation:plate-in .8s ease 1.15s both}
 
   @keyframes settle{
     0%{rotate:0deg}
@@ -790,10 +775,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
     76%{rotate:-.16deg}
     90%{rotate:.07deg}
     100%{rotate:0deg}
-  }
-  @keyframes plate-in{
-    from{opacity:0;translate:0 7px}
-    to{opacity:1;translate:0 0}
   }
 }
 
@@ -839,7 +820,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
   .stage__title{font-size:1.35rem}
   .briefs__row{gap:7px}
   .brief{font-size:.84rem;padding:8px 12px}
-  .demo__plate{padding:10px 16px}
   .demo__chip{padding:4px 9px;font-size:.7rem}
   .hist__facts{flex:1 0 100%}
   .glance__main{grid-template-columns:minmax(0,1fr)}
