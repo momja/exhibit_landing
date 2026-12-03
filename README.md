@@ -134,11 +134,14 @@ an 8px-radius screen; no image, no icon font, four inline SVG tab glyphs.
 
 ## Writing
 
-Copy is borrowed from the brushstroke landing where it still says the right
-thing ("Curate your gallery. Own your software.", "Describe it, or paste it
-in", "Control who sees your data", "Take it with you"). The feature plates
-follow the release notes for v0.1.0 through v0.3.0; when a release changes
-what a plate claims, update the plate in the same change.
+Copy is the brushstroke landing's, rearranged. `COPY.md` is the audit: every
+marketing string on the page, sorted into borrowed and new, with the new ones
+listed to be rewritten. It is 52% of the original's words; keep it that way
+when you edit, and move a string between the lists when you do.
+
+The feature plates follow the release notes for v0.1.0 through v0.3.0; when a
+release changes what a plate claims, update the plate and `COPY.md` in the same
+change.
 
 Two running rules, inherited from the app's interface copy:
 
