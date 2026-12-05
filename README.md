@@ -62,6 +62,26 @@ The demo is the bundle's business, not this page's: it carries its own header,
 sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat
 and the phone.
 
+## GitHub Pages
+
+GitHub Pages serves a project repository under `/<repo>/`, not at the domain
+root. The hero's iframe and the footer link are relative (`demo/`), so they
+land inside the site, but the bundle is generated with absolute `/demo/` links
+from the manifest's `basePath` — under `/<repo>/` those miss every file, and
+the frame shows Pages' 404.
+
+`scripts/pages.sh` builds a Pages-ready `_site/` instead of rebuilding the
+bundle: it copies the site, rebases the bundle's links to `/<repo>/demo/`, and
+writes `.nojekyll` so Pages serves the files untouched.
+
+```sh
+scripts/pages.sh            # infers the repo name from the directory
+gh-pages -d _site           # or point Pages at the published branch yourself
+```
+
+The Fly deployment keeps the domain root, where the bundle's `/demo/` is
+already right; only the Pages copy is rebased. `_site/` is ignored by git.
+
 ## Palette and type
 
 Taken from Exhibit itself, so the page reads as the product rather than as a
