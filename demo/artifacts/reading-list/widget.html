@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><script>(function(){
+const seed = {"books":"[\"The Creative Act\",\"A Field Guide to Getting Lost\",\"Ways of Seeing\"]"} || {};
+function storage(initial) {
+  const values = new Map(Object.entries(initial));
+  return {get length(){return values.size}, key(i){return Array.from(values.keys())[i] ?? null}, getItem(k){k=String(k); return values.has(k) ? values.get(k) : null}, setItem(k,v){values.set(String(k),String(v))}, removeItem(k){values.delete(String(k))}, clear(){values.clear()}};
+}
+Object.defineProperty(window,'localStorage',{value:storage(seed)});
+Object.defineProperty(window,'sessionStorage',{value:storage({})});
+})();</script><meta charset="utf-8"/>
+<title>Reading List widget</title>
+<style>
+  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+  body { margin: 0; padding: 1rem; background: light-dark(#eef0df, #252d24); }
+  strong { display: block; font: 1.35rem Georgia, serif; }
+  p { margin: .5rem 0; }
+</style>
+</head><body><strong>Weekend reading</strong>
+<p id="book-count"></p>
+<script>
+  const books = JSON.parse(localStorage.getItem("books") || "[]");
+  document.querySelector("#book-count").textContent = books.length + " books on the shelf";
+</script>
+
+</body></html>

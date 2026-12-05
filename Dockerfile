@@ -1,4 +1,7 @@
 FROM nginx:alpine
-COPY index.html privacy.html og-image.png /usr/share/nginx/html/
+COPY index.html privacy.html og-image.png styles.css demo.js /usr/share/nginx/html/
+COPY fonts /usr/share/nginx/html/fonts
+# The hero demo: static files generated from the Exhibit repo (see README.md).
+COPY demo /usr/share/nginx/html/demo
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080

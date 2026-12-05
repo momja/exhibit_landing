@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><script>(function(){
+const seed = null || {};
+function storage(initial) {
+  const values = new Map(Object.entries(initial));
+  return {get length(){return values.size}, key(i){return Array.from(values.keys())[i] ?? null}, getItem(k){k=String(k); return values.has(k) ? values.get(k) : null}, setItem(k,v){values.set(String(k),String(v))}, removeItem(k){values.delete(String(k))}, clear(){values.clear()}};
+}
+Object.defineProperty(window,'localStorage',{value:storage(seed)});
+Object.defineProperty(window,'sessionStorage',{value:storage({})});
+})();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Run Log</title>
+<style>
+  :root { font: 16px system-ui, sans-serif; color-scheme: light dark; }
+  body { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .6rem 0; border-bottom: 1px solid gray; }
+</style>
+</head><body><h1>Run Log</h1>
+<p>13 km this week</p>
+<table>
+  <thead><tr><th scope="col">Day</th><th scope="col">Route</th><th scope="col">Distance</th></tr></thead>
+  <tbody>
+    <tr><td>Tuesday</td><td>Canal path</td><td>4 km</td></tr>
+    <tr><td>Thursday</td><td>Park loop</td><td>3 km</td></tr>
+    <tr><td>Sunday</td><td>Ridge trail</td><td>6 km</td></tr>
+  </tbody>
+</table>
+<p><button id="summarize" type="button">Summarize this week</button></p>
+<p id="summary" aria-live="polite"></p>
+<script>
+  document.querySelector("#summarize").addEventListener("click", () => {
+    document.querySelector("#summary").textContent =
+      "Sample AI summary: You ran 13 km across three outings. Your longest run was Sunday's 6 km ridge trail.";
+  });
+</script>
+
+</body></html>

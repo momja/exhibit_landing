@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><script>(function(){
+const seed = {"books":"[\"The Creative Act\",\"A Field Guide to Getting Lost\",\"Ways of Seeing\"]"} || {};
+function storage(initial) {
+  const values = new Map(Object.entries(initial));
+  return {get length(){return values.size}, key(i){return Array.from(values.keys())[i] ?? null}, getItem(k){k=String(k); return values.has(k) ? values.get(k) : null}, setItem(k,v){values.set(String(k),String(v))}, removeItem(k){values.delete(String(k))}, clear(){values.clear()}};
+}
+Object.defineProperty(window,'localStorage',{value:storage(seed)});
+Object.defineProperty(window,'sessionStorage',{value:storage({})});
+})();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Reading List</title>
+<link rel="stylesheet" href="reading.css"/>
+</head><body><h1>Reading List</h1>
+<p>Three books for a slow weekend. This demo uses a bundled sample of Open Library titles.</p>
+<ol id="books"></ol>
+<script>
+  const books = JSON.parse(localStorage.getItem("books") || "[]");
+  for (const book of books) {
+    const item = document.createElement("li");
+    item.textContent = book;
+    document.querySelector("#books").append(item);
+  }
+</script>
+
+</body></html>

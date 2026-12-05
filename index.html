@@ -2,2707 +2,536 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exhibit</title>
-<meta name="description" content="Curate your gallery. Own your software.">
+<title>Exhibit — Curate your gallery. Own your software.</title>
+<meta name="description" content="Exhibit is a home for personal software. Describe the app you want and an agent builds it: a small web app you can keep, change, share, and take with you.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exhibit">
-<meta property="og:title" content="Exhibit">
-<meta property="og:description" content="Curate your gallery. Own your software.">
+<meta property="og:title" content="Exhibit — Curate your gallery. Own your software.">
+<meta property="og:description" content="Personal software, built with an agent and kept in your own gallery. Share it, version it, and take the file with you.">
 <meta property="og:url" content="https://tryexhibit.dizzard.net/">
 <meta property="og:image" content="https://tryexhibit.dizzard.net/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Exhibit — Curate your gallery. Own your software.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Exhibit">
-<meta name="twitter:description" content="Curate your gallery. Own your software.">
+<meta name="twitter:title" content="Exhibit — Curate your gallery. Own your software.">
+<meta name="twitter:description" content="Personal software, built with an agent and kept in your own gallery. Share it, version it, and take the file with you.">
 <meta name="twitter:image" content="https://tryexhibit.dizzard.net/og-image.png">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 47 39 38'%3E%3Crect x='36.8' y='47.5' width='37.5' height='37' fill='%23f6efdc' stroke='%231f2a1c' stroke-width='1.5'/%3E%3Crect x='37.3' y='73.8' width='23' height='10.2' fill='%23f2b63c'/%3E%3Crect x='61.3' y='68' width='12.4' height='16' fill='%232f6fc4'/%3E%3Cpath d='M60.4 72.8H37.3V48h23v4.8H45.5v4.3h13.8v4.8H45.5v6.1h14.9z' fill='%23d9432b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 
-<style>
-/* ── Exhibit, the wall ──────────────────────────────────────────────────────
-   The name gets the top of the page to itself and the library hangs under it.
-   Every card is a real artifact wearing its real widget, hung a hair crooked
-   on its own nail and set back like an unlit gallery. Point at one and it
-   swings level and comes forward. Sweep across the wall and the ones near you
-   catch the light. Knock the frame and the whole wall rattles. Open a card
-   and the tool itself renders over the wall.
+<!-- The brand marks are the app's own artwork, pinned to its pigment values in
+     Exhibit's internal/color/brand.go. Strokes take currentColor so the marks
+     follow the page between paper and dusk.
+     The client marks below (Anthropic, Cursor, OpenAI, Visual Studio Code, Zed)
+     are from Simple Icons (CC0 1.0), vendored as paths, and each remains its
+     owner's trademark. They name MCP clients; they do not imply a partnership. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="36.055 46.797 38.977 38.482">
+    <rect fill="#f6efdc" stroke="#1f2a1c" stroke-width="1.5" stroke-linecap="round" x="36.80545" y="47.547268" width="37.476799" height="36.98209"/>
+    <rect fill="#2f6fc4" stroke="#1f2a1c" stroke-width="1.99229" paint-order="stroke markers fill" x="61.341995" y="67.967896" width="12.447359" height="16.068565"/>
+    <path fill="#d9432b" stroke="#1f2a1c" stroke-width="1.98523" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
+    <rect fill="#f2b63c" x="37.318401" y="73.774017" width="23.057453" height="10.245288"/>
+  </symbol>
+  <symbol id="mark-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
+  <symbol id="mark-cursor" viewBox="0 0 24 24"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></symbol>
+  <symbol id="mark-openai" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+  <symbol id="mark-vscode" viewBox="0 0 24 24"><path fill="currentColor" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></symbol>
+  <symbol id="mark-zed" viewBox="0 0 24 24"><path fill="currentColor" d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></symbol>
+  <symbol id="mark-windsurf" viewBox="0 0 24 24"><path fill="currentColor" d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></symbol>
+  <symbol id="mark-cline" viewBox="0 0 24 24"><path fill="currentColor" d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z"/></symbol>
+  <symbol id="mark-gemini" viewBox="0 0 24 24"><path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
+  <symbol id="mark-warp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.035 2.723h9.253A2.712 2.712 0 0 1 24 5.435v10.529a2.712 2.712 0 0 1-2.712 2.713H8.047Zm-1.681 2.6L6.766 19.677h5.598l-.399 1.6H2.712A2.712 2.712 0 0 1 0 18.565V8.036a2.712 2.712 0 0 1 2.712-2.712Z"/></symbol>
+  <symbol id="mark-mcp" viewBox="0 0 24 24"><path fill="currentColor" d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"/></symbol>
+</svg>
 
-   Two vocabularies on purpose. The cards are drawn the way Exhibit's gallery
-   draws them: white, 10px corners, system type, a blue title. Everything that
-   belongs to this page rather than to the product (the name, the buttons,
-   the sheet a tool opens in) is the site's own: ink frames and soft shadows
-   that fade out like the logo's own shading.
-   ──────────────────────────────────────────────────────────────────────── */
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+      <span class="brand__name">Exhibit</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#stay">Get updates</a>
+      <a class="nav-cta nav-cta--icon" href="https://github.com/momja/Exhibit" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg class="nav-cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
 
-:root{
-  --wall:#E2E4DE;
-  --ink:#16181C;
-  --ink-2:#454B54;
-  --ink-3:#5A616A;
-  --hair:rgba(22,24,28,.16);
-  --blue:#23559E;
-  --blue-deep:#1A4076;
-  --red:#DE281D;
-  --yellow:#FAE317;
-  --link:var(--blue);
-  /* Soft shadows that fade out, the same pattern as the hero mark's
-     drop-shadow: offset down-right, blurred, no hard edge. */
-  --sh-rest:4px 7px 16px rgba(22,24,28,.28);   /* a resting button or join bar */
-  --sh-hover:6px 12px 26px rgba(22,24,28,.30); /* lifted on hover */
-  --sh-press:1px 3px 8px rgba(22,24,28,.25);   /* pressed */
-  --sh-card:7px 14px 30px rgba(22,24,28,.26);  /* a card you point at */
-  --scrim:rgba(226,228,222,.88);
-  --dim:.32;               /* how far a card sits back until you point at it */
-  --sheet-shadow:14px 30px 80px rgba(22,24,28,.30);
-  /* Archival paper: laid + chain lines and gallery top-light. The two
-     grain tiles live on body; these three adapt to the theme. */
-  --paper-laid:repeating-linear-gradient(0deg,rgba(22,24,28,.022) 0 1px,transparent 1px 5px);
-  --paper-chain:repeating-linear-gradient(90deg,rgba(22,24,28,.014) 0 1px,transparent 1px 88px);
-  --paper-glow:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 62%,rgba(22,24,28,.10));
-  --spot:rgba(255,255,255,.7);   /* the light the name hangs in */
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --wall:#111419; --ink:#E7E9E3; --ink-2:#AEB4BC; --ink-3:#7B828C;
-    --hair:rgba(231,233,227,.14); --link:#8FB3EA;
-    --sh-rest:4px 8px 20px rgba(0,0,0,.55);
-    --sh-hover:6px 14px 30px rgba(0,0,0,.60);
-    --sh-press:1px 3px 8px rgba(0,0,0,.50);
-    --sh-card:8px 16px 36px rgba(0,0,0,.55);
-    --scrim:rgba(17,20,25,.86); --dim:.24;
-    --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
-    --paper-laid:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 5px);
-    --paper-chain:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 88px);
-    --paper-glow:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.38));
-    --spot:rgba(255,255,255,.075);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --wall:#111419; --ink:#E7E9E3; --ink-2:#AEB4BC; --ink-3:#7B828C;
-  --hair:rgba(231,233,227,.14); --link:#8FB3EA;
-  --sh-rest:4px 8px 20px rgba(0,0,0,.55);
-  --sh-hover:6px 14px 30px rgba(0,0,0,.60);
-  --sh-press:1px 3px 8px rgba(0,0,0,.50);
-  --sh-card:8px 16px 36px rgba(0,0,0,.55);
-  --scrim:rgba(17,20,25,.86); --dim:.24;
-  --sheet-shadow:0 30px 90px -24px rgba(0,0,0,.85);
-  --paper-laid:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 5px);
-  --paper-chain:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 88px);
-  --paper-glow:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.38));
-  --spot:rgba(255,255,255,.075);
-  color-scheme:dark;
-}
+<main id="top">
 
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scrollbar-gutter:stable}
-html:has(.viewer[open]){overflow:hidden}
-
-body{
-  margin:0;
-  background-color:var(--wall);
-  /* The wall is archival paper, not a dot grid: fine tooth on top, broad
-     cotton unevenness beneath it, faint laid + chain lines, and a gallery
-     top-light so it reads as a lit surface. The grain tiles are neutral
-     gray at low alpha, so the same tiles work in light and dark. */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)' opacity='0.06'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.017' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)' opacity='0.055'/%3E%3C/svg%3E"),
-    var(--paper-laid),
-    var(--paper-chain),
-    var(--paper-glow);
-  background-size:180px 180px,900px 900px,auto,auto,100% 100%;
-  color:var(--ink);
-  font:400 1.0625rem/1.68 Spectral,Iowan Old Style,Palatino,Georgia,serif;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{color:inherit}
-:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:1px}
-
-.btn{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
-  font-variation-settings:"wdth" 105,"wght" 700;
-  font-size:.98rem;line-height:1.2;
-  padding:13px 22px;border:1.5px solid var(--blue);border-radius:2px;
-  text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;
-  box-shadow:var(--sh-rest);
-  transition:transform .13s cubic-bezier(.2,.7,.3,1),box-shadow .13s,background .13s;
-}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-hover);background:var(--blue-deep)}
-.btn:active{transform:translate(2px,2px);box-shadow:var(--sh-press)}
-.quiet{
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 600;
-  font-size:.98rem;color:var(--ink-2);text-decoration:none;
-  border-bottom:1.5px solid var(--hair);padding-bottom:2px;
-}
-.quiet:hover{color:var(--ink);border-bottom-color:var(--red)}
-
-/* ── the wall ───────────────────────────────────────────────────────────────
-   The name is not part of the grid. The masthead is one full-width item with
-   the page's air around it, and the cards start under it, so nothing hangs
-   beside the name and nothing competes with it. The masthead stops short of
-   the fold on purpose: the top row of cards shows under the hint and says the
-   wall goes on. The grid is always whole rows with no cell left empty. The
-   script fills it in order and hands each card its own --fade, so the last
-   rows go into the plaster a row at a time. No gradient runs across the
-   grid: a gradient cuts cards in half at whatever height it reaches.
-   ──────────────────────────────────────────────────────────────────────── */
-.wall{
-  --cols:2;
-  position:relative;
-  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
-  gap:clamp(10px,1.05vw,16px);
-  max-width:1560px;margin-inline:auto;
-  padding:0 clamp(16px,2.2vw,30px);
-  /* A card waiting to slide in is parked off to one side. Clipping the wall
-     sideways keeps it from widening the page, which body's overflow-x:hidden
-     does not stop on every phone. Up and down stay open for the shadows. */
-  overflow-x:clip;
-}
-/* Each card sits in a slot that never moves. The slot is what the script
-   watches for arriving, because a card parked off to one side is clipped
-   away, and a card that is not on screen never counts as seen. */
-.slot{display:grid;align-content:center;min-width:0}
-@media (min-width:640px){.wall{--cols:4}}
-@media (min-width:1024px){.wall{--cols:6}}
-
-.masthead{
-  position:relative;isolation:isolate;
-  grid-column:1 / -1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding-block:clamp(56px,11vh,132px) clamp(32px,7vh,88px);
-}
-/* Only a screen wide enough to hold the wall in rows needs the fold held
-   open. A phone stacks the cards two across and its fold is short. */
-@media (min-width:640px){.masthead{min-height:70vh;min-height:min(78svh,54rem)}}
-/* The name is the piece on show, so it gets a pool of light: a soft ellipse
-   that fades into the paper. It stays inside the wall's width, because a pool
-   that spills past the edge is a horizontal scroll on a phone. */
-.masthead::before{
-  content:"";position:absolute;z-index:-1;inset:-4% 0 0;pointer-events:none;
-  background:radial-gradient(ellipse 58% 48% at 50% 46%,var(--spot),transparent);
-}
-.name{
-  margin:0;display:flex;align-items:center;justify-content:center;gap:.14em;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;
-  font-variation-settings:"wdth" 125,"wght" 850;
-  font-size:clamp(3.1rem,11.5vw,10.5rem);line-height:.84;letter-spacing:-.035em;
-}
-.name .mark{height:.8em;width:auto;flex:none;margin-top:-.04em;transform-origin:49.7% 4.2%;animation:knock 2.8s ease-in-out .25s both;filter:drop-shadow(5px 9px 16px rgba(22,24,28,.30));cursor:pointer}
-/* Stolen from the 404 page (web/gallery/notfound.css in artifact_viewer):
-   the pivot is the nail already drawn into the mark, not the box centre —
-   in the logo's own viewBox (0 0 40.316795 49.983387) the nail sits at
-   (20.048, 2.1088) -> 49.7% 4.2%. Negative angles swing the bottom of the
-   frame to the right, i.e. struck on the left. ease-in-out applies per
-   segment, giving slow extremes and a fast pass through centre; peaks decay
-   15 -> 9.5 -> 6.2 -> 4 -> 2.5 -> 1.4 -> 0.6 before settling straight.
-   The drop-shadow is a soft one that fades out, like the blurred shading
-   already inside the mark's own artwork — offset down-right, blurred, no
-   hard edge. */
-@keyframes knock{
-  0%{rotate:0deg}
-  8%{rotate:-15deg}
-  22%{rotate:9.5deg}
-  36%{rotate:-6.2deg}
-  50%{rotate:4deg}
-  64%{rotate:-2.5deg}
-  78%{rotate:1.4deg}
-  90%{rotate:-0.6deg}
-  100%{rotate:0deg}
-}
-.lede{display:flex;flex-direction:column;align-items:center;margin-top:clamp(26px,5.4vh,56px)}
-.sub{
-  margin:0;max-width:40ch;
-  font-size:clamp(1.3rem,2.3vw,1.95rem);line-height:1.25;color:var(--ink-2);text-wrap:balance;
-}
-.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 26px;margin-top:clamp(16px,2vw,24px)}
-.hint{margin:clamp(12px,1.4vw,16px) 0 0;font-style:italic;font-size:.94rem;color:var(--ink-3)}
-
-/* The join form: one field and one button, fused, carrying the soft shadow
-   the site's primary buttons wear. The same form sits at the top and the
-   bottom of the page. */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.join-box{width:100%;max-width:440px;margin-top:clamp(16px,2vw,24px)}
-.join{display:flex;border-radius:2px;box-shadow:var(--sh-rest)}
-.join input{
-  flex:1;min-width:0;margin:0;padding:13px 14px;
-  font:500 1rem/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#16181C;background:#fff;
-  border:1.5px solid #16181C;border-right:0;border-radius:2px 0 0 2px;
-}
-.join input::placeholder{color:#8A9099}
-.join button{
-  flex:none;margin:0;padding:0 20px;cursor:pointer;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 105,"wght" 700;font-size:.98rem;
-  color:#fff;background:var(--blue);border:1.5px solid var(--blue);border-radius:0 2px 2px 0;
-}
-.join button:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
-.join button:disabled{cursor:progress;opacity:.7}
-.join-say{margin:10px 0 0;font-style:italic;font-size:.94rem;color:var(--ink-3)}
-.join-say:empty{display:none}
-.join-box.is-fail .join-say{color:var(--red)}
-.join-box.is-done .join{display:none}
-.join-box.is-done .join-say{margin:0;font-style:normal;font-size:1.1rem;color:var(--ink)}
-/* What the address is for, said where it is asked for. Two classes deep so
-   the closing section's own paragraph and link rules do not win. Once the
-   join lands the form is gone, and the line goes with it. */
-.join-box .join-fine{margin:10px 0 0;max-width:none;font-size:.88rem;line-height:1.5;color:var(--ink-3)}
-.join-box .join-fine a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
-.join-box .join-fine a:hover{color:var(--ink);border-bottom-color:var(--red)}
-.join-box.is-done .join-fine{display:none}
-
-/* A card, the way the gallery draws one. The widget is laid out at the size
-   widgets are written for, 272 by 132, and scaled to the column (--s), so a
-   narrow column shows the same tile smaller rather than a squeezed one. */
-.card{
-  position:relative;align-self:center;min-width:0;
-  container-type:inline-size;
-  background:#fff;color:#111;border-radius:10px;overflow:hidden;
-  box-shadow:0 1px 3px rgba(0,0,0,.08);
-  /* --fade is how far the fray has taken it. --lit is how much of the
-     pointer's light it holds (0 to 1), written by the script. */
-  opacity:calc(var(--fade,1) * (var(--dim) + (1 - var(--dim)) * var(--lit,0)));filter:grayscale(.55);
-  /* Hung by a nail at the top edge and set a hair off level: --tilt is each
-     card's own, written by the script. Touch has no pointer to level them
-     again, and a tilted widget is a softer one, so touch hangs them straight. */
-  transform-origin:50% 0;rotate:var(--tilt,0deg);
-  transition:opacity .25s ease,filter .2s ease,transform .18s cubic-bezier(.2,.7,.3,1),rotate .3s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease;
-}
-@media (hover:none){.card{--dim:.72;filter:none;rotate:0deg}}
-/* Pointing at a card lifts it to its own ceiling, not past it: one in the
-   fray brightens as far as it has left. It also swings level, the way the
-   mark does when it is struck, and settles. */
-.card:hover,.card:has(.title:focus-visible),.card.fresh{
-  opacity:var(--fade,1);filter:none;transform:translate(-3px,-3px);rotate:0deg;box-shadow:var(--sh-card);
-  --to:0deg;--amp:.22;animation:swing .7s ease-out both;
-}
-/* One swing for both: --to is where it comes to rest (level under a pointer,
-   back on its tilt after a rattle) and --amp how hard it was hit. Pointing
-   at a card is a light tap, so it swings a fifth as far as a knock does. */
-@keyframes swing{
-  0%{rotate:var(--tilt,0deg)}
-  14%{rotate:calc(var(--to,0deg) - 2.6deg * var(--amp,1))}
-  34%{rotate:calc(var(--to,0deg) + 1.7deg * var(--amp,1))}
-  54%{rotate:calc(var(--to,0deg) - .9deg * var(--amp,1))}
-  74%{rotate:calc(var(--to,0deg) + .4deg * var(--amp,1))}
-  100%{rotate:var(--to,0deg)}
-}
-/* Knock the frame and the wall answers, the near cards first and hardest.
-   The script sets --rd and --amp per card. */
-.card.rattle{--to:var(--tilt,0deg);animation:swing 1.3s ease-out var(--rd,0ms) both}
-.card:has(.title:focus-visible){outline:2.5px solid var(--red);outline-offset:3px}
-.card.fresh{transition-duration:.12s}
-
-.face{position:relative;display:block;aspect-ratio:272 / 132;overflow:hidden;border-bottom:1px solid #E0E0E0}
-.face-in{position:absolute;left:0;top:0;width:272px;height:132px;transform-origin:0 0;transform:scale(var(--s,1))}
-.face iframe{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
-.tile{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(140deg,hsl(var(--tile-hue) 58% 96%),hsl(calc(var(--tile-hue) + 28) 52% 89%));
-}
-.card.has-frame .tile{display:none}
-.card.has-frame.failed .tile{display:flex}
-.card.has-frame.failed iframe{display:none}
-.mono{
-  display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;
-  background:hsl(var(--tile-hue) 60% 100% / .72);box-shadow:0 1px 4px hsl(var(--tile-hue) 40% 30% / .16);
-  color:hsl(var(--tile-hue) 42% 34%);font:600 22px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.5px;
-}
-
-/* Placeholder faces. The page draws these from a fake card's entry, in the
-   shapes Exhibit's sample widgets use, inside the same 272 by 132 box so they
-   scale like the real ones. They go when real artifacts take their places. */
-.card.has-face .tile{display:none}
-.pf{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 14px;background:#fff;color:#111;
-    font:400 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.pf-lbl{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-big{display:flex;align-items:baseline;gap:5px;margin-top:2px;white-space:nowrap;overflow:hidden}
-.pf-big b{font-size:34px;font-weight:650;letter-spacing:-.03em;line-height:1.02}
-.pf-big span{font-size:12px;color:#888}
-.pf-sub{margin-top:auto;padding-top:5px;font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-note{margin-top:auto;font-size:12.5px;line-height:1.35;color:#333;
-         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pf-bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:6px;margin-top:8px}
-.pf-bars i{flex:1;background:#BFCDE3;border-radius:2px 2px 0 0}
-.pf-bars i:last-child{background:#23559e}
-.pf-title{font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-meter{display:flex;align-items:center;gap:10px;margin-top:14px}
-.pf-meter span{flex:1;height:8px;border-radius:4px;background:#E6E7EA;overflow:hidden}
-.pf-meter i{display:block;height:100%;background:#23559e}
-.pf-meter b{font-size:13px;font-weight:600;color:#23559e}
-.pf-cells{display:grid;gap:3px;margin-top:auto}
-.pf-cells i{height:11px;border-radius:2px}
-.pf-cells + .pf-sub{margin-top:0}
-.pf-split{display:flex;align-items:center;gap:16px;height:100%}
-.pf-sprite{flex:none;width:108px;height:108px;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);
-           border-radius:4px;overflow:hidden;background:repeating-conic-gradient(#F1F2F4 0 25%,#E6E8EB 0 50%) 0 0 / 25% 25%}
-.pf-side{min-width:0;display:flex;flex-direction:column;gap:2px}
-.pf-side .pf-sub{margin-top:2px;padding-top:0}
-
-.plate{
-  display:flex;align-items:center;gap:8px;padding:8px 12px 9px;
-  font:400 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-.title{
-  margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:#23559E;font-weight:600;text-decoration:none;
-}
-.title::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
-.title:focus-visible{outline:none}
-.posture{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#888}
-.posture svg{width:12px;height:12px;flex:none}
-@container (max-width:210px){.posture span{display:none}}
-
-/* A row comes in along the screen's borders as it scrolls into view. Cards
-   in the left half slide in from the left edge, cards in the right half from
-   the right (--side is -1 or 1, written by the script), the outer columns
-   first and the inner ones a beat behind, so each row closes toward the
-   middle. */
-.card.pre{opacity:0;transform:translateX(calc(var(--side,0) * 30vw))}
-.card.landing{transition:opacity .6s ease var(--d,0ms),transform .95s cubic-bezier(.16,.84,.3,1) var(--d,0ms),filter .2s}
-
-/* ── the words under the wall ───────────────────────────────────────────── */
-.details{max-width:1120px;margin:clamp(4px,1.5vw,20px) auto 0;padding-inline:clamp(16px,3.4vw,40px)}
-.point{display:grid;gap:12px 56px;padding-block:clamp(26px,3.6vw,44px)}
-@media (min-width:860px){.point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
-.point h2{
-  margin:0;text-wrap:balance;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 112,"wght" 780;
-  font-size:clamp(1.5rem,2.5vw,2.15rem);line-height:1.04;letter-spacing:-.018em;
-}
-.point p{margin:0;max-width:60ch;font-size:clamp(1.06rem,1.3vw,1.15rem);line-height:1.72;color:var(--ink-2)}
-.point p a,.end p a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.point p a:hover{color:var(--ink);text-decoration-color:var(--red)}
-.point code{font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace}
-.pt{min-width:0}
-.pc p+p{margin-top:1em}
-/* The first point introduces Exhibit, so it reads top to bottom instead of
-   side by side: heading, then the picture at a larger size, then the three
-   paragraphs across the full width, one column each on a wide screen. */
-.point.lead{grid-template-columns:minmax(0,1fr)}
-.lead .view{max-width:640px;aspect-ratio:16 / 9;margin-inline:auto}
-/* centered on the page: the card sits in the middle of the frame and the
-   line starts on the card's left edge, so "A" and the card still line up;
-   the longest line may run past the frame into the open margin */
-.lead .vo .hl,.lead .vo .tcd{left:0}
-@media (min-width:860px){
-  .lead .vo{overflow:visible}
-  .lead .vo .hl,.lead .vo .tcd{left:16cqw}
-  .lead h2{text-align:center}
-}
-@media (min-width:860px){
-  .point.lead{gap:clamp(28px,3vw,40px)}
-  /* one paragraph per column, each column as wide as its share of the
-     words (--cols, set by the script), so the three end at the same height */
-  .lead > .pc{display:grid;grid-template-columns:var(--cols,repeat(3,minmax(0,1fr)));gap:40px}
-  .lead > .pc p{max-width:none;text-wrap:pretty}
-  .lead > .pc p+p{margin-top:0}
-}
-
-
-/* ── the pictures beside the words ──────────────────────────────────────────
-   One small loop per point, in HTML and CSS. Every length is in cqw, a
-   hundredth of the picture's own width, so a picture scales as one piece.
-   Plain styles are the last frame, which is what shows off screen and with
-   reduced motion. While a picture is on screen the script gives it .play:
-   every .k inside runs its entrance (--in) from its first frame, then fades
-   out just before the loop starts over.
-   ──────────────────────────────────────────────────────────────────────── */
-.view{
-  --loop:8s;--ease:cubic-bezier(.2,.7,.3,1);
-  position:relative;width:100%;max-width:420px;aspect-ratio:8 / 5;margin-top:clamp(18px,2.2vw,26px);
-  container-type:inline-size;overflow:hidden;
-  font:600 3cqw/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#16181C;
-}
-.view *,.view *::before,.view *::after{box-sizing:border-box}
-.view i,.view b{font-style:normal}
-.view .ob{position:absolute;overflow:hidden;background:#fff;border:.45cqw solid var(--ink);border-radius:1.2cqw}
-.view .vm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
-.view .sw{display:inline-grid}
-.view .sw > *{grid-area:1 / 1}
-.k{--in:k-none 1ms}
-.view.play .k{animation:var(--in),k-out var(--loop) linear both}
-
-@keyframes k-none{}
-@keyframes k-out{0%,93%{filter:opacity(1)}100%{filter:opacity(0)}}
-@keyframes k-fade{from{opacity:0}}
-@keyframes k-was{from{opacity:1}}
-@keyframes k-grow-x{from{transform:scaleX(0)}}
-@keyframes k-grow-y{from{transform:scaleY(0)}}
-@keyframes k-rise{from{opacity:0;translate:0 2cqw}}
-@keyframes k-pop{0%{opacity:0;scale:.5}65%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
-@keyframes k-tap{50%{scale:.86}}
-@keyframes k-dbl{0%,40%,80%,100%{scale:1}20%,60%{scale:.8}}
-@keyframes k-ring{0%{opacity:0;scale:.3}8%{opacity:.85}100%{opacity:0;scale:1.7}}
-@keyframes k-go{0%{opacity:0;translate:0 0}12%{opacity:1}88%{opacity:1;translate:var(--dx,0) var(--dy,0)}100%{opacity:0;translate:var(--dx,0) var(--dy,0)}}
-@keyframes k-hit{0%{opacity:0;translate:0 0}12%{opacity:1}70%{opacity:1;translate:var(--dx,0) var(--dy,0)}100%{opacity:0;translate:var(--dx,0) var(--dy,0)}}
-@keyframes k-fly{0%{opacity:1;translate:0 0;scale:1}85%{opacity:1;translate:var(--dx,0) var(--dy,0);scale:var(--ds,1)}100%{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ds,1)}}
-@keyframes k-width{from{width:var(--w0)}}
-@keyframes k-open{from{height:0;margin-top:0;opacity:0}}
-@keyframes k-type{from{width:0}}
-@keyframes k-from{from{translate:var(--fx,0) var(--fy,0)}}
-@keyframes k-sweep{0%{opacity:1;translate:-100% 0}100%{opacity:1;translate:100% 0}}
-@keyframes k-pulse{0%,100%{opacity:1}50%{opacity:.2}}
-@keyframes k-blink{0%,100%{opacity:1}46%,54%{opacity:.12}}
-
-/* 1. Built for someone: "A ___ for ___", and a list only that owner would
-   keep. The kind of artifact sits on a fixed blank between "A" and "for", so
-   the two words never move; "for" sits on the card's center line. Each owner
-   stays 5.5s, a click skips to the next, and the loop never fades out: the
-   last owner leaves the way the others do and the first comes straight back.
-   The first owner is also the resting frame. The picture's own script picks
-   an item or two to check off on every pass. Generated from the workshop's
-   gen9.py; every rule is scoped to .vo. */
-.vo .pc{border-radius:1.6cqw}
-.vo .ch{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw;padding:1.6cqw 2.2cqw;font-size:2.6cqw;font-weight:700;border-bottom:.3cqw solid #E3E5E0}
-.vo .ch small{font-size:1.6cqw;font-weight:500;color:#6E757E;white-space:nowrap}
-.vo .sec{height:3.4cqw;margin:0 2.2cqw;padding-top:1.3cqw;font-size:1.4cqw;font-weight:600;color:#8A9098;text-transform:uppercase;letter-spacing:.05em;overflow:hidden;white-space:nowrap}
-.vo .it{display:flex;align-items:center;gap:1.3cqw;min-height:4.6cqw;margin:0 2.2cqw;border-bottom:.25cqw solid #EEEFEC;font-size:2.1cqw;font-weight:500}
-.vo .it:last-child{border-bottom:0}
-.vo .it > span{position:relative;white-space:nowrap}
-.vo .bx{position:relative;flex:none;width:2.7cqw;height:2.7cqw;border:.35cqw solid var(--ink);border-radius:.55cqw}
-.vo .bx b{position:absolute;inset:-.35cqw;border-radius:.55cqw;background:#23559E}
-.vo .bx b::after{content:"";position:absolute;left:.95cqw;top:.4cqw;width:.8cqw;height:1.45cqw;border:solid #fff;border-width:0 .4cqw .4cqw 0;rotate:45deg}
-.vo .it u{position:absolute;left:-.3cqw;right:-.3cqw;top:50%;height:.3cqw;margin-top:-.15cqw;background:#6E757E;transform-origin:left}
-.vo .nt{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#23559E;font-size:2cqw;white-space:nowrap}
-.vo .it .nt{margin-left:auto}
-.vo .mk{position:relative;isolation:isolate}
-.vo .mk > i{position:absolute;left:-.4cqw;right:-.4cqw;top:12%;bottom:4%;z-index:-1;border-radius:.4cqw;background:rgba(250,227,23,.6);transform-origin:left}
-@keyframes sec-open{from{height:0;padding-top:0;opacity:0}}
-.vo .tag2{position:absolute;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em;text-align:center}
-.vo .amt{margin-left:auto;font-weight:700}
-.vo .who{min-width:5.5cqw;text-align:right;font-size:1.6cqw;color:#6E757E}
-.vo .owe{margin:1.4cqw 2.2cqw 0;padding:.9cqw 1.2cqw;border-radius:.8cqw;background:#FFF2C2;font-size:1.8cqw;font-weight:600}
-.vo .joe .ch{font-size:3.4cqw}
-.vo .joe .it{min-height:6.2cqw;font-size:3cqw;font-weight:600}
-.vo .joe .bx{width:3.6cqw;height:3.6cqw}
-.vo .callb{margin:1.8cqw 2.2cqw 0;padding:1.2cqw;border-radius:1.2cqw;background:#23559E;color:#fff;font-size:2.8cqw;font-weight:700;text-align:center}
-.vo .lbl{position:absolute;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em;text-align:center}
-.vo .c3{top:5cqw;width:29.6cqw;height:43cqw}
-.vo .c3 .ch{font-size:2.1cqw;padding:1.3cqw 1.6cqw}
-.vo .c3 .ch small{font-size:1.4cqw}
-.vo .c3 .sec,.vo .c3 .it{margin-left:1.6cqw;margin-right:1.6cqw}
-.vo .c3 .sec{font-size:1.25cqw;height:3cqw;padding-top:1.1cqw}
-.vo .c3 .it{min-height:4cqw;font-size:1.75cqw;gap:1cqw}
-.vo .c3 .bx{width:2.3cqw;height:2.3cqw}
-.vo .c3 .bx b::after{left:.75cqw;top:.3cqw;width:.7cqw;height:1.2cqw}
-.vo .c3 .nt{font-size:1.6cqw}
-.vo .c3 .who{min-width:4.4cqw;font-size:1.4cqw}
-.vo .c3 .owe{margin:1.2cqw 1.6cqw 0;font-size:1.6cqw}
-.vo .c3.joe .ch{font-size:2.9cqw}
-.vo .c3.joe .it{min-height:5.6cqw;font-size:2.6cqw}
-.vo .c3.joe .bx{width:3.1cqw;height:3.1cqw}
-.vo .c3.joe .callb{margin:1.6cqw 1.6cqw 0;font-size:2.4cqw}
-.vo .x1{left:3cqw}
-.vo .x2{left:35.2cqw}
-.vo .x3{left:67.4cqw}
-.vo .c3l{top:50cqw;width:29.6cqw}
-.vo .avs{display:block;width:100%;height:100%}
-.vo .ob.mia{background:#FFF6E9;border-color:#8C3A1E}
-.vo .mia .ch{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#8C3A1E;border-color:#F0DCC4}
-.vo .mia .it{border-color:#F0DCC4}
-.vo .mia .bx{border-color:#8C3A1E;border-radius:50%}
-.vo .mia .nt{color:#B4452A}
-.vo .ob.dog{background:#FFF2C2;border-color:#8C5A2B;border-width:.6cqw;border-radius:3cqw}
-.vo .dog .ch{font-weight:900;color:#8C5A2B;border-color:#F0DDA0}
-.vo .dog .it{font-weight:800;border-color:#F0DDA0}
-.vo .dog .bx{border-color:#8C5A2B;border-radius:1cqw}
-.vo .dog .nt{font-family:Archivo,sans-serif;font-style:normal;font-weight:700;color:#C4552D}
-.vo .walk{margin:1.4cqw 1.6cqw 0;padding:.9cqw;border-radius:5cqw;background:#FF7A1A;color:#fff;font-weight:900;text-align:center;border:.35cqw solid #8C5A2B}
-.vo .ob.zorp{background:#1F2530;border-color:#7ED957;color:#7ED957}
-.vo .zorp .ch,.vo .zorp .it,.vo .zorp .amt,.vo .zorp .beam{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.vo .zorp .ch{border-color:#2F3A48;letter-spacing:.06em}
-.vo .zorp .ch small{color:#9FE38A}
-.vo .zorp .it{border-color:#2F3A48}
-.vo .zorp .bx{border-color:#7ED957;border-radius:0}
-.vo .zorp .nt{color:#FAE317}
-.vo .beam{margin:1.4cqw 1.6cqw 0;padding:.9cqw;border-radius:.4cqw;background:#7ED957;color:#1F2530;font-weight:800;text-align:center;box-shadow:0 0 2cqw rgba(126,217,87,.55)}
-.vo .ob.cat{background:#F5F0FD;border-color:#6B4FB3;border-radius:3cqw}
-.vo .cat .ch{color:#6B4FB3;border-color:#E3D8F7}
-.vo .cat .it{border-color:#E3D8F7}
-.vo .cat .bx{border-color:#6B4FB3;border-radius:50%}
-.vo .cat .nt{color:#6B4FB3}
-.vo .ob.bot{background:#E9EDF1;border-color:#4A5A6A;border-radius:.3cqw}
-.vo .bot .ch,.vo .bot .it,.vo .bot .amt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.vo .bot .ch{color:#2F3E4E;letter-spacing:.05em;background:#D5DDE5;border-color:#B8C4D0}
-.vo .bot .it{border-color:#C9D2DB}
-.vo .bot .bx{border-radius:0;border-color:#4A5A6A}
-.vo .bot .nt{font-family:ui-monospace,Menlo,monospace;font-style:normal;color:#4A7A9A}
-.vo .ob.boo{background:rgba(255,255,255,.78);border:.45cqw dashed #6E86A8}
-.vo .boo .ch{color:#4F6788;border-color:#DCE5F2}
-.vo .boo .it{color:#4F6788;border-color:#E8EEF6}
-.vo .boo .bx{border-color:#6E86A8;border-style:dashed}
-.vo .boo .nt{color:#8AA0BE}
-.vo .ob.fern{background:#EEF8EF;border-color:#2E7A4A;border-radius:2.4cqw}
-.vo .fern .ch{color:#2E7A4A;border-color:#D2EAD6}
-.vo .fern .it{border-color:#D2EAD6}
-.vo .fern .bx{border-color:#2E7A4A;border-radius:50% 0 50% 0}
-.vo .fern .nt{color:#3E8E5C}
-.vo .ob.octo{background:#FFF1EE;border-color:#C4452A;border-radius:2.6cqw}
-.vo .octo .ch{color:#C4452A;border-color:#FAD2CA}
-.vo .octo .it{border-color:#FAD2CA}
-.vo .octo .bx{border-color:#C4452A;border-radius:50%}
-.vo .octo .nt{color:#C4452A}
-.vo .rose .ch{font-size:3.3cqw;font-weight:900}
-.vo .rose .it{min-height:6cqw;font-size:2.7cqw;font-weight:700;border-bottom:.35cqw solid #16181C}
-.vo .rose .bx{width:3.3cqw;height:3.3cqw;border-width:.5cqw}
-.vo .rose{border-width:.7cqw}
-.vo .rose .nt{font-size:2.2cqw;color:#7B4FD8}
-.vo .ob.leo{background:#FFFBEA;border-color:#DE281D}
-.vo .leo .ch,.vo .leo .it{font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",cursive;color:#DE281D}
-.vo .leo .it{color:#23559E}
-.vo .leo .bx{border-color:#DE281D;border-radius:1cqw;rotate:-6deg}
-.vo .leo .nt{color:#E3A100;font-family:inherit;font-style:normal}
-.vo .ob.sam{border-color:#23559E}
-.vo .sam .ch{color:#23559E;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:2.4cqw}
-.vo .big2{margin:1.6cqw 2.2cqw 0;font-size:5.2cqw;font-weight:800;letter-spacing:-.02em;line-height:1}
-.vo .big2 small{margin-left:.8cqw;font-size:2cqw;font-weight:500;color:#6E757E;letter-spacing:0}
-.vo .bars2{display:flex;align-items:flex-end;gap:.9cqw;height:8cqw;margin:1.6cqw 2.2cqw 0}
-.vo .bars2 i{flex:1;border-radius:.4cqw .4cqw 0 0;background:#BFCDE3}
-.vo .bars2 i:last-child{background:#23559E}
-.vo .meter{height:1.6cqw;margin:1.4cqw 2.2cqw 0;border-radius:.8cqw;background:#D5DDE5;overflow:hidden}
-.vo .meter i{display:block;height:100%;background:#2E9E5B}
-.vo .dots{display:flex;gap:.6cqw;margin-left:auto}
-.vo .dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;border:.3cqw solid currentColor;opacity:.9}
-.vo .dots i.f{background:currentColor}
-.vo .foot{margin:1.4cqw 2.2cqw 0;font-size:1.9cqw;font-weight:600;color:#6E757E}
-@keyframes vo-in{from{opacity:0;translate:0 2cqw}to{opacity:1;translate:0 0}}
-@keyframes vo-out{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -2cqw}}
-.view.vo.play .k{animation:var(--in)}
-.vo .hl{position:absolute;left:0;right:0;top:2.4cqw;display:flex;justify-content:center;align-items:center;gap:1.1cqw;font-size:3.5cqw;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.view.vo{cursor:pointer}
-.vo .stage{position:absolute;left:0;top:0;width:80cqw;height:50cqw;transform:scale(1.25);transform-origin:0 0}
-.vo .gw{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:1.6cqw 2.2cqw .6cqw}
-.vo .fr{margin:0}
-.vo .fr svg{display:block;width:100%;height:auto;aspect-ratio:1;border:.7cqw solid #6B3A2A;outline:.25cqw solid #16181C;box-shadow:0 .5cqw 1cqw rgba(22,24,28,.2)}
-.vo .fr figcaption{margin-top:.9cqw;font-size:1.5cqw;font-weight:700;line-height:1.2;color:#C4452A}
-.vo .fr figcaption i{display:block;font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;color:#8A5A50}
-.vo .hl{left:4cqw;right:auto;justify-content:flex-start;color:var(--ink)}
-.vo .lft{display:flex;align-items:center;gap:1.1cqw}
-.vo .ks{justify-items:center;padding:.51cqw .8cqw .35cqw;border-bottom:.22cqw solid var(--ink)}
-.vo .ns{justify-items:start;justify-self:start}
-.vo .ns > *{display:flex;align-items:center;gap:1.1cqw}
-.vo .amp{font-weight:800;color:#16181C}
-.vo .rav{display:block;flex:none;width:3.2cqw;height:3.2cqw;margin-left:1cqw}
-.vo .it .nt + .rav{margin-left:1cqw}
-.vo .it > span:not(.nt) + .rav{margin-left:auto}
-.vo .ob.duo{border-color:#16181C}
-.vo .duo{--ck:#23559E}
-.vo .kw{position:relative}
-.vo .ku{position:absolute;left:0;right:0;bottom:-.5cqw;height:.45cqw;border-radius:.25cqw;background:#16181C;transform-origin:left}
-.vo .who2{color:var(--nc,#23559E)}
-/* each owner keeps their color on a dark page, lifted toward white so it reads */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vo .who2{color:color-mix(in oklab,var(--nc,#23559E) 45%,#fff)}}
-:root[data-theme="dark"] .vo .who2{color:color-mix(in oklab,var(--nc,#23559E) 45%,#fff)}
-.vo .avi{display:block;flex:none;width:6cqw;height:6cqw}
-.vo .tcd{left:4cqw;top:12cqw;width:48cqw;height:auto;padding-bottom:1.4cqw;transform-origin:50% 0}
-.vo .tcd .ch{font-size:3cqw}
-.vo .tcd .it{min-height:5.7cqw;font-size:2.5cqw}
-.vo .tcd .nt{font-size:2.25cqw}
-.vo .tcd .walk,.vo .tcd .beam{margin:2cqw 2.2cqw 0;font-size:2.5cqw}
-.vo .rose.tcd .ch{font-size:3.4cqw}
-.vo .rose.tcd .it{font-size:2.8cqw;min-height:6.4cqw}
-.vo .bx b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat,var(--ck,#23559E);border-radius:inherit}
-.vo .bx b::after{content:none}
-.vo .mia{--ck:#8C3A1E}
-.vo .dog{--ck:#8C5A2B}
-.vo .zorp{--ck:#7ED957}
-.vo .cat{--ck:#6B4FB3}
-.vo .bot{--ck:#4A5A6A}
-.vo .boo{--ck:#6E86A8}
-.vo .fern{--ck:#2E7A4A}
-.vo .octo{--ck:#C4452A}
-.vo .rose{--ck:#16181C}
-.vo .leo{--ck:#DE281D}
-.vo .zorp .bx b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%231F2530' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat,var(--ck)}
-.vo .zorp .it u{background:#7ED957}
-.vo .cd0 .late1{--in:k-open .45s 1.60s var(--ease) both}
-.vo .cd0 .late2{--in:k-open .45s 3.10s var(--ease) both}
-.vo .kd0{opacity:1;--in:vo-in 0.35s 0.00s var(--ease) both,vo-out .28s 5.20s ease-in forwards}
-.vo .nm0{opacity:1;--in:vo-in 0.35s 0.00s var(--ease) both,vo-out .28s 5.20s ease-in forwards}
-.vo .cd0{opacity:1;--in:vo-in 0.45s 0.10s var(--ease) both,vo-out .28s 5.25s ease-in forwards}
-.vo .cd1 .late1{--in:k-open .45s 7.10s var(--ease) both}
-.vo .cd1 .late2{--in:k-open .45s 8.60s var(--ease) both}
-.vo .kd1{opacity:0;--in:vo-in 0.35s 5.50s var(--ease) both,vo-out .28s 10.70s ease-in forwards}
-.vo .nm1{opacity:0;--in:vo-in 0.35s 5.50s var(--ease) both,vo-out .28s 10.70s ease-in forwards}
-.vo .cd1{opacity:0;--in:vo-in 0.45s 5.60s var(--ease) both,vo-out .28s 10.75s ease-in forwards}
-.vo .cd2 .late1{--in:k-open .45s 12.60s var(--ease) both}
-.vo .cd2 .late2{--in:k-open .45s 14.10s var(--ease) both}
-.vo .kd2{opacity:0;--in:vo-in 0.35s 11.00s var(--ease) both,vo-out .28s 16.20s ease-in forwards}
-.vo .nm2{opacity:0;--in:vo-in 0.35s 11.00s var(--ease) both,vo-out .28s 16.20s ease-in forwards}
-.vo .cd2{opacity:0;--in:vo-in 0.45s 11.10s var(--ease) both,vo-out .28s 16.25s ease-in forwards}
-.vo .cd3 .late1{--in:k-open .45s 18.10s var(--ease) both}
-.vo .cd3 .late2{--in:k-open .45s 19.60s var(--ease) both}
-.vo .kd3{opacity:0;--in:vo-in 0.35s 16.50s var(--ease) both,vo-out .28s 21.70s ease-in forwards}
-.vo .nm3{opacity:0;--in:vo-in 0.35s 16.50s var(--ease) both,vo-out .28s 21.70s ease-in forwards}
-.vo .cd3{opacity:0;--in:vo-in 0.45s 16.60s var(--ease) both,vo-out .28s 21.75s ease-in forwards}
-.vo .cd4 .late1{--in:k-open .45s 23.60s var(--ease) both}
-.vo .cd4 .late2{--in:k-open .45s 25.10s var(--ease) both}
-.vo .kd4{opacity:0;--in:vo-in 0.35s 22.00s var(--ease) both,vo-out .28s 27.20s ease-in forwards}
-.vo .nm4{opacity:0;--in:vo-in 0.35s 22.00s var(--ease) both,vo-out .28s 27.20s ease-in forwards}
-.vo .cd4{opacity:0;--in:vo-in 0.45s 22.10s var(--ease) both,vo-out .28s 27.25s ease-in forwards}
-.vo .cd5 .late1{--in:k-open .45s 29.10s var(--ease) both}
-.vo .cd5 .late2{--in:k-open .45s 30.60s var(--ease) both}
-.vo .kd5{opacity:0;--in:vo-in 0.35s 27.50s var(--ease) both,vo-out .28s 32.70s ease-in forwards}
-.vo .nm5{opacity:0;--in:vo-in 0.35s 27.50s var(--ease) both,vo-out .28s 32.70s ease-in forwards}
-.vo .cd5{opacity:0;--in:vo-in 0.45s 27.60s var(--ease) both,vo-out .28s 32.75s ease-in forwards}
-.vo .cd6 .late1{--in:k-open .45s 34.60s var(--ease) both}
-.vo .cd6 .late2{--in:k-open .45s 36.10s var(--ease) both}
-.vo .kd6{opacity:0;--in:vo-in 0.35s 33.00s var(--ease) both,vo-out .28s 38.20s ease-in forwards}
-.vo .nm6{opacity:0;--in:vo-in 0.35s 33.00s var(--ease) both,vo-out .28s 38.20s ease-in forwards}
-.vo .cd6{opacity:0;--in:vo-in 0.45s 33.10s var(--ease) both,vo-out .28s 38.25s ease-in forwards}
-.vo .cd7 .late1{--in:k-open .45s 40.10s var(--ease) both}
-.vo .cd7 .late2{--in:k-open .45s 41.60s var(--ease) both}
-.vo .kd7{opacity:0;--in:vo-in 0.35s 38.50s var(--ease) both,vo-out .28s 43.70s ease-in forwards}
-.vo .nm7{opacity:0;--in:vo-in 0.35s 38.50s var(--ease) both,vo-out .28s 43.70s ease-in forwards}
-.vo .cd7{opacity:0;--in:vo-in 0.45s 38.60s var(--ease) both,vo-out .28s 43.75s ease-in forwards}
-.vo .cd8 .late1{--in:k-open .45s 45.60s var(--ease) both}
-.vo .cd8 .late2{--in:k-open .45s 47.10s var(--ease) both}
-.vo .kd8{opacity:0;--in:vo-in 0.35s 44.00s var(--ease) both,vo-out .28s 49.20s ease-in forwards}
-.vo .nm8{opacity:0;--in:vo-in 0.35s 44.00s var(--ease) both,vo-out .28s 49.20s ease-in forwards}
-.vo .cd8{opacity:0;--in:vo-in 0.45s 44.10s var(--ease) both,vo-out .28s 49.25s ease-in forwards}
-.vo .cd9 .late1{--in:k-open .45s 51.10s var(--ease) both}
-.vo .cd9 .late2{--in:k-open .45s 52.60s var(--ease) both}
-.vo .kd9{opacity:0;--in:vo-in 0.35s 49.50s var(--ease) both,vo-out .28s 54.70s ease-in forwards}
-.vo .nm9{opacity:0;--in:vo-in 0.35s 49.50s var(--ease) both,vo-out .28s 54.70s ease-in forwards}
-.vo .cd9{opacity:0;--in:vo-in 0.45s 49.60s var(--ease) both,vo-out .28s 54.75s ease-in forwards}
-
-/* 2. Describe it or paste it: both end as a card in the library. */
-.va-ask{left:4cqw;top:8.5cqw;width:46cqw;height:10.5cqw;border-radius:2.6cqw;display:flex;align-items:center;padding:0 2.6cqw}
-.va-type{display:inline-block;overflow:hidden;white-space:nowrap;width:17ch;font-size:2.8cqw}
-/* The agent stands between the sentence and the file: the prompt lands, it
-   lights up, and the chip leaves from its shoulder. */
-.view .va-bot{position:absolute;left:5cqw;top:22cqw;width:13cqw;height:13cqw}
-.va-ring{position:absolute;left:8.5cqw;top:26cqw;width:6cqw;height:6cqw;border:.45cqw solid #FAE317;border-radius:50%;opacity:0}
-.va-fly1,.va-fly2{position:absolute;opacity:0}
-.va-fly1{left:19cqw;top:24.5cqw}
-.va-fly2{left:17cqw;top:41.5cqw}
-.va-chip{display:flex;align-items:center;gap:1.2cqw;height:7.5cqw;padding:0 2.2cqw;white-space:nowrap;
-  background:#fff;color:#16181C;border:.45cqw solid var(--ink);border-radius:1.2cqw;font-size:2.4cqw}
-.va-chip i{flex:none;width:2.6cqw;height:2.6cqw;background:#23559E}
-.va-fly2 .va-chip i{background:#FAE317;box-shadow:inset 0 0 0 .3cqw #16181C}
-.va-key{left:5cqw;top:41.5cqw;width:10cqw;height:7.5cqw;display:grid;place-items:center;font-size:2.6cqw}
-.va-card{width:18cqw;height:12.5cqw;border-radius:1.4cqw}
-.va-card b{position:absolute;left:0;right:0;top:0;height:60%;background:#E8EEF7;border-bottom:.3cqw solid #E3E5E0}
-.va-card::after{content:"";position:absolute;left:1.8cqw;bottom:1.5cqw;width:55%;height:1.1cqw;border-radius:.55cqw;background:#C9CDD3}
-.va-c1{left:58cqw;top:8.5cqw}
-.va-c2{left:78cqw;top:8.5cqw}
-.va-c2 b{background:#FFF6BF}
-.va-c3{left:58cqw;top:23.5cqw}
-.va-c3 b{background:#F9DAD7}
-.va-c4{left:78cqw;top:23.5cqw}
-.va-c4 b{background:#EEF0EC}
-.va-new1{left:58cqw;top:38.5cqw}
-.va-new1 b{background:#23559E}
-.va-new2{left:78cqw;top:38.5cqw}
-.va-new2 b{background:#FAE317}
-/* Two ways in, one above the other: describe it to the agent, or paste a file. */
-.va-or{position:absolute;left:4cqw;top:36.6cqw;width:46cqw;display:flex;align-items:center;gap:1.4cqw;font-size:2cqw;color:var(--ink-3)}
-.va-or::before,.va-or::after{content:"";flex:1;border-top:.3cqw solid #D5D7D2}
-.va-type{--in:k-type 1.3s .3s steps(17) both}
-.va-bot{--in:k-pop .4s 1.5s var(--ease) both}
-.va-spark{--in:k-pulse .45s 1.9s 2 both}
-.va-eyes{--in:k-blink .5s 1.95s 2 both}
-.va-ring{--in:k-ring .7s 2s ease-out both}
-.va-fly1 .va-chip{--in:k-pop .4s 2.05s var(--ease) both}
-.va-fly1{--dx:35cqw;--dy:16.5cqw;--ds:.6;--in:k-fly .8s 2.7s cubic-bezier(.5,0,.3,1) both}
-.va-new1{--in:k-pop .45s 3.4s var(--ease) both}
-.va-key{--in:k-tap .3s 4.5s both}
-.va-fly2 .va-chip{--in:k-pop .4s 4.8s var(--ease) both}
-.va-fly2{--dx:55cqw;--dy:-.5cqw;--ds:.55;--in:k-fly .8s 5.5s cubic-bezier(.5,0,.3,1) both}
-.va-new2{--in:k-pop .45s 6.2s var(--ease) both}
-
-/* 3. The sandbox: one request goes through the policy, two stop at it. */
-.vs-wall{position:absolute;left:27cqw;top:9cqw;width:36cqw;height:43.5cqw;border:.4cqw dashed var(--link);border-radius:2.2cqw}
-.vs-art{left:31cqw;top:13cqw;width:28cqw;height:35.5cqw}
-.vs-th{padding:1.5cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
-.vs-read{margin:2.6cqw 2cqw 0;font-size:7.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1}
-.vs-host{position:absolute;white-space:nowrap;font-size:2.2cqw;color:var(--ink-2)}
-.vs-ha{left:70.1cqw;top:19cqw;display:flex;align-items:center;gap:.7cqw;margin-top:-.6cqw}
-.vs-hb{left:70.1cqw;top:36cqw;display:flex;align-items:center;gap:.7cqw;margin-top:-.6cqw}
-.view .vs-ico{flex:none;width:3.8cqw;height:3.8cqw}
-/* parts drawn straight onto the page follow its ink, so they stay visible on a dark page */
-.vs-hb .vs-ico > path:first-child{fill:var(--ink)}
-.va-bot > path:first-child{stroke:var(--ink)}
-.vs-hc{left:2cqw;top:27.6cqw}
-.vs-mark{position:absolute;width:3.4cqw;height:3.4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.1cqw;font-weight:800;color:#fff}
-.vs-ok{background:#23559E}
-.vs-no{background:#DE281D}
-.vs-ma{left:65.6cqw;top:18.4cqw}
-.vs-mb{left:65.6cqw;top:35.4cqw}
-.vs-mc{left:21.5cqw;top:27cqw}
-.vs-pk{position:absolute;width:2.2cqw;height:2.2cqw;background:var(--ink);opacity:0}
-.vs-pa{left:52cqw;top:19.5cqw}
-.vs-pr{left:63.4cqw;top:19.5cqw;background:#23559E}
-.vs-pb{left:52cqw;top:36.5cqw}
-.vs-pc{left:36cqw;top:28cqw}
-.vs-ring{position:absolute;width:5cqw;height:5cqw;border:.45cqw solid #DE281D;border-radius:50%;opacity:0}
-.vs-rb{left:60.5cqw;top:35.1cqw}
-.vs-rc{left:24.7cqw;top:26.6cqw}
-.vs-pa{--dx:11.4cqw;--in:k-go 1s .4s cubic-bezier(.4,0,.6,1) both}
-.vs-ma{--in:k-pop .35s 1.35s var(--ease) both}
-.vs-pr{--dx:-11.4cqw;--in:k-go .9s 1.6s cubic-bezier(.4,0,.6,1) both}
-.vs-was{--in:k-was .25s 2.45s both}
-.vs-now{--in:k-fade .3s 2.45s both}
-.vs-pb{--dx:8.4cqw;--in:k-hit 1s 3.1s cubic-bezier(.4,0,.6,1) both}
-.vs-rb{--in:k-ring .6s 3.8s ease-out both}
-.vs-mb{--in:k-pop .35s 3.9s var(--ease) both}
-.vs-pc{--dx:-8.6cqw;--in:k-hit .9s 4.9s cubic-bezier(.4,0,.6,1) both}
-.vs-rc{--in:k-ring .6s 5.5s ease-out both}
-.vs-mc{--in:k-pop .35s 5.6s var(--ease) both}
-.vs-was{opacity:0}
-
-/* 4. Sync: the phone writes to the server; the laptop reads it when it
-   renders, not before. */
-.vy-phone{left:4cqw;top:11cqw;width:21cqw;height:40cqw;border-radius:3.2cqw}
-.vy-th{padding:1.8cqw 1.8cqw 1cqw;font-size:2.4cqw}
-.vy-row{margin:.9cqw 1.6cqw 0;height:4.6cqw;padding:0 1.4cqw;overflow:hidden;border-radius:.8cqw;background:#F1F2EF;font-size:2.3cqw;line-height:4.6cqw}
-.vy-new,.vy-got{background:#E1EAF6;color:#23559E}
-.vy-btn{position:absolute;left:1.6cqw;right:1.6cqw;bottom:2.4cqw;height:5.4cqw;border-radius:2.7cqw;background:#23559E;color:#fff;font-size:2.2cqw;line-height:5.4cqw;text-align:center}
-.vy-ring{position:absolute;left:50%;bottom:2.1cqw;width:6cqw;height:6cqw;margin-left:-3cqw;border:.45cqw solid #FAE317;border-radius:50%;opacity:0}
-.vy-wire{position:absolute;height:0;border-top:.4cqw dashed var(--ink-3)}
-.vy-w1{left:25cqw;top:30.8cqw;width:12cqw}
-.vy-srv{left:37cqw;top:17cqw;width:26cqw;height:18cqw}
-.vy-sth{padding:1.6cqw 2cqw;font-size:2.4cqw;border-bottom:.3cqw solid #E3E5E0}
-.vy-val{width:max-content;margin:2cqw 2cqw 0;padding:.8cqw 1.4cqw;border-radius:.8cqw;background:#E1EAF6;color:#23559E;font-size:2.4cqw;font-weight:600}
-.vy-w2{left:63cqw;top:20cqw;width:7.5cqw}
-.vy-lap{left:70.5cqw;top:9cqw;width:26cqw;height:19cqw;border-radius:1.2cqw 1.2cqw .4cqw .4cqw}
-.vy-lap .vy-th{padding:1.3cqw 1.8cqw .4cqw}
-.vy-lap .vy-row{margin-top:.8cqw}
-.vy-dark{position:absolute;inset:0;background:#2A303A;opacity:0}
-.vy-base{position:absolute;left:67.5cqw;top:28cqw;width:32cqw;height:2.4cqw;border-radius:0 0 1.4cqw 1.4cqw;background:var(--ink)}
-.vy-pk{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:.4cqw;background:#23559E;opacity:0}
-.vy-p1{left:23cqw;top:29.6cqw}
-.vy-p2{left:60.5cqw;top:18.8cqw}
-.vy-btn{--in:k-tap .3s .5s both}
-.vy-ring{--in:k-ring .6s .55s ease-out both}
-.vy-new{--in:k-open .45s .8s var(--ease) both}
-.vy-p1{--dx:15cqw;--in:k-go 1s 1.3s cubic-bezier(.4,0,.6,1) both}
-.vy-val{--in:k-pop .4s 2.3s var(--ease) both}
-.vy-dark{--in:k-was .5s 4.2s both}
-.vy-p2{--dx:11.5cqw;--in:k-go .9s 4.9s cubic-bezier(.4,0,.6,1) both}
-.vy-got{--in:k-open .45s 5.75s var(--ease) both}
-
-/* 5. The glance: the artifact is the page you work in, the glance is the
-   card on the wall that reads the same data. The card is the wall's own
-   shape, a 272 by 132 face over a name plate, and it catches up a beat
-   after the artifact changes. */
-.vw-tool{left:4cqw;top:2.5cqw;width:46cqw;height:54.5cqw;border-radius:1.6cqw}
-.vw-th{display:flex;align-items:center;gap:2cqw;padding:1.5cqw 2.2cqw;font-size:2.6cqw;background:#F1F2EF;border-bottom:.3cqw solid #E3E5E0}
-/* A cover beside the title, so the tool reads as a book and not a bar. The
-   cover is drawn, not photographed: a blue board, a darker spine, a white
-   whale and two rules where a subtitle would sit. */
-.vw-shelf{display:flex;align-items:flex-start;gap:2.4cqw;margin:3cqw 2.4cqw 0}
-.vw-shelf > :last-child{min-width:0}
-.view .vw-cover{flex:none;display:block;width:8.6cqw;height:12.6cqw;border-radius:.3cqw .7cqw .7cqw .3cqw}
-.vw-book{font-size:2.9cqw;font-weight:700;line-height:1.18}
-/* The artifact holds more than its glance shows: who wrote it, your notes,
-   what comes after it. The glance keeps only the book and how far in. */
-.vw-by{margin-top:.8cqw;font-size:1.9cqw;font-weight:500;color:#6E757E}
-.vw-note{margin:2.2cqw 2.4cqw 0;padding:1.1cqw 1.5cqw;border:.3cqw solid #D5D7D2;border-radius:.8cqw;background:#FAFAF8;
-  font-size:1.85cqw;font-weight:500;line-height:1.35;color:#3A404A}
-.vw-note b,.vw-next b{display:block;margin-bottom:.5cqw;font-size:1.5cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646B74}
-.vw-next{margin:2cqw 2.4cqw 0;font-size:1.85cqw;font-weight:500}
-.vw-next b{margin-bottom:.7cqw}
-.vw-next span{display:inline-block;margin-right:1cqw;padding:.5cqw 1.2cqw;border-radius:.7cqw;background:#F1F2EF}
-.vw-meter{height:1.6cqw;margin:2.4cqw 2.4cqw 0;border-radius:.9cqw;background:#E6E7EA;overflow:hidden}
-.vw-meter i{display:block;width:84%;height:100%;background:#23559E}
-.vw-pages{margin:1.2cqw 2.4cqw 0;font-size:2.2cqw;font-weight:500;color:#585F69}
-.vw-pages .sw{font-weight:700;color:#16181C}
-.vw-plus{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;
-  background:#23559E}
-/* The plus is two bars, not a glyph, so it sits on the circle's true center. */
-.vw-plus::before,.vw-plus::after{content:"";position:absolute;left:50%;top:50%;width:2.8cqw;height:.5cqw;margin:-.25cqw 0 0 -1.4cqw;border-radius:.25cqw;background:#fff}
-.vw-plus::after{rotate:90deg}
-.vw-ring{position:absolute;right:2.4cqw;bottom:2.4cqw;width:6.4cqw;height:6.4cqw;border:.45cqw solid #16181C;border-radius:50%;opacity:0}
-.view .vw-card{left:56cqw;top:16cqw;width:40cqw;border-width:.3cqw;border-color:#D5D7D2;border-radius:1.5cqw;box-shadow:0 .5cqw 1.6cqw rgba(22,24,28,.14)}
-.vw-face{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:272 / 132;padding:0 2.6cqw;overflow:hidden;border-bottom:.25cqw solid #E3E5E0}
-.vw-ct{font-size:2.3cqw;font-weight:700;line-height:1.2}
-.vw-card .vw-shelf{margin:0;gap:2.2cqw;align-items:center}
-.vw-card .vw-shelf > div{flex:1}
-.view .vw-card .vw-cover{width:8.4cqw;height:12.3cqw}
-.vw-card .vw-meter{height:1.1cqw;margin:1.8cqw 0 0}
-.vw-cp{margin-top:.8cqw;font-size:1.9cqw;font-weight:500;color:#6E757E}
-.view .vw-sweep{position:absolute;inset:0;width:auto;height:auto;background:linear-gradient(90deg,transparent,rgba(35,85,158,.22) 50%,transparent);opacity:0}
-.vw-plate{padding:1.2cqw 2.2cqw 1.3cqw;font:600 2.1cqw/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#23559E}
-.vw-tag{position:absolute;top:58.6cqw;font-size:2cqw;color:var(--ink-3);letter-spacing:.04em}
-.vw-tag-a{left:4.4cqw}
-.vw-tag-g{left:56.4cqw;top:44cqw}
-.vw-was,.vw-was2{opacity:0}
-.vw-plus{--in:k-tap .3s .8s both}
-.vw-ring{--in:k-ring .6s .85s ease-out both}
-.vw-was{--in:k-was .25s 1.05s both}
-.vw-now{--in:k-fade .3s 1.05s both}
-.vw-fill{--w0:75%;--in:k-width .5s 1.05s var(--ease) both}
-.vw-sweep{--in:k-sweep .6s 1.6s ease-in-out both}
-.vw-was2{--in:k-was .25s 1.95s both}
-.vw-now2{--in:k-fade .3s 1.95s both}
-.vw-fill2{--w0:75%;--in:k-width .5s 1.95s var(--ease) both}
-
-/* 6. Take the file: it lands on your computer and runs in a plain browser. */
-.vd-ex{left:4cqw;top:4cqw;width:46cqw;height:26cqw}
-.vd-bar{display:flex;align-items:center;justify-content:space-between;padding:1.4cqw 2cqw;font-size:2.6cqw;border-bottom:.3cqw solid #E3E5E0}
-.vd-dl{display:inline-block;font-size:2.2cqw;color:#23559E}
-.vd-ghost{position:absolute;left:2.35cqw;width:40.4cqw;top:8.4cqw;height:13.2cqw;
-  background:repeating-linear-gradient(90deg,#ECEDEA 0 3.6cqw,transparent 3.6cqw 4.6cqw);
-  -webkit-mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw);
-          mask:repeating-linear-gradient(#000 0 3.6cqw,transparent 3.6cqw 4.8cqw)}
-.vd-fold{left:4cqw;top:35cqw;width:44cqw;height:24cqw}
-.vd-fold .vd-bar{font-size:2.2cqw;color:#585F69}
-.vd-old{position:absolute;top:41.5cqw;width:12cqw;text-align:center;opacity:.45}
-.vd-old span{display:block;margin-top:.8cqw;font-size:1.9cqw;color:#585F69}
-.vd-old i{display:block;width:6.9cqw;height:8.4cqw;margin:0 auto;border:.35cqw solid #16181C;border-radius:.5cqw;background:#fff}
-.vd-o1{left:22cqw}.vd-o2{left:34cqw}
-.vd-icon{position:absolute;left:6cqw;top:41.5cqw;width:16cqw;text-align:center}
-.view .vd-doc{position:relative;display:block;width:6.9cqw;height:8.4cqw;margin:0 auto}
-.vd-icon span{display:block;margin-top:.8cqw;font-size:2.1cqw;color:#585F69}
-.vd-sel{position:absolute;inset:-1cqw -.5cqw;border-radius:1cqw;background:rgba(35,85,158,.18)}
-.vd-fly{position:absolute;left:28cqw;top:13.5cqw;opacity:0}
-.vd-chip{padding:1.2cqw 1.8cqw;white-space:nowrap;background:#fff;color:#16181C;border:.45cqw solid var(--ink);border-radius:1cqw;font-size:2.2cqw}
-.vd-br{left:52cqw;top:21cqw;width:45cqw;height:38cqw}
-.vd-url{margin:1.6cqw 1.8cqw;padding:.9cqw 1.4cqw;border-radius:2cqw;background:#F1F2EF;font-size:2cqw;color:#585F69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vd-grid{position:relative;height:21cqw;margin:0 1.8cqw;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,1fr);gap:.7cqw}
-.vd-grid i{border-radius:.4cqw;background:#ECEDEA}
-.vd-grid .h1{background:#16181C}
-.vd-grid .h2{background:#DE281D}
-.vd-grid .h3{background:#FAE317}
-.vd-grid .h4{background:#23559E}
-.vd-head{position:absolute;top:-.6cqw;bottom:-.6cqw;left:0;width:calc((100% - 4.9cqw) / 8);border-radius:.6cqw;
-  background:rgba(35,85,158,.14);box-shadow:inset 0 0 0 .35cqw #23559E}
-.vd-cur{position:absolute;left:15.4cqw;top:44cqw;width:3.4cqw;height:5.1cqw;transform-origin:0 0;overflow:visible}
-@keyframes vd-play{to{translate:calc(800% + 5.6cqw) 0}}
-.vd-dl{--in:k-tap .3s .4s both}
-.vd-fly .vd-chip{--in:k-pop .35s .6s var(--ease) both}
-.vd-fly{--dx:-23cqw;--dy:29.8cqw;--ds:.5;--in:k-fly .9s 1.2s cubic-bezier(.5,0,.3,1) both}
-.vd-icon{--in:k-pop .4s 2s var(--ease) both}
-.vd-cur{--fx:40cqw;--fy:-24cqw;--in:k-from .7s 2.5s var(--ease) both,k-dbl .5s 3.25s both}
-.vd-sel{--in:k-fade .2s 3.4s both}
-.vd-br{--in:k-rise .5s 3.9s var(--ease) both}
-.vd-head{--in:vd-play 1.6s 4.4s steps(8) infinite both}
-
-.end{
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding-block:clamp(48px,8vw,104px) clamp(44px,6vw,80px);
-}
-.end h2{
-  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 125,"wght" 850;
-  font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.9;letter-spacing:-.03em;
-}
-.end p{margin:18px 0 26px;max-width:54ch;font-size:clamp(1.06rem,1.3vw,1.15rem);color:var(--ink-2)}
-/* The list comes first; running your own is the quieter second option. */
-.end-own{margin-top:clamp(40px,5vw,60px);padding-top:clamp(28px,3.4vw,40px);border-top:1px solid var(--hair);min-width:min(420px,100%)}
-.end-own h3{margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 112,"wght" 780;font-size:clamp(1.25rem,1.9vw,1.6rem);letter-spacing:-.015em}
-.end .end-own p{margin:8px 0 14px}
-.end .join-say{margin:10px 0 0;font-size:.94rem;color:var(--ink-3)}
-.end .join-box.is-fail .join-say{color:var(--red)}
-.end .join-box.is-done .join-say{margin:0;font-size:1.1rem;color:var(--ink)}
-
-footer{border-top:1.5px solid var(--hair)}
-.foot{
-  max-width:1120px;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 36px;
-  display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;
-  font:500 .8rem/1.4 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-3);
-}
-.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
-.foot a:hover{color:var(--ink);border-bottom-color:var(--red)}
-/* The signature sits at the far end of the same footnote line, at the same
-   size. Its heart is the mark's own three blocks cut to a heart, rather than
-   an emoji the page has no other use for. */
-.made{margin-left:auto;display:inline-flex;align-items:center;gap:.36em}
-.foot .heart{width:1.3em;height:1.2em;flex:none}
-
-/* ── the sheet a tool opens in ──────────────────────────────────────────────
-   A <dialog>, so focus stays inside and Escape reaches it. The sheet grows out
-   of the card that was clicked and shrinks back into it on close. Its insides
-   stay hidden while it travels, because a tool scaled mid-flight is a smear.
-   ──────────────────────────────────────────────────────────────────────── */
-.viewer{
-  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
-  margin:0;padding:0;border:0;background:transparent;color:#16181C;overflow:hidden;
-}
-.viewer::backdrop{background:transparent}
-.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .26s ease}
-.viewer.in .scrim{opacity:1}
-
-.sheet{
-  position:absolute;
-  inset:max(24px,calc((100dvh - 860px) / 2)) max(16px,calc((100vw - 1120px) / 2));
-  display:flex;flex-direction:column;
-  background:#fff;border:2px solid #16181C;border-radius:3px;box-shadow:var(--sheet-shadow);
-  transform-origin:0 0;overflow:hidden;
-}
-.sheet > *{opacity:0;transition:opacity .12s ease}
-.viewer.ready .sheet > *{opacity:1;transition-duration:.24s}
-@media (max-width:639.98px){
-  .sheet{inset:0;border:0;border-radius:0;box-shadow:none}
-}
-
-.bar{
-  display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
-  padding:9px 10px 9px 16px;border-bottom:1px solid #E0E0E0;
-  font:500 13px/1.2 Archivo,Helvetica Neue,Arial,sans-serif;color:#585F69;
-}
-.v-title{
-  margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font:inherit;font-variation-settings:"wdth" 108,"wght" 760;font-size:1.06rem;color:#16181C;
-}
-.v-posture{display:inline-flex;align-items:center;gap:5px}
-.v-posture svg{width:13px;height:13px}
-.v-size{margin-right:auto;font-variant-numeric:tabular-nums}
-.v-dl{display:inline-flex;align-items:center;gap:6px;color:#23559E;text-decoration:none;padding:6px 4px}
-.v-dl:hover{text-decoration:underline}
-.v-dl svg{width:14px;height:14px}
-.v-close{
-  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
-  font:inherit;font-variation-settings:"wdth" 105,"wght" 650;color:#16181C;
-  padding:7px 10px 7px 12px;background:#fff;border:1.5px solid #16181C;border-radius:2px;
-}
-.v-close:hover{background:#16181C;color:#fff}
-.v-close kbd{font:500 10.5px/1 ui-monospace,Menlo,monospace;color:#888;border:1px solid #DDD;border-radius:3px;padding:2px 4px}
-.v-close:hover kbd{color:#ccc;border-color:#555}
-@media (hover:none){.v-close kbd{display:none}}
-
-.v-body{position:relative;flex:1;min-height:0;background:#fff}
-.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
-.v-note{
-  margin:0;padding:8px 16px 9px;border-top:1px solid #E0E0E0;
-  font:italic 400 .9rem/1.45 Spectral,Georgia,serif;color:#585F69;
-}
-@media (max-width:639.98px){.v-note{display:none}}
-
-@media (prefers-reduced-motion:reduce){
-  .card,.btn,.scrim,.sheet > *{transition:none!important}
-  .card:hover,.card.fresh,.card:has(.title:focus-visible){transform:none;animation:none}
-  /* No swing, but the mark still hangs crooked — same as the 404 page. */
-  .name .mark{animation:none;rotate:-3deg}
-}
-</style>
-
-<main>
-  <section class="wall" id="wall" aria-labelledby="name">
-    <div class="masthead" id="masthead">
-      <h1 class="name" id="name">
-        <svg class="mark" viewBox="0 0 40.316795 49.983387" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="ex-lg2"><stop stop-color="#808080" stop-opacity="1" offset="0.39322534"/><stop stop-color="#808080" stop-opacity="0" offset="1"/></linearGradient>
-            <linearGradient id="ex-lg3"><stop stop-color="#808080" stop-opacity="1" offset="0"/><stop stop-color="#000000" stop-opacity="0" offset="1"/></linearGradient>
-            <filter id="ex-shadow" x="-.0192" y="-.0195" width="1.0758" height="1.0757" color-interpolation-filters="sRGB">
-              <feFlood result="flood" in="SourceGraphic" flood-opacity=".498039" flood-color="#000"/>
-              <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation=".3"/>
-              <feOffset result="offset" in="blur" dx="1.4" dy="1.359517"/>
-              <feComposite result="c1" operator="in" in="flood" in2="offset"/>
-              <feComposite operator="over" in="SourceGraphic" in2="c1"/>
-            </filter>
-            <radialGradient xlink:href="#ex-lg2" id="ex-rg2" cx="64.152313" cy="38.879951" fx="64.152313" fy="38.879948" r=".90295792" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.9795058,0,0,2.9795058,-132.5485,-75.425508)"/>
-            <radialGradient xlink:href="#ex-lg3" id="ex-rg3" cx="60.668537" cy="43.098862" fx="60.668537" fy="43.098862" r="4.7164111" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.5026119,5.749967,-1.9159477,-0.50068562,235.03101,-297.57977)"/>
-          </defs>
-          <g transform="translate(-36.08545,-36.625489)">
-            <rect fill="#808080" width="37.476799" height="36.98209" x="36.80545" y="47.547268" filter="url(#ex-shadow)"/>
-            <path fill="url(#ex-rg3)" d="M 58.467752,40.747145 45.560307,58.310204 a 0.26725721,0.26725721 0 0 0 0.05701,0.375298 0.26725721,0.26725721 0 0 0 0.375301,-0.05701 L 58.41075,41.72577 67.950003,58.376709 a 0.26725721,0.26725721 0 0 0 0.3658,0.09977 0.26725721,0.26725721 0 0 0 0.09977,-0.365799 z"/>
-            <rect fill="#ffffff" stroke="#000000" stroke-width="1.00649" stroke-linecap="round" width="37.476799" height="36.98209" x="36.80545" y="47.547268"/>
-            <rect fill="#23559e" stroke="#000000" stroke-width="1.99229" stroke-linecap="round" paint-order="stroke markers fill" width="12.447359" height="16.068565" x="61.341995" y="67.967896"/>
-            <circle fill="url(#ex-rg2)" cx="58.593651" cy="40.417534" r="2.6903682"/>
-            <path fill="#de281d" stroke="#000000" stroke-width="1.98523" stroke-linecap="round" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
-            <path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" d="m 50.96285,47.859368 5.356268,-7.874052 4.90919,8.007163"/>
-            <rect fill="#fae317" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
-            <circle fill="#000000" cx="56.133476" cy="38.734268" r="2.1087794"/>
-          </g>
-        </svg><span>Exhibit</span>
-      </h1>
-      <div class="lede" id="lede">
-        <p class="sub">Curate your gallery. Own your software.</p>
-        <div class="join-box">
-          <form class="join" method="post" data-done="Check your inbox. Press the link there and you&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
-            <label class="sr" for="join-top">Email address</label>
-            <input id="join-top" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-            <button type="submit">Receive Updates</button>
-          </form>
-          <p class="join-say" role="status" aria-live="polite"></p>
-          <p class="join-fine">We&rsquo;ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
-        </div>
-        <div class="acts">
-          <a class="quiet" href="https://github.com/momja/Exhibit">Self-host it</a>
-          <a class="quiet" href="https://github.com/momja/Exhibit">Read the source</a>
-        </div>
-        <p class="hint">Every card on this wall is a real artifact. Open one.</p>
-      </div>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__head">
+      <h1 class="hero__title" id="hero-title">Curate your gallery. Own your software.</h1>
     </div>
-    <!-- The cards are drawn from WALL in the script at the bottom. -->
+    <div class="hero__say">
+      <p class="hero__lede">Exhibit gives you a safer, calmer option, where you build your own apps tailored specifically around your needs. The grocery list for how your family shops, the reading list specifically for your book club, the running tracker built for your goals. These are personal Artifacts.</p>
+      <p class="hero__acts">
+        <a class="btn btn--primary" href="#demo">See the demo</a>
+        <a class="btn btn--quiet" href="https://github.com/momja/Exhibit">Read the source</a>
+      </p>
+      <ul class="claims" aria-label="What Exhibit includes">
+        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Open source</li>
+        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Self-hostable</li>
+        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Bring your own model key</li>
+        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Download any artifact</li>
+      </ul>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo__frame">
+        <div class="demo__window">
+          <!-- The signed-out gallery: a static build generated from the Exhibit
+               repo and published at /demo/. README.md has the build and publish
+               steps. Its own header is the app's, so the frame has no chrome. -->
+          <iframe class="demo__embed" src="/demo/" title="Interactive Exhibit gallery"></iframe>
+        </div>
+        <div class="demo-phone" aria-hidden="true">
+          <div class="demo-phone__screen">
+            <div class="demo-phone__status">
+              <span class="demo-phone__time">9:41</span>
+              <span class="demo-phone__sys">
+                <span class="demo-phone__signal"><i></i><i></i><i></i></span>
+                <span class="demo-phone__battery"></span>
+              </span>
+            </div>
+            <div class="demo-phone__bar">
+              <svg class="demo-phone__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+              <span class="demo-phone__add">+</span>
+              <span class="demo-phone__me"></span>
+            </div>
+            <p class="demo-phone__title">Starred</p>
+            <div class="demo-phone__cards">
+              <article class="demo-phone__card">
+                <p class="demo-phone__cardtitle">A Philosophy of Software Design</p>
+                <p class="demo-phone__sub">John Ousterhout</p>
+                <div class="demo-phone__meter"><i></i></div>
+                <p class="demo-phone__meta">142 of 190 pages</p>
+                <div class="demo-phone__foot"><span>Reading List</span><span class="demo-phone__star">☆</span></div>
+              </article>
+              <article class="demo-phone__card">
+                <p class="demo-phone__cap">Last 30 days</p>
+                <p class="demo-phone__big">129.0 <small>km</small></p>
+                <div class="demo-phone__bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:50%"></i><i class="is-last" style="height:86%"></i></div>
+                <p class="demo-phone__meta">13 runs · last 5.2 km today</p>
+                <div class="demo-phone__foot"><span>Run Log</span><span class="demo-phone__star">☆</span></div>
+              </article>
+              <article class="demo-phone__card">
+                <p class="demo-phone__cardtitle">Mortgage Calculator</p>
+                <p class="demo-phone__sub">Payment, amortization &amp; total interest</p>
+              </article>
+            </div>
+            <nav class="demo-phone__tabs">
+              <span class="is-on">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4l1.5 3 3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                Starred
+              </span>
+              <span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M7.8 7.8L10.4 10.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Search
+              </span>
+              <span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="3" cy="6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="3" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="9" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.4 5.3L7.6 3.7M4.4 6.7L7.6 8.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Shared
+              </span>
+              <span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.4V6l1.9 1.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Activity
+              </span>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </section>
 
-  <section class="details" aria-label="About Exhibit">
-    <div class="point lead">
-      <div class="pt">
-        <h2>Get started with personal Artifacts</h2>
-        <div class="view vo" aria-hidden="true" style="--loop:55.0s" data-p="5.50" data-n="10"><div class="stage"><div class="hl">
-          <span class="lft">
-          <span class="a1">A</span>
-          <span class="sw ks">
-          <span class="kd0 k">grocery list</span>
-          <span class="kd1 k">reading list</span>
-          <span class="kd2 k">walk journal</span>
-          <span class="kd3 k">weekly plan</span>
-          <span class="kd4 k">packing list</span>
-          <span class="kd5 k">movie lineup</span>
-          <span class="kd6 k">habit chart</span>
-          <span class="kd7 k">gallery wall</span>
-          <span class="kd8 k">budget sheet</span>
-          <span class="kd9 k">service log</span></span></span>
-          <span class="for">for</span>
-          <span class="sw ns">
-          <span class="nm0 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i><b class="who2" style="--nc:#8C3A1E">Mia</b></span>
-          <span class="nm1 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F6D8D2" stroke="#16181C" stroke-width="1.4"/><clipPath id="c57127"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c57127)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#7B4FD8"/><circle cx="20" cy="9.5" r="3.6" fill="#DADCD7"/><circle cx="20" cy="18" r="7.6" fill="#E8B894"/><path d="M12.4 17.5C12 10 28 10 27.6 17.5C25 14 15 14 12.4 17.5Z" fill="#DADCD7"/><circle cx="17" cy="19" r="2.3" fill="none" stroke-width="1.1"/><circle cx="23" cy="19" r="2.3" fill="none" stroke-width="1.1"/><path d="M19.3 19H20.7" stroke-width="1"/><path d="M17.8 22.6Q20 24.2 22.2 22.6" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="--nc:#7B4FD8">Rose</b></span>
-          <span class="nm2 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FFF2C2" stroke="#16181C" stroke-width="1.4"/><path d="M11.5 13C5.5 13 4.5 25 8.5 29C11 27.5 12.5 21 13.8 16Z" fill="#8C5A2B" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round"/><path d="M28.5 13C34.5 13 35.5 25 31.5 29C29 27.5 27.5 21 26.2 16Z" fill="#8C5A2B" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="20" cy="21" rx="9.2" ry="9.6" fill="#D9A15B" stroke="#16181C" stroke-width="1.4"/><ellipse cx="20" cy="26" rx="5" ry="4" fill="#F3D3A6" stroke="#16181C" stroke-width="1.2"/><ellipse cx="20" cy="23.7" rx="2.1" ry="1.5" fill="#16181C"/><circle cx="16.2" cy="18.6" r="1.2" fill="#16181C"/><circle cx="23.8" cy="18.6" r="1.2" fill="#16181C"/><path d="M18.9 27.9Q20.2 32.6 21.5 27.9Z" fill="#E86A6A" stroke="#16181C" stroke-width="1" stroke-linejoin="round"/><path d="M18 27.4Q20 28.8 22 27.4" fill="none" stroke="#16181C" stroke-width="1" stroke-linecap="round"/></svg></i><b class="who2" style="--nc:#8C5A2B">Biscuit</b></span>
-          <span class="nm3 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EFE8FB" stroke="#16181C" stroke-width="1.4"/><clipPath id="c11092"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c11092)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16L11 6L17 12Z M30 16L29 6L23 12Z" fill="#E8A04F"/><circle cx="20" cy="21" r="10" fill="#E8A04F"/><path d="M15 20Q16.5 21.3 18 20M22 20Q23.5 21.3 25 20" fill="none"/><path d="M19 23.5H21L20 24.8Z" fill="#E86A6A" stroke-width="1"/><path d="M6 23H13M6 26L13 25M34 23H27M34 26L27 25" stroke-width=".9"/><path d="M14 33C14 29 26 29 26 33V42H14Z" fill="#E8A04F"/></g></svg></i><b class="who2" style="--nc:#6B4FB3">Miso</b></span>
-          <span class="nm4 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i><b class="who2" style="--nc:#3E8E26">Zorp</b></span>
-          <span class="nm5 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i><b class="who2" style="--nc:#8C3A1E">Mia</b>
-          <span class="amp">&amp;</span><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i><b class="who2" style="--nc:#3E8E26">Zorp</b></span>
-          <span class="nm6 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E7F3EA" stroke="#16181C" stroke-width="1.4"/><clipPath id="c48918"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c48918)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 20C14 16 12 9 14 6C18 9 20 14 20 20Z" fill="#6CBF6A"/><path d="M20 20C26 16 28 9 26 6C22 9 20 14 20 20Z" fill="#6CBF6A"/><path d="M20 20C16 18 9 18 7 20C10 23 16 23 20 20Z M20 20C24 18 31 18 33 20C30 23 24 23 20 20Z" fill="#4FA34C"/><path d="M12 22H28L26 34H14Z" fill="#C4552D"/><path d="M11 22H29V25H11Z" fill="#D9774F"/><circle cx="17" cy="28.5" r=".9" fill="#16181C"/><circle cx="23" cy="28.5" r=".9" fill="#16181C"/><path d="M18.5 30.6Q20 31.8 21.5 30.6" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="--nc:#2E7A4A">Fern</b></span>
-          <span class="nm7 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FFE3DE" stroke="#16181C" stroke-width="1.4"/><clipPath id="c46281"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c46281)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 26C8 30 6 32 8 35M15 28C14 32 12 35 14 38M20 28V38M25 28C26 32 28 35 26 38M29 26C32 30 34 32 32 35" fill="none" stroke="#C4452A" stroke-width="2.4"/><path d="M9.5 21C9.5 13 14 8 20 8S30.5 13 30.5 21C30.5 26 26 29 20 29S9.5 26 9.5 21Z" fill="#F08A7A"/><circle cx="16" cy="19" r="2.2" fill="#fff"/><circle cx="24" cy="19" r="2.2" fill="#fff"/><circle cx="16.4" cy="19.4" r="1" fill="#16181C" stroke="none"/><circle cx="24.4" cy="19.4" r="1" fill="#16181C" stroke="none"/><path d="M18 24Q20 25.5 22 24" fill="none" stroke-width="1"/></g></svg></i><b class="who2" style="--nc:#C4452A">Ollie</b></span>
-          <span class="nm8 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCE5F2" stroke="#16181C" stroke-width="1.4"/><clipPath id="c26617"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c26617)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 34V18C10 11 14.5 7 20 7S30 11 30 18V34L27 31L23.5 34L20 31L16.5 34L13 31Z" fill="#fff"/><ellipse cx="16.4" cy="18" rx="1.7" ry="2.4" fill="#16181C"/><ellipse cx="23.6" cy="18" rx="1.7" ry="2.4" fill="#16181C"/><ellipse cx="20" cy="24" rx="1.6" ry="2" fill="#16181C"/></g></svg></i><b class="who2" style="--nc:#4F6788">Boo</b></span>
-          <span class="nm9 k"><i class="avi"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E9EDF1" stroke="#16181C" stroke-width="1.4"/><clipPath id="c16305"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#c16305)" stroke="#16181C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 5V9" /><circle cx="20" cy="4.6" r="1.6" fill="#DE281D"/><rect x="10" y="9" width="20" height="17" rx="3" fill="#B8C4D0"/><rect x="13.5" y="13" width="4.5" height="4.5" rx="1" fill="#5BC0EB"/><rect x="22" y="13" width="4.5" height="4.5" rx="1" fill="#5BC0EB"/><path d="M15 21.5H25M15 23.5H25" stroke-width="1"/><path d="M8 17H10M30 17H32" /><path d="M12 42V30H28V42" fill="#B8C4D0"/><circle cx="20" cy="34" r="1.6" fill="#FAE317"/></g></svg></i><b class="who2" style="--nc:#4A5A6A">R-7</b></span></span></div>
-          <div class="ob pc tcd cd0 mia k" data-t="0.00" data-p="5.5"><div class="ch">Mia&rsquo;s list</div><div class="it"><i class="bx"></i>
-          <span>Oat milk</span>
-          <span class="nt">the one I like</span></div><div class="it"><i class="bx"></i>
-          <span>Sourdough</span>
-          <span class="nt">not the crunchy kind</span></div><div class="it"><i class="bx"></i>
-          <span>Apples</span></div><div class="it"><i class="bx"></i>
-          <span>Coffee</span></div></div>
-          <div class="ob pc tcd cd1 rose k" data-t="5.50" data-p="5.5"><div class="ch">Rose&rsquo;s books</div><div class="it"><i class="bx"></i>
-          <span>Anne of Green Gables</span>
-          <span class="nt">again</span></div><div class="it"><i class="bx"></i>
-          <span>Thursday Murder Club</span></div><div class="it"><i class="bx"></i>
-          <span>Large print only</span></div></div>
-          <div class="ob pc tcd cd2 dog k" data-t="11.00" data-p="5.5"><div class="ch">Biscuit&rsquo;s walks</div><div class="big2">3<small>walks today</small></div><div class="it"><i class="bx"></i>
-          <span>Squirrels chased</span>
-          <span class="amt">11</span></div><div class="it"><i class="bx"></i>
-          <span>Sticks found</span>
-          <span class="nt">kept the best one</span></div></div>
-          <div class="ob pc tcd cd3 cat k" data-t="16.50" data-p="5.5"><div class="ch">Miso&rsquo;s week</div><div class="it"><i class="bx"></i>
-          <span>Mon&ndash;Sun &middot; Nap</span></div><div class="it"><i class="bx"></i>
-          <span>3pm &middot; Stare at wall</span></div><div class="it"><i class="bx"></i>
-          <span>Always</span>
-          <span class="nt">knock things off table</span></div></div>
-          <div class="ob pc tcd cd4 zorp k" data-t="22.00" data-p="5.5"><div class="ch">PACKING: EARTH</div><div class="it"><i class="bx"></i>
-          <span>Human disguise</span>
-          <span class="nt">hat + mustache</span></div><div class="it"><i class="bx"></i>
-          <span>Translator</span></div><div class="it"><i class="bx"></i>
-          <span>Snacks</span>
-          <span class="amt">&times;40</span></div></div>
-          <div class="ob pc tcd cd5 duo k" data-t="27.50" data-p="5.5"><div class="ch">Movie night<small>Mia + Zorp</small></div><div class="it"><i class="bx"></i>
-          <span>Paddington 2</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i></div><div class="it"><i class="bx"></i>
-          <span>E.T.</span>
-          <span class="nt">documentary</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i></div><div class="it late late1 k"><i class="bx"></i>
-          <span>Up</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E1EAF6" stroke="#16181C" stroke-width="1.4"/><clipPath id="cm"><circle cx="20" cy="20" r="18.3"/></clipPath><g clip-path="url(#cm)"><path d="M7 42C7 31 13 28 20 28S33 31 33 42Z" fill="#23559E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="17.5" r="7.6" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><circle cx="20" cy="8.6" r="3.3" fill="#3A2A20" stroke="#16181C" stroke-width="1.2"/><path d="M12.4 17C12 9.5 28 9.5 27.6 17C25 13.6 16.5 13 12.4 17Z" fill="#3A2A20" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="18.4" r=".95" fill="#16181C"/><circle cx="22.7" cy="18.4" r=".95" fill="#16181C"/><path d="M17.6 21.2Q20 23.2 22.4 21.2" fill="none" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></g></svg></i></div><div class="it late late2 k"><i class="bx"></i>
-          <span>Arrival</span>
-          <span class="nt">also a documentary</span><i class="rav"><svg class="avs" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F2530" stroke="#16181C" stroke-width="1.4"/><path d="M16 12L12.5 5M24 12L27.5 5" stroke="#7ED957" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.3" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><circle cx="27.7" cy="4.8" r="1.8" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path d="M20 10C27 10 30.5 15.5 30.5 21C30.5 28 25 33 20 33S9.5 28 9.5 21C9.5 15.5 13 10 20 10Z" fill="#7ED957" stroke="#16181C" stroke-width="1.4"/><ellipse cx="15.2" cy="20.5" rx="3" ry="4.6" transform="rotate(-24 15.2 20.5)" fill="#16181C"/><ellipse cx="24.8" cy="20.5" rx="3" ry="4.6" transform="rotate(24 24.8 20.5)" fill="#16181C"/><circle cx="14.2" cy="18.8" r=".9" fill="#fff"/><circle cx="23.8" cy="18.8" r=".9" fill="#fff"/><path d="M18 28.3H22" stroke="#16181C" stroke-width="1.1" stroke-linecap="round"/></svg></i></div></div>
-          <div class="ob pc tcd cd6 fern k" data-t="33.00" data-p="5.5"><div class="ch">Fern&rsquo;s habits</div><div class="it"><i class="bx"></i>
-          <span>Water</span>
-          <span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="it"><i class="bx"></i>
-          <span>6h of sun</span>
-          <span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div><div class="it"><i class="bx"></i>
-          <span>Get talked to</span>
-          <span class="nt">Mia does</span></div></div>
-          <div class="ob pc tcd cd7 octo k" data-t="38.50" data-p="5.5"><div class="ch">Ollie&rsquo;s wall<small>4 of 8 hung</small></div><div class="gw"><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F4EFE6"/><path d="M12 22C12 13 28 13 28 22C28 26 25 27 20 27S12 26 12 22Z" fill="#16181C"/><path d="M14 26C12 31 10 32 11 35M18 27C17 31 16 34 17 36M22 27C23 31 24 34 23 36M26 26C28 31 30 32 29 35" fill="none" stroke="#16181C" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="20" r="1.6" fill="#F4EFE6"/><circle cx="23" cy="20" r="1.6" fill="#F4EFE6"/></svg><figcaption>Self-portrait<i>in my own ink</i></figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#DCE9F5"/><path d="M0 24Q5 19 10 24T20 24T30 24T40 24V40H0Z" fill="#23559E"/><path d="M0 30Q5 25 10 30T20 30T30 30T40 30V40H0Z" fill="#1A4076"/></svg><figcaption>Tide</figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#FFF2C2"/><circle cx="20" cy="20" r="9" fill="#F2A33A"/><path d="M20 5V8M20 32V35M5 20H8M32 20H35M9.4 9.4L11.5 11.5M28.5 28.5L30.6 30.6M9.4 30.6L11.5 28.5M28.5 11.5L30.6 9.4" stroke="#F2A33A" stroke-width="2.2" stroke-linecap="round"/></svg><figcaption>Sun<i>again</i></figcaption></figure><figure class="fr"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F6D8D2"/><path d="M8 25C8 14 32 14 32 25Z" fill="#E8B894" stroke="#16181C" stroke-width="1.4"/><path d="M8 25H32C32 30 8 30 8 25Z" fill="#D9A27E" stroke="#16181C" stroke-width="1.4"/><path d="M14 18L20 25M20 16V25M26 18L20 25" stroke="#16181C" stroke-width="1"/><circle cx="17" cy="21" r=".9" fill="#16181C"/><circle cx="23" cy="21" r=".9" fill="#16181C"/></svg><figcaption>Clam<i>a friend</i></figcaption></figure></div><div class="it"><i class="bx"></i>
-          <span>Hang <i>Tide</i> by the window</span></div></div>
-          <div class="ob pc tcd cd8 boo k" data-t="44.00" data-p="5.5"><div class="ch">Boo&rsquo;s budget</div><div class="it"><i class="bx"></i>
-          <span>New sheets</span>
-          <span class="amt">$12</span></div><div class="it"><i class="bx"></i>
-          <span>Chains</span>
-          <span class="nt">borrowed</span></div><div class="it"><i class="bx"></i>
-          <span>Haunting</span>
-          <span class="amt">free</span></div></div>
-          <div class="ob pc tcd cd9 bot k" data-t="49.50" data-p="5.5"><div class="ch">UNIT R-7 LOG<small>v2.1</small></div><div class="it"><i class="bx"></i>
-          <span>Oil change</span>
-          <span class="nt">14 days ago</span></div><div class="it"><i class="bx"></i>
-          <span>Battery</span>
-          <span class="amt">88%</span></div><div class="meter"><i style="width:88%"></i></div><div class="it"><i class="bx"></i>
-          <span>Steps</span>
-          <span class="nt">0 (wheels)</span></div></div></div></div>
-      </div>
-      <div class="pc">
-        <p>The internet is a big place. Sometimes it&rsquo;s too big! Many apps are built for millions, sometimes billions of users. They can&rsquo;t be speicifically designed for your needs or how you think or work. This results in countless features, details, and settings that you are never going to use, while the software drifts further from your needs. The noise adds up.</p>
-        <p>Exhibit gives you a safer, calmer option, where you build your own apps tailored specifically around your needs. The grocery list for how your family shops, the reading list specifically for your book club, the running tracker built for your goals. These are personal Artifacts.</p>
-        <p>Personal Artifacts are small and flexible. Artifacts can be built with AI, remixed from another project, or written by hand. They can morph as your needs change. Artifacts use foundational web technologies that don&rsquo;t depend on Exhibit to be useful. If you want to take your Artifacts elsewhere, you can! Exhibit&rsquo;s mission is to be the most convenient place to build, use, and share your Artifacts.</p>
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <div class="intro__grid">
+      <h2 class="intro__h" id="intro-title">Get started with personal Artifacts</h2>
+      <div class="intro__copy">
+        <p>The internet is a big place. Sometimes it’s too big! Many apps are built for millions, sometimes billions of users. They can’t be specifically designed for your needs or how you think or work. This results in countless features, details, and settings that you are never going to use, while the software drifts further from your needs. The noise adds up.</p>
+        <p>Personal Artifacts are small and flexible. Artifacts can be built with AI, remixed from another project, or written by hand. They can morph as your needs change. Artifacts use foundational web technologies that don’t depend on Exhibit to be useful. If you want to take your Artifacts elsewhere, you can! Exhibit’s mission is to be the most convenient place to build, use, and share your Artifacts.</p>
       </div>
     </div>
-    <div class="point">
-      <div class="pt">
-        <h2>Describe it, or paste it in</h2>
-        <div class="view va" style="--loop:9s" aria-hidden="true">
-          <div class="ob va-ask"><span class="vm va-type k">a log for my runs</span></div>
-          <svg class="va-bot k" viewBox="0 0 26 26" aria-hidden="true">
-            <path d="M13 6.4V3.4" fill="none" stroke="#16181C" stroke-width="1.4" stroke-linecap="round"/>
-            <circle class="va-spark k" cx="13" cy="2.2" r="1.9" fill="#FAE317" stroke="#16181C" stroke-width="1.2"/>
-            <rect x="1.3" y="11.4" width="2.6" height="6" rx="1.3" fill="#fff" stroke="#16181C" stroke-width="1.3"/>
-            <rect x="22.1" y="11.4" width="2.6" height="6" rx="1.3" fill="#fff" stroke="#16181C" stroke-width="1.3"/>
-            <rect x="3.7" y="6.4" width="18.6" height="15.4" rx="3.4" fill="#fff" stroke="#16181C" stroke-width="1.5"/>
-            <g class="va-eyes k"><circle cx="9.6" cy="12.6" r="1.9" fill="#23559E"/><circle cx="16.4" cy="12.6" r="1.9" fill="#23559E"/></g>
-            <path d="M9.6 17.6h6.8" fill="none" stroke="#16181C" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-          <i class="va-ring k"></i>
-          <div class="va-fly1 k"><div class="va-chip vm k"><i></i>run-log.html</div></div>
-          <span class="va-or vm">or</span>
-          <div class="ob va-key vm k">&#8984;V</div>
-          <div class="va-fly2 k"><div class="va-chip vm k"><i></i>&lt;!doctype html&gt;</div></div>
-          <div class="ob va-card va-c1"><b></b></div>
-          <div class="ob va-card va-c2"><b></b></div>
-          <div class="ob va-card va-c3"><b></b></div>
-          <div class="ob va-card va-c4"><b></b></div>
-          <div class="ob va-card va-new1 k"><b></b></div>
-          <div class="ob va-card va-new2 k"><b></b></div>
-        </div>
-      </div>
-      <p>Exhibit can build Artifacts for you, and you can modify them later. Build from scratch or remix another website. Everything uses standard web technologies.</p>
-    </div>
-    <div class="point">
-      <div class="pt">
-        <h2>Control who sees your data</h2>
-        <div class="view vs" style="--loop:8s" aria-hidden="true">
-          <div class="vs-wall"></div>
-          <div class="ob vs-art">
-            <div class="vs-th">Weather</div>
-            <div class="vs-read"><span class="sw"><span class="vs-was k">&hellip;</span><span class="vs-now k">14&deg;</span></span></div>
-          </div>
-          <span class="vs-host vs-ha vm"><svg class="vs-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="10.2" cy="5.6" r="3.2" fill="#FAE317" stroke="#16181C" stroke-width="1"/><path fill="#fff" stroke="#16181C" stroke-width="1" stroke-linejoin="round" d="M4.4 14h7.4a2.6 2.6 0 0 0 .2-5.2 3.6 3.6 0 0 0-6.9-.4A2.8 2.8 0 0 0 4.4 14Z"/></svg>api.open-meteo.com</span>
-          <span class="vs-host vs-hb vm"><svg class="vs-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="#16181C" d="M8 1C5 1 3.2 3.4 3.2 6.4V9L1.6 15h12.8L12.8 9V6.4C12.8 3.4 11 1 8 1Z"/><ellipse cx="8" cy="7.6" rx="2.8" ry="3" fill="#3A404A"/><circle cx="6.9" cy="7.4" r=".6" fill="#fff"/><circle cx="9.1" cy="7.4" r=".6" fill="#fff"/></svg>data-grabber.xyz</span>
-          <span class="vs-host vs-hc vm">your session</span>
-          <b class="vs-mark vs-ok vs-ma k">&#10003;</b>
-          <b class="vs-mark vs-no vs-mb k">&#10005;</b>
-          <b class="vs-mark vs-no vs-mc k">&#10005;</b>
-          <i class="vs-pk vs-pa k"></i>
-          <i class="vs-pk vs-pr k"></i>
-          <i class="vs-pk vs-pb k"></i>
-          <i class="vs-ring vs-rb k"></i>
-          <i class="vs-pk vs-pc k"></i>
-          <i class="vs-ring vs-rc k"></i>
-        </div>
-      </div>
-      <p>Every Artifact has its own security rules that are simple enough for anyone to understand. By default, Artifacts cannot communicate with other websites. You can open it up to websites you are comfortable with. Unlike most websites you&rsquo;ll visit, with Exhibit you have a say in where your data goes.</p>
-    </div>
-    <div class="point">
-      <div class="pt">
-        <h2>Log it on your phone. Read it on your laptop</h2>
-        <div class="view vy" style="--loop:9s" aria-hidden="true">
-          <div class="ob vy-phone">
-            <div class="vy-th">Run Log</div>
-            <div class="vy-row vy-new k">5.2 km</div>
-            <div class="vy-row">6.8 km</div>
-            <div class="vy-row">9.7 km</div>
-            <div class="vy-btn k">+ Log a run</div>
-            <i class="vy-ring k"></i>
-          </div>
-          <span class="vy-wire vy-w1"></span>
-          <div class="ob vy-srv">
-            <div class="vy-sth">Exhibit</div>
-            <div class="vy-val vm k">5.2 km</div>
-          </div>
-          <span class="vy-wire vy-w2"></span>
-          <div class="ob vy-lap">
-            <div class="vy-th">Run Log</div>
-            <div class="vy-row vy-got k">5.2 km</div>
-            <div class="vy-row">6.8 km</div>
-            <i class="vy-dark k"></i>
-          </div>
-          <span class="vy-base"></span>
-          <i class="vy-pk vy-p1 k"></i>
-          <i class="vy-pk vy-p2 k"></i>
-        </div>
-      </div>
-      <p>Artifacts keep state stored on Exhibit&rsquo;s servers, so you get the same view everywhere. You can even share the Artifact with another person and they get the same state. Want to share a view of your Artifact with the world? You can create a read-only public link. Anyone can use your Artifact, but their data will stay local, keeping your Artifact clean.</p>
-    </div>
-    <div class="point">
-      <div class="pt">
-        <h2>The Glance shows what&rsquo;s inside</h2>
-        <div class="view vw" style="--loop:6s" aria-hidden="true">
-          <div class="ob vw-tool">
-            <div class="vw-th">Reading List</div>
-            <div class="vw-shelf">
-              <svg class="vw-cover" viewBox="0 0 30 44" aria-hidden="true">
-                <rect width="30" height="44" fill="#23559E"/><rect width="2.6" height="44" fill="#1A4076"/>
-                <g transform="translate(16.3 22.2) scale(.84) translate(-15.5 -22.2)">
-                  <path fill="#fff" d="M20.6 22.2 29.6 16.4Q25.8 20 25 23.4 25.8 26.8 29.6 30.4L20.6 24.8Z"/>
-                  <path fill="#fff" d="M1.4 23.6c0-3 3.8-5.2 9.4-5.2 4.4 0 7.6 1.8 10.2 4.2v2.6c-2.8 2.4-6.2 3.8-10.4 3.8-5.4 0-9.2-1.4-9.2-3.8Z"/>
-                  <path fill="#fff" d="M11 27.4q3.4.4 5.8 3.6-3.6.3-6.4-1.6Z"/>
-                  <path fill="none" stroke="#23559E" stroke-width=".9" stroke-linecap="round" d="M2.2 25.2q2.8 1 5.4.8"/>
-                  <circle cx="5.8" cy="23" r="1" fill="#23559E"/>
-                  <path fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" d="M9 19 8.6 13.4M9 19 6.2 15.2M9 19 12 15"/>
-                </g>
-                <rect x="5" y="34" width="20" height="1.5" fill="#fff" opacity=".75"/>
-                <rect x="5" y="38" width="13" height="1.5" fill="#fff" opacity=".5"/>
-              </svg>
-              <div>
-                <div class="vw-book">Moby-Dick; or, The Whale</div>
-                <div class="vw-by">Herman Melville &middot; started Sep 2</div>
-              </div>
-            </div>
-            <div class="vw-meter"><i class="vw-fill k"></i></div>
-            <div class="vw-pages"><span class="sw"><span class="vw-was k">142</span><span class="vw-now k">160</span></span> of 190 pages</div>
-            <div class="vw-note"><b>Notes</b>Ch. 99: Ahab nails the doubloon to the mast. Ask the club about the chapter on whiteness.</div>
-            <div class="vw-next"><b>Up next</b><span>Middlemarch</span><span>Beloved</span></div>
-            <b class="vw-plus k"></b>
-            <i class="vw-ring k"></i>
-          </div>
-          <div class="ob vw-card">
-            <div class="vw-face">
-              <div class="vw-shelf">
-                <svg class="vw-cover" viewBox="0 0 30 44" aria-hidden="true">
-                  <rect width="30" height="44" fill="#23559E"/><rect width="2.6" height="44" fill="#1A4076"/>
-                  <g transform="translate(16.3 22.2) scale(.84) translate(-15.5 -22.2)">
-                    <path fill="#fff" d="M20.6 22.2 29.6 16.4Q25.8 20 25 23.4 25.8 26.8 29.6 30.4L20.6 24.8Z"/>
-                    <path fill="#fff" d="M1.4 23.6c0-3 3.8-5.2 9.4-5.2 4.4 0 7.6 1.8 10.2 4.2v2.6c-2.8 2.4-6.2 3.8-10.4 3.8-5.4 0-9.2-1.4-9.2-3.8Z"/>
-                    <path fill="#fff" d="M11 27.4q3.4.4 5.8 3.6-3.6.3-6.4-1.6Z"/>
-                    <path fill="none" stroke="#23559E" stroke-width=".9" stroke-linecap="round" d="M2.2 25.2q2.8 1 5.4.8"/>
-                    <circle cx="5.8" cy="23" r="1" fill="#23559E"/>
-                    <path fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" d="M9 19 8.6 13.4M9 19 6.2 15.2M9 19 12 15"/>
-                  </g>
-                  <rect x="5" y="34" width="20" height="1.5" fill="#fff" opacity=".75"/>
-                  <rect x="5" y="38" width="13" height="1.5" fill="#fff" opacity=".5"/>
-                </svg>
-                <div>
-                  <div class="vw-ct">Moby-Dick; or, The Whale</div>
-                  <div class="vw-meter"><i class="vw-fill2 k"></i></div>
-                  <div class="vw-cp"><span class="sw"><span class="vw-was2 k">142</span><span class="vw-now2 k">160</span></span> of 190</div>
-                </div>
-              </div>
-              <i class="vw-sweep k"></i>
-            </div>
-            <div class="vw-plate">Reading List</div>
-          </div>
-          <span class="vw-tag vw-tag-a vm">Artifact</span>
-          <span class="vw-tag vw-tag-g vm">Glance</span>
-        </div>
-      </div>
-      <p>A Glance shares the same data as the Artifact, and displays an overview of the Artifact&rsquo;s state. The book you&rsquo;re halfway through, your packing list status, you can decide what&rsquo;s most important to display, or let AI decide for you.</p>
-    </div>
-    <div class="point">
-      <div class="pt">
-        <h2>Take it with you</h2>
-        <div class="view vd" style="--loop:9s" aria-hidden="true">
-          <div class="ob vd-ex">
-            <div class="vd-bar"><b>Pulse</b><span class="vd-dl k">&darr; Download file</span></div>
-            <div class="vd-ghost"></div>
-          </div>
-          <div class="ob vd-fold"><div class="vd-bar vm">Downloads</div></div>
-          <div class="vd-old vd-o1"><i></i><span class="vm">notes.txt</span></div>
-          <div class="vd-old vd-o2"><i></i><span class="vm">tax.pdf</span></div>
-          <div class="vd-icon k"><i class="vd-sel k"></i><svg class="vd-doc" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 1.5h15.5L25 8v24.5H3Z" fill="#fff" stroke="#16181C" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 1.5V8H25" fill="none" stroke="#16181C" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.6 16.2 7.6 19.7l3 3.5M17.4 16.2l3 3.5-3 3.5M15.4 15.2l-2.8 9" fill="none" stroke="#23559E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vm">pulse.html</span></div>
-          <div class="vd-fly k"><div class="vd-chip vm k">pulse.html</div></div>
-          <div class="ob vd-br k">
-            <div class="vd-url vm">file:///&hellip;/pulse.html</div>
-            <div class="vd-grid">
-              <i class="h1"></i><i></i><i></i><i class="h1"></i><i></i><i></i><i class="h1"></i><i></i>
-              <i></i><i></i><i class="h2"></i><i></i><i></i><i></i><i class="h2"></i><i></i>
-              <i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i>
-              <span class="vd-head k"></span>
-            </div>
-          </div>
-          <svg class="vd-cur k" viewBox="0 0 12 18" aria-hidden="true"><path d="M1.2 1.2v13.6l3.5-3.3 2.5 5.4 2.3-1-2.5-5.3h4.8z" fill="#fff" stroke="#16181C" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <p>Download an Artifact. Double-click it and it runs in any browser, with no Exhibit anywhere. Exhibit provides a home for your Artifacts. If you need to move, we won&rsquo;t stop you.</p>
-    </div>
+  </section>
 
-    <div class="end">
-      <h2>Be first in line</h2>
-      <p>A public version of Exhibit is on the way. Leave your email and we&rsquo;ll tell you when it opens.</p>
-      <div class="join-box">
-        <form class="join" method="post" data-done="Check your inbox. Press the link there and you&rsquo;re on the list." data-fail="The list didn&rsquo;t answer. Try again in a moment.">
-          <label class="sr" for="join-end">Email address</label>
-          <input id="join-end" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-          <button type="submit">Receive Updates</button>
-        </form>
-        <p class="join-say" role="status" aria-live="polite"></p>
-        <p class="join-fine">We&rsquo;ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
+  <div class="plates" id="features">
+
+    <section class="plate wrap" id="build" aria-labelledby="build-h">
+      <div class="plate__text">
+        <p class="plate__label">Build with an agent</p>
+        <h2 class="plate__h" id="build-h">Describe it, or paste it in</h2>
+        <div class="plate__body">
+          <p>Exhibit can build Artifacts for you, and you can modify them later. Build from scratch or remix another website. Everything uses standard web technologies.</p>
+          <p>The agent asks when it needs a decision, and its conversation stays with the Artifact, so you can pick one up weeks later.</p>
+        </div>
       </div>
-      <div class="end-own">
-        <h3>Or run your own</h3>
-        <p>Exhibit is open source, and you can host it yourself.</p>
-        <a class="quiet" href="https://github.com/momja/Exhibit">Self-host it</a>
+      <figure class="fig">
+        <div class="ui vi-build">
+          <div class="ui-head">New artifact<span class="ui-head__act">Cancel</span></div>
+          <div class="ui-tabs" role="presentation">
+            <span class="ui-tab is-on">Describe it</span>
+            <span class="ui-tab">Paste HTML</span>
+            <span class="ui-tab">From a URL</span>
+          </div>
+          <div class="ui-pane">
+            <p class="ui-label">What should it do?</p>
+            <div class="ui-field">a log for my runs, with a chart for the week and a note for each run</div>
+            <div class="ui-row">
+              <span class="ui-hint">Saved as run-log.html</span>
+              <span class="ui-btn">Build artifact</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>A new artifact. Describe it, paste the HTML, or bring a site you like.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="history" aria-labelledby="history-h">
+      <div class="plate__text">
+        <p class="plate__label">History</p>
+        <h2 class="plate__h" id="history-h">Every change is a version</h2>
+        <div class="plate__body">
+          <p>Each save — yours or the agent’s — becomes a version. A version keeps the app’s source and the data it held at the time, so restoring one brings back both.</p>
+          <p>Run an earlier version in the preview, with its own stored state, before you decide.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-history">
+          <div class="ui-head">History · Run Log<span class="ui-head__act">Current</span></div>
+          <ol class="hist">
+            <li class="hist__v is-now">
+              <span class="hist__n">v12</span>
+              <span class="hist__what">Thicker bars in the weekly chart</span>
+              <span class="hist__who">Agent</span>
+              <span class="hist__when">Today, 4:12 pm</span>
+            </li>
+            <li class="hist__v">
+              <span class="hist__n">v11</span>
+              <span class="hist__what">Renamed to Run Log</span>
+              <span class="hist__who">You</span>
+              <span class="hist__when">Today, 11:30 am</span>
+            </li>
+            <li class="hist__v">
+              <span class="hist__n">v10</span>
+              <span class="hist__what">Added the weekly total</span>
+              <span class="hist__who">Agent</span>
+              <span class="hist__when">Yesterday</span>
+            </li>
+          </ol>
+          <div class="hist__foot">
+            <span class="hist__facts">
+              <span class="chip">Stored state · 6 keys</span>
+              <span class="chip">Assets · 2</span>
+            </span>
+            <span class="ui-btn ui-btn--quiet">View v10</span>
+            <span class="ui-btn">Restore</span>
+          </div>
+        </div>
+        <figcaption>Restoring v11 would restore its six stored keys along with the source.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="privacy" aria-labelledby="privacy-h">
+      <div class="plate__text">
+        <p class="plate__label">Privacy</p>
+        <h2 class="plate__h" id="privacy-h">Control who sees your data</h2>
+        <div class="plate__body">
+          <p>Every Artifact has its own security rules that are simple enough for anyone to understand. By default, Artifacts cannot communicate with other websites. You can open it up to websites you are comfortable with. Unlike most websites you’ll visit, with Exhibit you have a say in where your data goes.</p>
+          <p>It also can’t reach your camera, microphone, location, clipboard, or downloads without asking.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-perms">
+          <div class="ui-head">Run Log · what it can reach</div>
+          <ul class="caps">
+            <li><span>Downloads</span><b class="cap cap--allow">Allowed</b></li>
+            <li><span>Clipboard</span><b class="cap">Ask each time</b></li>
+            <li><span>Camera</span><b class="cap cap--no">Closed</b></li>
+            <li><span>Microphone</span><b class="cap cap--no">Closed</b></li>
+            <li><span>External links</span><b class="cap">Ask each time</b></li>
+            <li><span>Location</span><b class="cap cap--no">Closed</b></li>
+            <li class="caps__site"><span>api.open-meteo.com</span><b class="cap cap--allow">Allowed</b></li>
+          </ul>
+          <p class="ui-note">Everything else stays closed.</p>
+        </div>
+        <figcaption>The receipt on the card says the same thing before you open the app.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="sharing" aria-labelledby="sharing-h">
+      <div class="plate__text">
+        <p class="plate__label">Sharing</p>
+        <h2 class="plate__h" id="sharing-h">Share the app, not the data</h2>
+        <div class="plate__body">
+          <p>Share the Artifact with another person by username; they can get the same state, or the app alone with their own data. Want to share a view of your Artifact with the world? You can create a read-only public link. Anyone can use your Artifact, but their data will stay local, keeping your Artifact clean.</p>
+          <p>A small made-with-Exhibit bar credits you if you want it.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-share">
+          <div class="ui-head">Share Run Log</div>
+          <div class="share__row">
+            <span class="avatar" aria-hidden="true">M</span>
+            <span class="share__id">
+              <span class="share__name">Maya</span>
+              <span class="ck is-on"><i aria-hidden="true"></i>Share stored data</span>
+            </span>
+            <span class="share__req">Can edit</span>
+          </div>
+          <div class="share__row">
+            <span class="avatar avatar--any" aria-hidden="true">◎</span>
+            <span class="share__id">
+              <span class="share__name">Anyone with the link</span>
+              <span class="ck"><i aria-hidden="true"></i>Made with Exhibit</span>
+            </span>
+            <span class="share__req">Can use</span>
+          </div>
+          <div class="share__link">
+            <span class="share__url">tryexhibit.dizzard.net/s/9f2c…</span>
+            <span class="ui-btn ui-btn--quiet">Copy</span>
+          </div>
+          <p class="ui-note">Visitors to the public link keep their runs in their own browser. Yours stay yours.</p>
+        </div>
+        <figcaption>Maya gets the app and its runs. The public link gets the app alone.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="agents" aria-labelledby="agents-h">
+      <div class="plate__text">
+        <p class="plate__label">MCP</p>
+        <h2 class="plate__h" id="agents-h">Connect the agent you already use</h2>
+        <div class="plate__body">
+          <p>Exhibit runs an MCP server, so the agent you already work in can search, create, and edit artifacts in your library. The tool you were going to reach for anyway becomes another way to build.</p>
+          <p>Sign-in is built in. Settings → Connected agents lists every connection and revokes one at any time; an agent’s edits arrive as versions you can restore.</p>
+        </div>
+        <p class="plate__spec">Streamable HTTP · OAuth sign-in · nothing to install</p>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-mcp">
+          <div class="ui-head">Settings → Connected agents</div>
+          <ul class="agents">
+            <li>
+              <b>Claude Code</b>
+              <span class="badge">read and write</span>
+              <span class="agents__when">Connected 4 Oct</span>
+              <span class="ui-btn ui-btn--quiet">Revoke</span>
+            </li>
+            <li>
+              <b>Cursor</b>
+              <span class="badge">read and write</span>
+              <span class="agents__when">Connected 12 Oct</span>
+              <span class="ui-btn ui-btn--quiet">Revoke</span>
+            </li>
+          </ul>
+          <pre class="term">exhibit_search("reading list")
+  → 3 artifacts
+
+exhibit_edit_artifact(…, patch)
+  → v13 saved</pre>
+          <p class="ui-note">The tools an agent gets, and the version its edit left behind.</p>
+        </div>
+        <figcaption>Connected agents sign in through Exhibit, not through a pasted key.</figcaption>
+      </figure>
+
+      <div class="clients">
+        <ul class="clients__grid" aria-label="MCP clients">
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-anthropic"/></svg><span>Claude Code</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cursor"/></svg><span>Cursor</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-openai"/></svg><span>Codex</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-vscode"/></svg><span>VS Code</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-zed"/></svg><span>Zed</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-windsurf"/></svg><span>Windsurf</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cline"/></svg><span>Cline</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-gemini"/></svg><span>Gemini CLI</span></li>
+          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-warp"/></svg><span>Warp</span></li>
+          <li class="clients__any"><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-mcp"/></svg><span>Any MCP client</span></li>
+        </ul>
+        <p class="clients__note">Every one of them signs in the same way. A client without browser sign-in can use a token instead.</p>
+      </div>
+    </section>
+
+    <section class="plate wrap" id="devices" aria-labelledby="devices-h">
+      <div class="plate__text">
+        <p class="plate__label">Every device</p>
+        <h2 class="plate__h" id="devices-h">Log it on your phone. Read it on your laptop</h2>
+        <div class="plate__body">
+          <p>Artifacts keep state stored on Exhibit’s servers, so you get the same view everywhere.</p>
+          <p>The phone layout is built for it: bigger headers and touch targets, a Search tab of its own, and controls that stay put while you scroll.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="vi-devices">
+          <div class="ui device device--laptop">
+            <div class="ui-head">Run Log<span class="ui-head__act">Add run</span></div>
+            <div class="run__total"><span class="run__big">145.5</span><span class="run__unit">km</span><span class="run__cap">This month</span></div>
+            <ul class="run__list">
+              <li><span>5.2 km</span><span class="run__when">Tue 14 Apr</span><span class="run__note">river loop, easy</span></li>
+              <li><span>6.8 km</span><span class="run__when">Thu 16 Apr</span><span class="run__note">hill repeats</span></li>
+              <li><span>9.7 km</span><span class="run__when">Sun 19 Apr</span><span class="run__note">long run</span></li>
+            </ul>
+          </div>
+          <div class="ui device device--phone">
+            <div class="phone__top"><b>Run Log</b><span class="phone__star" aria-hidden="true">☆</span></div>
+            <div class="phone__total">145.5 <small>km</small></div>
+            <div class="phone__bars" aria-hidden="true"><i style="height:38%"></i><i style="height:54%"></i><i style="height:31%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i></div>
+            <div class="phone__list">
+              <span>5.2 km · Tue</span>
+              <span>6.8 km · Thu</span>
+              <span>9.7 km · Sun</span>
+            </div>
+            <div class="phone__tabs" aria-hidden="true"><span class="is-on">Starred</span><span>Search</span><span>Shared</span></div>
+          </div>
+        </div>
+        <figcaption>The same three runs on both screens, because the list lives with the artifact.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="glance" aria-labelledby="glance-h">
+      <div class="plate__text">
+        <p class="plate__label">Gallery</p>
+        <h2 class="plate__h" id="glance-h">The Glance shows what’s inside</h2>
+        <div class="plate__body">
+          <p>A Glance shares the same data as the Artifact, and displays an overview of the Artifact’s state. The book you’re halfway through, your packing list status, you can decide what’s most important to display, or let AI decide for you.</p>
+          <p>The gallery around it lets you star what you use, search everything, filter by tag, and follow shares and recent agent runs in one place.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-glance">
+          <div class="glance__rail">
+            <span class="is-on">Starred</span>
+            <span>Search</span>
+            <span>Shared <b>2</b></span>
+            <span>Activity</span>
+          </div>
+          <div class="glance__main">
+            <div class="card">
+              <div class="widget">
+                <p class="widget__cap">Last 30 days</p>
+                <p class="widget__big">129.0 <small>km</small></p>
+                <div class="widget__bars" aria-hidden="true"><i style="height:26%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:62%"></i><i class="is-last" style="height:80%"></i></div>
+                <p class="widget__note">13 runs · last 5.2 km today</p>
+              </div>
+              <div class="card__foot"><span>Run Log</span><span class="card__mark" aria-hidden="true">☆</span></div>
+            </div>
+            <div class="card">
+              <p class="card__title">A Philosophy of Software Design</p>
+              <p class="card__sub">John Ousterhout</p>
+              <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
+              <p class="card__meta">142 of 190 pages</p>
+              <p class="card__meta">3 finished this year</p>
+              <div class="card__foot"><span>Reading List</span><span class="card__mark" aria-hidden="true">☆</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Starred. Run Log’s Glance is drawn from the same state the app uses.</figcaption>
+      </figure>
+    </section>
+
+    <section class="plate wrap" id="ownership" aria-labelledby="ownership-h">
+      <div class="plate__text">
+        <p class="plate__label">Ownership</p>
+        <h2 class="plate__h" id="ownership-h">Take it with you</h2>
+        <div class="plate__body">
+          <p>Download an Artifact. Double-click it and it runs in any browser, with no Exhibit anywhere. Exhibit provides a home for your Artifacts. If you need to move, we won’t stop you.</p>
+          <p>Stored assets come out as a ZIP and stored state as JSON whenever you want them.</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="ui vi-file">
+          <div class="file__bar">
+            <svg class="demo__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+            <span class="file__addr">file:///Users/you/Downloads/run-log.html</span>
+          </div>
+          <div class="file__page">
+            <p class="file__h">Run Log</p>
+            <p class="file__sub">Every kilometre you’ve covered, adding up.</p>
+            <p class="file__big">145.5 <small>km</small></p>
+            <div class="file__bars" aria-hidden="true"><i style="height:30%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
+            <div class="file__form"><span>5.0 km</span><span class="file__btn">Add run</span></div>
+          </div>
+        </div>
+        <ul class="exports">
+          <li><span>run-log.html</span><span class="exports__n">24 KB</span></li>
+          <li><span>assets.zip</span><span class="exports__n">1.2 MB</span></li>
+          <li><span>stored-state.json</span><span class="exports__n">6 KB</span></li>
+        </ul>
+        <figcaption>Run Log, opened from the Downloads folder. No Exhibit involved.</figcaption>
+      </figure>
+    </section>
+
+  </div>
+
+  <section class="threshold" id="stay" aria-labelledby="stay-h">
+    <div class="threshold__scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px) and (prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-phone-750.avif 750w" sizes="100vw">
+        <source media="(max-width: 720px)" type="image/avif" srcset="art/day-phone-750.avif 750w" sizes="100vw">
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-composite-960.avif 960w, art/dusk-composite-1600.avif 1600w, art/dusk-composite-2560.avif 2560w" sizes="100vw">
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="art/dusk-composite-1600.webp 1600w" sizes="100vw">
+        <source type="image/avif" srcset="art/day-composite-960.avif 960w, art/day-composite-1600.avif 1600w, art/day-composite-2560.avif 2560w" sizes="100vw">
+        <img src="art/day-composite-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax>
+      </picture>
+      <div class="threshold__grain" aria-hidden="true"></div>
+    </div>
+    <div class="wrap threshold__in">
+      <div class="threshold__copy">
+        <h2 class="threshold__h" id="stay-h">Be first in line</h2>
+        <p class="threshold__p">A public version of Exhibit is on the way. Leave your email and we’ll tell you when it opens.</p>
+        <div class="join-box">
+          <form class="join" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
+            <label class="sr" for="email-stay">Email address</label>
+            <input id="email-stay" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+            <button type="submit">Receive updates</button>
+          </form>
+          <p class="join-say" role="status"></p>
+          <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
+        </div>
+        <div class="threshold__host">
+          <h2 class="threshold__h2">Or run your own</h2>
+          <p class="threshold__p">Exhibit is open source, and you can host it yourself. Bring your own model key, or point it at the provider you already pay for.</p>
+          <p class="threshold__acts"><a class="btn btn--quiet" href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Self-host it</a></p>
+          <p class="threshold__fine">Docker Compose, or straight from source.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="foot">
-    <span>Exhibit</span>
-    <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
-    <a href="privacy.html">Privacy</a>
-    <span class="made"><span>Made with</span> <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
-      <defs><clipPath id="ex-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
-      <g clip-path="url(#ex-heart)">
-        <rect width="24" height="24" fill="#DE281D"/>
-        <rect x="12" width="12" height="24" fill="#23559E"/>
-        <rect y="14.6" width="24" height="10" fill="#FAE317"/>
-      </g>
-      <path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    </svg> <span>by <a href="https://dizzard.net">Dizzard</a></span></span>
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p class="site-foot__brand">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+      <span>Exhibit — a home for personal software.</span>
+    </p>
+    <nav class="site-foot__nav" aria-label="Footer">
+      <a href="/demo/">Demo</a>
+      <a href="https://github.com/momja/Exhibit">GitHub</a>
+      <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Self-host</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-foot__made">
+      <span>Made with</span>
+      <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
+        <defs><clipPath id="made-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
+        <g clip-path="url(#made-heart)">
+          <rect width="24" height="24" fill="#D9432B"/>
+          <rect x="12" width="12" height="24" fill="#2F6FC4"/>
+          <rect y="14.6" width="24" height="10" fill="#F2B63C"/>
+        </g>
+        <path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span>by <a href="https://dizzard.net">Dizzard</a></span>
+    </p>
   </div>
 </footer>
 
-<dialog class="viewer" id="viewer" aria-labelledby="v-title">
-  <div class="scrim" id="scrim"></div>
-  <div class="sheet" id="sheet">
-    <div class="bar">
-      <h2 class="v-title" id="v-title"></h2>
-      <span class="v-posture" id="v-posture"></span>
-      <span class="v-size" id="v-size"></span>
-      <a class="v-dl" id="v-dl" href="#">
-        <svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.8v7.4M3.8 6.2 7 9.4l3.2-3.2M2 12.2h10"/></svg><span>Download file</span>
-      </a>
-      <button type="button" class="v-close" id="v-close" autofocus><span>Close</span><kbd>esc</kbd></button>
-    </div>
-    <div class="v-body"><iframe id="v-frame" sandbox="allow-scripts" title="The artifact, running"></iframe></div>
-    <p class="v-note">Rendered by this page the way Exhibit renders it, in its own sandbox under its own policy. What you change stays in this browser, and the card redraws when you close this.</p>
-  </div>
-</dialog>
-
-<script>
-/* ── the list ─────────────────────────────────────────────────────────────
-   Both join forms post { email } as JSON to SIGNUP, the Cloudflare Worker
-   that emails the address a confirmation link. Only that link puts it on the
-   Resend list, which is why a join says to check the inbox (first_name and
-   last_name are optional and the forms don't ask). With no url set they say
-   so rather than pretend. A JSON body from another origin triggers a
-   preflight, so the Worker has to answer OPTIONS and send
-   Access-Control-Allow-Origin on both, or a successful join reads as a
-   failure. Any 2xx answer counts as joined.
-   ──────────────────────────────────────────────────────────────────────── */
-(function () {
-  "use strict";
-  var SIGNUP = { url: "https://resend-cf-worker.mjomdal.workers.dev" };
-
-  [].forEach.call(document.querySelectorAll(".join"), function (form) {
-    var box = form.parentNode;
-    var say = box.querySelector(".join-say");
-    var input = form.querySelector("input");
-    var button = form.querySelector("button");
-
-    function tell(text, state) {
-      say.textContent = text;
-      box.classList.toggle("is-done", state === "done");
-      box.classList.toggle("is-fail", state === "fail");
-    }
-
-    // The browser has already checked the address by the time this runs.
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!SIGNUP.url) {
-        tell("This form isn't connected to a list yet.", "fail");
-        return;
-      }
-      button.disabled = true;
-      tell("Sending…");
-      fetch(SIGNUP.url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: input.value.trim() })
-      })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          tell(form.dataset.done, "done");
-        })
-        .catch(function () {
-          button.disabled = false;
-          tell(form.dataset.fail, "fail");
-        });
-    });
-  });
-})();
-</script>
-
-<script type="application/json" id="shares">
-{
-  "origin": "https://exhibit.dizzard.net",
-  "shares": {
-    "run-tracker": {
-      "tool": "https://artifacts.dizzard.net/s/e94fe215-21c0-4969-85d5-a2201c4af6a0",
-      "widget": "",
-      "name": "Top Links",
-      "origins": [
-        "https://hacker-news.firebaseio.com"
-      ]
-    },
-    "ramp": {
-      "tool": "https://artifacts.dizzard.net/s/1a872131-1a7f-4133-9b35-a7c05e860dac",
-      "widget": "",
-      "name": "Counter"
-    },
-    "reading-list": {
-      "tool": "https://artifacts.dizzard.net/s/0fae00cf-3632-4340-b49d-432a2436f3ef",
-      "widget": "https://artifacts.dizzard.net/s/0fae00cf-3632-4340-b49d-432a2436f3ef/widget",
-      "name": "Bones",
-      "origins": [
-        "https://cdnjs.cloudflare.com",
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com"
-      ]
-    },
-    "pulse": {
-      "tool": "https://artifacts.dizzard.net/s/82d28d33-548f-4ebe-9e1e-07a930d4a7d4",
-      "widget": "",
-      "name": "Board",
-      "origins": [
-        "https://api.open-meteo.com",
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com"
-      ]
-    },
-    "marathon-plan": {
-      "tool": "https://artifacts.dizzard.net/s/b059f9b5-4cc0-4e0f-b683-dbf179f5eae2",
-      "widget": "",
-      "name": "Pulse"
-    },
-    "field": {
-      "tool": "https://artifacts.dizzard.net/s/43d6f002-3786-45d9-95be-e45e61792f4f",
-      "widget": "",
-      "name": "Table Converter"
-    },
-    "mortgage-calculator": {
-      "tool": "https://artifacts.dizzard.net/s/f23dd860-ed6a-439d-8020-6f1fb1ee2fdf",
-      "widget": "https://artifacts.dizzard.net/s/f23dd860-ed6a-439d-8020-6f1fb1ee2fdf/widget",
-      "name": "Double Feature",
-      "origins": [
-        "https://en.wikipedia.org",
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com",
-        "https://thumb.wikimedia.org",
-        "https://upload.wikimedia.org",
-        "https://www.wikidata.org"
-      ]
-    },
-    "board": {
-      "tool": "https://artifacts.dizzard.net/s/164aad94-5c25-42a9-a4b8-e7672468a31e",
-      "widget": "",
-      "name": "Field"
-    },
-    "unit-converter": {
-      "tool": "https://artifacts.dizzard.net/s/ed4ad9b5-7277-48a1-8bf9-6974bec73cc7",
-      "widget": "",
-      "name": "Ramp"
-    },
-    "habit-tracker": {
-      "tool": "https://artifacts.dizzard.net/s/503c15ee-cd14-4fba-9f0a-7ae3b431bbfc",
-      "widget": "",
-      "name": "Visitors",
-      "origins": [
-        "https://dizzard.goatcounter.com"
-      ]
-    },
-    "groceries": {
-      "tool": "https://artifacts.dizzard.net/s/f227f313-bd0b-45ae-8ae8-af459a6281ba",
-      "widget": "",
-      "name": "List"
-    },
-    "sleep-log": {
-      "tool": "https://artifacts.dizzard.net/s/b7ecbf33-da21-4308-bca4-54bbc3b09fc9",
-      "widget": "",
-      "name": "House Chores"
-    },
-    "lisbon-trip": {
-      "tool": "https://artifacts.dizzard.net/s/4deda740-1f96-436a-b800-43dc896cff1c",
-      "widget": "",
-      "name": "Redliner"
-    },
-    "budget": {
-      "tool": "https://artifacts.dizzard.net/s/5c56a85e-059a-49d5-b1f5-111d951588ef",
-      "widget": "",
-      "name": "GIF Maker"
-    },
-    "pixel-editor": {
-      "tool": "https://artifacts.dizzard.net/s/afa83369-526b-40e6-8e53-9c9861541bbf",
-      "widget": "",
-      "name": "Meadow"
-    },
-    "spanish-flashcards": {
-      "tool": "https://artifacts.dizzard.net/s/62b2f3d8-c4c1-457e-abc1-ad24a75e7801",
-      "widget": "",
-      "name": "Diz Flow",
-      "origins": [
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com",
-        "https://raw.githubusercontent.com"
-      ]
-    },
-    "recipe-box": {
-      "tool": "https://artifacts.dizzard.net/s/783f25e6-a1bd-4c2f-a288-88a742f04f2d",
-      "widget": "",
-      "name": "Mileage"
-    },
-    "chess-puzzles": {
-      "tool": "https://artifacts.dizzard.net/s/3e788a7c-b4bf-49fd-944f-f12be7d43c90",
-      "widget": "",
-      "name": "Pixel Editor"
-    },
-    "focus-timer": {
-      "tool": "https://artifacts.dizzard.net/s/12b36077-3bb9-4f7c-b5f4-0e88cbe7f285",
-      "widget": "",
-      "name": "Pomodoro"
-    },
-    "password-generator": {
-      "tool": "https://artifacts.dizzard.net/s/1646e39c-be18-4a1c-984b-873bd61cbb33",
-      "widget": "",
-      "name": "Book Club",
-      "origins": [
-        "https://archive.org",
-        "https://covers.openlibrary.org",
-        "https://ia600404.us.archive.org",
-        "https://ia600505.us.archive.org",
-        "https://openlibrary.org"
-      ]
-    },
-    "mood-journal": {
-      "tool": "https://artifacts.dizzard.net/s/6b8a278a-7982-4c37-b407-896c6cf8ef1e",
-      "widget": "",
-      "name": "Laya",
-      "origins": [
-        "https://cdn.jsdelivr.net",
-        "https://huggingface.co",
-        "https://us.aws.cdn.hf.co"
-      ]
-    },
-    "invoices": {
-      "tool": "https://artifacts.dizzard.net/s/e28ce1ba-a97c-4479-9a40-29dfc8076d08",
-      "widget": "",
-      "name": "Photo Booth"
-    },
-    "guitar-chords": {
-      "tool": "https://artifacts.dizzard.net/s/3ec8aa97-337d-4d2b-9460-86fe65be5cf7",
-      "widget": "",
-      "name": "Draft Studio"
-    },
-    "plant-watering": {
-      "tool": "https://artifacts.dizzard.net/s/64178242-734b-4b05-a9a9-6006cbee4339",
-      "widget": "",
-      "name": "Snip & Stick"
-    },
-    "book-club": {
-      "tool": "https://artifacts.dizzard.net/s/721b1512-b689-4578-b9c5-0c0d90b38410",
-      "widget": "",
-      "name": "SCAD Bench",
-      "origins": [
-        "https://cdn.jsdelivr.net",
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com"
-      ]
-    },
-    "tip-splitter": {
-      "tool": "https://artifacts.dizzard.net/s/4018baca-9f97-4053-b29d-804ea8f99452",
-      "widget": "",
-      "name": "Road to Hāna"
-    }
-  }
-}
-</script>
-
-<script type="application/json" id="demo-state">
-{
-  "reading-list": {
-    "exhibit.reading-list.v1": {
-      "books": [
-        {
-          "id": "b1",
-          "title": "A Philosophy of Software Design",
-          "author": "John Ousterhout",
-          "pages": 190,
-          "read": 142,
-          "status": "reading",
-          "current": true,
-          "finishedAt": ""
-        },
-        {
-          "id": "b2",
-          "title": "The Design of Everyday Things",
-          "author": "Don Norman",
-          "pages": 368,
-          "read": 96,
-          "status": "reading",
-          "current": false,
-          "finishedAt": ""
-        },
-        {
-          "id": "b3",
-          "title": "Thinking in Systems",
-          "author": "Donella Meadows",
-          "pages": 240,
-          "read": 0,
-          "status": "queued",
-          "current": false,
-          "finishedAt": ""
-        },
-        {
-          "id": "b4",
-          "title": "The Soul of a New Machine",
-          "author": "Tracy Kidder",
-          "pages": 304,
-          "read": 304,
-          "status": "finished",
-          "current": false,
-          "finishedAt": "{{date:-96}}"
-        },
-        {
-          "id": "b5",
-          "title": "Seeing Like a State",
-          "author": "James C. Scott",
-          "pages": 445,
-          "read": 445,
-          "status": "finished",
-          "current": false,
-          "finishedAt": "{{date:-58}}"
-        },
-        {
-          "id": "b6",
-          "title": "Piranesi",
-          "author": "Susanna Clarke",
-          "pages": 272,
-          "read": 272,
-          "status": "finished",
-          "current": false,
-          "finishedAt": "{{date:-21}}"
-        }
-      ]
-    }
-  },
-  "run-tracker": {
-    "exhibit.run-tracker.v1": {
-      "runs": [
-        {
-          "id": "s1",
-          "date": "{{date:-46}}",
-          "km": 6.4,
-          "note": "Easy loop"
-        },
-        {
-          "id": "s2",
-          "date": "{{date:-42}}",
-          "km": 10.1,
-          "note": ""
-        },
-        {
-          "id": "s3",
-          "date": "{{date:-38}}",
-          "km": 5.0,
-          "note": "Recovery"
-        },
-        {
-          "id": "s4",
-          "date": "{{date:-33}}",
-          "km": 14.2,
-          "note": "Long run"
-        },
-        {
-          "id": "s5",
-          "date": "{{date:-27}}",
-          "km": 7.3,
-          "note": ""
-        },
-        {
-          "id": "s6",
-          "date": "{{date:-24}}",
-          "km": 5.6,
-          "note": "Track"
-        },
-        {
-          "id": "s7",
-          "date": "{{date:-20}}",
-          "km": 16.0,
-          "note": "Long run"
-        },
-        {
-          "id": "s8",
-          "date": "{{date:-17}}",
-          "km": 8.2,
-          "note": ""
-        },
-        {
-          "id": "s9",
-          "date": "{{date:-13}}",
-          "km": 6.1,
-          "note": "Hills"
-        },
-        {
-          "id": "s10",
-          "date": "{{date:-11}}",
-          "km": 18.4,
-          "note": "Long run"
-        },
-        {
-          "id": "s11",
-          "date": "{{date:-8}}",
-          "km": 5.4,
-          "note": "Shakeout"
-        },
-        {
-          "id": "s12",
-          "date": "{{date:-6}}",
-          "km": 9.7,
-          "note": "Tempo"
-        },
-        {
-          "id": "s13",
-          "date": "{{date:-4}}",
-          "km": 6.8,
-          "note": ""
-        },
-        {
-          "id": "s14",
-          "date": "{{date:-2}}",
-          "km": 21.1,
-          "note": "Half marathon"
-        },
-        {
-          "id": "s15",
-          "date": "{{date:-1}}",
-          "km": 5.2,
-          "note": "Legs felt heavy"
-        }
-      ]
-    }
-  },
-  "marathon-plan": {
-    "exhibit.marathon-plan.v1": {
-      "startDate": "{{monday:-4}}",
-      "done": {
-        "0-0": true,
-        "0-1": true,
-        "0-2": true,
-        "0-3": true,
-        "1-0": true,
-        "1-1": true,
-        "1-2": true,
-        "1-3": true,
-        "2-0": true,
-        "2-1": "skipped",
-        "2-2": true,
-        "2-3": true,
-        "3-0": true,
-        "3-1": true,
-        "3-2": true,
-        "3-3": true,
-        "4-0": true,
-        "4-1": true,
-        "4-2": true
-      }
-    }
-  }
-}
-</script>
-
-<script>
-(function () {
-  "use strict";
-
-  /* ── what hangs on the wall ─────────────────────────────────────────────
-     One line per card, in the order the wall fills: left to right, top row
-     first. The first ones are what shows under the name before anyone
-     scrolls, so the strongest widgets go there.
-
-       id       artifacts/<id>.html is the tool. With `widget`, the card wears
-                artifacts/widgets/<id>.html. A row under <id> in the embedded
-                demo state is what both start from.
-       name     the title on the card and on the sheet
-       mono     the monogram a card shows with no widget, or a failed one
-       hue      the monogram's tint
-       origins  the approved network allowlist. It becomes the policy for the
-                tool and for its widget, the same one for both.
-       fake     a placeholder until the real artifact arrives. Nothing is
-                fetched for it. The page draws `face` itself (see FACES), or
-                the monogram when there is no face, and opening it says it is
-                a placeholder.
-     ─────────────────────────────────────────────────────────────────────── */
-  var WALL = [
-    { id: "run-tracker",         name: "Top Links",       mono: "TL", hue: 140, widget: true,
-      origins: ["https://hacker-news.firebaseio.com"] },
-    { id: "ramp",                name: "Counter",         mono: "C",  hue: 262, widget: true },
-    { id: "reading-list",        name: "Bones",           mono: "B",  hue: 36, widget: true,
-      origins: ["https://cdnjs.cloudflare.com", "https://fonts.googleapis.com",
-                "https://fonts.gstatic.com"] },
-    { id: "pulse",               name: "Board",           mono: "B",  hue: 8, widget: true,
-      origins: ["https://api.open-meteo.com", "https://fonts.googleapis.com",
-                "https://fonts.gstatic.com"] },
-    { id: "marathon-plan",       name: "Pulse",           mono: "P",  hue: 320, widget: true },
-    { id: "field",               name: "Table Converter", mono: "TC", hue: 214, widget: true },
-    { id: "mortgage-calculator", name: "Double Feature",  mono: "DF", hue: 196, widget: true,
-      origins: ["https://en.wikipedia.org", "https://fonts.googleapis.com",
-                "https://fonts.gstatic.com", "https://thumb.wikimedia.org",
-                "https://upload.wikimedia.org", "https://www.wikidata.org"] },
-    { id: "board",               name: "Field",           mono: "F",  hue: 172 },
-    { id: "unit-converter",      name: "Ramp",            mono: "R",  hue: 128 },
-
-    /* No file in artifacts/ backs these. Each renders from its share and
-       nothing else, so clearing one leaves the monogram and a note. */
-    { id: "habit-tracker",       name: "Visitors",        mono: "V",  hue: 210, fake: true,
-      origins: ["https://dizzard.goatcounter.com"] },
-    { id: "groceries",           name: "List",            mono: "L",  hue: 150, fake: true },
-    { id: "sleep-log",           name: "House Chores",    mono: "HC", hue: 250, fake: true },
-    { id: "lisbon-trip",         name: "Redliner",        mono: "R",  hue: 18, fake: true },
-    { id: "budget",              name: "GIF Maker",       mono: "GM", hue: 95, fake: true },
-    { id: "pixel-editor",        name: "Meadow",          mono: "M",  hue: 330, fake: true },
-    { id: "spanish-flashcards",  name: "Diz Flow",        mono: "DF", hue: 48, fake: true,
-      origins: ["https://fonts.googleapis.com", "https://fonts.gstatic.com",
-                "https://raw.githubusercontent.com"] },
-    { id: "recipe-box",          name: "Mileage",         mono: "M",  hue: 24, fake: true },
-    { id: "chess-puzzles",       name: "Pixel Editor",    mono: "PE", hue: 200, fake: true },
-    { id: "focus-timer",         name: "Pomodoro",        mono: "P",  hue: 0, fake: true },
-    { id: "password-generator",  name: "Book Club",       mono: "BC", hue: 280, fake: true,
-      origins: ["https://archive.org", "https://covers.openlibrary.org",
-                "https://ia600404.us.archive.org", "https://ia600505.us.archive.org",
-                "https://openlibrary.org"] },
-    { id: "mood-journal",        name: "Laya",            mono: "L",  hue: 300, fake: true,
-      origins: ["https://cdn.jsdelivr.net", "https://huggingface.co",
-                "https://us.aws.cdn.hf.co"] },
-    { id: "invoices",            name: "Photo Booth",     mono: "PB", hue: 170, fake: true },
-    { id: "guitar-chords",       name: "Draft Studio",    mono: "DS", hue: 32, fake: true },
-    { id: "plant-watering",      name: "Snip & Stick",    mono: "SS", hue: 120, fake: true },
-    { id: "book-club",           name: "SCAD Bench",      mono: "SB", hue: 12, fake: true,
-      origins: ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com",
-                "https://fonts.gstatic.com"] },
-    { id: "tip-splitter",        name: "Road to Hāna",    mono: "RH", hue: 60, fake: true }
-  ];
-
-  /* How many cards the wall shows, per column count: whole rows, so no cell
-     is left empty. Cards past the count are not shown at that width. */
-  var PLAN = { 6: 24, 4: 24, 2: 12 };
-
-  /* How the bottom rows go out. A card's distance is counted in rows up from
-     the last row, so the dissolve lands on the wall's bottom edge whatever
-     the column count leaves there. Every card in a row goes together.
-     FRAY is how many rows it takes to go from full to gone, and LAST is how
-     much of the bottom row is left. */
-  var FRAY = 3;
-  var LAST = .22;
-
-  var WIDGET_W = 272;                            // the size widgets are written for
-  var DEADLINE = 6000;                           // silence past this sends a card back to its monogram
-  var STORE = "exhibit.wall.v1";                 // this visitor's rows, in this browser
-  /* ?nolive leaves every card on its monogram and the sheet empty, the same
-     as it does on index.html: the words and layout with no artifact running. */
-  var NOLIVE = /[?&]nolive\b/.test(location.search);
-  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ── the live library ───────────────────────────────────────────────────
-     The embedded shares say which cards render from a real Exhibit instance
-     rather than from files on this site. They live in the application/json
-     block above this script, and look like this:
-
-       { "origin": "https://exhibit.dizzard.net",
-         "shares": { "field": { "tool": "/s/<uuid>", "widget": "" } } }
-
-     `tool` renders when the card is opened, and the card's face renders from
-     that same URL with /widget on the end. So one share lights a card up in
-     both places. `widget` is for the exception, a tile that lives somewhere
-     else, and it wins wherever it is set. Either may be a bare path against
-     `origin` or a full URL, and with neither set the card renders from a
-     file on this site. The shares are data in the page, not a file beside it,
-     so nothing here reads or writes them at runtime.
-
-     What a share brings with it is the point: the sandbox, the CSP and the
-     storage all belong to the instance. So a share-backed card is read-only
-     from here. Its writes go to the instance's own API, not to the row this
-     page holds, which is why nothing below tries to redraw a card from one.
-     ─────────────────────────────────────────────────────────────────────── */
-  var SHARES = JSON.parse(document.getElementById("shares").textContent);
-  function shareUrl(v) {
-    v = String(v == null ? "" : v).trim();
-    if (!v) return "";
-    if (/^https?:\/\//i.test(v)) return v;
-    return String(SHARES.origin || "").replace(/\/+$/, "") +
-      (v.charAt(0) === "/" ? v : "/" + v);
-  }
-  function shareOf(id, kind) {
-    if (NOLIVE) return "";
-    var e = SHARES.shares && SHARES.shares[id];
-    if (!e) return "";
-    var tool = shareUrl(e.tool);
-    if (kind !== "widget") return tool;
-    // The tile is the tool's own URL with /widget on the end, unless this
-    // card names one of its own.
-    return shareUrl(e.widget) || (tool ? tool.replace(/\/+$/, "") + "/widget" : "");
-  }
-
-  /* What a card calls itself, and what its policy lets it reach. A configured
-     share knows both better than this file does: the name is the share
-     document's own title, and the origins are the allowlist the instance
-     built its CSP from. Neither can be read from here, because a share
-     answers with no Access-Control-Allow-Origin and a sandboxed frame's
-     document is closed to its parent, so the shares carry them and they are
-     embedded here with the rest. With none of that, the entry in WALL stands. */
-  function nameOf(a) {
-    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
-    return (e && e.name) || a.name;
-  }
-  function originsOf(a) {
-    var e = !NOLIVE && SHARES.shares && SHARES.shares[a.id];
-    /* A configured share speaks for itself, and an empty allowlist is an
-       answer: it means sandboxed. Falling back to WALL there would put a
-       borrowed origin count under an artifact that reaches nowhere, so the
-       list in this file only stands for a card with no share at all. */
-    if (e && shareOf(a.id, "tool")) return e.origins || [];
-    return a.origins || [];
-  }
-
-  var BY_ID = {};
-  WALL.forEach(function (a) { BY_ID[a.id] = a; });
-  function $(id) { return document.getElementById(id); }
-
-  var TEXT = {};
-  function loadText(path) {
-    return TEXT[path] || (TEXT[path] = fetch(path).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
-      return r.text();
-    }));
-  }
-
-  /* ── state ──────────────────────────────────────────────────────────────
-     A row is what the shim holds for one artifact: every value a string, the
-     way localStorage has it. Demo rows come from the embedded demo state with
-     their date tokens rolled forward to today, as Exhibit's seeder does. Once a visitor
-     writes, their row replaces the demo row for good, in this browser only.
-     ─────────────────────────────────────────────────────────────────────── */
-  function pad(n) { return ("0" + n).slice(-2); }
-  function rollDates(text) {
-    var now = new Date();
-    return text.replace(/\{\{(date|monday):(-?\d+)\}\}/g, function (m, unit, n) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (unit === "monday") d.setDate(d.getDate() - (d.getDay() + 6) % 7 + 7 * Number(n));
-      else d.setDate(d.getDate() + Number(n));
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-    });
-  }
-  function rowOf(obj) {
-    var bag = {};
-    Object.keys(obj || {}).forEach(function (k) {
-      bag[k] = typeof obj[k] === "string" ? obj[k] : JSON.stringify(obj[k]);
-    });
-    return bag;
-  }
-
-  var mine = {};
-  try {
-    var kept = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (kept && typeof kept === "object") mine = kept;
-  } catch (e) { /* private window or blocked storage: demo rows only */ }
-  function persist() {
-    try { localStorage.setItem(STORE, JSON.stringify(mine)); } catch (e) {}
-  }
-
-  var rows = {};
-  var seeded = Promise.resolve(document.getElementById("demo-state").textContent).then(function (t) {
-    return JSON.parse(rollDates(t));
-  }).catch(function () { return {}; }).then(function (demo) {
-    WALL.forEach(function (a) {
-      rows[a.id] = mine[a.id] && typeof mine[a.id] === "object" ? mine[a.id] : rowOf(demo[a.id]);
-    });
-  });
-
-  // Nothing mounts before the shares are known. A card that rendered its
-  // local file first and swapped to the instance a moment later would flash,
-  // and the swap would cost a second render of the same artifact. The shares
-  // are in the page now, so they are known the moment this runs and there is
-  // nothing left to wait for.
-  var told = Promise.resolve();
-
-  var ready = Promise.all([seeded, told]);
-
-  /* ── the render preamble ────────────────────────────────────────────────
-     Injected ahead of the document's first line, in none of the stored files.
-     The storage shim hands the row over synchronously and posts every write
-     back. A widget gets the same shim with the post cut out, so a tile's
-     setItem lives and dies inside the tile.
-     ─────────────────────────────────────────────────────────────────────── */
-  function shim(id, row, widget) {
-    var send = widget ? "" :
-      'parent.postMessage({x:"exhibit",id:' + JSON.stringify(id) + ',k:k,v:v},"*");';
-    return "<scr" + "ipt>(function(){var c=" + JSON.stringify(row).replace(/</g, "\\u003c") + ";" +
-      "function w(k,v){" + send + "}" +
-      "var s={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(c,k)?c[k]:null}," +
-      "setItem:function(k,v){k=String(k);c[k]=String(v);w(k,c[k])}," +
-      "removeItem:function(k){k=String(k);delete c[k];w(k,null)}," +
-      "clear:function(){Object.keys(c).forEach(function(k){delete c[k];w(k,null)})}," +
-      "key:function(i){return Object.keys(c)[i]||null}};" +
-      'Object.defineProperty(s,"length",{get:function(){return Object.keys(c).length}});' +
-      'try{Object.defineProperty(window,"localStorage",{value:s,configurable:true})}catch(e){}' +
-      "})();</scr" + "ipt>";
-  }
-
-  /* Shaped like Exhibit's buildCSP (internal/render/render.go): one allowlist,
-     appended to every directive an artifact can reach through. */
-  var DIRECTIVES = [
-    ["default-src", ["'none'"], false],
-    ["script-src", ["'unsafe-inline'", "'unsafe-eval'", "blob:", "data:"], true],
-    ["worker-src", ["blob:", "data:"], true],
-    ["style-src", ["'unsafe-inline'"], true],
-    ["img-src", ["data:"], true],
-    ["font-src", ["data:"], true],
-    ["media-src", ["blob:"], true],
-    ["connect-src", ["blob:", "data:"], true],
-    ["form-action", ["'self'"], true]
-  ];
-  function cspMeta(list) {
-    var p = DIRECTIVES.map(function (d) {
-      return d[0] + " " + d[1].concat(d[2] ? list : []).join(" ");
-    }).join("; ");
-    return '<meta http-equiv="Content-Security-Policy" content="' + p.replace(/"/g, "&quot;") + '">';
-  }
-
-  /* A document whose doctype is not first lands in quirks mode, so the
-     preamble goes in after the charset rather than on the front. */
-  function inject(body, head) {
-    var mark = '<meta charset="utf-8">';
-    var i = body.indexOf(mark);
-    return i < 0 ? head + body : body.slice(0, i + mark.length) + head + body.slice(i + mark.length);
-  }
-
-  /* A widget vouches for itself from inside its frame, because from out here
-     a blank tile and a healthy one fire the same load event. */
-  var WIDGET_BASE = "<style>html,body{margin:0;height:100%;background:transparent}" +
-    "body{font-family:system-ui,sans-serif}</style>";
-  var HEALTH = "<scr" + "ipt>(function(){var sent=false;" +
-    'function post(s){if(sent)return;sent=true;parent.postMessage({__avWidget:true,status:s},"*");}' +
-    'addEventListener("error",function(){post("error")});' +
-    'addEventListener("unhandledrejection",function(){post("error")});' +
-    'addEventListener("load",function(){requestAnimationFrame(function(){var b=document.body;' +
-    'post(b&&(b.children.length||(b.textContent||"").trim())?"ready":"error");});});' +
-    "})();</scr" + "ipt>";
-
-  /* ── cards ──────────────────────────────────────────────────────────────── */
-  var SHIELD = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 1.2 10 2.7v3.1c0 2.4-1.7 4.1-4 5-2.3-.9-4-2.6-4-5V2.7z"/></svg>';
-  var GLOBE = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.7"/><path d="M1.3 6h9.4M6 1.3c1.3 1.3 2 3 2 4.7s-.7 3.4-2 4.7c-1.3-1.3-2-3-2-4.7s.7-3.4 2-4.7z"/></svg>';
-  function posture(a) {
-    var n = originsOf(a).length;
-    return n ? GLOBE + "<span>" + n + (n === 1 ? " origin" : " origins") + "</span>"
-             : SHIELD + "<span>Sandboxed</span>";
-  }
-
-  /* A placeholder's face, drawn from its entry. No frame, no state, nothing
-     that can fail. */
-  function esc(t) {
-    return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
-  }
-  function pfLabel(t) { return '<div class="pf-lbl">' + esc(t) + "</div>"; }
-  function pfBig(f) {
-    return '<div class="pf-big"><b>' + esc(f.value) + "</b>" + (f.unit ? "<span>" + esc(f.unit) + "</span>" : "") + "</div>";
-  }
-  function pfSub(t) { return t ? '<div class="pf-sub">' + esc(t) + "</div>" : ""; }
-  var FACES = {
-    stat: function (f) { return pfLabel(f.label) + pfBig(f) + pfSub(f.sub); },
-    note: function (f) { return pfLabel(f.label) + pfBig(f) + '<div class="pf-note">' + esc(f.text) + "</div>"; },
-    bars: function (f) {
-      var lo = Math.min.apply(null, f.bars), hi = Math.max.apply(null, f.bars);
-      var base = lo - ((hi - lo) || 1) * 0.4;
-      return pfLabel(f.label) + pfBig(f) + '<div class="pf-bars">' + f.bars.map(function (v) {
-        return '<i style="height:' + Math.round((v - base) / (hi - base) * 100) + '%"></i>';
-      }).join("") + "</div>" + pfSub(f.sub);
-    },
-    meter: function (f) {
-      var pct = Math.max(0, Math.min(100, Number(f.pct) || 0));
-      return '<div class="pf-title">' + esc(f.title) + "</div>" + pfLabel(f.sub) +
-        '<div class="pf-meter"><span><i style="width:' + pct + '%"></i></span><b>' + pct + "%</b></div>" + pfSub(f.foot);
-    },
-    cells: function (f) {
-      var colors = f.colors || { "0": "#E8EAED", "1": "#23559e" };
-      return pfLabel(f.label) + pfBig(f) +
-        '<div class="pf-cells" style="grid-template-columns:repeat(' + f.cells.length + ',minmax(0,1fr))">' +
-        f.cells.split("").map(function (c) {
-          return '<i style="background:' + esc(colors[c] || "#E8EAED") + '"></i>';
-        }).join("") + "</div>" + pfSub(f.sub);
-    },
-    sprite: function (f) {
-      var px = f.rows.join(""), cells = "";
-      for (var i = 0; i < px.length; i++) {
-        var c = px.charAt(i);
-        cells += c === "." ? "<i></i>" : '<i style="background:' + esc(f.colors[c]) + '"></i>';
-      }
-      return '<div class="pf-split"><div class="pf-sprite">' + cells + '</div><div class="pf-side">' +
-        pfLabel(f.label) + pfBig(f) + pfSub(f.sub) + "</div></div>";
-    }
-  };
-  var FAKE_DOC = '<!doctype html><meta charset="utf-8"><style>html,body{height:100%;margin:0}' +
-    "body{display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#F6F7F4;color:#585F69;" +
-    "font:15px/1.5 system-ui,sans-serif;text-align:center}b{display:block;margin-bottom:4px;font-size:20px;color:#16181C}</style>" +
-    "<p><b>%s</b>A placeholder. The real artifact will render here.</p>";
-
-  var wall = $("wall");
-  // Each card is hung once it is seen, so with no motion to show (or no way
-  // to tell when it is seen) it is simply hung.
-  var HANGS = MOTION && "IntersectionObserver" in window;
-  var cards = WALL.map(function (a, n) {
-    var el = document.createElement("article");
-    el.className = HANGS ? "card pre" : "card";
-    el.dataset.art = a.id;
-    el.style.setProperty("--tile-hue", a.hue);
-    // Eleven steps of a stride that does not divide them: no two neighbours
-    // lean alike, and the wall never repeats a pattern you can spot.
-    el.style.setProperty("--tilt", ((((n * 7 + 3) % 11) - 5) / 5 * .7).toFixed(2) + "deg");
-    el.innerHTML =
-      '<div class="face"><div class="face-in"><div class="tile"><span class="mono"></span></div></div></div>' +
-      '<div class="plate"><a class="title" href="#' + a.id + '"></a><span class="posture">' + posture(a) + "</span></div>";
-    el.querySelector(".mono").textContent = a.mono;
-    el.querySelector(".title").textContent = nameOf(a);
-    if (a.face && FACES[a.face.kind]) {
-      el.querySelector(".face-in").insertAdjacentHTML("beforeend",
-        '<div class="pf">' + FACES[a.face.kind](a.face) + "</div>");
-      el.classList.add("has-face");
-    }
-    var slot = document.createElement("div");
-    slot.className = "slot";
-    slot.appendChild(el);
-    wall.appendChild(slot);
-    return el;
-  });
-  function cardOf(id) {
-    for (var i = 0; i < cards.length; i++) if (cards[i].dataset.art === id) return cards[i];
-    return null;
-  }
-
-  /* The frame a card wears, made once and kept. Replacing it would reload
-     the widget, and a reload is a flicker. */
-  function widgetFrame(card) {
-    var face = card.querySelector(".face-in");
-    var frame = face.querySelector("iframe");
-    if (!frame) {
-      frame = document.createElement("iframe");
-      frame.setAttribute("sandbox", "allow-scripts");
-      frame.setAttribute("tabindex", "-1");
-      frame.setAttribute("scrolling", "no");
-      frame.setAttribute("aria-hidden", "true");
-      face.appendChild(frame);
-      card.classList.add("has-frame");
-    }
-    card.classList.remove("failed");
-    frame.heard = false;
-    clearTimeout(frame.deadline);
-    return frame;
-  }
-
-  function renderWidget(card) {
-    if (NOLIVE) return;                          // the monogram the card is built with stands
-    var a = BY_ID[card.dataset.art];
-    ready.then(function () {
-      var live = shareOf(a.id, "widget");
-
-      // Nothing to wear. Said plainly because the panel can take a widget
-      // share away again, and the frame it leaves behind has to go with it.
-      if (!live && !a.widget) {
-        var gone = card.querySelector(".face iframe");
-        if (gone) {
-          gone.remove();
-          card.classList.remove("has-frame", "failed");
-        }
-        return;
-      }
-
-      /* A widget share renders from the instance: its policy, its storage,
-         its state. From out here a cross-origin frame cannot be looked into,
-         so the health report never arrives and the deadline would fail a tile
-         that is drawing perfectly. Its load event is all there is to go on. */
-      if (live) {
-        var f = widgetFrame(card);
-        f.addEventListener("load", function () { f.heard = true; }, { once: true });
-        f.removeAttribute("srcdoc");
-        f.src = live;
-        return;
-      }
-
-      return loadText("artifacts/widgets/" + a.id + ".html").then(function (text) {
-        var frame = widgetFrame(card);
-        frame.removeAttribute("src");
-        frame.srcdoc = inject(text, cspMeta(a.origins || []) + HEALTH + WIDGET_BASE +
-          shim(a.id, rows[a.id] || {}, true));
-        frame.deadline = setTimeout(function () {
-          if (!frame.heard) card.classList.add("failed");
-        }, DEADLINE);
-      }, function () {});                        // no widget file: the monogram stays
-    });
-  }
-
-  // A card nobody can see yet has not failed, so its clock starts on arrival.
-  var arrive = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      arrive.unobserve(en.target);
-      renderWidget(en.target.firstElementChild);
-    });
-  }, { rootMargin: "240px 0px" }) : null;
-  cards.forEach(function (c) { if (arrive) arrive.observe(c.parentNode); else renderWidget(c); });
-
-  /* The names and postures above are the ones in WALL, because a card is
-     built from the list first. Whatever a share knows better is written over
-     them right after. */
-  function relabel(card) {
-    var a = BY_ID[card.dataset.art];
-    card.querySelector(".title").textContent = nameOf(a);
-    card.querySelector(".posture").innerHTML = posture(a);
-  }
-  ready.then(function () { cards.forEach(relabel); });
-
-  /* ── layout ─────────────────────────────────────────────────────────────
-     Cards are shown or hidden when the column count changes. Nothing is ever
-     moved: moving an iframe reloads it, and hiding one does not.
-     ─────────────────────────────────────────────────────────────────────── */
-  var laidFor = 0;
-  function layout() {
-    var cols = parseInt(getComputedStyle(wall).getPropertyValue("--cols"), 10) || 2;
-    if (cols !== laidFor) {
-      laidFor = cols;
-      var shown = PLAN[cols] || PLAN[2];
-      cards.forEach(function (c, i) { c.hidden = c.parentNode.hidden = i >= shown; });
-    }
-
-    // The layout width, not the bounding box: a card mid-swing is wider than
-    // it is, and the widgets would scale to that.
-    var w = cards.length ? cards[0].offsetWidth : 0;
-    if (w) wall.style.setProperty("--s", (w / WIDGET_W).toFixed(4));
-
-    // Every card gets its own --fade. Read the whole grid first, then write,
-    // so one pass costs one reflow.
-    var lit = [];
-    for (var n = 0; n < cards.length; n++) if (!cards[n].hidden) lit.push(cards[n]);
-    if (!lit.length) return;
-
-    var step = (w || lit[0].offsetWidth) + (parseFloat(getComputedStyle(wall).columnGap) || 0);
-    var read = lit.map(function (c) {
-      return {
-        c: c,
-        mid: c.offsetTop + c.offsetHeight / 2,
-        band: c.offsetHeight * 0.6,
-        col: step ? Math.round(c.offsetLeft / step) : 0
-      };
-    });
-
-    // Rows, by where a card's middle falls. Cards are centred in their cells,
-    // so a shared row is a band one card tall, not one exact offsetTop.
-    var mids = [];
-    read.forEach(function (r) {
-      for (var i = 0; i < mids.length; i++) {
-        if (Math.abs(mids[i] - r.mid) < r.band) { r.row = i; return; }
-      }
-      r.row = mids.length;
-      mids.push(r.mid);
-    });
-    var rank = [];
-    mids.map(function (mid, i) { return i; })
-        .sort(function (a, b) { return mids[a] - mids[b]; })
-        .forEach(function (row, i) { rank[row] = i; });
-
-    // Counted up from the last row, so the bottom row is the one that is
-    // nearly gone. Anything more than FRAY rows up clamps back to whole on
-    // its own. Each card also learns which border it comes in from (--side)
-    // and how far in from that border it sits (edge), for the stagger.
-    var bottom = mids.length - 1;
-    var mid = (cols - 1) / 2;
-    read.forEach(function (r) {
-      var f = (bottom - rank[r.row] + 1 - (1 - LAST * FRAY)) / FRAY;
-      r.c.style.setProperty("--fade", (f > 1 ? 1 : f < 0 ? 0 : f).toFixed(3));
-      r.c.style.setProperty("--side", r.col < mid ? -1 : r.col > mid ? 1 : 0);
-      r.c.edge = Math.min(r.col, cols - 1 - r.col);
-    });
-  }
-  layout();
-  if ("ResizeObserver" in window) {
-    var ro = new ResizeObserver(function () { requestAnimationFrame(layout); });
-    ro.observe(wall);
-  } else {
-    addEventListener("resize", layout);
-  }
-
-  /* ── hanging the cards ──────────────────────────────────────────────────
-     A card is hung the first time it comes into view. The ones that come in
-     together (the top row on load, the next row as you scroll) come in from
-     the borders, outer columns first, a row after a row. The transition's delay is the stagger,
-     and it is taken off again once the card has landed, so pointing at it
-     later is quick.
-     ─────────────────────────────────────────────────────────────────────── */
-  var hang = HANGS ? new IntersectionObserver(function (entries) {
-    var batch = entries.filter(function (en) { return en.isIntersecting; })
-                       .map(function (en) { return en.target.firstElementChild; });
-    if (!batch.length) return;
-    var rects = batch.map(function (c) { return c.getBoundingClientRect(); });
-    var first = Math.min.apply(null, rects.map(function (r) { return r.top; }));
-    batch.forEach(function (c, i) {
-      var r = rects[i];
-      var row = Math.round((r.top - first) / (r.height + 12));
-      var d = Math.round(row * 140 + (c.edge || 0) * 90);
-      hang.unobserve(c.parentNode);
-      c.style.setProperty("--d", d + "ms");
-      c.classList.add("landing");
-      c.classList.remove("pre");
-      setTimeout(function () {
-        c.classList.remove("landing");
-        c.style.removeProperty("--d");
-      }, d + 1200);
-    });
-  }, { threshold: .15, rootMargin: "0px 0px -4% 0px" }) : null;
-  if (hang) cards.forEach(function (c) { hang.observe(c.parentNode); });
-
-  /* ── the torch ──────────────────────────────────────────────────────────
-     The wall sits back until you point at it. Move the pointer across it and
-     the cards near it catch some of the light too, most where it is, so the
-     wall reads like a dark gallery with one torch in it. Opacity only, which
-     is cheap; the card under the pointer still does its own lifting. The
-     distance is counted in card widths, so it scales with the wall.
-     ─────────────────────────────────────────────────────────────────────── */
-  if (matchMedia("(hover:hover)").matches) (function torch() {
-    var px = null, py = 0, queued = false;
-    function paint() {
-      queued = false;
-      var reach = 3.2;
-      var seen = cards.map(function (c) {
-        if (c.hidden) return null;
-        if (px === null || open) return 0;
-        var r = c.getBoundingClientRect();
-        var d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py) / c.offsetWidth;
-        var l = Math.max(0, 1 - d / reach);
-        return Math.round(l * l * 60) / 100;
-      });
-      cards.forEach(function (c, i) {
-        if (seen[i] === null || c._lit === seen[i]) return;
-        c._lit = seen[i];
-        c.style.setProperty("--lit", seen[i]);
-      });
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
-    addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      px = e.clientX; py = e.clientY;
-      queue();
-    }, { passive: true });
-    addEventListener("scroll", function () { if (px !== null) queue(); }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", function () { px = null; queue(); });
-  })();
-
-  /* ── the rattle ─────────────────────────────────────────────────────────
-     The hero script says when the frame has been struck. Every card on
-     screen answers, the nearest first and hardest, so the knock travels
-     down the wall the way it would along a real one. Off-screen cards are
-     left alone: nobody sees them, and each one restarts a style calc.
-     ─────────────────────────────────────────────────────────────────────── */
-  var nail = document.querySelector(".name .mark");
-  if (nail && MOTION) nail.addEventListener("knock", function () {
-    var m = nail.getBoundingClientRect();
-    var mx = m.left + m.width / 2, my = m.top + m.height / 2;
-    var hit = cards.filter(function (c) { return onScreen(c) && !c.classList.contains("pre"); });
-    var reads = hit.map(function (c) {
-      var r = c.getBoundingClientRect();
-      return Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my) / c.offsetWidth;
-    });
-    hit.forEach(function (c) { c.classList.remove("rattle"); });
-    void wall.offsetWidth;                       // one reflow so every restart takes
-    hit.forEach(function (c, i) {
-      var d = reads[i];
-      var wait = Math.round(220 + d * 80);
-      c.style.setProperty("--rd", wait + "ms");
-      c.style.setProperty("--amp", Math.max(.2, 1 - d * .1).toFixed(2));
-      c.classList.add("rattle");
-      clearTimeout(c.rattled);
-      c.rattled = setTimeout(function () {
-        c.classList.remove("rattle");
-        c.style.removeProperty("--amp");         // or the next hover swings this hard
-        c.style.removeProperty("--rd");
-      }, wait + 1400);
-    });
-  });
-
-  /* ── the sheet ──────────────────────────────────────────────────────────── */
-  var viewer = $("viewer");
-  var sheet = $("sheet");
-  var vFrame = $("v-frame");
-  var vTitle = $("v-title");
-  var vPosture = $("v-posture");
-  var vSize = $("v-size");
-  var vDl = $("v-dl");
-  var open = null;                               // { a, card, wrote, closing }
-
-  function onScreen(card) {
-    if (!card || card.hidden) return false;
-    var r = card.getBoundingClientRect();
-    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
-  }
-  // The transform that puts the sheet exactly over the card.
-  function overCard(card) {
-    var r0 = card.getBoundingClientRect();
-    var r1 = sheet.getBoundingClientRect();
-    return "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) " +
-      "scale(" + (r0.width / r1.width) + "," + (r0.height / r1.height) + ")";
-  }
-  function kb(text) {
-    return (new Blob([text]).size / 1024).toFixed(1) + " KB";
-  }
-
-  function openArt(id) {
-    var a = BY_ID[id];
-    if (!a || open) return;
-    var card = cardOf(id);
-    open = { a: a, card: card, wrote: false, closing: false };
-
-    vTitle.textContent = nameOf(a);
-    vPosture.innerHTML = posture(a);
-    vSize.textContent = "";
-    vDl.href = "artifacts/" + a.id + ".html";
-    vDl.setAttribute("download", a.id + ".html");
-    // There is no file on this site to download when the card runs from a
-    // share, and a share is not a file anyway.
-    vDl.hidden = !!a.fake || !!shareOf(a.id, "tool");
-    vFrame.title = nameOf(a) + ", running";
-
-    viewer.showModal();
-    history.replaceState(null, "", "#" + a.id);
-
-    var from = MOTION && onScreen(card) ? overCard(card) : null;
-    var flight = from
-      ? sheet.animate([{ transform: from }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.75,.2,1)" })
-      : sheet.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: MOTION ? 200 : 1 });
-    requestAnimationFrame(function () { viewer.classList.add("in"); });
-    flight.finished.then(function () {
-      if (open && open.a === a && !open.closing) viewer.classList.add("ready");
-    }, function () {});
-
-    mountSheet(a);
-  }
-
-  /* What goes in the sheet: the instance's own render when this card has a
-     tool share, the file in artifacts/ otherwise. Which one it is is a thing
-     the shares know. Kept apart from openArt so the sheet can be remounted
-     without the card closing and flying open again. */
-  function mountSheet(a) {
-    if (NOLIVE) return;                          // the sheet opens, the tool does not run
-    ready.then(function () {
-      if (!open || open.a !== a) return;
-      var live = shareOf(a.id, "tool");
-
-      if (live) {
-        vSize.textContent = "";                  // the bytes are the instance's to know
-        vFrame.removeAttribute("srcdoc");
-        vFrame.src = live;
-        return;
-      }
-      if (a.fake) {
-        vFrame.removeAttribute("src");
-        vFrame.srcdoc = FAKE_DOC.replace("%s", esc(a.name));
-        return;
-      }
-      return loadText("artifacts/" + a.id + ".html").then(function (text) {
-        if (!open || open.a !== a) return;
-        vSize.textContent = kb(text);
-        vFrame.removeAttribute("src");
-        vFrame.srcdoc = inject(text, cspMeta(a.origins || []) + shim(a.id, rows[a.id] || {}, false));
-      }, function (err) {
-        if (!open || open.a !== a) return;
-        vFrame.removeAttribute("src");
-        vFrame.srcdoc = '<p style="font:14px/1.5 system-ui,sans-serif;padding:24px;color:#585F69">' +
-          String(err.message).replace(/[&<>]/g, "") + "</p>";
-      });
-    });
-  }
-
-  function closeArt() {
-    if (!open || open.closing) return;
-    var o = open;
-    o.closing = true;
-    viewer.classList.remove("ready", "in");
-    var to = MOTION && onScreen(o.card) ? overCard(o.card) : null;
-    var flight = to
-      ? sheet.animate([{ transform: "none" }, { transform: to }], { duration: 320, delay: 60, easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards" })
-      : sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: MOTION ? 160 : 1, fill: "forwards" });
-
-    function done() {
-      viewer.close();
-      flight.cancel();
-      vFrame.removeAttribute("srcdoc");          // ends the tool, and any sound it was making
-      vFrame.src = "about:blank";                // a share arrives as a src, and only a navigation ends one
-      history.replaceState(null, "", location.pathname + location.search);
-      open = null;
-      if (!o.card) return;
-      o.card.querySelector(".title").focus({ preventScroll: true });
-      // Back in the library, the card renders again from the row as it now is.
-      if (o.wrote) {
-        renderWidget(o.card);
-        o.card.classList.add("fresh");
-        setTimeout(function () { o.card.classList.remove("fresh"); }, 1800);
-      }
-    }
-    flight.finished.then(done, done);
-  }
-
-  $("v-close").addEventListener("click", closeArt);
-  $("scrim").addEventListener("click", closeArt);
-  viewer.addEventListener("cancel", function (e) { e.preventDefault(); closeArt(); });
-
-  /* Every link to #<id> opens that artifact: the card titles, and the ones in
-     the words under the wall. */
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var id = link.getAttribute("href").slice(1);
-    if (!BY_ID[id]) return;
-    e.preventDefault();
-    openArt(id);
-  });
-
-  /* The one channel back: a message from the open tool's own frame, naming
-     its own id. Widgets report health on the other key. Anything else is
-     ignored. */
-  addEventListener("message", function (e) {
-    var d = e.data;
-    if (!d) return;
-    if (d.__avWidget === true) {
-      cards.forEach(function (c) {
-        var f = c.querySelector(".face iframe");
-        if (!f || f.contentWindow !== e.source) return;
-        f.heard = true;
-        clearTimeout(f.deadline);
-        c.classList.toggle("failed", d.status !== "ready");
-      });
-      return;
-    }
-    if (d.x !== "exhibit" || !open || e.source !== vFrame.contentWindow || d.id !== open.a.id) return;
-    var row = rows[open.a.id] || (rows[open.a.id] = {});
-    var was = Object.prototype.hasOwnProperty.call(row, d.k) ? row[d.k] : null;
-    var now = d.v === null ? null : String(d.v);
-    // Plenty of tools write their state back as they draw it. Only a change
-    // makes the row the visitor's, and only a change redraws the card.
-    if (was === now) return;
-    if (now === null) delete row[d.k];
-    else row[d.k] = now;
-    mine[open.a.id] = row;
-    persist();
-    open.wrote = true;
-  });
-
-  /* ── the pictures beside the words ─────────────────────────────────────
-     A picture plays while it is on screen and starts over by losing .play
-     and getting it back. Off screen, or with reduced motion, it holds its
-     last frame, which is what its plain styles draw.
-     A picture may set view.beforePlay, run before every start, and may call
-     view.skipTo(ms) to jump its loop to a moment and time the next start
-     from there.
-     ─────────────────────────────────────────────────────────────────────── */
-  owners();
-  balanceLead();
-  if (MOTION && "IntersectionObserver" in window) {
-    [].forEach.call(document.querySelectorAll(".view"), function (view) {
-      var every = (parseFloat(getComputedStyle(view).getPropertyValue("--loop")) || 8) * 1000;
-      var timer = 0;
-      function play() {
-        if (view.beforePlay) view.beforePlay();
-        view.classList.remove("play");
-        void view.offsetWidth;
-        view.classList.add("play");
-      }
-      function again(after) {
-        clearTimeout(timer);
-        timer = setTimeout(function () { play(); again(every); }, after);
-      }
-      view.skipTo = function (ms) {
-        if (!view.classList.contains("play")) return;
-        if (ms >= every) { play(); again(every); return; }
-        view.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = ms; });
-        again(every - ms);
-      };
-      new IntersectionObserver(function (entries) {
-        clearTimeout(timer);
-        if (entries[entries.length - 1].isIntersecting) {
-          play();
-          again(every);
-        } else {
-          view.classList.remove("play");
-        }
-      }, { threshold: 0.4 }).observe(view);
-    });
-  }
-
-  /* The intro's three columns take widths in proportion to their paragraphs'
-     lengths, so a longer paragraph gets a wider column instead of a taller one. */
-  function balanceLead() {
-    var box = document.querySelector(".lead > .pc");
-    if (!box) return;
-    var ps = box.querySelectorAll("p");
-    box.style.setProperty("--cols", [].map.call(ps, function (p) {
-      return "minmax(0," + p.textContent.trim().length + "fr)";
-    }).join(" "));
-  }
-
-  /* The owners picture. Before each pass it checks off an item or two on
-     every list, at a random moment while that list is showing, skipping rows
-     that arrive later. A click jumps to the moment the current owner starts
-     to leave, so a skip plays the same exit and entrance as an ordinary
-     change; a click on the last owner starts a fresh pass. */
-  function owners() {
-    var v = document.querySelector(".view.vo");
-    if (!v) return;
-    var P = parseFloat(v.dataset.p) * 1000, n = parseInt(v.dataset.n, 10);
-    v.beforePlay = function () {
-      [].forEach.call(v.querySelectorAll(".tcd"), function (card) {
-        [].forEach.call(card.querySelectorAll(".rnd"), function (e) { e.remove(); });
-        var rows = [].filter.call(card.querySelectorAll(".it"), function (r) {
-          return r.querySelector(".bx + span") && !r.classList.contains("late");
-        });
-        rows.sort(function () { return Math.random() - 0.5; });
-        var picks = Math.min(Math.random() < 0.35 ? 2 : 1, rows.length);
-        var t0 = parseFloat(card.dataset.t), p = parseFloat(card.dataset.p);
-        for (var i = 0; i < picks; i++) {
-          var t = t0 + 1 + Math.random() * (p - 2) + i * 0.6;
-          var b = document.createElement("b");
-          b.className = "rnd k";
-          b.style.setProperty("--in", "k-pop .3s " + t.toFixed(2) + "s var(--ease) both");
-          rows[i].querySelector(".bx").appendChild(b);
-          var u = document.createElement("u");
-          u.className = "rnd k";
-          u.style.setProperty("--in", "k-grow-x .35s " + (t + 0.15).toFixed(2) + "s var(--ease) both");
-          rows[i].querySelector(".bx + span").appendChild(u);
-        }
-      });
-    };
-    if (!MOTION) return;
-    v.addEventListener("click", function () {
-      var a = v.querySelector(".cd0").getAnimations()[0];
-      var j = Math.floor(((a ? a.currentTime : 0) + 320) / P) + 1;
-      if (v.skipTo) v.skipTo(j >= n ? Infinity : j * P - 300);
-    });
-  }
-
-  if (!NOLIVE && location.hash.length > 1 && BY_ID[location.hash.slice(1)]) {
-    ready.then(function () { openArt(location.hash.slice(1)); });
-  }
-})();
-</script>
-
-<script>
-/* ── hero mark knock ──────────────────────────────────────────────────────
-   Stolen from the 404 page (web/gallery/notfound.js in artifact_viewer),
-   kept as its own script the way the 404 keeps it as its own file: the
-   mark's one knock on load is pure CSS, and poking it knocks it again.
-   Restarting a CSS animation needs the animation removed, a reflow to
-   commit that, then the declaration handed back. A knock already in flight
-   is left alone, so sweeping the pointer across the mark doesn't stutter
-   it back to the start.
-   ─────────────────────────────────────────────────────────────────────── */
-(function () {
-  var mark = document.querySelector(".name .mark");
-  if (!mark) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var knocking = true; // the load-time knock is already running
-  mark.addEventListener("animationend", function () { knocking = false; });
-
-  function replay() {
-    if (knocking) return;
-    knocking = true;
-    mark.style.animation = "none";
-    void mark.getBoundingClientRect(); // reflow, so the restart takes
-    mark.style.animation = "";
-    mark.dispatchEvent(new Event("knock")); // the wall rattles, see "the rattle"
-  }
-
-  mark.addEventListener("click", replay);
-  mark.addEventListener("mouseenter", replay);
-})();
-</script>
+<script src="demo.js" defer></script>
+</html>

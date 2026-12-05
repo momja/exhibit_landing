@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit demo</title>
+<link rel="stylesheet" href="/demo/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/assets/phosphor/regular.css">
+<link rel="stylesheet" href="/demo/assets/gallery/tokens.css">
+<link rel="stylesheet" href="/demo/assets/gallery/components.css">
+<link rel="stylesheet" href="/demo/assets/gallery/index.css">
+<link rel="stylesheet" href="/demo/assets/gallery/static-demo.css">
+</head>
+<body>
+<div class="app-header-slot" data-controller="app-header"><header class="app-header" data-app-header>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="36.055 46.797 38.977 38.482" role="img" aria-label="Exhibit logo" class="logo" focusable="false">
+<rect style="fill:#f6efdc;stroke:#1f2a1c;stroke-width:1.5;stroke-linecap:round" width="37.476799" height="36.98209" x="36.80545" y="47.547268"/>
+<rect style="fill:#2f6fc4;stroke:#1f2a1c;stroke-width:1.99229;stroke-linecap:round;paint-order:stroke markers fill" width="12.447359" height="16.068565" x="61.341995" y="67.967896"/>
+<path style="fill:#d9432b;stroke:#1f2a1c;stroke-width:1.98523;stroke-linecap:round;paint-order:stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
+<rect style="fill:#f2b63c" width="23.057453" height="10.245288" x="37.318401" y="73.774017"/>
+</svg>
+
+  
+  <div id="gallery-search-region">
+  
+  
+  
+
+</div>
+  <span class="spacer"></span>
+  <div class="app-header-actions">
+    <button type="button" class="btn" aria-disabled="true" aria-label="Add artifact" title="Add artifact"><i class="ph ph-plus" aria-hidden="true"></i><span class="header-link-label">Add artifact</span></button><button type="button" class="btn btn-sec icon-btn" aria-disabled="true" aria-label="Settings" title="Settings"><i class="ph ph-user-circle" aria-hidden="true"></i></button>
+  </div>
+  
+</header></div>
+<div class="gallery-layout">
+<aside class="gallery-rail" data-controller="space-tabs">
+  <nav class="gallery-spaces" aria-label="Gallery spaces">
+    <ul>
+      <li><a href="/demo/" aria-current="page" data-gallery-space-link
+        hx-get="/demo/" hx-target="#gallery-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#gallery-shell:replace">
+        <i class="ph ph-star" aria-hidden="true"></i>
+        <span class="space-label">Starred</span>
+        
+      </a></li>
+      <li><a role="link" aria-disabled="true">
+        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+        <span class="space-label">Search</span>
+        
+      </a></li>
+      <li><a role="link" aria-disabled="true">
+        <i class="ph ph-share-network" aria-hidden="true"></i>
+        <span class="space-label">Shared</span>
+        <span class="space-count">0</span>
+      </a></li>
+      <li><a role="link" aria-disabled="true">
+        <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>
+        <span class="space-label">Activity</span>
+        
+      </a></li>
+    </ul>
+  </nav>
+  <div id="demo-gallery-rail-filters" class="gallery-rail-filters" hx-target:inherited="#demo-gallery-results" hx-swap:inherited="innerHTML" hx-sync:inherited="#demo-gallery:replace" hx-include:inherited="#demo-gallery-search [name=q]"></div>
+</aside>
+<main id="main-content">
+<h1 class="gallery-heading font-headline">Starred</h1>
+<div class="grid"><div class="card static-demo-card">
+  <div class="card-widget has-frame"><div class="card-widget-default grain" style="--tile-hue:290"><span class="card-widget-monogram">RL</span></div><iframe class="card-widget-frame" src="/demo/artifacts/reading-list/widget.html" sandbox="allow-scripts" loading="lazy" tabindex="-1" scrolling="no" title="Reading List widget"></iframe></div>
+  <div class="card-meta"><a class="card-title" title="Reading List" href="/demo/artifacts/reading-list/">Reading List</a><i class="ph ph-star card-star" role="img" aria-label="Starred"></i><span class="capability-cluster has-grants static-demo-capabilities" role="img" aria-label="Example network permission: https://openlibrary.org" title="Example network permission: https://openlibrary.org"><span class="capability-glyph"><i class="ph ph-globe"></i></span><span class="capability-count">1</span></span>
+    
+  </div>
+</div><div class="card static-demo-card">
+  <div class="card-widget has-frame"><div class="card-widget-default grain" style="--tile-hue:8"><span class="card-widget-monogram">TC</span></div><iframe class="card-widget-frame" src="/demo/artifacts/calculator/widget.html" sandbox="allow-scripts" loading="lazy" tabindex="-1" scrolling="no" title="Tip Calculator widget"></iframe></div>
+  <div class="card-meta"><a class="card-title" title="Tip Calculator" href="/demo/artifacts/calculator/">Tip Calculator</a><i class="ph ph-star card-star" role="img" aria-label="Starred"></i>
+    
+  </div>
+</div><div class="card static-demo-card">
+  <div class="card-widget has-frame"><div class="card-widget-default grain" style="--tile-hue:96"><span class="card-widget-monogram">RL</span></div><iframe class="card-widget-frame" src="/demo/artifacts/run-log/widget.html" sandbox="allow-scripts" loading="lazy" tabindex="-1" scrolling="no" title="Run Log widget"></iframe></div>
+  <div class="card-meta"><a class="card-title" title="Run Log" href="/demo/artifacts/run-log/">Run Log</a><i class="ph ph-star card-star" role="img" aria-label="Starred"></i><span class="capability-cluster has-grants static-demo-capabilities" role="img" aria-label="Example AI permission" title="Example AI permission"><span class="capability-glyph"><i class="ph ph-sparkle"></i></span></span>
+    
+  </div>
+</div></div>
+</main>
+</div>
+</body>
+</html>

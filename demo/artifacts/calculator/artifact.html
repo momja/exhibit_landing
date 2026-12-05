@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><script>(function(){
+const seed = null || {};
+function storage(initial) {
+  const values = new Map(Object.entries(initial));
+  return {get length(){return values.size}, key(i){return Array.from(values.keys())[i] ?? null}, getItem(k){k=String(k); return values.has(k) ? values.get(k) : null}, setItem(k,v){values.set(String(k),String(v))}, removeItem(k){values.delete(String(k))}, clear(){values.clear()}};
+}
+Object.defineProperty(window,'localStorage',{value:storage(seed)});
+Object.defineProperty(window,'sessionStorage',{value:storage({})});
+})();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tip Calculator</title>
+<style>
+  :root { font: 16px system-ui, sans-serif; color-scheme: light dark; }
+  body { max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: grid; gap: .3rem; margin-bottom: 1rem; }
+  input { font: inherit; padding: .6rem; }
+  output { font-size: 1.5rem; }
+</style>
+</head><body><h1>Tip Calculator</h1>
+<label>Bill amount <input id="bill" type="number" min="0" step=".01" value="40"/></label>
+<label>Tip percentage <input id="tip" type="number" min="0" value="20"/></label>
+<p>Total <output id="total" for="bill tip" aria-live="polite"></output></p>
+<script>
+  const bill = document.querySelector("#bill");
+  const tip = document.querySelector("#tip");
+  const total = document.querySelector("#total");
+  const currency = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+  function updateTotal() {
+    total.value = currency.format(Number(bill.value) * (1 + Number(tip.value) / 100));
+  }
+  bill.addEventListener("input", updateTotal);
+  tip.addEventListener("input", updateTotal);
+  updateTotal();
+</script>
+
+</body></html>
