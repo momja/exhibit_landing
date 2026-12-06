@@ -33,9 +33,17 @@ bin/server build --manifest examples/static-demo/manifest.json --output <staging
 
 Then replace the contents of `demo/` with `<staging>/demo` and publish in the
 same deployment. The manifest (`examples/static-demo/manifest.json`) sets
-`basePath: "/demo/"`, the title, and the three fixtures; every link inside the
-bundle is absolute, so publishing under another path means editing the manifest
-and rebuilding.
+`basePath: "/demo/"`, the title, and the three fixtures. The build writes that
+path into every link, which only works when the site sits at the domain root, so
+run the relativizer on the output before committing:
+
+```sh
+scripts/relativize-demo.py
+```
+
+It rewrites the bundle's links relative to each page, which makes demo/ work at
+any mount path — the domain root, or /<repo>/ on a project page. Re-run it
+whenever the bundle is rebuilt.
 
 What the host has to keep:
 
@@ -62,25 +70,15 @@ The demo is the bundle's business, not this page's: it carries its own header,
 sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat
 and the phone.
 
-## GitHub Pages
+## Hosting and paths
 
-GitHub Pages serves a project repository under `/<repo>/`, not at the domain
-root. The hero's iframe and the footer link are relative (`demo/`), so they
-land inside the site, but the bundle is generated with absolute `/demo/` links
-from the manifest's `basePath` — under `/<repo>/` those miss every file, and
-the frame shows Pages' 404.
+The site is path-agnostic. The hero's iframe and the footer link are relative
+(`demo/`), and the demo bundle's own links are relative too (see above), so the
+same files serve a domain root and a project page without a build step.
 
-`scripts/pages.sh` builds a Pages-ready `_site/` instead of rebuilding the
-bundle: it copies the site, rebases the bundle's links to `/<repo>/demo/`, and
-writes `.nojekyll` so Pages serves the files untouched.
-
-```sh
-scripts/pages.sh            # infers the repo name from the directory
-gh-pages -d _site           # or point Pages at the published branch yourself
-```
-
-The Fly deployment keeps the domain root, where the bundle's `/demo/` is
-already right; only the Pages copy is rebased. `_site/` is ignored by git.
+`.nojekyll` at the root tells GitHub Pages to publish the files as they are
+rather than running them through Jekyll. This repository's Pages site is
+`main` at `/`, published under `/<repo>/` on the `dizzard.net` domain.
 
 ## Palette and type
 
