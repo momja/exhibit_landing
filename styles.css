@@ -64,6 +64,10 @@
      own: .55 on paper, .4 on dusk. This is the texture, not a lookalike. */
   --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-opacity:.55;
+  /* What the page reads as once the grain is blended over the paper. The
+     canvas (scrollbar gutter, iOS overscroll and toolbar sampling) paints
+     the plain colour, so it has to match or it shows as a band. */
+  --canvas:#f5efe1;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -83,6 +87,7 @@
     --red:#f08670;
     --focus:#9db6d6;
     --grain-opacity:.4;
+    --canvas:#171c36;
     color-scheme:dark;
   }
 }
@@ -93,27 +98,33 @@ html{
   -webkit-text-size-adjust:100%;
   scrollbar-gutter:stable;
   scroll-behavior:smooth;
+  background-color:var(--canvas);
 }
 body{
   position:relative;
   margin:0;
   background-color:var(--paper);
-  /* Paper under a soft gallery light. The tooth is the app's grain, painted by
-     body::before below, so it can blend (overlay) instead of sitting flat. */
+  /* Paper under a soft gallery light. The glow covers the first screen and
+     scrolls with it: viewport-fixed backgrounds repaint unreliably on iOS and
+     leave a seam near the bottom of the screen. */
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%);
-  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:100% 100vh;
   color:var(--ink);
   font:400 1.0625rem/1.62 var(--sans);
   font-synthesis:none;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-/* The .grain layer from the app, one surface up: a fixed sheet of the shared
-   tile over the paper, below the page's content. Overlay blending is what gives
-   it tooth rather than a grey haze; at 160px the tile repeats without seams
-   (stitchTiles) and never needs to be re-encoded. */
+/* The .grain layer from the app, one surface up: a sheet of the shared tile
+   over the paper, below the page's content, covering the whole document rather
+   than the viewport — so the tooth scrolls with the paper, and no part of the
+   page depends on how a mobile browser repaints a fixed layer. Overlay blending
+   is what gives it tooth rather than a grey haze; at 160px the tile repeats
+   without seams (stitchTiles). The canvas behind it is --canvas, the average of
+   this blend, so the gutter and the browser's own chrome match the page. */
 body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:var(--grain-url);
   mix-blend-mode:overlay;
   opacity:var(--grain-opacity);
