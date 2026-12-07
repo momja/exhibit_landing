@@ -37,7 +37,7 @@ original intro is now "specifically". Everything else is verbatim.
 | **Host heading** | Or run your own |
 | **Host ¶** | Exhibit is open source, and you can host it yourself. |
 | **Host link** | Self-host it |
-| **Footer nav** | Demo · GitHub · Self-host · Privacy policy |
+| **Footer nav** | Demo · GitHub · Self-host · Privacy policy · Terms of Service |
 
 ## New text — rewrite these
 

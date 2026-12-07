@@ -9,7 +9,7 @@ styles.css   the site's type, palette, frame, plates, and vignettes
 demo.js      the mailing-list forms and the painting's scroll drift
 demo/        the published static demo, generated from the Exhibit repo
 fonts/       Exhibit's built Fraunces and Schibsted Grotesk, copied verbatim
-privacy.html, og-image.png, nginx.conf, Dockerfile, fly.toml
+privacy.html, terms.html, legal.css, og-image.png, nginx.conf, Dockerfile, fly.toml
 ```
 
 Nothing is built. Edit the files and serve the directory.
