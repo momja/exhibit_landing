@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy · Exhibit</title>
-<meta name="description" content="What Exhibit collects through this site, how it is used, and the choices you have.">
+<meta name="description" content="How the Exhibit website and hosted app handle your information, and the choices you have.">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 /* ── Exhibit, the privacy policy ────────────────────────────────────────────
    One column of reading on the same paper as the landing page, with the same
    tokens, type and footer. The policy's words live in the markup below. */
@@ -60,7 +69,7 @@ body{
     var(--paper-glow);
   background-size:180px 180px,900px 900px,auto,auto,100% 100%;
   color:var(--ink);
-  font:400 1.0625rem/1.68 Spectral,Iowan Old Style,Palatino,Georgia,serif;
+  font:400 1.0625rem/1.68 "Schibsted Grotesk",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
@@ -70,7 +79,7 @@ a{color:inherit}
 .top{max-width:1120px;width:100%;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 0}
 .home{
   display:inline-flex;align-items:center;gap:.22em;text-decoration:none;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 125,"wght" 850;
+  font:600 1em/1 "Fraunces",Georgia,serif;
   font-size:1.6rem;line-height:1;letter-spacing:-.03em;
 }
 .home .mark{height:.9em;width:auto;flex:none;filter:drop-shadow(1px 2px 3px rgba(22,24,28,.18))}
@@ -80,14 +89,14 @@ a{color:inherit}
   padding:clamp(40px,7vw,88px) clamp(16px,3.4vw,40px) clamp(56px,8vw,104px);
 }
 .policy h1{
-  margin:0;font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 125,"wght" 850;
+  margin:0;font:600 1em/1 "Fraunces",Georgia,serif;
   font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:.95;letter-spacing:-.03em;
 }
-.updated{margin:16px 0 0;font:500 .86rem/1.4 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-3)}
+.updated{margin:16px 0 0;font:500 .86rem/1.4 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink-3)}
 .updated strong{font-weight:600;color:var(--ink-2)}
 .policy h2{
   margin:clamp(36px,4.4vw,52px) 0 0;text-wrap:balance;
-  font-family:Archivo,Helvetica Neue,Arial,sans-serif;font-variation-settings:"wdth" 112,"wght" 780;
+  font:600 1em/1.1 "Fraunces",Georgia,serif;
   font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.1;letter-spacing:-.015em;
 }
 .policy p,.policy li{font-size:clamp(1.02rem,1.2vw,1.1rem);line-height:1.72;color:var(--ink-2)}
@@ -96,7 +105,7 @@ a{color:inherit}
 .policy ul{margin:14px 0 0;padding-left:1.2em}
 .policy li+li{margin-top:8px}
 .policy li::marker{color:var(--ink-3)}
-.policy strong{font-weight:500;color:var(--ink)}
+.policy strong{font-weight:650;color:var(--ink)}
 .policy p a,.policy li a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px;overflow-wrap:anywhere}
 .policy p a:hover,.policy li a:hover{color:var(--ink);text-decoration-color:var(--red)}
 
@@ -104,7 +113,7 @@ footer{border-top:1.5px solid var(--hair)}
 .foot{
   max-width:1120px;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 36px;
   display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;
-  font:500 .8rem/1.4 Archivo,Helvetica Neue,Arial,sans-serif;color:var(--ink-3);
+  font:500 .8rem/1.4 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink-3);
 }
 .foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair)}
 .foot a:hover{color:var(--ink);border-bottom-color:var(--red)}
@@ -128,52 +137,50 @@ footer{border-top:1.5px solid var(--hair)}
 
 <main class="policy">
   <h1>Privacy Policy</h1>
-  <p class="updated"><strong>Last updated:</strong> September 30, 2026</p>
+  <p class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time></p>
 
-  <p class="intro">This policy explains what Exhibit (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through <a href="https://tryexhibit.dizzard.net/">https://tryexhibit.dizzard.net/</a>, how it&rsquo;s used, and the choices you have. In short: we only collect your email address, we only use it to send you announcements about Exhibit, and we don&rsquo;t sell or share it.</p>
+  <p class="intro">Maxwell Omdal operates Exhibit from the United States. This policy covers the Exhibit website, interactive demo, mailing list, and hosted app at <a href="https://exhibit.dizzard.net">exhibit.dizzard.net</a>, including tools you open through share links. Independently hosted installations are governed by their operators’ privacy practices.</p>
 
-  <h2>What we collect</h2>
-  <p>If you sign up, we collect the <strong>email address</strong> you enter. That&rsquo;s the only personal information you give us &mdash; there are no accounts, payment details, or other forms on this site.</p>
-  <p><strong>Analytics.</strong> We may use analytics to understand how people find and use the site, such as which pages are visited, referring websites, and general browser, device, and country information. We use this information only in aggregate to improve the site. It isn&rsquo;t used to identify you, isn&rsquo;t linked to your email address, and isn&rsquo;t used for advertising. If we add analytics that use cookies or similar tracking, we&rsquo;ll update this policy and ask for your consent where the law requires it.</p>
-  <p><strong>Server logs.</strong> This site is hosted on <a href="https://fly.io">Fly.io</a>. Like most web hosts, Fly.io may automatically record standard technical information when you visit, such as your IP address, browser type, and the pages requested. This information is used only to operate, secure, and troubleshoot the site, and isn&rsquo;t linked to your email address.</p>
+  <h2>Accounts and library content</h2>
+  <p><a href="https://clerk.com/legal/privacy">Clerk</a> handles sign-in, verification, and account sessions. Depending on how you sign in, Clerk may process your email address, profile information, and information from your chosen sign-in provider. Exhibit stores an account identifier and, when available, your verified primary email. If someone shares a tool with you by email, Exhibit uses Clerk to look up the address.</p>
+  <p>We store tools you create or import, including their code, files, source URLs, and library details such as titles, tags, and collections. Exhibit syncs data that tools save to browser local storage so you can use it across devices. Earlier versions may include snapshots of saved tool data. We also store AI conversations and records of service usage. We use this information to provide your library, run and sync tools, support sharing and AI features, and manage usage limits.</p>
+  <p>We do not sell personal information or use it for targeted advertising. We limit human access to private tools and conversations to support you request, investigation of security or abuse, and legal obligations.</p>
 
-  <h2>How we use it</h2>
-  <p>We use your email address only to send you announcements about Exhibit, such as launch news, major releases, and important updates. We won&rsquo;t use it for anything else, and we won&rsquo;t send you marketing from anyone else.</p>
+  <h2>AI features and providers</h2>
+  <p>When you use an AI feature, Exhibit sends information needed for the request to an AI provider. Depending on the task, this can include your prompt, attachments, conversation history, tool code, saved tool data, or results returned by an external service. Exhibit saves conversations, including AI replies and tool results, so you can return to them. We do not use your private tools or AI conversations to train our own models.</p>
+  <p>Hosted AI requests can be sent through <a href="https://openrouter.ai/privacy/">OpenRouter</a> to the provider that runs the model. Exhibit allows Safety Retention for hosted AI requests. Under OpenRouter’s <a href="https://openrouter.ai/blog/introducing-safety-retention/">Safety Retention policy</a>, OpenRouter or the model provider may keep prompts and responses to detect, investigate, and prevent abuse. Content retained under that policy is excluded from model training. Retention can vary by endpoint, and zero data retention is unavailable for some requests. Deleting an Exhibit conversation or account does not delete copies independently retained by an AI provider.</p>
 
-  <h2>How it&rsquo;s stored</h2>
-  <p>When you sign up, your email address is sent through a <a href="https://www.cloudflare.com">Cloudflare</a> Worker, which passes it on to our mailing list. Cloudflare keeps a short-term log of these requests, which may include your email address, your IP address, and standard request information such as the time and browser type. We use these logs only to troubleshoot problems and prevent abuse, and they&rsquo;re deleted automatically after a limited period set by Cloudflare. The Worker also briefly keeps your IP address in temporary memory to limit repeated sign-up attempts. You can read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&rsquo;s privacy policy</a> for details.</p>
-  <p>Email addresses are stored with <a href="https://resend.com">Resend</a>, the service we use to manage our mailing list and send emails. Resend processes your address on our behalf and only to deliver our emails. You can read <a href="https://resend.com/legal/privacy-policy">Resend&rsquo;s privacy policy</a> for details on how they handle data.</p>
+  <h2>Sharing tools and connecting services</h2>
+  <p>Your library is private by default. Publishing a tool through a public share link lets anyone who obtains the link, including us, view the tool, its source and assets, and its current saved data. That can include data the tool saved from a connected service. If you share with specific people, the sharing mode determines whether they use their own tool data or can see and update yours. People may keep copies, and services that generate link previews may keep cached titles and images after a link is revoked.</p>
+  <p>When you authorize an API connection, Exhibit processes the credentials needed to make requests and may temporarily cache responses. The external service receives the information sent with those requests. Exhibit stores saved credentials encrypted. Disconnecting a service stops future use of that connection. Data already saved in a tool or sent elsewhere can remain. If you authorize an external agent to connect to Exhibit, it can access your library within the granted permissions until you revoke access.</p>
+  <p>Tools may also make their own network requests and, where permitted, use browser features such as your microphone, camera, location, or clipboard. External services can receive your IP address and information a tool sends them. Check the tool’s permissions and the external service’s privacy practices before allowing access.</p>
 
-  <h2>Sharing</h2>
-  <p>We do not sell, rent, trade, or share your email address with anyone. The only exceptions are:</p>
-  <ul>
-    <li><strong>Cloudflare</strong>, which passes your sign-up to our mailing list, described above.</li>
-    <li><strong>Resend</strong>, as our email provider, described above.</li>
-    <li><strong>Fly.io</strong>, which hosts the site and may process standard server logs, described above. You can read <a href="https://fly.io/legal/privacy-policy">Fly.io&rsquo;s privacy policy</a> for details.</li>
-    <li><strong>If required by law</strong>, such as a valid legal request from authorities.</li>
-  </ul>
+  <h2>Mailing list</h2>
+  <p>If you ask for Exhibit updates, a <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> Worker processes your email address and temporarily uses your IP address to limit repeated signup attempts. <a href="https://resend.com/legal/privacy-policy">Resend</a> sends the confirmation email and adds you to the mailing list after you confirm. We use the list only to send Exhibit announcements, such as launch and release news. Resend also processes email delivery information, such as sent messages and bounces. Where enabled for the sending domain, Resend can record whether you open a message or click a link.</p>
+  <p>You can withdraw your consent using the unsubscribe link in the emails or by contacting us. Unsubscribing removes your address from the mailing list. Email delivery and request logs can remain until they expire. Deleting an app account and unsubscribing from the mailing list are separate actions.</p>
 
-  <h2>How long we keep it</h2>
-  <p>We keep your email address until you unsubscribe or ask us to delete it. After that, it&rsquo;s removed from our list. Copies in Cloudflare&rsquo;s short-term request logs, described above, are deleted automatically when those logs expire.</p>
+  <h2>Cookies, browser storage, and logs</h2>
+  <p>Exhibit and Clerk use cookies and browser storage to support sign-in, security, preferences, and tool features. A tool’s session storage is temporary. Blocking storage can affect sign-in and tool behavior. Clerk also records authentication events such as sign-ins and account creation. Exhibit has no separate analytics or advertising trackers on its website or in the hosted app.</p>
+  <p><a href="https://fly.io/legal/privacy-policy/">Fly.io</a> hosts the website and app. Our systems and hosting services may process IP addresses, browser information, requested pages, timestamps, errors, and session or security events to operate, troubleshoot, and protect Exhibit. We process messages and information you send when you contact us. The hosted app stores data in the United States. Service providers may process information in other countries where they operate.</p>
 
-  <h2>Your choices and rights</h2>
-  <ul>
-    <li><strong>Unsubscribe:</strong> Every email includes an unsubscribe link. You can also email us to be removed.</li>
-    <li><strong>Access or deletion:</strong> You can ask us what we have about you or ask us to delete it by emailing <a href="mailto:me@maxomdal.com">me@maxomdal.com</a>. We&rsquo;ll respond within 30 days.</li>
-  </ul>
-  <p>Depending on where you live (for example, the EU/UK under GDPR or California under the CCPA), you may have additional rights, such as the right to correct your data or to complain to a data protection authority. We process your email address based on your consent, which you can withdraw at any time by unsubscribing.</p>
+  <h2>Retention and deletion</h2>
+  <p>We keep account and library data to provide your account and library. You can delete individual tools or close your account. Backups, legal requirements, and security needs can affect when retained copies are removed. Editing a tool or changing its saved data can leave earlier versions in your library.</p>
+  <p>You can delete your hosted account in Settings. This removes your account and library from active use, revokes access, and starts removal of stored files and the Clerk account. A limited deletion record prevents old sessions from restoring access. Some usage records can remain for accounting and abuse prevention. <a href="https://fly.io/volumes/">Fly.io takes daily snapshots</a> of the hosted app’s storage and retains them for five days under the default policy. Deleted data can remain in those snapshots until they expire. Deleting your Exhibit account does not delete your account at a separate sign-in provider.</p>
+
+  <h2>Your privacy choices and rights</h2>
+  <p>You can control what you submit, share, or connect. Use the app’s export and account controls to download or delete your work. Depending on where you live, you may be entitled to access, correct, or delete personal information, get a portable copy, restrict or object to certain uses, withdraw consent, or complain to your local data protection authority.</p>
+  <p>Where applicable, we process information to provide the services you request, for our legitimate interests in operating and securing Exhibit, to meet legal obligations, and with your consent for optional activities such as the mailing list. We may disclose information when legally required or to protect people and the service.</p>
 
   <h2>Children</h2>
-  <p>This site isn&rsquo;t directed at children under 13 (or under 16 in the EU), and we don&rsquo;t knowingly collect their email addresses. If you believe a child has signed up, contact us and we&rsquo;ll delete it.</p>
+  <p>Hosted Exhibit accounts are for people aged 18 or older. If you believe someone under 18 has created an account, please contact us.</p>
+  <p>The mailing list is intended for people aged 13 or older, or 16 or older in the EU. If you believe a younger child signed up, email us so we can delete the address.</p>
 
   <h2>Security</h2>
-  <p>We rely on Resend&rsquo;s security practices to protect stored addresses and limit access to our mailing list to the people who run Exhibit. No system is perfectly secure, but we keep what we collect to the minimum.</p>
+  <p>We use encrypted connections, access controls, and separate origins for the app and tool rendering. Exhibit processes the data it needs to deliver features such as syncing and AI.</p>
 
-  <h2>Changes to this policy</h2>
-  <p>If we change this policy, we&rsquo;ll update the date at the top. If a change affects how we use your email address, we&rsquo;ll let you know by email before it takes effect.</p>
-
-  <h2>Contact</h2>
-  <p>Questions? Email <a href="mailto:me@maxomdal.com">me@maxomdal.com</a>.</p>
+  <h2>Changes and contact</h2>
+  <p>We will update this page when our practices change. For material changes, we will provide notice through the website, the app, or email as appropriate. If a change affects how we use your mailing list email address, we will let you know by email before it takes effect.</p>
+  <p>For privacy questions or requests, email <a href="mailto:me@maxomdal.com">me@maxomdal.com</a>. We may need to verify that a request relates to you before acting on it. We respond to mailing list access or deletion requests within 30 days.</p>
 </main>
 
 <footer>
