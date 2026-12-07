@@ -6,22 +6,10 @@
 <title>Privacy Policy · Exhibit</title>
 <meta name="description" content="How the Exhibit website and hosted app handle your information, and the choices you have.">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fraunces";
-  src: url("fonts/fraunces-600.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
 /* ── Exhibit, the privacy policy ────────────────────────────────────────────
-   One column of reading on the same paper as the landing page, with the same
-   tokens, type and footer. The policy's words live in the markup below. */
+   A single reading column using the landing site’s fonts. */
 
 :root{
   --wall:#E2E4DE;
@@ -79,7 +67,7 @@ a{color:inherit}
 .top{max-width:1120px;width:100%;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 0}
 .home{
   display:inline-flex;align-items:center;gap:.22em;text-decoration:none;
-  font:600 1em/1 "Fraunces",Georgia,serif;
+  font:600 1em/1 "Fraunces",Georgia,serif;font-synthesis:none;
   font-size:1.6rem;line-height:1;letter-spacing:-.03em;
 }
 .home .mark{height:.9em;width:auto;flex:none;filter:drop-shadow(1px 2px 3px rgba(22,24,28,.18))}
@@ -89,25 +77,20 @@ a{color:inherit}
   padding:clamp(40px,7vw,88px) clamp(16px,3.4vw,40px) clamp(56px,8vw,104px);
 }
 .policy h1{
-  margin:0;font:600 1em/1 "Fraunces",Georgia,serif;
+  margin:0;font:600 1em/1 "Fraunces",Georgia,serif;font-synthesis:none;
   font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:.95;letter-spacing:-.03em;
 }
 .updated{margin:16px 0 0;font:500 .86rem/1.4 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink-3)}
-.updated strong{font-weight:600;color:var(--ink-2)}
 .policy h2{
   margin:clamp(36px,4.4vw,52px) 0 0;text-wrap:balance;
-  font:600 1em/1.1 "Fraunces",Georgia,serif;
+  font:600 1em/1.1 "Fraunces",Georgia,serif;font-synthesis:none;
   font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.1;letter-spacing:-.015em;
 }
-.policy p,.policy li{font-size:clamp(1.02rem,1.2vw,1.1rem);line-height:1.72;color:var(--ink-2)}
+.policy p{font-size:clamp(1.02rem,1.2vw,1.1rem);line-height:1.72;color:var(--ink-2)}
 .policy p{margin:14px 0 0}
 .policy .intro{margin-top:clamp(24px,3vw,36px);font-size:clamp(1.1rem,1.4vw,1.22rem);color:var(--ink)}
-.policy ul{margin:14px 0 0;padding-left:1.2em}
-.policy li+li{margin-top:8px}
-.policy li::marker{color:var(--ink-3)}
-.policy strong{font-weight:650;color:var(--ink)}
-.policy p a,.policy li a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px;overflow-wrap:anywhere}
-.policy p a:hover,.policy li a:hover{color:var(--ink);text-decoration-color:var(--red)}
+.policy p a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px;overflow-wrap:anywhere}
+.policy p a:hover{color:var(--ink);text-decoration-color:var(--red)}
 
 footer{border-top:1.5px solid var(--hair)}
 .foot{
@@ -144,28 +127,29 @@ footer{border-top:1.5px solid var(--hair)}
   <h2>Accounts and library content</h2>
   <p><a href="https://clerk.com/legal/privacy">Clerk</a> handles sign-in, verification, and account sessions. Depending on how you sign in, Clerk may process your email address, profile information, and information from your chosen sign-in provider. Exhibit stores an account identifier and, when available, your verified primary email. If someone shares a tool with you by email, Exhibit uses Clerk to look up the address.</p>
   <p>We store tools you create or import, including their code, files, source URLs, and library details such as titles, tags, and collections. Exhibit syncs data that tools save to browser local storage so you can use it across devices. Earlier versions may include snapshots of saved tool data. We also store AI conversations and records of service usage. We use this information to provide your library, run and sync tools, support sharing and AI features, and manage usage limits.</p>
-  <p>We do not sell personal information or use it for targeted advertising. We limit human access to private tools and conversations to support you request, investigation of security or abuse, and legal obligations.</p>
+  <p>We do not sell personal information or use it for targeted advertising. We limit human access to private tools and conversations to providing support you ask for, investigating security or abuse, and meeting legal obligations.</p>
 
   <h2>AI features and providers</h2>
   <p>When you use an AI feature, Exhibit sends information needed for the request to an AI provider. Depending on the task, this can include your prompt, attachments, conversation history, tool code, saved tool data, or results returned by an external service. Exhibit saves conversations, including AI replies and tool results, so you can return to them. We do not use your private tools or AI conversations to train our own models.</p>
-  <p>Hosted AI requests can be sent through <a href="https://openrouter.ai/privacy/">OpenRouter</a> to the provider that runs the model. Exhibit allows Safety Retention for hosted AI requests. Under OpenRouter’s <a href="https://openrouter.ai/blog/introducing-safety-retention/">Safety Retention policy</a>, OpenRouter or the model provider may keep prompts and responses to detect, investigate, and prevent abuse. Content retained under that policy is excluded from model training. Retention can vary by endpoint, and zero data retention is unavailable for some requests. Deleting an Exhibit conversation or account does not delete copies independently retained by an AI provider.</p>
+  <p>Hosted AI requests can be sent through <a href="https://openrouter.ai/privacy/">OpenRouter</a> to the provider that runs the model. Exhibit allows Safety Retention for hosted AI requests. <a href="https://openrouter.ai/blog/introducing-safety-retention/">OpenRouter describes Safety Retention</a> as allowing it or the model provider to keep prompts and responses to detect, investigate, and prevent abuse, with no use for model training under that tier. For other requests, retention and training depend on the endpoint, provider terms, and routing settings. An AI request may also be processed by a safety screening model if that feature is enabled. If you connect your own AI provider, it handles your requests under its own terms. Copies independently retained by a provider follow that provider’s deletion practices.</p>
 
   <h2>Sharing tools and connecting services</h2>
-  <p>Your library is private by default. Publishing a tool through a public share link lets anyone who obtains the link, including us, view the tool, its source and assets, and its current saved data. That can include data the tool saved from a connected service. If you share with specific people, the sharing mode determines whether they use their own tool data or can see and update yours. People may keep copies, and services that generate link previews may keep cached titles and images after a link is revoked.</p>
-  <p>When you authorize an API connection, Exhibit processes the credentials needed to make requests and may temporarily cache responses. The external service receives the information sent with those requests. Exhibit stores saved credentials encrypted. Disconnecting a service stops future use of that connection. Data already saved in a tool or sent elsewhere can remain. If you authorize an external agent to connect to Exhibit, it can access your library within the granted permissions until you revoke access.</p>
+  <p>Your library is private by default. Publishing a tool through a public share link lets anyone who obtains the link, including us, view the tool, its source and assets, and its current saved data. That can include data the tool saved from a connected service. If you share with specific people, the sharing mode determines whether they use their own tool data or can see and update yours. A share link can generate a preview with the tool’s title and an image. Exhibit may temporarily cache generated previews. Recipients and services that open your link may keep copies or cached previews after you revoke it.</p>
+  <p>When you authorize an API connection, Exhibit processes the credentials needed to make requests and may temporarily cache responses. The external service receives the information sent with those requests. Exhibit encrypts credentials it stores. If a connection uses a managed integration service, that service may handle the credentials and, for connections that forward traffic through it, the requests and responses. Disconnecting a service stops future use of that connection. Data already saved in a tool or sent elsewhere can remain. If you authorize an external agent to connect to Exhibit, it can access your library within the granted permissions until you revoke access.</p>
   <p>Tools may also make their own network requests and, where permitted, use browser features such as your microphone, camera, location, or clipboard. External services can receive your IP address and information a tool sends them. Check the tool’s permissions and the external service’s privacy practices before allowing access.</p>
 
   <h2>Mailing list</h2>
-  <p>If you ask for Exhibit updates, a <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> Worker processes your email address and temporarily uses your IP address to limit repeated signup attempts. <a href="https://resend.com/legal/privacy-policy">Resend</a> sends the confirmation email and adds you to the mailing list after you confirm. We use the list only to send Exhibit announcements, such as launch and release news. Resend also processes email delivery information, such as sent messages and bounces. Where enabled for the sending domain, Resend can record whether you open a message or click a link.</p>
+  <p>If you ask for Exhibit updates, a <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> Worker processes your email address and temporarily uses your IP address to limit repeated signup attempts. <a href="https://resend.com/legal/privacy-policy">Resend</a> sends the confirmation email. After you confirm, we add your address to our mailing list in Resend. We use the list only to send Exhibit announcements, such as launch and release news. Resend also processes email delivery information, such as sent messages and bounces. Where enabled for the sending domain, Resend can record whether you open a message or click a link.</p>
   <p>You can withdraw your consent using the unsubscribe link in the emails or by contacting us. Unsubscribing removes your address from the mailing list. Email delivery and request logs can remain until they expire. Deleting an app account and unsubscribing from the mailing list are separate actions.</p>
 
   <h2>Cookies, browser storage, and logs</h2>
-  <p>Exhibit and Clerk use cookies and browser storage to support sign-in, security, preferences, and tool features. A tool’s session storage is temporary. Blocking storage can affect sign-in and tool behavior. Clerk also records authentication events such as sign-ins and account creation. Exhibit has no separate analytics or advertising trackers on its website or in the hosted app.</p>
-  <p><a href="https://fly.io/legal/privacy-policy/">Fly.io</a> hosts the website and app. Our systems and hosting services may process IP addresses, browser information, requested pages, timestamps, errors, and session or security events to operate, troubleshoot, and protect Exhibit. We process messages and information you send when you contact us. The hosted app stores data in the United States. Service providers may process information in other countries where they operate.</p>
+  <p>The interactive demo runs in your browser with sample data. Inputs you enter in the demo stay in that browser session. Requests to load the demo are handled like other website requests.</p>
+  <p>Exhibit and Clerk use cookies and browser storage to support sign-in, security, preferences, and tool features. A tool’s session storage is temporary. Blocking storage can affect sign-in and tool behavior. Clerk also records authentication events such as sign-ins and account creation. Exhibit does not run its own website or product analytics, session replay, or advertising trackers.</p>
+  <p><a href="https://fly.io/legal/privacy-policy/">Fly.io</a> hosts the website and app. Our systems and hosting services may process IP addresses, browser information, requested pages, timestamps, errors, and session or security events to operate, troubleshoot, and protect Exhibit. We process messages and information you send when you contact us. The hosted app’s primary database is on a Fly.io volume in the United States. Service providers may process information in other countries where they operate.</p>
 
   <h2>Retention and deletion</h2>
   <p>We keep account and library data to provide your account and library. You can delete individual tools or close your account. Backups, legal requirements, and security needs can affect when retained copies are removed. Editing a tool or changing its saved data can leave earlier versions in your library.</p>
-  <p>You can delete your hosted account in Settings. This removes your account and library from active use, revokes access, and starts removal of stored files and the Clerk account. A limited deletion record prevents old sessions from restoring access. Some usage records can remain for accounting and abuse prevention. <a href="https://fly.io/volumes/">Fly.io takes daily snapshots</a> of the hosted app’s storage and retains them for five days under the default policy. Deleted data can remain in those snapshots until they expire. Deleting your Exhibit account does not delete your account at a separate sign-in provider.</p>
+  <p>You can delete your hosted account in Settings. This removes your account and library from active use, revokes access, and starts removal of stored files and the Clerk account. A limited deletion record prevents old sessions from restoring access. Some usage records can remain for accounting and abuse prevention. <a href="https://fly.io/volumes/">Fly.io takes daily snapshots</a> of the hosted app’s volume and retains them for five days. Deleted data can remain in those snapshots until they expire. Deleting your Exhibit account does not delete your account at a separate sign-in provider.</p>
 
   <h2>Your privacy choices and rights</h2>
   <p>You can control what you submit, share, or connect. Use the app’s export and account controls to download or delete your work. Depending on where you live, you may be entitled to access, correct, or delete personal information, get a portable copy, restrict or object to certain uses, withdraw consent, or complain to your local data protection authority.</p>
@@ -187,7 +171,7 @@ footer{border-top:1.5px solid var(--hair)}
   <div class="foot">
     <a href="./">Exhibit</a>
     <a href="https://github.com/momja/Exhibit">github.com/momja/Exhibit</a>
-    <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="privacy.html" aria-current="page">Privacy policy</a>
     <span class="made"><span>Made with</span> <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
       <defs><clipPath id="ex-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
       <g clip-path="url(#ex-heart)">

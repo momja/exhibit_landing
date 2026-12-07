@@ -1,0 +1,21 @@
+/* The app's own built files, copied verbatim from internal/api/assets/fonts
+ * (built by Exhibit's web/fonts/build.mjs): Schibsted Grotesk as one variable
+ * woff2 narrowed to wght 400..800, and Fraunces as the ONE static instance the
+ * brand uses — opsz 72, wght 600, SOFT 100, WONK 0. It has no variation axes,
+ * so the display face is always 600: hierarchy comes from size, tracking, and
+ * color. Asking this face for another weight would either be ignored or
+ * synthesized, so --serif never asks for one. Widen Exhibit's build to ship a
+ * different Fraunces. Both families are SIL OFL; the licenses travel with the
+ * files in this directory. */
+@font-face{
+  font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("schibsted-grotesk.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;
+  src:url("fraunces-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";font-style:italic;font-weight:600;font-display:swap;
+  src:url("fraunces-600-italic.woff2") format("woff2");
+}
