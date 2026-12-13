@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <defs>
+    <path id="lashes" d="M-4-50-8-81-3-81 0-50 M8-49 13-81 18-80 12-49 M20-48 32-79 37-77 24-46 M31-44 51-74 56-71 35-42 M42-39 71-65 75-61 46-37 M54-33 87-54 90-49 58-31 M66-24 100-42 103-37 69-20 M75-14 104-25 105-20 78-10"/>
+    <path id="iris" d="M-1-38H1L0-18Z"/>
+    <g id="streaks">
+      <use href="#iris"/><use href="#iris" transform="rotate(10)"/><use href="#iris" transform="rotate(20)"/>
+      <use href="#iris" transform="rotate(30)"/><use href="#iris" transform="rotate(40)"/><use href="#iris" transform="rotate(50)"/>
+      <use href="#iris" transform="rotate(60)"/><use href="#iris" transform="rotate(70)"/><use href="#iris" transform="rotate(80)"/>
+    </g>
+  </defs>
+  <path fill="#f15a3c" d="M0 0h200v300H0z"/>
+  <g transform="translate(104 169) rotate(-9)" fill="#271e2c">
+    <use href="#lashes"/><use href="#lashes" transform="scale(-1 1)"/><use href="#lashes" transform="rotate(180)"/><use href="#lashes" transform="scale(1 -1)"/>
+    <path d="M-113 0Q0-114 113 0 0 114-113 0"/>
+    <path fill="#ffeac7" d="M-98 0Q0-91 98 0 0 91-98 0"/>
+    <circle r="41" fill="#284ba3"/><g fill="#cbceea"><use href="#streaks"/><use href="#streaks" transform="rotate(90)"/><use href="#streaks" transform="rotate(180)"/><use href="#streaks" transform="rotate(270)"/></g>
+    <circle r="22"/><circle cx="12" cy="-10" r="8" fill="#fff9ef"/>
+  </g>
+</svg>

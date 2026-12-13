@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <defs>
+    <ellipse id="loop" rx="71" ry="22" fill="none" stroke="#232720" stroke-width="2.4"/>
+    <g id="cluster">
+      <use href="#loop"/><use href="#loop" transform="rotate(10)"/><use href="#loop" transform="rotate(20)"/>
+      <use href="#loop" transform="rotate(30)"/><use href="#loop" transform="rotate(40)"/><use href="#loop" transform="rotate(50)"/>
+    </g>
+  </defs>
+  <path fill="#ffbc3d" d="M0 0h200v300H0z"/>
+  <circle cx="104" cy="170" r="68" fill="#ffc953"/>
+  <g transform="translate(104 170)">
+    <use href="#cluster"/><use href="#cluster" transform="rotate(60)"/><use href="#cluster" transform="rotate(120)"/>
+    <circle r="17" fill="#e7472b"/>
+  </g>
+</svg>

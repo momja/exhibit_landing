@@ -1,0 +1,141 @@
+body {
+  --navy: #13264b; --lime: #d6f677; --muted: #bccdeb; --focus: var(--lime);
+  color: #f2f7ff; background: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.viewer { display: grid; place-items: center }
+main {
+  display: grid; align-items: center; width: min(1060px, 100%);
+  grid-template-columns: minmax(286px, .82fr) 1.18fr;
+  grid-template-areas: "head head" "week course" "history course";
+  gap: clamp(20px, 4vh, 34px) clamp(22px, 4vw, 54px);
+  padding: clamp(22px, 5vh, 44px) clamp(24px, 5vw, 52px);
+}
+header, h1, .week, #bars, li button, figcaption { display: flex; align-items: center }
+header { grid-area: head; justify-content: space-between }
+h1 { gap: 12px; font-size: clamp(27px, 4vw, 34px); font-weight: 750; letter-spacing: -.05em }
+.shoe { width: 1.25em; color: var(--lime); transform: rotate(-11deg) }
+#add { background: var(--lime); color: var(--navy); font-weight: 700 }
+.week { grid-area: week; justify-content: space-between; gap: 10px }
+.stats strong {
+  display: block; color: var(--lime); font-size: clamp(46px, 6.2vw, 66px); letter-spacing: -.058em; word-spacing: .04em;
+  line-height: 1.05; font-weight: 800; font-variant-numeric: normal; white-space: nowrap;
+}
+.stats strong.long { font-size: clamp(30px, 4vw, 42px) }
+.stats p { margin-top: 6px; font-size: 15px; font-weight: 550; color: var(--muted) }
+#bars { align-items: flex-end; justify-content: space-between; gap: 3px; width: 36%; min-width: 96px }
+#bars div { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); flex: 1 }
+#bars div::before {
+  content: ""; display: block; height: max(5px, 50px * var(--height)); margin: 0 auto 7px;
+  width: min(78%, 11px); border-radius: 4px; background: var(--lime);
+}
+#bars .rest::before { background: #567099 }
+.history { grid-area: history; min-width: 0 }
+#runs {
+  list-style: none; display: grid; gap: 6px;
+  padding: 5px; margin: -5px; max-height: 243px; overflow-y: auto; scrollbar-width: thin;
+}
+li button {
+  gap: 16px; padding: 0 16px; width: 100%; min-height: 56px;
+  border-radius: 13px; color: #f1f6ff; font-weight: 650; letter-spacing: -.02em;
+  background: #203963; transition: color .18s, background-color .18s;
+}
+li button span { min-width: 28px; font-size: 13px; font-weight: 500; color: var(--muted); text-align: left }
+li button strong { margin-left: auto; font-size: 15px; font-weight: 600 }
+li button::after {
+  content: ""; display: block; width: 9px; height: 9px; border-top: 2px solid;
+  border-right: 2px solid; transform: rotate(45deg); margin-right: 3px;
+}
+li button:hover { background: #2a4575 }
+li button[aria-pressed=true] { color: var(--navy); background: var(--lime) }
+li button[aria-pressed=true] span { color: #314822 }
+#summarize {
+  margin-top: 22px; background: transparent; width: 100%; border: 1px solid #7387aa;
+}
+#summarize:hover { background: #ffffff0c }
+#summarize .icon { color: var(--lime); width: 20px; height: 20px }
+figure {
+  grid-area: course; align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  background: #1c365e; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 0 0 1px #aac6ff33, 0 12px 30px -15px #08143588;
+}
+.map { position: relative; flex: 1; min-height: 230px; overflow: hidden; isolation: isolate }
+.track { width: 100%; height: 100%; position: absolute; inset: 0 }
+.track path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+.shadow { stroke: #102748; stroke-width: 14; opacity: .8 }
+.line { stroke: var(--lime); stroke-width: 8; stroke-dasharray: 1; animation: draw-route 10s -8.6s ease-in-out infinite }
+.start { fill: #152849; stroke: #fffceb; stroke-width: 6 }
+.map[data-route=park] .line { stroke-width: 4.5 }
+.map[data-route=park] .shadow { stroke-width: 9 }
+.map[data-route=park] .start { r: 7; stroke-width: 3.5 }
+figcaption { justify-content: space-evenly; padding: 15px 0 17px; font-size: 13px; color: var(--muted) }
+figcaption span { display: block; text-align: center; width: 33.33% }
+figcaption span + span { border-left: 1px solid #ffffff2b }
+figcaption strong {
+  display: block; font-size: clamp(16px, 1.9vw, 22px);
+  letter-spacing: -.025em; color: white; margin-top: 2px;
+}
+#entry .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+#summary { line-height: 1.6; margin: 16px 0 }
+#summary small { display: block; color: #526048; font-weight: 600; margin-bottom: 6px }
+
+@media (min-width: 701px) and (max-width: 880px) {
+  main { padding-inline: 3vw; gap: 20px }
+  li button { min-height: 48px; font-size: 15px; gap: 12px }
+  .stats strong { font-size: 46px }
+}
+@media (max-width: 700px) {
+  main {
+    max-width: 500px; padding: 18px clamp(16px, 5vw, 26px); gap: 16px;
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "week" "course" "history";
+  }
+  h1 { gap: 8px }
+  .stats strong { font-size: 48px }
+  .stats p { margin-top: 2px; font-size: 14px }
+  #bars { width: 39% }
+  #bars div::before { height: max(4px, 38px * var(--height)); margin-bottom: 4px }
+  .map { min-height: 0; flex: auto; aspect-ratio: 1.65; width: 100% }
+  figcaption { font-size: 12px; padding: 9px 0 }
+  figcaption strong { margin: 0; font-size: 16px }
+  figure { border-radius: 14px }
+  li button { font-size: 15px; min-height: 47px; padding-inline: 12px; border-radius: 11px; gap: 10px }
+  #summarize { margin-top: 15px }
+  #runs { max-height: 216px }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  main { padding-block: 12px; gap: clamp(10px, 2vh, 14px) }
+  .stats strong { font-size: 41px }
+  .map { max-height: clamp(134px, 100vh - 430px, 250px) }
+  li button { min-height: 44px }
+  #summarize { margin-top: 10px }
+}
+@media (max-width: 700px) and (max-height: 568px) {
+  main { gap: 8px; padding-block: 9px }
+  .map { max-height: clamp(122px, 100vh - 340px, 195px) }
+  #runs { grid-template-columns: repeat(3, 1fr); max-height: 154px }
+  li button {
+    flex-direction: column; justify-content: center; font-size: clamp(12px, 3.7vw, 15px);
+    gap: 1px; padding: 4px 2px; min-height: 69px;
+  }
+  li button::after { display: none }
+  li button span, li button strong { font-size: 12px; text-align: center; margin: 0 }
+}
+
+/* The widget shows the most recent route alongside the weekly total. */
+.widget { position: relative; display: flex; align-items: center; isolation: isolate }
+.widget .map {
+  position: absolute; inset: 0 0 0 auto; width: 61%; height: 100%; max-height: none; z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 17%);
+}
+.widget .line { stroke-width: 11; animation-delay: 0s }
+.widget .shadow { stroke-width: 20 }
+.widget .start { r: 14; stroke-width: 7 }
+@keyframes draw-route {
+  0%, 81% { stroke-dashoffset: 0 }
+  86% { stroke-dashoffset: -1 }
+  86.01% { stroke-dashoffset: 1 }
+  100% { stroke-dashoffset: 0 }
+}
+.widget .stats { padding-left: clamp(14px, 6vw, 26px) }
+.widget .stats strong { font-size: clamp(28px, 12vw, 40px) }
+.widget .stats p { font-size: 12px; color: #e0eaff; margin-top: 5px }

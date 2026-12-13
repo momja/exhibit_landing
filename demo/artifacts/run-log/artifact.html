@@ -8,31 +8,75 @@ function storage(initial) {
 Object.defineProperty(window,'localStorage',{value:storage(seed)});
 Object.defineProperty(window,'sessionStorage',{value:storage({})});
 })();</script><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run Log</title>
-<style>
-  :root { font: 16px system-ui, sans-serif; color-scheme: light dark; }
-  body { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: .6rem 0; border-bottom: 1px solid gray; }
-</style>
-</head><body><h1>Run Log</h1>
-<p>13 km this week</p>
-<table>
-  <thead><tr><th scope="col">Day</th><th scope="col">Route</th><th scope="col">Distance</th></tr></thead>
-  <tbody>
-    <tr><td>Tuesday</td><td>Canal path</td><td>4 km</td></tr>
-    <tr><td>Thursday</td><td>Park loop</td><td>3 km</td></tr>
-    <tr><td>Sunday</td><td>Ridge trail</td><td>6 km</td></tr>
-  </tbody>
-</table>
-<p><button id="summarize" type="button">Summarize this week</button></p>
-<p id="summary" aria-live="polite"></p>
-<script>
-  document.querySelector("#summarize").addEventListener("click", () => {
-    document.querySelector("#summary").textContent =
-      "Sample AI summary: You ran 13 km across three outings. Your longest run was Sunday's 6 km ridge trail.";
-  });
-</script>
-
+<link rel="stylesheet" href="../type.css?v=5ee3d89a">
+<link rel="stylesheet" href="../base.css?v=337bb953">
+<link rel="stylesheet" href="run.css?v=01e16256">
+</head>
+<body class="viewer">
+<main>
+  <header>
+    <h1><svg class="shoe" aria-hidden="true" viewBox="0 0 44 32"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l4-12c8 7 11 2 13-2l9 11c3 3 10 3 10 10Q19 28 4 22l1-4ZM6 17q12 2 15 4 6 2 19 0M25 8l-4 3m8 1-5 3M7 12l8 2M4 27l8 2m6 0 13 1"/></g></svg>Run log</h1>
+    <button class="action" aria-haspopup="dialog" id="add"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Log run</button>
+  </header>
+  <section class="week" aria-label="This week">
+    <div class="stats"><strong id="distance">13 km</strong><p id="count">3 runs this week</p></div>
+    <div id="bars" aria-hidden="true"></div>
+  </section>
+  <figure>
+    <div class="map" role="img" aria-label="Ridge trail route">
+      <svg class="track" viewBox="0 0 560 400" aria-hidden="true">
+        <image href="streets.svg" x="-270" y="-160" width="1100" height="720"/>
+        <path class="shadow"></path>
+        <path class="line" pathLength="1"></path>
+        <circle r="11" class="start"></circle>
+      </svg>
+    </div>
+    <figcaption aria-live="polite">
+      <span>Distance<strong id="length"></strong></span>
+      <span>Time<strong id="time"></strong></span>
+      <span>Pace<strong id="pace"></strong></span>
+    </figcaption>
+  </figure>
+  <section class="history" aria-label="Runs this week">
+    <ul id="runs"></ul>
+    <button class="action" type="button" id="summarize" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6"/></svg>
+      Summarize this week
+    </button>
+  </section>
+</main>
+<dialog id="recap" aria-labelledby="summary-title">
+  <h2 id="summary-title">Your week in runs</h2>
+  <p id="summary"></p>
+  <footer><button class="action" type="button" id="done">Done</button></footer>
+</dialog>
+<dialog id="entry" aria-labelledby="form-title">
+  <form>
+    <h2 id="form-title">Log a run</h2>
+    <label>Saved route
+      <select name="route">
+        <option value="ridge">Ridge trail</option>
+        <option value="park">Park loop</option>
+        <option value="canal">Canal path</option>
+      </select>
+    </label>
+    <label>Day
+      <select name="day">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+        <option>Friday</option><option>Saturday</option><option selected>Sunday</option>
+      </select>
+    </label>
+    <div class="inputs">
+      <label>Distance (km)<input name="km" type="number" step=".01" min=".1" max="100" inputmode="decimal" value="6" required></label>
+      <label>Time (min)<input name="minutes" type="number" min="1" max="999" inputmode="numeric" value="34" required></label>
+    </div>
+    <footer>
+      <button class="action" type="button" id="cancel">Cancel</button>
+      <button class="action" type="submit">Save run</button>
+    </footer>
+  </form>
+</dialog>
+<script src="run.js?v=03367c6f"></script>
 </body></html>

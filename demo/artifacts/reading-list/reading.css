@@ -1,3 +1,139 @@
-:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
-body { max-width: 38rem; margin: 2rem auto; padding: 0 1rem; }
-li { padding: .6rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+body {
+  --gold: #fdd47d; --mint: #bddbcb;
+  background: radial-gradient(ellipse at 50% 34%, #246654, #114337 68%, #0f3931);
+  color: var(--paper);
+}
+.viewer { display: grid; place-items: center }
+main { width: min(100%, 920px); padding: clamp(17px, 4vh, 44px) clamp(18px, 5vw, 46px) }
+header, h1, .caption, .progress { display: flex; align-items: center }
+header { gap: 18px }
+h1 { font: 600 clamp(24px, 4vw, 34px)/1 var(--serif); letter-spacing: -.035em; gap: 10px }
+h1 .icon { width: .9em; stroke-width: 1.6 }
+#read-count { color: var(--mint); font-size: 14px }
+#add { margin-left: auto; border: 1px solid #d8eede88 }
+#add:hover, .turn:hover { background: #ffffff17 }
+
+/* The same jackets are used at thumbnail and bookshelf sizes. */
+.shelf {
+  position: relative; margin: clamp(26px, 5.5vh, 54px) 0 clamp(20px, 4.5vh, 48px);
+  --width: clamp(132px, min(26vw, 29vh), 226px);
+}
+#books {
+  display: grid; place-items: center; perspective: 1100px;
+  isolation: isolate; touch-action: pan-y pinch-zoom; user-select: none;
+}
+.book {
+  --angle: 0deg; --turn: 0deg; --shift: 0%; --scale: 1;
+  width: var(--width); aspect-ratio: 2/3; grid-area: 1/1; position: relative;
+  border-radius: 3% 5% 4% 3% / 2% 3% 3% 2%;
+  background: #f3deb0;
+  box-shadow: 0 3px 0 #c8b58f, 0 5px 0 var(--binding), 0 9px 13px #03140c57, 0 21px 36px -10px #03140ca0;
+  transform: translateX(var(--shift)) rotateZ(var(--angle)) rotateY(var(--turn)) scale(var(--scale));
+  transition: transform .46s cubic-bezier(.2,.8,.2,1), opacity .32s, filter .25s;
+}
+.book[data-slot="front"] { z-index: 2 }
+.book:is([data-slot="left"], [data-slot="right"]) {
+  --scale: .82; z-index: 1; filter: brightness(.93);
+}
+.book[data-slot="left"] { --angle: -9deg; --turn: 10deg; --shift: max(-114%, -24vw) }
+.book[data-slot="right"] { --angle: 9deg; --turn: -10deg; --shift: min(114%, 24vw) }
+.book[data-slot="back"] { --scale: .72; opacity: 0; pointer-events: none }
+@media (hover: hover) {
+  button.book:not(:disabled):hover { --scale: .87; filter: brightness(1.05) }
+}
+.jacket, .jacket::before, .jacket::after { position: absolute; inset: 0; border-radius: inherit }
+.jacket {
+  container-type: inline-size; display: block; text-align: center; overflow: hidden;
+  background: var(--binding) var(--art) center / cover;
+}
+.jacket::before {
+  content: ""; z-index: 1;
+  background: linear-gradient(90deg, #0006, #fff3 1.8%, transparent 3.3%, #0003 5.5%, #fff2 6.4%, transparent 11%, #fff1 96%, #0002);
+  box-shadow: inset 0 1px #fff5, inset 0 -2px #0002;
+}
+.jacket::after {
+  content: "";
+  background: repeating-linear-gradient(72deg, #fff3 0 1px, #0002 1px 2px, transparent 2px 3px);
+  mix-blend-mode: soft-light;
+}
+.book-title, .book-author {
+  position: absolute; left: 10%; right: 7%; color: var(--lettering); text-wrap: balance; overflow-wrap: anywhere;
+}
+.book-title { top: 7%; font: 600 14.7cqw/.94 var(--serif); letter-spacing: -.045em }
+.book-author { bottom: 7%; font-size: 8.3cqw; line-height: 1; font-weight: 650; letter-spacing: -.035em }
+.creative { --binding: #dca131; --lettering: #232720; --art: url("creative.svg") }
+.creative .book-title { font-size: 15.5cqw; top: 5.5% }
+.field { --binding: #182947; --lettering: #fff2cf; --art: url("field.svg") }
+.field .book-title { font-size: 13.2cqw; top: 7.5% }
+.seeing { --binding: #b9342e; --lettering: #271e2c; --art: url("seeing.svg") }
+.seeing .book-title { font: 800 16.6cqw/.92 "Schibsted Grotesk", sans-serif; letter-spacing: -.08em; top: 5.5% }
+.custom {
+  --binding: #704288; --lettering: #fff2cf;
+  --art: url("night.svg");
+}
+.turn {
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2;
+  width: 46px; height: 46px; border-radius: 100%; display: grid; place-items: center;
+  border: 1px solid #bfebd777; background: #133d32ad;
+}
+#prev { left: 0 }
+#next { right: 0 }
+.selection { text-align: center; margin-inline: auto }
+.selection h2 {
+  font: 600 clamp(25px, 4vw, 36px)/1.07 var(--serif); letter-spacing: -.035em;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+#author { color: var(--mint); font-size: 16px; margin-top: 6px; overflow-wrap: anywhere }
+.progress { max-width: 510px; margin: clamp(18px, 4.4vh, 40px) auto 0; gap: clamp(16px, 4vw, 36px) }
+.progress label { flex: 1; min-width: 0 }
+.caption { gap: 8px; justify-content: space-between; font-size: 14px }
+#percent { color: var(--gold); font-variant-numeric: tabular-nums }
+#page {
+  cursor: pointer; display: block; width: 100%; height: 32px; margin: 0 0 -8px;
+  background: linear-gradient(to right, var(--gold) var(--filled), #ffffff40 var(--filled)) center / 100% 5px no-repeat;
+  appearance: none; border-radius: 6px;
+}
+#page::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 1px 4px #061b1780;
+}
+#page::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--gold) }
+#finish { background: var(--paper); color: #174439; min-width: 146px }
+#finish.read { background: var(--gold) }
+#finish .icon { stroke-width: 2.2 }
+@media (max-width: 640px) {
+  #read-count { display: none }
+  .shelf { --width: clamp(110px, min(42vw, 33vh), 210px) }
+  .turn { background: #0e352ff0; width: 42px; height: 42px }
+  #prev { left: -6px }
+  #next { right: -6px }
+  .progress { flex-direction: column; max-width: 360px }
+  .progress label { width: 100% }
+  #finish { width: 100% }
+  .book[data-slot="left"] { --shift: -51% }
+  .book[data-slot="right"] { --shift: 51% }
+}
+@media (max-width: 350px) {
+  h1 .icon { display: none }
+  #add { padding-inline: 12px }
+  header { gap: 8px }
+}
+@media (max-width: 640px) and (max-height: 570px) {
+  main { padding-block: 13px }
+  .shelf { --width: clamp(92px, min(40vw, 25vh), 152px); margin: 4vh 0 3vh }
+  .progress { margin-top: 12px; gap: 12px }
+  .selection h2 { font-size: 23px }
+  #author { margin-top: 3px; font-size: 15px }
+}
+
+/* Gallery widget */
+.widget {
+  display: grid; place-content: center; justify-items: center; gap: 11px;
+  --width: min(26vw, 45vh);
+}
+.widget .book[data-slot="left"] { --shift: -92%; --angle: -13deg }
+.widget .book[data-slot="right"] { --shift: 92%; --angle: 13deg }
+.widget .book { box-shadow: 0 1px #e5d9b6, 0 2px var(--binding), 0 5px 9px #091a17a8 }
+.widget .jacket::after { opacity: .4 }
+.widget .book-author { font-size: 9cqw }
+#book-count { font-size: 12px; line-height: 1.25; font-weight: 540 }

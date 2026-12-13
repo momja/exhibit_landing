@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#3e265d"/><stop offset=".60" stop-color="#985594"/><stop offset=".75" stop-color="#ff9874"/>
+    </linearGradient>
+    <path id="star" d="m0-5 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+  </defs>
+  <rect width="200" height="300" fill="url(#sky)"/>
+  <g fill="#ffe0a6">
+    <use href="#star" x="121" y="131"/><use href="#star" x="84" y="142"/><use href="#star" x="168" y="106"/>
+    <use href="#star" x="21" y="145"/><circle cx="57" cy="184" r="25"/>
+  </g>
+  <path fill="#69446d" d="m0 184 48 18 41-10 26 9 34-19 51-8v126H0z"/>
+  <path fill="#3b2954" d="M0 201h200v99H0z"/>
+  <path fill="#fee2af" d="M25 202h65l-16 3 15 2-52 2 14 2-22 2 38 2-17 3 34-9-11-3zm28 18 20 3H34zm4 8h11l-23 3z"/>
+  <path fill="#241732" d="M-5 222q18-9 76 20l63-16 71-12v94H-5Z"/>
+  <path fill="#ffecd1" d="M143 154v60h-32zm3 18 19 42h-19zm-36 45h58l-5 6h-49z"/>
+</svg>
