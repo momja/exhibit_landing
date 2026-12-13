@@ -8,13 +8,21 @@ function storage(initial) {
 Object.defineProperty(window,'localStorage',{value:storage(seed)});
 Object.defineProperty(window,'sessionStorage',{value:storage({})});
 })();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run Log widget</title>
-<style>
-  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
-  body { margin: 0; padding: 1rem; background: light-dark(#fbe9dd, #482e24); }
-  strong { display: block; font-size: 1.65rem; }
-</style>
-</head><body><strong>13 km</strong>
-3 runs this week
-
+<link rel="stylesheet" href="../type.css?v=5ee3d89a">
+<link rel="stylesheet" href="../base.css?v=337bb953">
+<link rel="stylesheet" href="run.css?v=01e16256">
+</head>
+<body class="widget">
+<div class="map" role="img" aria-label="Ridge trail route">
+      <svg class="track" viewBox="0 0 560 400" aria-hidden="true">
+        <image href="streets.svg" x="-270" y="-160" width="1100" height="720"/>
+        <path class="shadow"></path>
+        <path class="line" pathLength="1"></path>
+        <circle r="11" class="start"></circle>
+      </svg>
+    </div>
+<div class="stats"><strong>13 km</strong><p>3 runs this week</p></div>
+<script src="run.js?v=03367c6f"></script>
 </body></html>

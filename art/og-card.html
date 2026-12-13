@@ -5,32 +5,22 @@
 <style>
 @font-face{font-family:"Fraunces";src:url("../fonts/fraunces-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
 @font-face{font-family:"Schibsted Grotesk";src:url("../fonts/schibsted-grotesk.woff2") format("woff2");font-weight:400 700;font-display:block}
-:root{--grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
 html,body{width:1200px;height:630px;margin:0}
 body{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:26px;
-  background:radial-gradient(120% 120% at 50% 0%,#f7f0df,#f1e9d6 62%,#e9dfc7);
+  gap:22px;padding:0 0 80px;
+  background:#fbf7ec; position:relative; isolation:isolate;
   color:#1f2a1c;
-  font-family:"Schibsted Grotesk",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  position:relative;
-  outline:6px solid #1f2a1c;outline-offset:-6px;
 }
-body::before{content:"";position:absolute;inset:0;background-image:var(--grain-url);background-size:160px 160px;mix-blend-mode:overlay;opacity:.6;pointer-events:none}
-.lockup{display:flex;align-items:center;gap:34px;position:relative}
-.mark{width:118px;height:auto;flex:none;filter:drop-shadow(3px 6px 10px rgba(31,42,28,.16))}
-h1{
-  margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;
-  font-size:148px;line-height:.92;letter-spacing:-.035em;
-  font-synthesis:none;
-}
-p{
-  position:relative;margin:0;
-  font-size:34px;line-height:1.2;letter-spacing:-.01em;color:#4c5a44;
-}
+.risograph{position:absolute;z-index:-1;bottom:0;left:0;width:100%;height:60%}
+.lockup{display:flex;align-items:center;gap:28px}
+.mark{width:116px;height:auto}
+h1{margin:0;font:600 143px/.95 Fraunces,serif;letter-spacing:-.045em}
+p{margin:0;font:500 38px/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em}
 </style>
+<script defer src="risograph.js"></script>
+<canvas class="risograph" aria-hidden="true"></canvas>
 <div class="lockup">
   <svg class="mark" viewBox="36.055 46.797 38.977 38.482" aria-hidden="true">
     <rect fill="#f6efdc" stroke="#1f2a1c" stroke-width="1.5" stroke-linecap="round" x="36.80545" y="47.547268" width="37.476799" height="36.98209"/>
@@ -40,5 +30,5 @@ p{
   </svg>
   <h1>Exhibit</h1>
 </div>
-<p>Curate your gallery. Own your software.</p>
+<p>A home for personal software.</p>
 </html>

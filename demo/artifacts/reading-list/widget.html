@@ -8,18 +8,14 @@ function storage(initial) {
 Object.defineProperty(window,'localStorage',{value:storage(seed)});
 Object.defineProperty(window,'sessionStorage',{value:storage({})});
 })();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading List widget</title>
-<style>
-  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
-  body { margin: 0; padding: 1rem; background: light-dark(#eef0df, #252d24); }
-  strong { display: block; font: 1.35rem Georgia, serif; }
-  p { margin: .5rem 0; }
-</style>
-</head><body><strong>Weekend reading</strong>
+<link rel="stylesheet" href="../type.css?v=5ee3d89a">
+<link rel="stylesheet" href="../base.css?v=337bb953">
+<link rel="stylesheet" href="reading.css?v=9c0ec8d6">
+</head>
+<body class="widget">
+<div id="books" aria-hidden="true"></div>
 <p id="book-count"></p>
-<script>
-  const books = JSON.parse(localStorage.getItem("books") || "[]");
-  document.querySelector("#book-count").textContent = books.length + " books on the shelf";
-</script>
-
+<script src="reading.js?v=4b931f19"></script>
 </body></html>

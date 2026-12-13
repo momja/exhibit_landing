@@ -8,7 +8,7 @@ at the root and 404s — the gallery renders as a raw list.
 
 This rewrites those links relative to each page, which works at any mount path:
 the domain root, a custom domain under /<repo>/, anywhere. Run it after
-replacing demo/ with a fresh build:
+refreshing the gallery shell (see README.md):
 
     scripts/relativize-demo.py
 

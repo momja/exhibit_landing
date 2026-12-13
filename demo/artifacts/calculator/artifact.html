@@ -8,30 +8,57 @@ function storage(initial) {
 Object.defineProperty(window,'localStorage',{value:storage(seed)});
 Object.defineProperty(window,'sessionStorage',{value:storage({})});
 })();</script><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tip Calculator</title>
-<style>
-  :root { font: 16px system-ui, sans-serif; color-scheme: light dark; }
-  body { max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
-  label { display: grid; gap: .3rem; margin-bottom: 1rem; }
-  input { font: inherit; padding: .6rem; }
-  output { font-size: 1.5rem; }
-</style>
-</head><body><h1>Tip Calculator</h1>
-<label>Bill amount <input id="bill" type="number" min="0" step=".01" value="40"/></label>
-<label>Tip percentage <input id="tip" type="number" min="0" value="20"/></label>
-<p>Total <output id="total" for="bill tip" aria-live="polite"></output></p>
-<script>
-  const bill = document.querySelector("#bill");
-  const tip = document.querySelector("#tip");
-  const total = document.querySelector("#total");
-  const currency = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
-  function updateTotal() {
-    total.value = currency.format(Number(bill.value) * (1 + Number(tip.value) / 100));
-  }
-  bill.addEventListener("input", updateTotal);
-  tip.addEventListener("input", updateTotal);
-  updateTotal();
-</script>
-
+<link rel="stylesheet" href="../type.css?v=5ee3d89a">
+<link rel="stylesheet" href="../base.css?v=337bb953">
+<link rel="stylesheet" href="calculator.css?v=c4c934a7">
+</head>
+<body class="viewer">
+<main>
+  <form id="calculator">
+    <header>
+      <h1>Tip calculator</h1>
+      <button id="clear-bill" type="button" aria-label="Reset calculator" title="Reset calculator">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+      </button>
+    </header>
+    <div class="screen">
+      <label for="bill">Bill amount</label>
+      <div class="display">
+        <span aria-hidden="true">$</span><input id="bill" type="number" inputmode="decimal" step=".01" min="0" max="99999.99" value="40" required><span aria-hidden="true" id="zeros">.00</span>
+      </div>
+    </div>
+    <div class="tip-row">
+      <label for="tip">Tip percentage</label>
+      <div class="rate-input"><input id="tip" type="number" inputmode="decimal" min="0" max="100" step=".01" value="20" required><span aria-hidden="true">%</span></div>
+    </div>
+    <div class="keys" role="group" aria-label="Suggested tips">
+      <button type="button" aria-pressed="false">15%</button>
+      <button type="button" aria-pressed="false">18%</button>
+      <button type="button" aria-pressed="true">20%</button>
+      <button type="button" aria-pressed="false">25%</button>
+    </div>
+    <div class="people">
+      <span>Split</span>
+      <div class="counter">
+        <button type="button" aria-label="One fewer person" id="less"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <output id="guests">2 people</output>
+        <button type="button" aria-label="One more person" id="more"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+    </div>
+    <p id="error" role="status" hidden></p>
+  </form>
+  <div class="receipt"><section class="paper" aria-label="Receipt">
+    <header class="cafe"><img src="cafe.svg" width="70" height="51" alt="">Daylight Café</header>
+    <div class="breakdown">
+      <p><span>Bill</span><span id="subtotal">$40.00</span></p>
+      <p><span>Tip <span id="rate">(20%)</span></span><span id="gratuity">$8.00</span></p>
+    </div>
+    <p class="total-line">Total<span class="amount"><output id="total" for="bill tip" aria-live="polite">$48.00</output><svg class="pen" viewBox="0 0 165 61" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M125 9C89-1 8 11 6 35c-2 33 144 20 152-3C169 2 70 3 45 13" pathLength="1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></p>
+    <p id="split" aria-live="polite" aria-atomic="true"></p>
+    <div class="thanks">Thank you!</div>
+  </section></div>
+</main>
+<script src="calculator.js?v=4a217ac0"></script>
 </body></html>

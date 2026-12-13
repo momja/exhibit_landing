@@ -1,84 +1,88 @@
 # Exhibit landing site
 
-One static page for Exhibit: the paper-and-ink wall the app's own gallery is
-drawn on, with a live demo hung in the middle of it.
+Serve the directory directly with `python3 -m http.server 8000`. There is no
+package install, bundler or build step. The Dockerfile serves the same site via
+nginx on port 8080. GitHub Pages uses `.nojekyll` and relative paths.
 
-```
-index.html   the page
-styles.css   the site's type, palette, frame, plates, and vignettes
-demo.js      the mailing-list forms and the painting's scroll drift
-demo/        the published static demo, generated from the Exhibit repo
-fonts/       Exhibit's built Fraunces and Schibsted Grotesk, copied verbatim
-privacy.html, terms.html, legal.css, og-image.png, nginx.conf, Dockerfile, fly.toml
-```
+## The landing page
 
-Nothing is built. Edit the files and serve the directory.
+- `index.html` contains the copy, navigation, sample apps and SVG sprite.
+- `styles.css` styles the page, the animated fan, the phone layouts and the
+  dusk theme. Motion follows the visitor’s reduced-motion preference.
+- `demo.js` runs the samples, gallery controls, dialogs, feature walkthrough
+  and email form. It posts an address to the existing list Worker only on
+  submission. The user confirms by email. Keep the nginx confirmation and
+  unsubscribe routes in place.
+- `focus.html` is the complete downloadable timer. The feature preview and
+  gallery dialog embed this same file. Keep it free of network dependencies.
+- `art/risograph.js` draws a deterministic three-ink gradient behind the
+  gallery, assistants and signup form. Its worker screens red, yellow and
+  blue at different angles, then combines the dots in a transparent canvas.
+  The print is static between resizes. The trail journal uses `art/ridge.svg`,
+  `art/cedar.svg` and `art/sunset.svg`. The reading list uses `art/novels.svg`.
+  To regenerate `og-image.png`, render `art/og-card.html` at
+  1200 × 630 and wait for the fonts and `.risograph.printed` before export.
+- `terms.html` and `privacy.html` use the published December 7 documents
+  from `60b0a0d`, with updated website analytics and hosting disclosures in
+  the privacy policy. Both pages use `legal.css` and `fonts/fonts.css`.
+- `analytics.js` uses [GoatCounter’s pixel API](https://www.goatcounter.com/help/pixel)
+  on the public landing page only. Both deployments count as
+  `/exhibit_landing/` on `dizzard.goatcounter.com`. Only the referring origin
+  is included. Preview hosts, frames, Global Privacy Control and Do Not Track
+  skip the request. Keep the host list current if the site moves.
 
-```sh
-python3 -m http.server 8000
-```
+The five samples keep changes in the page until reload. The permission and
+sharing examples never request device access or send data. The MCP section
+describes optional library-wide access. Check Exhibit's `docs/agent.md` and
+`docs/relay-connectors.md` when changing these claims. Connectors are experimental
+and need explicit operator configuration. The historical copy audit in
+`COPY.md` covers the earlier painted salon layout.
+
+The feature tour advances every eight seconds on desktop. Choosing a chapter
+keeps it open and repeats its demonstration after a short rest. Phones repeat
+the open chapter in place. Interacting with a sample stops its demonstration
+so it won't undo a choice or interrupt a timer. The tour pauses off screen
+and stays still when the visitor requests reduced motion.
 
 ## The demo
 
-The hero frames a real, signed-out Exhibit gallery. The demo is built from the
-Exhibit repository and published as static files under `demo/`; this page only
-embeds it and never scripts it.
+**Try the demo** opens the signed-out gallery in a dialog. The link works as
+a normal link without JavaScript. The footer opens the standalone route.
+The gallery shell comes from Exhibit. The three apps and their matching
+widgets live in `demo/artifacts/<id>/`. They use the generated sandbox and
+in-memory storage. Reopening an app restores its original data. The run recap
+uses the current sample entries and never calls an AI service.
 
-It is generated, not hand-written. From the Exhibit checkout:
+After editing the samples, the scripts or the styles, run
+`scripts/prepare-artifacts.py`. This refreshes the asset versions in the
+landing page and in the gallery. It embeds the gallery fonts in the shared
+`demo/artifacts/type.css` so the sandboxed apps can load them on a static
+host without special font headers.
+
+To refresh the shell, use an Exhibit revision containing the static demo builder
+and manifest, such as `e030b8d2`. From that checkout run
 
 ```sh
 make build
 bin/server build --manifest examples/static-demo/manifest.json --output <staging>/demo
 ```
 
-Then replace the contents of `demo/` with `<staging>/demo` and publish in the
-same deployment. The manifest (`examples/static-demo/manifest.json`) sets
-`basePath: "/demo/"`, the title, and the three fixtures. The build writes that
-path into every link, which only works when the site sits at the domain root, so
-run the relativizer on the output before committing:
+Copy only `demo/index.html`, `demo/assets/` and `demo/artifacts/*/index.html`
+from staging. Keep the custom `artifact.html`, `widget.html`, scripts, styles
+and illustrations here. Check the generated content policies, storage setup
+and fixture names for changes before updating the app pages. Then run
 
 ```sh
 scripts/relativize-demo.py
+scripts/prepare-artifacts.py
 ```
 
-It rewrites the bundle's links relative to each page, which makes demo/ work at
-any mount path — the domain root, or /<repo>/ on a project page. Re-run it
-whenever the bundle is rebuilt.
+The first script makes the generated links relative to each page so they
+work at the domain root and on a project page. The second refreshes versions.
 
-What the host has to keep:
-
-- `demo/` and `demo/artifacts/<id>/` are directories with their own
-  `index.html`. Serve directory indexes and keep the trailing slash; nginx gets
-  `location = /demo { return 301 /demo/; }` for the bare path.
-- Same origin is the simple case: nothing needs `frame-ancestors` or
-  `X-Frame-Options`, and the bundle is a plain static directory, so it stays
-  separate from the signed-in Exhibit origin without a second hostname.
-- Rollback is serving the previous bundle. Keep the last one.
-
-The page embeds it as `iframe.demo__embed` (`src="/demo/"`, title
-"Interactive Exhibit gallery"). `.demo` caps at 1040px and centers, and
-`.demo__window` holds a 16:10 window, so the demo reads as a desktop browser at
-any page width instead of growing a letterbox as the viewport widens. Under
-640px the window keeps a fixed height instead: there the gallery is the phone
-layout, and a 16:10 window would show it as a slit. The footer's Demo link is the
-standalone entry to the same path. If the bundle is missing the frame shows the
-host's 404; the page does not
-script a fallback, because a demo that silently disappears is worse than one
-that fails visibly. `demo.js` never reaches into the frame.
-
-The demo is the bundle's business, not this page's: it carries its own header,
-sidebar, viewer bar, and sandboxed artifact frames. The page adds only the mat
-and the phone.
-
-## Hosting and paths
-
-The site is path-agnostic. The hero's iframe and the footer link are relative
-(`demo/`), and the demo bundle's own links are relative too (see above), so the
-same files serve a domain root and a project page without a build step.
-
-`.nojekyll` at the root tells GitHub Pages to publish the files as they are
-rather than running them through Jekyll. This repository's Pages site is
-`main` at `/`, published under `/<repo>/` on the `dizzard.net` domain.
+Serve directory indexes for `demo/` and `demo/artifacts/<id>/`. Keep the
+trailing slash and allow same-origin framing. The nginx configuration redirects
+the bare demo path.
 
 ## Palette and type
 
@@ -118,74 +122,29 @@ that followed the page into dusk vanished into the field and left a pastel
 block. The hanging variant is retired: Exhibit keeps it for its 404 page only.
 Dark mode is the app's dusk palette under `prefers-color-scheme`.
 
-`og-image.png` is the same mark and the page's own type: `art/og-card.html` is
-its source, rendered at 1200x630 (`node` with Playwright, `deviceScaleFactor:
-1`). Re-render it when the mark, the palette, or the headline changes; do not
-hand-edit the PNG.
+The moon and sun control overrides the system theme for this page. The
+client marks for Claude, Perplexity, ChatGPT, Gemini and Notion AI come from
+Simple Icons (CC0). Each trademark belongs to its owner. The icons link to
+custom connection guides. Access depends on the assistant’s plan and settings.
+The packing list at `#connectors` illustrates how a connector shares temperature
+and rain chance. Switching the forecast updates the suggestions immediately.
+The paths replay the data flow without changing the forecast or checkmarks.
+The demo never contacts a weather service or asks for location access.
 
-The paper's tooth is the app's grain, not a lookalike: `--grain-url` in
-`styles.css` is copied verbatim from Exhibit's `web/gallery/tokens.css`, and
-`body::before` paints it the way `.grain` in `web/gallery/components.css` paints
-the default gallery widget — a positioned layer with `mix-blend-mode: overlay`
-at the app's own opacities, `.55` on paper and `.4` on dusk. Content is lifted
-above it (`main`, `.site-foot`), so text is never textured; forced colors drops
-the layer. The demo window and the feature vignettes stay smooth on purpose:
-grain belongs to the wall, not to the app shown on it. If the app changes its
-tile or opacity, copy both again the way the fonts are copied.
+## Smoke checks
 
-Feature vignettes (`.ui`) carry the app's own light *and* dusk tokens, so they
-stay recognizable in either scheme.
-
-## The phone in the hero
-
-On desktop the demo frame carries a phone at its bottom-right corner: Exhibit's
-own mobile gallery, drawn at device scale (mark, Starred, three cards, the four
-space tabs) so the hero shows both sizes at once.
-
-It is the page's illustration, not the demo's: `aria-hidden`,
-`pointer-events: none`, outside the iframe, and hidden at 1000px and below,
-where the page is already the mobile view. It hangs low so it covers the
-gallery's empty band and the corner of the last card's label row, never the
-frame's own controls, and it is drawn in CSS — bezel, island, status bar, four
-inline SVG tab glyphs — so nothing about it depends on the bundle. The device is CSS: bezel, island, status bar, and
-an 8px-radius screen; no image, no icon font, four inline SVG tab glyphs.
-
-## Writing
-
-Copy is the brushstroke landing's, rearranged. `COPY.md` is the audit: every
-marketing string on the page, sorted into borrowed and new, with the new ones
-listed to be rewritten. It is 52% of the original's words; keep it that way
-when you edit, and move a string between the lists when you do.
-
-The feature plates follow the release notes for v0.1.0 through v0.3.0; when a
-release changes what a plate claims, update the plate and `COPY.md` in the same
-change.
-
-Two running rules, inherited from the app's interface copy:
-
-- Name things by what a person does, not by how it is built. "Stored state",
-  "versions", "Glances", and "connected agents" are the product's own words.
-- A control says what happens when it is used. "Receive updates" produces
-  "Check your inbox for a confirmation link."
-
-The four claims under the hero — Open source, Self-hostable, Bring your own
-model key, Download any artifact — are promises, not adjectives. Keep each one
-backed by a section below, and do not add one the product cannot keep: the
-hosted app needs a server and an account, so "Works offline" and "No account"
-belong to an exported artifact or a self-hosted instance, not to this row.
-
-## Third-party client marks
-
-The MCP wall's marks — Anthropic, Cursor, OpenAI, Visual Studio Code, Zed,
-Windsurf, Cline, Google Gemini, Warp, and the Model Context Protocol itself —
-are Simple Icons paths (CC0 1.0), inlined in the page's sprite and drawn in ink,
-so a wall of brand colours does not fight the paper. Each mark is its owner's
-trademark; the wall names clients the server works with, not partners.
-
-The claim has to stay narrow enough to be true. Exhibit serves MCP over
-Streamable HTTP with OAuth and has no local connector, so the wall lists
-clients that can reach a remote server directly. Add one only when its own
-documentation says it can, or when a connection has been tested, and keep
-"Any MCP client" last: it is the claim the wall makes, and the note under it
-covers the token fallback for clients without browser sign-in. A longer wall
-buys little and costs accuracy.
+1. Visit phone and desktop layouts. Switch between day and dusk and try
+   the carousel with the keyboard, pointer and touch.
+2. Open each sample, change its state and close it. Confirm sound stops
+   on close. Try the gallery dialog and the direct link to `demo/`. Add a
+   book, split a bill three ways, and add a run. Check the week summary and
+   confirm the demo resets when you return to the gallery and reopen an app.
+3. Watch the tour wrap from the timer to the journal. Select a chapter,
+   wait for its replay, pause and resume it. Try changing permissions
+   or starting the timer and check that the example leaves it alone.
+4. Try each mobile menu link and check that Escape returns focus to the
+   menu button. Check the compact layout again after resizing to desktop.
+5. Switch forecasts rapidly. Check that the latest forecast is reflected
+   immediately and checked items survive switching back and forth.
+6. Exercise email validation, retry and confirmation with a stubbed fetch
+   to avoid adding test addresses to the mailing list.

@@ -8,13 +8,21 @@ function storage(initial) {
 Object.defineProperty(window,'localStorage',{value:storage(seed)});
 Object.defineProperty(window,'sessionStorage',{value:storage({})});
 })();</script><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tip Calculator widget</title>
-<style>
-  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
-  body { margin: 0; padding: 1rem; background: light-dark(#e8e9ff, #292748); }
-  strong { display: block; font-size: 1.65rem; }
-</style>
-</head><body><strong>$48.00</strong>
-$40.00 bill · 20% tip
-
+<link rel="stylesheet" href="../type.css?v=5ee3d89a">
+<link rel="stylesheet" href="../base.css?v=337bb953">
+<link rel="stylesheet" href="calculator.css?v=c4c934a7">
+</head>
+<body class="widget">
+<div class="receipt">
+  <div class="paper">
+    <div class="breakdown">
+      <p>Bill<span>$40.00</span></p>
+      <p>Tip (20%)<span>$8.00</span></p>
+    </div>
+    <p class="total-line">Total<span class="amount"><strong>$48.00</strong><svg class="pen" viewBox="0 0 165 61" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M125 9C89-1 8 11 6 35c-2 33 144 20 152-3C169 2 70 3 45 13" pathLength="1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></p>
+    <div class="barcode" aria-hidden="true"></div>
+  </div>
+</div>
 </body></html>
