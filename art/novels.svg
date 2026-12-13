@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#193461"/><stop offset="1" stop-color="#4487ae"/></linearGradient>
+    <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#9e2b1e"/><stop offset="1" stop-color="#fa8242"/></linearGradient>
+    <path id="wave" d="M0 32C35 31 38-9 74 3 54 4 48 23 66 28q20 6 34-9v38H0Z"/>
+    <path id="pine" d="m0 0 6 18H3l7 17H-9l6-17h-3z"/>
+  </defs>
+  <path fill="url(#sea)" d="M0 0h100v140H0z"/>
+  <circle fill="#ffeabc" cx="72" cy="62" r="16"/>
+  <path fill="#cad8df" d="m11 52 50-2-13 4H26zm42 16 47-3v3H68Z"/>
+  <g stroke="#ebf1da" stroke-width="3">
+    <use href="#wave" y="69" fill="#4699ae"/>
+    <use href="#wave" transform="translate(100 92) scale(-1 1)" fill="#286591"/>
+    <use href="#wave" y="112" fill="#133961"/>
+  </g>
+  <path fill="url(#sand)" d="M100 0h100v140H100z"/>
+  <circle fill="#ffca54" cx="147" cy="78" r="32"/>
+  <path fill="#f44d26" d="M100 107q24-24 54-16t46-27v76H100Z"/>
+  <path fill="#8d221c" d="M100 80q62 38 100 11v49H100Z"/>
+  <path fill="#e86221" d="M113 102q29 25 87 0v17Z"/>
+  <path fill="#541e1e" d="M100 123q17-7 42-7 42 2 58 9v15H100Z"/>
+  <path fill="#ff9932" d="m160 140 8-6-13-9 17 8-5 7Z"/>
+  <path fill="#10433d" d="M200 0h100v140H200Z"/>
+  <circle fill="#ebbb58" cx="251" cy="80" r="35"/>
+  <path fill="#f8ebc3" d="M263 0h13l-23 23 9 4-17 13 10 7-25 28 16-27-14-5 18-13-9-6Z"/>
+  <path fill="#142722" d="M200 114q20 1 39-13l8-15h12l4-19 2 21h11l-1-26 4-16 5 16v30l16 13v35H200Z"/>
+  <path fill="#18312b" d="M240 104V82l5-13 4 13h11v20Z"/>
+  <path fill="#ffd965" d="M246 84h3v8h-3zm7 0h3v8h-3zm26-18h2v6h-2z"/>
+  <g fill="#112622"><use href="#pine" x="208" y="76"/><use href="#pine" x="222" y="91"/><use href="#pine" x="295" y="74"/></g>
+</svg>

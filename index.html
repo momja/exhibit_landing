@@ -2,33 +2,40 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exhibit — Curate your gallery. Own your software.</title>
-<meta name="description" content="Exhibit is a home for personal software. Describe the app you want and an agent builds it: a small web app you can keep, change, share, and take with you.">
+<title>Exhibit — A home for personal software.</title>
+<meta name="description" content="Build small apps with AI, connect your favorite tools, and keep control of your data. Explore the open-source Exhibit gallery.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exhibit">
-<meta property="og:title" content="Exhibit — Curate your gallery. Own your software.">
-<meta property="og:description" content="Personal software, built with an agent and kept in your own gallery. Share it, version it, and take the file with you.">
+<meta property="og:title" content="Exhibit — A home for personal software.">
+<meta property="og:description" content="Build small apps with AI, keep them in your own gallery, and choose who can see your data.">
 <meta property="og:url" content="https://tryexhibit.dizzard.net/">
 <meta property="og:image" content="https://tryexhibit.dizzard.net/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Exhibit — Curate your gallery. Own your software.">
+<meta property="og:image:alt" content="Exhibit — A home for personal software.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Exhibit — Curate your gallery. Own your software.">
-<meta name="twitter:description" content="Personal software, built with an agent and kept in your own gallery. Share it, version it, and take the file with you.">
+<meta name="twitter:title" content="Exhibit — A home for personal software.">
+<meta name="twitter:description" content="Build small apps with AI, keep them in your own gallery, and choose who can see your data.">
 <meta name="twitter:image" content="https://tryexhibit.dizzard.net/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 47 39 38'%3E%3Crect x='36.8' y='47.5' width='37.5' height='37' fill='%23f6efdc' stroke='%231f2a1c' stroke-width='1.5'/%3E%3Crect x='37.3' y='73.8' width='23' height='10.2' fill='%23f2b63c'/%3E%3Crect x='61.3' y='68' width='12.4' height='16' fill='%232f6fc4'/%3E%3Cpath d='M60.4 72.8H37.3V48h23v4.8H45.5v4.3h13.8v4.8H45.5v6.1h14.9z' fill='%23d9432b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css">
-
-<!-- The brand marks are the app's own artwork, pinned to its pigment values in
-     Exhibit's internal/color/brand.go. Strokes take currentColor so the marks
-     follow the page between paper and dusk.
-     The client marks below (Anthropic, Cursor, OpenAI, Visual Studio Code, Zed)
-     are from Simple Icons (CC0 1.0), vendored as paths, and each remains its
-     owner's trademark. They name MCP clients; they do not imply a partnership. -->
+<link rel="stylesheet" href="styles.css?v=f88db6ed">
+<script async src="analytics.js?v=23791232" data-goatcounter="https://dizzard.goatcounter.com/count"></script>
+<script defer src="art/risograph.js?v=d73330bb"></script>
+<script defer src="demo.js?v=27349ab5"></script>
+<noscript><style>
+  .tools button, .tools .menu, .gallery, .stage, .join, .forecast { display: none }
+  header nav { display: flex; position: static; transform: none; background: none; color: inherit; width: auto; box-shadow: none; border: none; padding: 0 }
+  header nav a { padding: 8px 0 }
+  header nav a::after { content: none }
+  header { flex-wrap: wrap; gap: 16px }
+  .intro { margin: auto; padding-bottom: 35vh }
+  .story { display: block }
+</style></noscript>
+<body id="top">
+<!-- Exhibit logo from internal/api, client marks from Simple Icons (CC0).
+     Client trademarks belong to their respective owners. -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="mark" viewBox="36.055 46.797 38.977 38.482">
     <rect fill="#f6efdc" stroke="#1f2a1c" stroke-width="1.5" stroke-linecap="round" x="36.80545" y="47.547268" width="37.476799" height="36.98209"/>
@@ -36,504 +43,429 @@
     <path fill="#d9432b" stroke="#1f2a1c" stroke-width="1.98523" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
     <rect fill="#f2b63c" x="37.318401" y="73.774017" width="23.057453" height="10.245288"/>
   </symbol>
-  <symbol id="mark-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
-  <symbol id="mark-cursor" viewBox="0 0 24 24"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></symbol>
+  <symbol id="mark-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+
   <symbol id="mark-openai" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
-  <symbol id="mark-vscode" viewBox="0 0 24 24"><path fill="currentColor" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></symbol>
-  <symbol id="mark-zed" viewBox="0 0 24 24"><path fill="currentColor" d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></symbol>
-  <symbol id="mark-windsurf" viewBox="0 0 24 24"><path fill="currentColor" d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></symbol>
-  <symbol id="mark-cline" viewBox="0 0 24 24"><path fill="currentColor" d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z"/></symbol>
-  <symbol id="mark-gemini" viewBox="0 0 24 24"><path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
-  <symbol id="mark-warp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.035 2.723h9.253A2.712 2.712 0 0 1 24 5.435v10.529a2.712 2.712 0 0 1-2.712 2.713H8.047Zm-1.681 2.6L6.766 19.677h5.598l-.399 1.6H2.712A2.712 2.712 0 0 1 0 18.565V8.036a2.712 2.712 0 0 1 2.712-2.712Z"/></symbol>
-  <symbol id="mark-mcp" viewBox="0 0 24 24"><path fill="currentColor" d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"/></symbol>
+  <symbol id="mark-perplexity" viewBox="0 0 24 24"><path fill="currentColor" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></symbol>
+  <symbol id="mark-notion" viewBox="0 0 24 24"><path fill="currentColor" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol>
+  <defs>
+    <clipPath id="squircle" clipPathUnits="objectBoundingBox">
+      <path d="M.5 0C.72 0 .83 0 .915 .085S1 .28 1 .5 1 .83 .915 .915 .72 1 .5 1 .17 1 .085 .915 0 .72 0 .5 0 .17 .085 .085 .28 0 .5 0Z"/>
+    </clipPath>
+    <linearGradient id="gemini-color" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ee3d2b"/><stop offset=".27" stop-color="#febf16"/>
+      <stop offset=".43" stop-color="#22af73"/><stop offset=".62" stop-color="#3586fa"/><stop offset="1" stop-color="#5043dc"/>
+    </linearGradient>
+  </defs>
+  <symbol id="mark-gemini" viewBox="0 0 24 24"><path fill="url(#gemini-color)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
+  <symbol id="ph-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  <symbol id="ph-check" viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="ph-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="ph-arrows-out" viewBox="0 0 256 256"><path fill="currentColor" d="M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z"/></symbol>
+  <symbol id="ph-history" viewBox="0 0 256 256"><path fill="currentColor" d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></symbol>
+  <symbol id="ph-brush" viewBox="0 0 256 256"><path fill="currentColor" d="M230.64,25.36a32,32,0,0,0-45.26,0q-.21.21-.42.45L131.55,88.22,121,77.64a24,24,0,0,0-33.95,0l-76.69,76.7a8,8,0,0,0,0,11.31l80,80a8,8,0,0,0,11.31,0L178.36,169a24,24,0,0,0,0-33.95l-10.58-10.57L230.19,71c.15-.14.31-.28.45-.43A32,32,0,0,0,230.64,25.36ZM96,228.69,79.32,212l22.34-22.35a8,8,0,0,0-11.31-11.31L68,200.68,55.32,188l22.34-22.35a8,8,0,0,0-11.31-11.31L44,176.68,27.31,160,72,115.31,140.69,184ZM219.52,59.1l-68.71,58.81a8,8,0,0,0-.46,11.74L167,146.34a8,8,0,0,1,0,11.31l-15,15L83.32,104l15-15a8,8,0,0,1,11.31,0l16.69,16.69a8,8,0,0,0,11.74-.46L196.9,36.48A16,16,0,0,1,219.52,59.1Z"/></symbol>
+  <symbol id="ph-share" viewBox="0 0 256 256"><path fill="currentColor" d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="peaks" viewBox="0 0 24 24"><path d="m2 19 8-15 8 15Zm12-8 3-5 6 13h-5M7 10l3 2 2-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2v14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Zm12-3a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><path d="M9 2h6m-3 0v3m6 2 2-2m-8 5v4m8-1a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="flower" viewBox="0 0 24 24"><path d="M9 8C6 1 18 1 15 8c6-5 10 5 3 5 6 5-3 11-6 4-3 7-12 1-6-4-7 0-3-10 3-5ZM14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
 </svg>
-
-<header class="site-head">
-  <div class="wrap site-head__in">
-    <a class="brand" href="#top">
-      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-      <span class="brand__name">Exhibit</span>
-    </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#demo">Demo</a>
+<a href="#features" class="skip">Skip to features</a>
+<main>
+<section class="hero" aria-labelledby="intro">
+  <canvas class="risograph" aria-hidden="true"></canvas>
+  <header>
+    <a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg> Exhibit</a>
+    <div class="tools">
+      <button class="theme" aria-label="Switch to dusk"><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+      <a class="pill" href="#stay">Get updates</a>
+      <button class="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg><svg aria-hidden="true"><use href="#ph-x"/></svg></button>
+    </div>
+    <nav id="links" aria-label="Main">
       <a href="#features">Features</a>
-      <a href="#stay">Get updates</a>
-      <a class="nav-cta nav-cta--icon" href="https://github.com/momja/Exhibit" aria-label="Source on GitHub" title="Source on GitHub">
-        <svg class="nav-cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
+      <a href="#integrations">Integrations</a>
+      <a href="#faq">FAQ</a>
     </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero__head">
-      <h1 class="hero__title" id="hero-title">Curate your gallery. Own your software.</h1>
+  </header>
+  <div class="intro">
+    <h1 id="intro">A home for <span>personal software.</span></h1>
+    <p>Build small apps with AI, connect your favorite tools,<br> and keep control of your data.</p>
+    <div class="actions">
+      <a class="pill primary" href="demo/?v=16b9b671" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg> Try the demo</a>
+      <a class="pill glass" href="#features"><svg aria-hidden="true"><use href="#arrow"/></svg> How it works</a>
     </div>
-    <div class="hero__say">
-      <p class="hero__lede">Exhibit gives you a safer, calmer option, where you build your own apps tailored specifically around your needs. The grocery list for how your family shops, the reading list specifically for your book club, the running tracker built for your goals. These are personal Artifacts.</p>
-      <p class="hero__acts">
-        <a class="btn btn--primary" href="#demo">See the demo</a>
-        <a class="btn btn--quiet" href="https://github.com/momja/Exhibit">Read the source</a>
-      </p>
-      <ul class="claims" aria-label="What Exhibit includes">
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Open source</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Self-hostable</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Bring your own model key</li>
-        <li><svg class="claims__tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.3 11.5 12.9 4.9"/></svg>Download any artifact</li>
+  </div>
+
+  <div class="gallery" role="group" aria-label="Try a sample app">
+    <div class="fan">
+      <div class="slot" data-place="-2">
+        <article class="app player" inert>
+          <h3><svg aria-hidden="true"><use href="#music"/></svg> Daylight FM</h3>
+          <div class="turntable" aria-hidden="true">
+            <div class="disc"></div>
+            <svg class="arm" viewBox="0 0 32 46" fill="none">
+              <circle cx="21" cy="6" r="5.4" fill="#102c29" stroke="#42655b" stroke-width=".5"/>
+              <circle cx="21" cy="6" r="4.3" fill="#628276"/>
+              <path d="M21 2v24q0 3-2 5l-6 7" stroke="#65553f" stroke-width="2.8"/>
+              <path d="M20.8 2v24q0 3-2 5l-6 7" stroke="#e2dabc" stroke-width="2"/>
+              <path d="M20.3 2v24q0 3-2 5l-6 7" stroke="#fffbe7" stroke-width=".7"/>
+              <circle cx="21" cy="6" r="2.9" fill="#f3dcaa"/>
+              <circle cx="21" cy="6" r="1.4" fill="#24433c"/>
+              <g transform="rotate(39 13 38)">
+                <rect x="10.4" y="34" width="5" height="8" rx="1" fill="#ef9454"/>
+                <rect x="11" y="33" width="4" height="5" rx=".7" fill="#f6e3b5"/>
+                <path d="M14 35h5" stroke="#f6e3b5" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <b>Golden hour</b>
+          <button aria-label="Play Golden hour" class="play"><svg aria-hidden="true"><use href="#play"/></svg><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <div class="wave" aria-hidden="true"></div>
+        </article>
+        <button class="open" aria-haspopup="dialog" aria-label="Open Daylight FM"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></button>
+      </div>
+      <div class="slot" data-place="-1">
+        <article class="app library" inert>
+          <h3><svg aria-hidden="true"><use href="#book"/></svg> Reading list</h3>
+          <button><i aria-hidden="true">The Waves</i><span>The Waves<small>Virginia Woolf</small></span><svg aria-hidden="true"><use href="#ph-check"/></svg></button>
+          <button><i aria-hidden="true">Dune</i><span>Dune<small>Frank Herbert</small></span><svg aria-hidden="true"><use href="#ph-check"/></svg></button>
+          <button><i aria-hidden="true">Frankenstein</i><span>Frankenstein<small>Mary Shelley</small></span><svg aria-hidden="true"><use href="#ph-check"/></svg></button>
+        </article>
+        <button class="open" aria-haspopup="dialog" aria-label="Open Reading list"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></button>
+      </div>
+      <div class="slot" data-place="0">
+        <article class="app trail" inert>
+          <img src="art/ridge.svg" width="600" height="210" alt="">
+          <h3><svg aria-hidden="true"><use href="#peaks"/></svg> Trail journal</h3>
+          <div class="route"><b>Alpine Loop</b><span>Jun 14</span></div>
+          <div class="stats">
+            <span>Distance<b>8.4 km</b></span>
+            <span>Elevation<b>642 m</b></span>
+            <span>Time<b>2h 35m</b></span>
+          </div>
+          <div class="profile">
+            <svg viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true">
+              <path/>
+              <line y2="54"/>
+              <circle r="4"/>
+            </svg>
+            <input type="range" aria-label="Distance along the hike" min="0" step="1">
+          </div>
+        </article>
+        <button class="open" aria-haspopup="dialog" aria-label="Open Trail journal"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></button>
+      </div>
+      <div class="slot" data-place="1">
+        <article class="app habits" inert>
+          <h3><svg aria-hidden="true"><use href="#flower"/></svg> Daily habits</h3>
+          <div class="week"></div>
+        </article>
+        <button class="open" aria-haspopup="dialog" aria-label="Open Daily habits"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></button>
+      </div>
+      <div class="slot" data-place="2">
+        <article class="app focus" inert>
+          <h3><svg aria-hidden="true"><use href="#timer"/></svg> Focus timer</h3>
+          <div class="clock"><time>25:00</time></div>
+          <button>Start focus</button>
+        </article>
+        <button class="open" aria-haspopup="dialog" aria-label="Open Focus timer"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></button>
+      </div>
+    </div>
+    <div class="controls">
+      <button aria-label="Previous app"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="dots"></div>
+      <button aria-label="Next app"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="story wrap" id="features">
+  <div>
+    <h2>Made for the way<br> you do things.</h2>
+    <p>Exhibit is an open-source gallery for small apps called Artifacts. Describe one you’d like, adapt an app you love, or bring your own.</p>
+    <div class="chapters">
+      <details open name="story">
+        <summary><svg aria-hidden="true"><use href="#ph-brush"/></svg> Make it yours <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>Circle part of an app and ask your assistant to change it. Choose what shows up in your gallery, like the distance of your latest hike.</p>
+      </details>
+      <details name="story">
+        <summary><svg aria-hidden="true"><use href="#ph-history"/></svg> Revisit any version <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>Each save keeps the code and the data together. Try out an older version before you restore it, even after your assistant makes changes.</p>
+      </details>
+      <details name="story">
+        <summary><svg aria-hidden="true"><use href="#lock"/></svg> Set permissions for each app <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>Artifacts run in isolation. Outside websites are blocked by default. Decide which sites each app can reach and whether it can use your camera, microphone or location.</p>
+      </details>
+      <details name="story">
+        <summary><svg aria-hidden="true"><use href="#ph-share"/></svg> Share on your terms <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>Give a friend the app with a fresh start, or share the same data so you can work together. For a public preview, send a read-only link.</p>
+      </details>
+      <details name="story">
+        <summary><svg aria-hidden="true"><use href="#download"/></svg> Take your apps with you <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>Save any Artifact as a single HTML file. <a class="text-link" download href="focus.html?v=b9298760">Download the focus timer <svg aria-hidden="true"><use href="#download"/></svg></a> and try it offline in your browser.</p>
+      </details>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="tour-actions">
+      <button class="resume-tour" hidden>Resume tour</button>
+      <button class="tour-control" aria-label="Pause feature tour" title="Pause feature tour">
+        <svg aria-hidden="true"><use href="#pause"/></svg>
+      </button>
+    </div>
+    <div class="scene modify">
+      <div class="bubble" role="group">Add an elevation profile to my trail journal.</div>
+      <div class="mini">
+        <svg class="annotation" viewBox="0 0 140 70" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M111 10C76-1 12 6 6 33S49 70 95 61 143 22 117 12C98 4 76 4 55 7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="scene history" hidden>
+      <div class="mini"></div>
+      <div class="switcher" aria-label="Preview version" role="group">
+        <button aria-pressed="false">Previous</button><button aria-pressed="true">Current</button>
+      </div>
+    </div>
+    <div class="scene" hidden>
+      <div class="sheet">
+        <h3><svg aria-hidden="true"><use href="#lock"/></svg> Trail permissions</h3>
+        <label>Location<input type="checkbox" role="switch"></label>
+        <label>Camera<input type="checkbox" role="switch"></label>
+        <label>Microphone<input type="checkbox" role="switch"></label>
+        <small>Example settings only. Your device stays private.</small>
+      </div>
+    </div>
+    <div class="scene" hidden>
+      <div class="sheet">
+        <h3><svg aria-hidden="true"><use href="#ph-share"/></svg> Share Trail journal</h3>
+        <label><input type="radio" name="share" checked> App only</label>
+        <label><input type="radio" name="share"> App and data</label>
+        <p>Your friend starts with an empty journal.</p>
+      </div>
+    </div>
+    <div class="scene portable" hidden>
+      <div class="file" aria-hidden="true"><svg><use href="#download"/></svg>focus.html</div>
+      <iframe title="Try the downloadable focus timer" loading="lazy" src="focus.html?v=b9298760"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="integrations" class="integrations" aria-labelledby="assistants-heading">
+  <div class="assistants">
+    <canvas class="risograph" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 id="assistants-heading">Bring your favorite AI.</h2>
+      <p>Ask your assistant to turn this week’s recipes into an Exhibit shopping list you can check off at the store.</p>
+      <ul class="companions" aria-label="Connection guides for AI assistants">
+        <li class="companion claude">
+          <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" aria-label="Claude connection guide">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#mark-claude"/></svg></span>
+          </a>
+        </li>
+        <li class="companion perplexity">
+          <a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors" aria-label="Perplexity connection guide">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#mark-perplexity"/></svg></span>
+          </a>
+        </li>
+        <li class="companion openai">
+          <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" aria-label="ChatGPT connection guide">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#mark-openai"/></svg></span>
+          </a>
+        </li>
+        <li class="companion gemini">
+          <a href="https://support.google.com/gemini/answer/17209137?hl=en" aria-label="Gemini connection guide">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#mark-gemini"/></svg></span>
+          </a>
+        </li>
+        <li class="companion notion">
+          <a href="https://www.notion.com/help/mcp-connections-for-custom-agents" aria-label="Notion AI connection guide">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#mark-notion"/></svg></span>
+          </a>
+        </li>
       </ul>
+      <details class="setup">
+        <summary>How to connect <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+        <p>If you see <strong>Connected agents</strong> in Exhibit’s settings, copy the address there. Select your assistant above for its guide to custom connections (MCP). Availability depends on your plan, region and settings.</p>
+        <p>When you approve, your assistant can access all the apps you own in Exhibit and their saved data. You can turn off access in Settings at any time.</p>
+      </details>
     </div>
-
-    <div class="demo" id="demo">
-      <div class="demo__frame">
-        <div class="demo__window">
-          <!-- The signed-out gallery: a static build generated from the Exhibit
-               repo and published at /demo/. README.md has the build and publish
-               steps. Its own header is the app's, so the frame has no chrome. -->
-          <iframe class="demo__embed" src="demo/" title="Interactive Exhibit gallery"></iframe>
-        </div>
-        <div class="demo-phone" aria-hidden="true">
-          <div class="demo-phone__screen">
-            <div class="demo-phone__status">
-              <span class="demo-phone__time">9:41</span>
-              <span class="demo-phone__sys">
-                <span class="demo-phone__signal"><i></i><i></i><i></i></span>
-                <span class="demo-phone__battery"></span>
-              </span>
-            </div>
-            <div class="demo-phone__bar">
-              <svg class="demo-phone__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-              <span class="demo-phone__add">+</span>
-              <span class="demo-phone__me"></span>
-            </div>
-            <p class="demo-phone__title">Starred</p>
-            <div class="demo-phone__cards">
-              <article class="demo-phone__card">
-                <p class="demo-phone__cardtitle">A Philosophy of Software Design</p>
-                <p class="demo-phone__sub">John Ousterhout</p>
-                <div class="demo-phone__meter"><i></i></div>
-                <p class="demo-phone__meta">142 of 190 pages</p>
-                <div class="demo-phone__foot"><span>Reading List</span><span class="demo-phone__star">☆</span></div>
-              </article>
-              <article class="demo-phone__card">
-                <p class="demo-phone__cap">Last 30 days</p>
-                <p class="demo-phone__big">129.0 <small>km</small></p>
-                <div class="demo-phone__bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:50%"></i><i class="is-last" style="height:86%"></i></div>
-                <p class="demo-phone__meta">13 runs · last 5.2 km today</p>
-                <div class="demo-phone__foot"><span>Run Log</span><span class="demo-phone__star">☆</span></div>
-              </article>
-              <article class="demo-phone__card">
-                <p class="demo-phone__cardtitle">Mortgage Calculator</p>
-                <p class="demo-phone__sub">Payment, amortization &amp; total interest</p>
-              </article>
-            </div>
-            <nav class="demo-phone__tabs">
-              <span class="is-on">
-                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4l1.5 3 3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-                Starred
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M7.8 7.8L10.4 10.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Search
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="3" cy="6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="3" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="9" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.4 5.3L7.6 3.7M4.4 6.7L7.6 8.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Shared
-              </span>
-              <span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.4V6l1.9 1.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-                Activity
-              </span>
-            </nav>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <div class="intro__grid">
-      <h2 class="intro__h" id="intro-title">Get started with personal Artifacts</h2>
-      <div class="intro__copy">
-        <p>The internet is a big place. Sometimes it’s too big! Many apps are built for millions, sometimes billions of users. They can’t be specifically designed for your needs or how you think or work. This results in countless features, details, and settings that you are never going to use, while the software drifts further from your needs. The noise adds up.</p>
-        <p>Personal Artifacts are small and flexible. Artifacts can be built with AI, remixed from another project, or written by hand. They can morph as your needs change. Artifacts use foundational web technologies that don’t depend on Exhibit to be useful. If you want to take your Artifacts elsewhere, you can! Exhibit’s mission is to be the most convenient place to build, use, and share your Artifacts.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="plates" id="features">
-
-    <section class="plate wrap" id="build" aria-labelledby="build-h">
-      <div class="plate__text">
-        <p class="plate__label">Build with an agent</p>
-        <h2 class="plate__h" id="build-h">Describe it, or paste it in</h2>
-        <div class="plate__body">
-          <p>Exhibit can build Artifacts for you, and you can modify them later. Build from scratch or remix another website. Everything uses standard web technologies.</p>
-          <p>The agent asks when it needs a decision, and its conversation stays with the Artifact, so you can pick one up weeks later.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-build">
-          <div class="ui-head">New artifact<span class="ui-head__act">Cancel</span></div>
-          <div class="ui-tabs" role="presentation">
-            <span class="ui-tab is-on">Describe it</span>
-            <span class="ui-tab">Paste HTML</span>
-            <span class="ui-tab">From a URL</span>
-          </div>
-          <div class="ui-pane">
-            <p class="ui-label">What should it do?</p>
-            <div class="ui-field">a log for my runs, with a chart for the week and a note for each run</div>
-            <div class="ui-row">
-              <span class="ui-hint">Saved as run-log.html</span>
-              <span class="ui-btn">Build artifact</span>
-            </div>
-          </div>
-        </div>
-        <figcaption>A new artifact. Describe it, paste the HTML, or bring a site you like.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="history" aria-labelledby="history-h">
-      <div class="plate__text">
-        <p class="plate__label">History</p>
-        <h2 class="plate__h" id="history-h">Every change is a version</h2>
-        <div class="plate__body">
-          <p>Each save — yours or the agent’s — becomes a version. A version keeps the app’s source and the data it held at the time, so restoring one brings back both.</p>
-          <p>Run an earlier version in the preview, with its own stored state, before you decide.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-history">
-          <div class="ui-head">History · Run Log<span class="ui-head__act">Current</span></div>
-          <ol class="hist">
-            <li class="hist__v is-now">
-              <span class="hist__n">v12</span>
-              <span class="hist__what">Thicker bars in the weekly chart</span>
-              <span class="hist__who">Agent</span>
-              <span class="hist__when">Today, 4:12 pm</span>
-            </li>
-            <li class="hist__v">
-              <span class="hist__n">v11</span>
-              <span class="hist__what">Renamed to Run Log</span>
-              <span class="hist__who">You</span>
-              <span class="hist__when">Today, 11:30 am</span>
-            </li>
-            <li class="hist__v">
-              <span class="hist__n">v10</span>
-              <span class="hist__what">Added the weekly total</span>
-              <span class="hist__who">Agent</span>
-              <span class="hist__when">Yesterday</span>
-            </li>
-          </ol>
-          <div class="hist__foot">
-            <span class="hist__facts">
-              <span class="chip">Stored state · 6 keys</span>
-              <span class="chip">Assets · 2</span>
-            </span>
-            <span class="ui-btn ui-btn--quiet">View v10</span>
-            <span class="ui-btn">Restore</span>
-          </div>
-        </div>
-        <figcaption>Restoring v11 would restore its six stored keys along with the source.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="privacy" aria-labelledby="privacy-h">
-      <div class="plate__text">
-        <p class="plate__label">Privacy</p>
-        <h2 class="plate__h" id="privacy-h">Control who sees your data</h2>
-        <div class="plate__body">
-          <p>Every Artifact has its own security rules that are simple enough for anyone to understand. By default, Artifacts cannot communicate with other websites. You can open it up to websites you are comfortable with. Unlike most websites you’ll visit, with Exhibit you have a say in where your data goes.</p>
-          <p>It also can’t reach your camera, microphone, location, clipboard, or downloads without asking.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-perms">
-          <div class="ui-head">Run Log · what it can reach</div>
-          <ul class="caps">
-            <li><span>Downloads</span><b class="cap cap--allow">Allowed</b></li>
-            <li><span>Clipboard</span><b class="cap">Ask each time</b></li>
-            <li><span>Camera</span><b class="cap cap--no">Closed</b></li>
-            <li><span>Microphone</span><b class="cap cap--no">Closed</b></li>
-            <li><span>External links</span><b class="cap">Ask each time</b></li>
-            <li><span>Location</span><b class="cap cap--no">Closed</b></li>
-            <li class="caps__site"><span>api.open-meteo.com</span><b class="cap cap--allow">Allowed</b></li>
-          </ul>
-          <p class="ui-note">Everything else stays closed.</p>
-        </div>
-        <figcaption>The receipt on the card says the same thing before you open the app.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="sharing" aria-labelledby="sharing-h">
-      <div class="plate__text">
-        <p class="plate__label">Sharing</p>
-        <h2 class="plate__h" id="sharing-h">Share the app, not the data</h2>
-        <div class="plate__body">
-          <p>Share the Artifact with another person by username; they can get the same state, or the app alone with their own data. Want to share a view of your Artifact with the world? You can create a read-only public link. Anyone can use your Artifact, but their data will stay local, keeping your Artifact clean.</p>
-          <p>A small made-with-Exhibit bar credits you if you want it.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-share">
-          <div class="ui-head">Share Run Log</div>
-          <div class="share__row">
-            <span class="avatar" aria-hidden="true">M</span>
-            <span class="share__id">
-              <span class="share__name">Maya</span>
-              <span class="ck is-on"><i aria-hidden="true"></i>Share stored data</span>
-            </span>
-            <span class="share__req">Can edit</span>
-          </div>
-          <div class="share__row">
-            <span class="avatar avatar--any" aria-hidden="true">◎</span>
-            <span class="share__id">
-              <span class="share__name">Anyone with the link</span>
-              <span class="ck"><i aria-hidden="true"></i>Made with Exhibit</span>
-            </span>
-            <span class="share__req">Can use</span>
-          </div>
-          <div class="share__link">
-            <span class="share__url">tryexhibit.dizzard.net/s/9f2c…</span>
-            <span class="ui-btn ui-btn--quiet">Copy</span>
-          </div>
-          <p class="ui-note">Visitors to the public link keep their runs in their own browser. Yours stay yours.</p>
-        </div>
-        <figcaption>Maya gets the app and its runs. The public link gets the app alone.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="agents" aria-labelledby="agents-h">
-      <div class="plate__text">
-        <p class="plate__label">MCP</p>
-        <h2 class="plate__h" id="agents-h">Connect the agent you already use</h2>
-        <div class="plate__body">
-          <p>Exhibit runs an MCP server, so the agent you already work in can search, create, and edit artifacts in your library. The tool you were going to reach for anyway becomes another way to build.</p>
-          <p>Sign-in is built in. Settings → Connected agents lists every connection and revokes one at any time; an agent’s edits arrive as versions you can restore.</p>
-        </div>
-        <p class="plate__spec">Streamable HTTP · OAuth sign-in · nothing to install</p>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-mcp">
-          <div class="ui-head">Settings → Connected agents</div>
-          <ul class="agents">
-            <li>
-              <b>Claude Code</b>
-              <span class="badge">read and write</span>
-              <span class="agents__when">Connected 4 Oct</span>
-              <span class="ui-btn ui-btn--quiet">Revoke</span>
-            </li>
-            <li>
-              <b>Cursor</b>
-              <span class="badge">read and write</span>
-              <span class="agents__when">Connected 12 Oct</span>
-              <span class="ui-btn ui-btn--quiet">Revoke</span>
-            </li>
-          </ul>
-          <pre class="term">exhibit_search("reading list")
-  → 3 artifacts
-
-exhibit_edit_artifact(…, patch)
-  → v13 saved</pre>
-          <p class="ui-note">The tools an agent gets, and the version its edit left behind.</p>
-        </div>
-        <figcaption>Connected agents sign in through Exhibit, not through a pasted key.</figcaption>
-      </figure>
-
-      <div class="clients">
-        <ul class="clients__grid" aria-label="MCP clients">
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-anthropic"/></svg><span>Claude Code</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cursor"/></svg><span>Cursor</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-openai"/></svg><span>Codex</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-vscode"/></svg><span>VS Code</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-zed"/></svg><span>Zed</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-windsurf"/></svg><span>Windsurf</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-cline"/></svg><span>Cline</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-gemini"/></svg><span>Gemini CLI</span></li>
-          <li><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-warp"/></svg><span>Warp</span></li>
-          <li class="clients__any"><svg class="clients__mark" aria-hidden="true" focusable="false"><use href="#mark-mcp"/></svg><span>Any MCP client</span></li>
-        </ul>
-        <p class="clients__note">Every one of them signs in the same way. A client without browser sign-in can use a token instead.</p>
-      </div>
-    </section>
-
-    <section class="plate wrap" id="devices" aria-labelledby="devices-h">
-      <div class="plate__text">
-        <p class="plate__label">Every device</p>
-        <h2 class="plate__h" id="devices-h">Log it on your phone. Read it on your laptop</h2>
-        <div class="plate__body">
-          <p>Artifacts keep state stored on Exhibit’s servers, so you get the same view everywhere.</p>
-          <p>The phone layout is built for it: bigger headers and touch targets, a Search tab of its own, and controls that stay put while you scroll.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="vi-devices">
-          <div class="ui device device--laptop">
-            <div class="ui-head">Run Log<span class="ui-head__act">Add run</span></div>
-            <div class="run__total"><span class="run__big">145.5</span><span class="run__unit">km</span><span class="run__cap">This month</span></div>
-            <ul class="run__list">
-              <li><span>5.2 km</span><span class="run__when">Tue 14 Apr</span><span class="run__note">river loop, easy</span></li>
-              <li><span>6.8 km</span><span class="run__when">Thu 16 Apr</span><span class="run__note">hill repeats</span></li>
-              <li><span>9.7 km</span><span class="run__when">Sun 19 Apr</span><span class="run__note">long run</span></li>
-            </ul>
-          </div>
-          <div class="ui device device--phone">
-            <div class="phone__top"><b>Run Log</b><span class="phone__star" aria-hidden="true">☆</span></div>
-            <div class="phone__total">145.5 <small>km</small></div>
-            <div class="phone__bars" aria-hidden="true"><i style="height:38%"></i><i style="height:54%"></i><i style="height:31%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i></div>
-            <div class="phone__list">
-              <span>5.2 km · Tue</span>
-              <span>6.8 km · Thu</span>
-              <span>9.7 km · Sun</span>
-            </div>
-            <div class="phone__tabs" aria-hidden="true"><span class="is-on">Starred</span><span>Search</span><span>Shared</span></div>
-          </div>
-        </div>
-        <figcaption>The same three runs on both screens, because the list lives with the artifact.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="glance" aria-labelledby="glance-h">
-      <div class="plate__text">
-        <p class="plate__label">Gallery</p>
-        <h2 class="plate__h" id="glance-h">The Glance shows what’s inside</h2>
-        <div class="plate__body">
-          <p>A Glance shares the same data as the Artifact, and displays an overview of the Artifact’s state. The book you’re halfway through, your packing list status, you can decide what’s most important to display, or let AI decide for you.</p>
-          <p>The gallery around it lets you star what you use, search everything, filter by tag, and follow shares and recent agent runs in one place.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-glance">
-          <div class="glance__rail">
-            <span class="is-on">Starred</span>
-            <span>Search</span>
-            <span>Shared <b>2</b></span>
-            <span>Activity</span>
-          </div>
-          <div class="glance__main">
-            <div class="card">
-              <div class="widget">
-                <p class="widget__cap">Last 30 days</p>
-                <p class="widget__big">129.0 <small>km</small></p>
-                <div class="widget__bars" aria-hidden="true"><i style="height:26%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:62%"></i><i class="is-last" style="height:80%"></i></div>
-                <p class="widget__note">13 runs · last 5.2 km today</p>
-              </div>
-              <div class="card__foot"><span>Run Log</span><span class="card__mark" aria-hidden="true">☆</span></div>
-            </div>
-            <div class="card">
-              <p class="card__title">A Philosophy of Software Design</p>
-              <p class="card__sub">John Ousterhout</p>
-              <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
-              <p class="card__meta">142 of 190 pages</p>
-              <p class="card__meta">3 finished this year</p>
-              <div class="card__foot"><span>Reading List</span><span class="card__mark" aria-hidden="true">☆</span></div>
-            </div>
-          </div>
-        </div>
-        <figcaption>Starred. Run Log’s Glance is drawn from the same state the app uses.</figcaption>
-      </figure>
-    </section>
-
-    <section class="plate wrap" id="ownership" aria-labelledby="ownership-h">
-      <div class="plate__text">
-        <p class="plate__label">Ownership</p>
-        <h2 class="plate__h" id="ownership-h">Take it with you</h2>
-        <div class="plate__body">
-          <p>Download an Artifact. Double-click it and it runs in any browser, with no Exhibit anywhere. Exhibit provides a home for your Artifacts. If you need to move, we won’t stop you.</p>
-          <p>Stored assets come out as a ZIP and stored state as JSON whenever you want them.</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <div class="ui vi-file">
-          <div class="file__bar">
-            <svg class="demo__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-            <span class="file__addr">file:///Users/you/Downloads/run-log.html</span>
-          </div>
-          <div class="file__page">
-            <p class="file__h">Run Log</p>
-            <p class="file__sub">Every kilometre you’ve covered, adding up.</p>
-            <p class="file__big">145.5 <small>km</small></p>
-            <div class="file__bars" aria-hidden="true"><i style="height:30%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
-            <div class="file__form"><span>5.0 km</span><span class="file__btn">Add run</span></div>
-          </div>
-        </div>
-        <ul class="exports">
-          <li><span>run-log.html</span><span class="exports__n">24 KB</span></li>
-          <li><span>assets.zip</span><span class="exports__n">1.2 MB</span></li>
-          <li><span>stored-state.json</span><span class="exports__n">6 KB</span></li>
-        </ul>
-        <figcaption>Run Log, opened from the Downloads folder. No Exhibit involved.</figcaption>
-      </figure>
-    </section>
-
   </div>
 
-  <section class="threshold" id="stay" aria-labelledby="stay-h">
-    <div class="threshold__scene" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 720px) and (prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-phone-750.avif 750w" sizes="100vw">
-        <source media="(max-width: 720px)" type="image/avif" srcset="art/day-phone-750.avif 750w" sizes="100vw">
-        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="art/dusk-composite-960.avif 960w, art/dusk-composite-1600.avif 1600w, art/dusk-composite-2560.avif 2560w" sizes="100vw">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="art/dusk-composite-1600.webp 1600w" sizes="100vw">
-        <source type="image/avif" srcset="art/day-composite-960.avif 960w, art/day-composite-1600.avif 1600w, art/day-composite-2560.avif 2560w" sizes="100vw">
-        <img src="art/day-composite-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax>
-      </picture>
-      <div class="threshold__grain" aria-hidden="true"></div>
-    </div>
-    <div class="wrap threshold__in">
-      <div class="threshold__copy">
-        <h2 class="threshold__h" id="stay-h">Be first in line</h2>
-        <p class="threshold__p">A public version of Exhibit is on the way. Leave your email and we’ll tell you when it opens.</p>
-        <div class="join-box">
-          <form class="join" data-done="Check your inbox for a confirmation link." data-fail="That didn’t send. Try again in a moment.">
-            <label class="sr" for="email-stay">Email address</label>
-            <input id="email-stay" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
-            <button type="submit">Receive updates</button>
-          </form>
-          <p class="join-say" role="status"></p>
-          <p class="join-fine">We’ll only email you about Exhibit. <a href="privacy.html">Privacy policy</a></p>
+  <section id="connectors" class="connect wrap" aria-labelledby="connector-heading">
+    <h2 id="connector-heading">You choose what to connect.</h2>
+    <p>Let your packing list check the weather. Change the forecast to see what it suggests.</p>
+    <div class="packing">
+      <div class="weather-card">
+        <h3>Weekend forecast</h3>
+        <div class="conditions">
+          <svg class="weather-art" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="60" cy="36" r="22" fill="#ffdb58"/>
+            <path fill="white" d="M30 73a15 15 0 0 1-1-30 22 22 0 0 1 42 6 12 12 0 0 1-1 24Z"/>
+            <path class="drops" d="m33 74-4 9m23-9-4 9m23-9-4 9" stroke="#dcf4ff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <strong data-reading="temperature">24°C</strong>
         </div>
-        <div class="threshold__host">
-          <h2 class="threshold__h2">Or run your own</h2>
-          <p class="threshold__p">Exhibit is open source, and you can host it yourself. Bring your own model key, or point it at the provider you already pay for.</p>
-          <p class="threshold__acts"><a class="btn btn--quiet" href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Self-host it</a></p>
-          <p class="threshold__fine">Docker Compose, or straight from source.</p>
+        <span class="rain-chance"><span data-reading="rain">5%</span> chance of rain</span>
+        <div class="forecast" role="group" aria-label="Choose a sample forecast">
+          <button aria-pressed="true" data-forecast="sun">Sunny</button>
+          <button aria-pressed="false" data-forecast="rain">Rainy</button>
         </div>
       </div>
-    </div>
-  </section>
-</main>
 
-<footer class="site-foot">
-  <div class="wrap site-foot__in">
-    <p class="site-foot__brand">
-      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-      <span>Exhibit — a home for personal software.</span>
-    </p>
-    <nav class="site-foot__nav" aria-label="Footer">
-      <a href="demo/">Demo</a>
+      <div class="data-flow">
+        <svg class="routes" viewBox="0 0 480 240" preserveAspectRatio="none" stroke-linecap="round" aria-hidden="true">
+          <defs>
+            <path vector-effect="non-scaling-stroke" pathLength="100" id="temperature-path" d="M0 120H30C90 120 42 44 114 44H366C438 44 390 120 450 120H480"/>
+            <path vector-effect="non-scaling-stroke" pathLength="100" id="rain-path" d="M0 120H30C90 120 42 196 114 196H366C438 196 390 120 450 120H480"/>
+          </defs>
+          <g class="wires">
+            <use href="#temperature-path"/>
+            <use href="#rain-path"/>
+          </g>
+          <g class="signals">
+            <use href="#temperature-path"/>
+            <use href="#rain-path"/>
+          </g>
+        </svg>
+        <span class="reading temperature" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 13V5a3 3 0 1 1 6 0v8a5 5 0 1 1-6 0ZM12 9v8"/><circle cx="12" cy="17" r="1"/></svg>
+          <span data-reading="temperature">24°C</span>
+        </span>
+        <span class="reading precipitation" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13ZM9 15q0 3 3 3"/></svg>
+          <span data-reading="rain">5%</span> rain
+        </span>
+        <svg class="direction" viewBox="0 0 18 24" aria-hidden="true"><path d="m4 4 8 8-8 8"/></svg>
+      </div>
+
+      <div class="packing-card">
+        <h3><svg aria-hidden="true"><use href="#mark"/></svg> Packing list</h3>
+        <div class="last-forecast" aria-live="polite" aria-atomic="true">Sunny · 24°C · 5% rain</div>
+        <ul aria-label="Suggested packing list">
+          <li><label><input type="checkbox"><span>Walking shoes</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#59aa99" d="M3 20 5 9q5 5 9-1l8 7q2 2 6 2 2 0 2 4L17 25Z"/>
+              <path fill="#fff4d3" d="M2 19q18 4 28 1v3q-3 3-28 0Z"/>
+              <path d="m17 11-3 3m6 0-3 3M5 12l4 2"/>
+            </svg>
+          </label></li>
+          <li data-weather="sun"><label><input type="checkbox"><span>Sunglasses</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path stroke="#e45433" stroke-width="3" d="M2 12q7-2 12 0 2 1 4 0 5-2 12 0"/>
+              <path fill="#224674" d="M3 12q5-2 11 .5l-1 6q-1 4-6 3-4-1-4-9.5Zm26 0q-5-2-11 .5l1 6q1 4 6 3 4-1 4-9.5Z"/>
+              <path stroke="#c8e4ff" d="m9 14-3 3m19-3-3 3"/>
+            </svg>
+          </label></li>
+          <li data-weather="sun"><label><input type="checkbox"><span>Sunscreen</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <g transform="rotate(12 16 16)">
+                <path fill="#ffbc39" d="M7 3h18l-3 21H10Z"/>
+                <path fill="#faf4db" d="M10 24h12v5H10ZM8 7h16"/>
+                <circle cx="16" cy="15" r="4" fill="#f35c36" stroke="none"/>
+              </g>
+            </svg>
+          </label></li>
+          <li data-weather="rain" hidden><label><input type="checkbox"><span>Raincoat</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#ffbc39" d="M9 8Q10 2 16 2t7 6l4 3 4 12-5 2-3-9 1 13H8l1-13-3 9-5-2 4-12Z"/>
+              <path fill="#e47a24" d="M10 8q6-4 12 0l-6 5ZM16 13v16m-5-9v2m10-2v2"/>
+            </svg>
+          </label></li>
+          <li data-weather="rain" hidden><label><input type="checkbox"><span>Umbrella</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <g transform="rotate(13 16 16)">
+                <path stroke="currentColor" stroke-width="2" d="M16 3v23a3 3 0 0 1-6 0"/>
+                <path fill="#ef6049" d="M2 17a14 13 0 0 1 28 0q-4-3-8-1-6-3-12 0-4-2-8 1Z"/>
+                <path fill="#ffd468" d="M10 16Q10 8 16 4q6 4 6 12-6-3-12 0Z"/>
+              </g>
+            </svg>
+          </label></li>
+        </ul>
+      </div>
+    </div>
+    <p class="connector-note"><svg aria-hidden="true"><use href="#lock"/></svg><span>Exhibit’s experimental connectors keep your sign-in details private. Disconnecting stops new updates and keeps what your app already saved.</span></p>
+  </section>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2>Good to know.</h2>
+  <div>
+    <details>
+      <summary>Can I use Exhibit today? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Explore the <a href="demo/?v=16b9b671">interactive demo</a> without an account, or <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">self-host Exhibit</a> with Docker Compose. It’s early software, so keep backups of important data. <a href="#stay">Get updates</a> when the hosted version opens.</p>
+    </details>
+    <details>
+      <summary>Do I need to code or use AI? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Neither is required. Import a single HTML file, remix an app someone shared with you, or describe what you want to Exhibit’s built-in AI assistant.</p>
+    </details>
+    <details>
+      <summary>Where does my data live? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Exhibit syncs saved app data through your Exhibit server so you can pick up on another device. Self-host to choose where that server runs. When you use AI, the model provider processes your prompts and the app context sent to it.</p>
+    </details>
+    <details>
+      <summary>Can I take my apps with me? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Yes. Download the HTML and open it in your browser without Exhibit. Export stored data as JSON and assets as a ZIP. Features that rely on Exhibit, like sync and connectors, need a running server.</p>
+    </details>
+  </div>
+</section>
+<section id="stay" class="stay">
+  <canvas class="risograph" aria-hidden="true"></canvas>
+  <h2>Be first in line.</h2>
+  <p>Get an email when the hosted version of Exhibit opens.</p>
+  <form class="join">
+    <input type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
+    <button class="pill primary" disabled>Get updates</button>
+  </form>
+  <noscript>Enable JavaScript to join the list.</noscript>
+  <p class="join-say" role="status"></p>
+  <small>Only Exhibit news. <a href="privacy.html">Privacy policy</a></small>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg> Exhibit</a>
+  <nav aria-label="Footer">
+    <span>
+      <a href="demo/?v=16b9b671">Demo</a>
       <a href="https://github.com/momja/Exhibit">GitHub</a>
       <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Self-host</a>
+    </span>
+    <span>
       <a href="privacy.html">Privacy policy</a>
       <a href="terms.html">Terms of Service</a>
-    </nav>
-    <p class="site-foot__made">
-      <span>Made with</span>
-      <svg class="heart" viewBox="1.4 3.4 21.2 18.6" aria-hidden="true" focusable="false">
-        <defs><clipPath id="made-heart"><path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z"/></clipPath></defs>
-        <g clip-path="url(#made-heart)">
-          <rect width="24" height="24" fill="#D9432B"/>
-          <rect x="12" width="12" height="24" fill="#2F6FC4"/>
-          <rect y="14.6" width="24" height="10" fill="#F2B63C"/>
-        </g>
-        <path d="M12 20.8 4.2 13.2A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.8 6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
-      <span>by <a href="https://dizzard.net">Dizzard</a></span>
-    </p>
-  </div>
+    </span>
+  </nav>
+  <span>Made by <a href="https://dizzard.net">Dizzard</a></span>
 </footer>
 
-<script src="demo.js" defer></script>
+<dialog aria-labelledby="sample-title">
+  <div class="dialog-head"><span id="sample-title"></span><button aria-label="Close sample"><svg aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+  <div class="sample"></div>
+  <div class="extra"></div>
+  <a class="text-link" hidden download href="focus.html?v=b9298760">Download focus timer <svg aria-hidden="true"><use href="#download"/></svg></a>
+  <p class="hint"></p>
+</dialog>
+<dialog id="demo" aria-labelledby="demo-title">
+  <div class="dialog-head">
+    <span id="demo-title"><svg aria-hidden="true"><use href="#grid"/></svg> Exhibit demo</span>
+    <a href="demo/?v=16b9b671" class="gallery-back" target="exhibit-gallery" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Back to gallery</a>
+    <a href="demo/?v=16b9b671" class="standalone" aria-label="Open standalone demo" title="Open standalone demo"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></a>
+    <button aria-label="Close demo"><svg aria-hidden="true"><use href="#ph-x"/></svg></button>
+  </div>
+</dialog>
+<template id="hikes">
+  <button aria-label="Previous hike"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <span aria-live="polite"></span>
+  <button aria-label="Next hike"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</template>
+</body>
 </html>
