@@ -79,10 +79,25 @@ scripts/prepare-artifacts.py
 
 The first script makes the generated links relative to each page so they
 work at the domain root and on a project page. The second refreshes versions.
+When replacing `demo/index.html`, retain this site's title, description,
+canonical link, favicon, linked Exhibit logo and sample app heading.
 
 Serve directory indexes for `demo/` and `demo/artifacts/<id>/`. Keep the
 trailing slash and allow same-origin framing. The nginx configuration redirects
 the bare demo path.
+
+## Search and discovery
+
+The primary site is `https://tryexhibit.dizzard.net/`. Serve the same HTML
+on the Fly and GitHub Pages mirrors so their canonical links point here.
+Keep assets and navigation relative for the project path. If the primary
+domain changes, update the canonical links, social metadata, WebSite JSON-LD,
+`robots.txt`, `sitemap.xml` and analytics host list together.
+
+The sitemap lists the homepage, demo gallery and legal pages. The demo URL
+omits its cache version. On Fly, nginx sends `X-Robots-Tag: noindex` for the
+downloadable timer and demo artifacts. Keep those URLs crawlable so crawlers
+can read the header. The static GitHub Pages mirror doesn't serve nginx headers.
 
 ## Palette and type
 
