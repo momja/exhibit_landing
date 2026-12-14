@@ -2,25 +2,42 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exhibit — A home for personal software.</title>
-<meta name="description" content="Build small apps with AI, connect your favorite tools, and keep control of your data. Explore the open-source Exhibit gallery.">
+<title>Exhibit — Open-source AI app builder you can self-host</title>
+<meta name="description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
+<link rel="canonical" href="https://tryexhibit.dizzard.net/">
+<link rel="icon" href="art/exhibit.svg" type="image/svg+xml" sizes="any">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exhibit">
-<meta property="og:title" content="Exhibit — A home for personal software.">
-<meta property="og:description" content="Build small apps with AI, keep them in your own gallery, and choose who can see your data.">
+<meta property="og:title" content="Exhibit — Open-source AI app builder you can self-host">
+<meta property="og:description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
 <meta property="og:url" content="https://tryexhibit.dizzard.net/">
 <meta property="og:image" content="https://tryexhibit.dizzard.net/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Exhibit — A home for personal software.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Exhibit — A home for personal software.">
-<meta name="twitter:description" content="Build small apps with AI, keep them in your own gallery, and choose who can see your data.">
+<meta name="twitter:title" content="Exhibit — Open-source AI app builder you can self-host">
+<meta name="twitter:description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
 <meta name="twitter:image" content="https://tryexhibit.dizzard.net/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 47 39 38'%3E%3Crect x='36.8' y='47.5' width='37.5' height='37' fill='%23f6efdc' stroke='%231f2a1c' stroke-width='1.5'/%3E%3Crect x='37.3' y='73.8' width='23' height='10.2' fill='%23f2b63c'/%3E%3Crect x='61.3' y='68' width='12.4' height='16' fill='%232f6fc4'/%3E%3Cpath d='M60.4 72.8H37.3V48h23v4.8H45.5v4.3h13.8v4.8H45.5v6.1h14.9z' fill='%23d9432b'/%3E%3C/svg%3E">
+<meta name="twitter:image:alt" content="Exhibit — A home for personal software.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Exhibit",
+  "url": "https://tryexhibit.dizzard.net/",
+  "description": "An open-source app builder and gallery for personal HTML apps.",
+  "publisher": {
+    "@type": "Person",
+    "name": "Maxwell Omdal",
+    "url": "https://dizzard.net/"
+  }
+}
+</script>
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=f88db6ed">
+<link rel="stylesheet" href="styles.css?v=7ed6a0d4">
 <script async src="analytics.js?v=23791232" data-goatcounter="https://dizzard.goatcounter.com/count"></script>
 <script defer src="art/risograph.js?v=d73330bb"></script>
 <script defer src="demo.js?v=27349ab5"></script>
@@ -99,15 +116,16 @@
   </header>
   <div class="intro">
     <h1 id="intro">A home for <span>personal software.</span></h1>
-    <p>Build small apps with AI, connect your favorite tools,<br> and keep control of your data.</p>
+    <p>Build small apps with AI or bring your own HTML.<br> Keep them in a gallery you can host yourself.</p>
     <div class="actions">
       <a class="pill primary" href="demo/?v=16b9b671" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg> Try the demo</a>
       <a class="pill glass" href="#features"><svg aria-hidden="true"><use href="#arrow"/></svg> How it works</a>
     </div>
   </div>
 
-  <div class="gallery" role="group" aria-label="Try a sample app">
-    <div class="fan">
+  <div class="gallery" role="group" aria-labelledby="samples">
+    <h2 id="samples" class="visually-hidden">Try a sample app</h2>
+    <div class="fan" data-nosnippet>
       <div class="slot" data-place="-2">
         <article class="app player" inert>
           <h3><svg aria-hidden="true"><use href="#music"/></svg> Daylight FM</h3>
@@ -190,8 +208,8 @@
 
 <section class="story wrap" id="features">
   <div>
-    <h2>Made for the way<br> you do things.</h2>
-    <p>Exhibit is an open-source gallery for small apps called Artifacts. Describe one you’d like, adapt an app you love, or bring your own.</p>
+    <h2>Build an app<br> for yourself.</h2>
+    <p>Exhibit is an open-source app builder. Ask its AI assistant for a trail journal that tracks distance and elevation. Your new app appears in your gallery as an Artifact.</p>
     <div class="chapters">
       <details open name="story">
         <summary><svg aria-hidden="true"><use href="#ph-brush"/></svg> Make it yours <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
@@ -215,7 +233,7 @@
       </details>
     </div>
   </div>
-  <div class="stage">
+  <div class="stage" data-nosnippet>
     <div class="tour-actions">
       <button class="resume-tour" hidden>Resume tour</button>
       <button class="tour-control" aria-label="Pause feature tour" title="Pause feature tour">
@@ -295,7 +313,7 @@
       </ul>
       <details class="setup">
         <summary>How to connect <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-        <p>If you see <strong>Connected agents</strong> in Exhibit’s settings, copy the address there. Select your assistant above for its guide to custom connections (MCP). Availability depends on your plan, region and settings.</p>
+        <p>Exhibit connects to assistants through the Model Context Protocol (MCP). If you see <strong>Connected agents</strong> in Exhibit’s settings, copy the address there. Choose your assistant above for its setup guide. Availability depends on your plan, region and settings.</p>
         <p>When you approve, your assistant can access all the apps you own in Exhibit and their saved data. You can turn off access in Settings at any time.</p>
       </details>
     </div>
@@ -304,7 +322,7 @@
   <section id="connectors" class="connect wrap" aria-labelledby="connector-heading">
     <h2 id="connector-heading">You choose what to connect.</h2>
     <p>Let your packing list check the weather. Change the forecast to see what it suggests.</p>
-    <div class="packing">
+    <div class="packing" data-nosnippet>
       <div class="weather-card">
         <h3>Weekend forecast</h3>
         <div class="conditions">
@@ -398,15 +416,23 @@
 </section>
 
 <section class="faq wrap" id="faq">
-  <h2>Good to know.</h2>
+  <h2>Using Exhibit.</h2>
   <div>
     <details>
       <summary>Can I use Exhibit today? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Explore the <a href="demo/?v=16b9b671">interactive demo</a> without an account, or <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">self-host Exhibit</a> with Docker Compose. It’s early software, so keep backups of important data. <a href="#stay">Get updates</a> when the hosted version opens.</p>
+      <p>You can host your own gallery today or try the <a href="demo/?v=16b9b671">interactive demo</a> without an account. Add a book, split a bill or log a run. The demo resets each app when you reopen it. <a href="#stay">Get updates</a> when the hosted version opens.</p>
+    </details>
+    <details>
+      <summary>Can I self-host Exhibit? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Yes. You can run Exhibit on your own server with Docker Compose or build it from source. Follow the <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">self-hosting guide</a> to set up your gallery. Exhibit is still in early development, so keep backups of important data.</p>
     </details>
     <details>
       <summary>Do I need to code or use AI? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Neither is required. Import a single HTML file, remix an app someone shared with you, or describe what you want to Exhibit’s built-in AI assistant.</p>
+      <p>Neither is required. Remix an app someone shared with you, paste in an existing HTML app or describe what you want to Exhibit’s built-in AI assistant.</p>
+    </details>
+    <details>
+      <summary>Can I import an app from Claude or ChatGPT? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Ask your assistant for a single HTML file with the styles and JavaScript included. In your own Exhibit gallery, choose <strong>Add artifact → Paste HTML</strong>, paste the code and select <strong>Add to Gallery</strong>. By default, the app can’t reach outside websites.</p>
     </details>
     <details>
       <summary>Where does my data live? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>

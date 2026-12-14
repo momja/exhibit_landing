@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tryexhibit.dizzard.net/sitemap.xml
