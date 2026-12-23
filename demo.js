@@ -162,9 +162,9 @@ $(".actions .primary").onclick = event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const frame = document.createElement("iframe");
-  frame.name = "exhibit-gallery";
+  frame.name = "jigsmith-gallery";
   frame.src = event.currentTarget.href;
-  frame.title = "Interactive Exhibit gallery";
+  frame.title = "Interactive Jigsmith gallery";
   demo.querySelector("iframe")?.remove();
   showDemoPage();
   frame.onload = () => showDemoPage(frame.contentDocument);

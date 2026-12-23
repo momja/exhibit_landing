@@ -25,12 +25,8 @@ a{color:inherit}
 
 /* The name in the corner is the way home. */
 .top{max-width:1120px;width:100%;margin:0 auto;padding:22px clamp(16px,3.4vw,40px) 0}
-.home{
-  display:inline-flex;align-items:center;gap:.22em;text-decoration:none;
-  font-family:Fraunces,serif;font-weight:600;
-  font-size:2rem;line-height:1;letter-spacing:-.03em;
-}
-.home .mark{height:.9em;width:auto;flex:none;filter:drop-shadow(1px 2px 3px rgba(22,24,28,.18))}
+.home{display:inline-block}
+.home img{display:block}
 
 .policy{
   flex:1;width:100%;max-width:calc(68ch + 2 * clamp(16px,3.4vw,40px));margin:0 auto;

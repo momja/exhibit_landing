@@ -1,15 +1,22 @@
-# Exhibit launch site, one static page (index.html).
+# Jigsmith launch site, one static page (index.html).
 #
 # App names are unique across all of Fly. Change this before deploying.
 # Run `fly launch` from this directory to create the app; it will keep this
 # fly.toml and generate a Dockerfile for the static site.
 
+# The live app keeps the name it had before Exhibit became Jigsmith. Fly can't
+# rename an app.
 app = "exhibit-launch-site"
 
 primary_region = "sjc"
 
 [build]
   # Image comes from the Dockerfile in this directory.
+
+# Once https://jigsmith.io works, uncomment this to send visitors there from
+# the old address. Browsers remember a permanent redirect, so do it last.
+# [env]
+#   OLD_DOMAIN_REDIRECT = "https://jigsmith.io"
 
 [http_service]
   internal_port = 8080

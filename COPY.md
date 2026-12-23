@@ -2,6 +2,7 @@
 
 This audit records the earlier painted salon layout. The interactive gallery
 uses new copy in `index.html`. See `README.md` for the product references.
+The quotes keep Exhibit, the name Jigsmith had when they were written.
 
 Every word of marketing copy on the page, sorted by where it came from. The
 source is the brushstroke landing page (`origin/brushstroke-landing`), the copy's

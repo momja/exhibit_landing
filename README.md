@@ -1,4 +1,4 @@
-# Exhibit landing site
+# Jigsmith landing site
 
 Serve the directory directly with `python3 -m http.server 8000`. There is no
 package install, bundler or build step. The Dockerfile serves the same site via
@@ -33,7 +33,7 @@ nginx on port 8080. GitHub Pages uses `.nojekyll` and relative paths.
 
 The five samples keep changes in the page until reload. The permission and
 sharing examples never request device access or send data. The MCP section
-describes optional library-wide access. Check Exhibit's `docs/agent.md` and
+describes optional library-wide access. Check Jigsmith's `docs/agent.md` and
 `docs/relay-connectors.md` when changing these claims. Connectors are experimental
 and need explicit operator configuration. The historical copy audit in
 `COPY.md` covers the earlier painted salon layout.
@@ -48,7 +48,7 @@ and stays still when the visitor requests reduced motion.
 
 **Try the demo** opens the signed-out gallery in a dialog. The link works as
 a normal link without JavaScript. The footer opens the standalone route.
-The gallery shell comes from Exhibit. The three apps and their matching
+The gallery shell comes from Jigsmith. The three apps and their matching
 widgets live in `demo/artifacts/<id>/`. They use the generated sandbox and
 in-memory storage. Reopening an app restores its original data. The run recap
 uses the current sample entries and never calls an AI service.
@@ -59,7 +59,7 @@ landing page and in the gallery. It embeds the gallery fonts in the shared
 `demo/artifacts/type.css` so the sandboxed apps can load them on a static
 host without special font headers.
 
-To refresh the shell, use an Exhibit revision containing the static demo builder
+To refresh the shell, use a Jigsmith revision containing the static demo builder
 and manifest, such as `e030b8d2`. From that checkout run
 
 ```sh
@@ -80,7 +80,8 @@ scripts/prepare-artifacts.py
 The first script makes the generated links relative to each page so they
 work at the domain root and on a project page. The second refreshes versions.
 When replacing `demo/index.html`, retain this site's title, description,
-canonical link, favicon, linked Exhibit logo and sample app heading.
+canonical link, favicon, linked Jigsmith logo and sample app heading. Keep the
+favicon in each `demo/artifacts/*/index.html` too.
 
 Serve directory indexes for `demo/` and `demo/artifacts/<id>/`. Keep the
 trailing slash and allow same-origin framing. The nginx configuration redirects
@@ -88,11 +89,17 @@ the bare demo path.
 
 ## Search and discovery
 
-The primary site is `https://tryexhibit.dizzard.net/`. Serve the same HTML
+The primary site is `https://jigsmith.io/`. Serve the same HTML
 on the Fly and GitHub Pages mirrors so their canonical links point here.
 Keep assets and navigation relative for the project path. If the primary
 domain changes, update the canonical links, social metadata, WebSite JSON-LD,
 `robots.txt`, `sitemap.xml` and analytics host list together.
+
+The site was at `https://tryexhibit.dizzard.net/` before Exhibit became
+Jigsmith. Setting `OLD_DOMAIN_REDIRECT` in `fly.toml` redirects that address
+here with the same path. Turn it on only after the new domain works. The old
+address must stay connected to this app, because it still serves the confirm
+and unsubscribe links in emails already sent.
 
 The sitemap lists the homepage, demo gallery and legal pages. The demo URL
 omits its cache version. On Fly, nginx sends `X-Robots-Tag: noindex` for the
@@ -101,7 +108,7 @@ can read the header. The static GitHub Pages mirror doesn't serve nginx headers.
 
 ## Palette and type
 
-Taken from Exhibit itself, so the page reads as the product rather than as a
+Taken from Jigsmith itself, so the page reads as the product rather than as a
 site about it:
 
 | Token | Value | Source |
@@ -114,7 +121,7 @@ site about it:
 
 Fraunces for display, Schibsted Grotesk for text. The files in `fonts/` are the
 app's own built files, copied verbatim from `internal/api/assets/fonts` (built
-by Exhibit's `web/fonts/build.mjs`), licenses included:
+by Jigsmith's `web/fonts/build.mjs`), licenses included:
 
 | File | What it is |
 |---|---|
@@ -126,16 +133,21 @@ Fraunces here has no variation axes, exactly as in the app. Display text is
 always 600 and hierarchy comes from size, tracking, and color; the page never
 asks the face for another weight, and `font-synthesis: none` keeps the browser
 from faking one. A different Fraunces weight or setting means widening
-Exhibit's `web/fonts/build.mjs` first, then copying the new files here — do not
+Jigsmith's `web/fonts/build.mjs` first, then copying the new files here — do not
 reach for the variable package, or the headlines stop being the brand's
 drawing.
 
-The marks are the app's `logo.svg` — the flat frame, no wire, no nail — with
-its strokes fixed at the brand ink (`#1f2a1c`) rather than `currentColor`. The
-artwork's field is paper, so in dark mode its outline must stay ink; a stroke
-that followed the page into dusk vanished into the field and left a pastel
-block. The hanging variant is retired: Exhibit keeps it for its 404 page only.
-Dark mode is the app's dusk palette under `prefers-color-scheme`.
+The logo files in `art/` are copied from the Jigsmith brand guide. The header
+and footer of `index.html` draw the lockup inline with its ink parts in
+`currentColor`, because the moon and sun control can disagree with the system
+theme. The legal pages and the demo switch between `jigsmith-logo.svg` and
+`jigsmith-logo-dark.svg` under `prefers-color-scheme`. Keep the lockup at least
+120 px wide and don't retype the name. `jigsmith-favicon.svg` is the favicon.
+
+Artifacts use the artifact icon instead: the mark on an ink frame, colored by
+the artifact's first three tags. The samples have no tags, so they use the
+logo pigments. `focus.html` and the pages in `demo/artifacts/` embed it as
+their favicon, and the packing list shows it beside its title.
 
 The moon and sun control overrides the system theme for this page. The
 client marks for Claude, Perplexity, ChatGPT, Gemini and Notion AI come from
