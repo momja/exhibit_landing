@@ -105,7 +105,9 @@ The GitHub Pages mirror is also public, at
 `https://momja.github.io/exhibit_landing/`, which leads to
 `dizzard.net/exhibit_landing/`. Renaming the repository to `jigsmith_landing`
 breaks those paths, because GitHub doesn't redirect project sites. Right after
-the rename, add this file to the `momja.github.io` repository:
+the rename, add these files on the `master` branch of `momja.github.io`. Its
+build publishes them; files added directly to `gh-pages` are lost on the next
+deploy. The redirect file is:
 
 ```html
 <!doctype html>
@@ -117,17 +119,27 @@ the rename, add this file to the `momja.github.io` repository:
 <a href="/jigsmith_landing/">Jigsmith has moved</a>
 ```
 
-Put an identical copy at each of these paths on its `master` branch. Its build
-publishes them; files added directly to `gh-pages` are lost on the next deploy.
+Put an identical copy of it at each of these paths under
+`src/exhibit_landing/`:
 
-- `src/exhibit_landing/index.html`
-- `src/exhibit_landing/focus.html`
-- `src/exhibit_landing/privacy.html`
-- `src/exhibit_landing/terms.html`
-- `src/exhibit_landing/demo/index.html`
-- `src/exhibit_landing/demo/artifacts/calculator/index.html`
-- `src/exhibit_landing/demo/artifacts/reading-list/index.html`
-- `src/exhibit_landing/demo/artifacts/run-log/index.html`
+- `index.html`, `privacy.html`, `terms.html`
+- `demo/index.html`
+- `demo/artifacts/calculator/index.html`, `artifact.html`, `widget.html`
+- `demo/artifacts/reading-list/index.html`, `artifact.html`, `widget.html`
+- `demo/artifacts/run-log/index.html`, `artifact.html`, `widget.html`
+
+Copy these files from this repository instead of redirecting them. Older pages
+download `focus.html`, so it must still work offline.
+
+- `focus.html` to `src/exhibit_landing/focus.html`
+- `art/jigsmith-favicon.svg` to `src/exhibit_landing/art/exhibit.svg`
+
+The build skips SVG files in `src/`, so also add this line to the end of its
+`runBuild.sh`:
+
+```sh
+mkdir -p static/exhibit_landing/art && cp src/exhibit_landing/art/exhibit.svg static/exhibit_landing/art/
+```
 
 The sitemap lists the homepage, demo gallery and legal pages. The demo URL
 omits its cache version. On Fly, nginx sends `X-Robots-Tag: noindex` for the
