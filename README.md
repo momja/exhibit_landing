@@ -101,6 +101,34 @@ here with the same path. Turn it on only after the new domain works. The old
 address must stay connected to this app, because it still serves the confirm
 and unsubscribe links in emails already sent.
 
+The GitHub Pages mirror is also public, at
+`https://momja.github.io/exhibit_landing/`, which leads to
+`dizzard.net/exhibit_landing/`. Renaming the repository to `jigsmith_landing`
+breaks those paths, because GitHub doesn't redirect project sites. Right after
+the rename, add this file to the `momja.github.io` repository:
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>Jigsmith has moved</title>
+<script>
+  location.replace(location.pathname.replace("/exhibit_landing/", "/jigsmith_landing/") + location.search + location.hash);
+</script>
+<a href="/jigsmith_landing/">Jigsmith has moved</a>
+```
+
+Put an identical copy at each of these paths on its `master` branch. Its build
+publishes them; files added directly to `gh-pages` are lost on the next deploy.
+
+- `src/exhibit_landing/index.html`
+- `src/exhibit_landing/focus.html`
+- `src/exhibit_landing/privacy.html`
+- `src/exhibit_landing/terms.html`
+- `src/exhibit_landing/demo/index.html`
+- `src/exhibit_landing/demo/artifacts/calculator/index.html`
+- `src/exhibit_landing/demo/artifacts/reading-list/index.html`
+- `src/exhibit_landing/demo/artifacts/run-log/index.html`
+
 The sitemap lists the homepage, demo gallery and legal pages. The demo URL
 omits its cache version. On Fly, nginx sends `X-Robots-Tag: noindex` for the
 downloadable timer and demo artifacts. Keep those URLs crawlable so crawlers
