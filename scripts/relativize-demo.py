@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the demo bundle mount-agnostic.
 
-The Exhibit build writes the manifest's basePath into every link, so a bundle
+The Jigsmith build writes the manifest's basePath into every link, so a bundle
 built with "/demo/" only works when the site sits at the domain root: on a
 project page (/<repo>/demo/) every stylesheet, script, and artifact link points
 at the root and 404s — the gallery renders as a raw list.

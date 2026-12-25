@@ -2,31 +2,31 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exhibit — Open-source AI app builder you can self-host</title>
+<title>Jigsmith — Open-source AI app builder you can self-host</title>
 <meta name="description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
-<link rel="canonical" href="https://tryexhibit.dizzard.net/">
-<link rel="icon" href="art/exhibit.svg" type="image/svg+xml" sizes="any">
+<link rel="canonical" href="https://jigsmith.io/">
+<link rel="icon" href="art/jigsmith-favicon.svg" type="image/svg+xml" sizes="any">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Exhibit">
-<meta property="og:title" content="Exhibit — Open-source AI app builder you can self-host">
+<meta property="og:site_name" content="Jigsmith">
+<meta property="og:title" content="Jigsmith — Open-source AI app builder you can self-host">
 <meta property="og:description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
-<meta property="og:url" content="https://tryexhibit.dizzard.net/">
-<meta property="og:image" content="https://tryexhibit.dizzard.net/og-image.png">
+<meta property="og:url" content="https://jigsmith.io/">
+<meta property="og:image" content="https://jigsmith.io/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Exhibit — A home for personal software.">
+<meta property="og:image:alt" content="Jigsmith — A home for personal software.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Exhibit — Open-source AI app builder you can self-host">
+<meta name="twitter:title" content="Jigsmith — Open-source AI app builder you can self-host">
 <meta name="twitter:description" content="Build personal apps with AI or import your own HTML. Self-host your gallery, sync data across devices and export each app as a single file. Try the demo.">
-<meta name="twitter:image" content="https://tryexhibit.dizzard.net/og-image.png">
-<meta name="twitter:image:alt" content="Exhibit — A home for personal software.">
+<meta name="twitter:image" content="https://jigsmith.io/og-image.png">
+<meta name="twitter:image:alt" content="Jigsmith — A home for personal software.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Exhibit",
-  "url": "https://tryexhibit.dizzard.net/",
+  "name": "Jigsmith",
+  "url": "https://jigsmith.io/",
   "description": "An open-source app builder and gallery for personal HTML apps.",
   "publisher": {
     "@type": "Person",
@@ -37,10 +37,10 @@
 </script>
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7ed6a0d4">
-<script async src="analytics.js?v=23791232" data-goatcounter="https://dizzard.goatcounter.com/count"></script>
+<link rel="stylesheet" href="styles.css?v=91c37dd6">
+<script async src="analytics.js?v=fc4eda47" data-goatcounter="https://dizzard.goatcounter.com/count"></script>
 <script defer src="art/risograph.js?v=d73330bb"></script>
-<script defer src="demo.js?v=27349ab5"></script>
+<script defer src="demo.js?v=04df5c0f"></script>
 <noscript><style>
   .tools button, .tools .menu, .gallery, .stage, .join, .forecast { display: none }
   header nav { display: flex; position: static; transform: none; background: none; color: inherit; width: auto; box-shadow: none; border: none; padding: 0 }
@@ -51,14 +51,25 @@
   .story { display: block }
 </style></noscript>
 <body id="top">
-<!-- Exhibit logo from internal/api, client marks from Simple Icons (CC0).
+<!-- Jigsmith logo and artifact icon from the brand guide. The logo's ink parts
+     take currentColor so they can turn cream at dusk. Client marks from Simple Icons (CC0).
      Client trademarks belong to their respective owners. -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <symbol id="mark" viewBox="36.055 46.797 38.977 38.482">
-    <rect fill="#f6efdc" stroke="#1f2a1c" stroke-width="1.5" stroke-linecap="round" x="36.80545" y="47.547268" width="37.476799" height="36.98209"/>
-    <rect fill="#2f6fc4" stroke="#1f2a1c" stroke-width="1.99229" paint-order="stroke markers fill" x="61.341995" y="67.967896" width="12.447359" height="16.068565"/>
-    <path fill="#d9432b" stroke="#1f2a1c" stroke-width="1.98523" paint-order="stroke markers fill" d="M 60.383501,72.781407 H 37.290736 V 48.036637 H 60.383501 V 52.82273 H 45.481485 v 4.270925 h 13.829928 v 4.786094 H 45.481485 v 6.115565 h 14.902016 z"/>
-    <rect fill="#f2b63c" x="37.318401" y="73.774017" width="23.057453" height="10.245288"/>
+  <symbol id="logo" viewBox="0 -1603 10829 2019">
+    <g transform="translate(0 -1500) scale(29.9375)">
+    <path d="M0 0L40 0L40 33L26.5 33L32 45L8 45L13.5 33L0 33Z" fill="#d9432b"/>
+    <path d="M43 0L64 0L64 14L43 14Z" fill="currentColor"/>
+    <path d="M0 36L8.82 36L3.32 48L36.68 48L31.18 36L40 36L40 64L0 64Z" fill="#f2b63c"/>
+    <path d="M43 17L64 17L64 64L43 64Z" fill="#2f6fc4"/>
+    </g>
+    <path transform="translate(2393 0)" d="M582 26Q428 26 318 -20Q208 -66 138 -162.5Q68 -259 33 -409L342 -475Q363 -351 413 -288.5Q463 -226 573 -226Q678 -226 726 -283Q774 -340 774 -452V-1179H204V-1440H1083V-452Q1083 -310 1040.5 -217Q998 -124 926 -70.5Q854 -17 765 4.5Q676 26 582 26ZM1352 0V-1080H1650V0ZM1501 -1209Q1412 -1209 1358 -1263Q1304 -1317 1304 -1406Q1304 -1496 1358 -1549.5Q1412 -1603 1501 -1603Q1591 -1603 1644.5 -1549.5Q1698 -1496 1698 -1406Q1698 -1317 1644.5 -1263Q1591 -1209 1501 -1209ZM2349 416Q2088 416 1961 347Q1834 278 1834 134Q1834 45 1879.5 -10Q1925 -65 2004 -91Q1967 -117 1945.5 -156Q1924 -195 1924 -242Q1924 -303 1962 -349Q2000 -395 2071 -415Q1992 -465 1947.5 -543.5Q1903 -622 1903 -723Q1903 -839 1960.5 -925Q2018 -1011 2122 -1058.5Q2226 -1106 2365 -1106Q2504 -1106 2608 -1058.5Q2712 -1011 2770 -924.5Q2828 -838 2828 -722Q2828 -608 2770 -522Q2712 -436 2607.5 -388.5Q2503 -341 2363 -341H2291Q2192 -341 2192 -288Q2192 -237 2291 -237H2509Q2621 -237 2698 -210Q2775 -183 2823.5 -137.5Q2872 -92 2894.5 -33Q2917 26 2917 91Q2917 255 2787 335.5Q2657 416 2388 416ZM2356 226H2392Q2615 226 2615 92Q2615 40 2576 5.5Q2537 -29 2434 -29H2292Q2230 -29 2180 0.5Q2130 30 2130 99Q2130 163 2185 194.5Q2240 226 2356 226ZM2365 -528Q2452 -528 2499.5 -579Q2547 -630 2547 -722Q2547 -814 2499.5 -866Q2452 -918 2365 -918Q2279 -918 2231 -866.5Q2183 -815 2183 -722Q2183 -630 2231 -579Q2279 -528 2365 -528ZM2525 -951V-1060Q2525 -1170 2589 -1228.5Q2653 -1287 2775 -1287H2878V-1068H2758Q2727 -1068 2717.5 -1057Q2708 -1046 2708 -1013V-951ZM3509 26Q3387 26 3279 -9.5Q3171 -45 3097 -120Q3023 -195 3003 -315L3275 -369Q3284 -278 3339.5 -231.5Q3395 -185 3498 -185Q3597 -185 3645 -224.5Q3693 -264 3693 -317Q3693 -364 3655.5 -398Q3618 -432 3526 -446L3428 -462Q3370 -471 3304.5 -486.5Q3239 -502 3181 -533.5Q3123 -565 3086 -621Q3049 -677 3049 -765Q3049 -872 3106.5 -948.5Q3164 -1025 3266 -1065.5Q3368 -1106 3499 -1106Q3620 -1106 3720 -1070.5Q3820 -1035 3887.5 -966.5Q3955 -898 3975 -797L3703 -741Q3696 -782 3676.5 -818Q3657 -854 3617 -876.5Q3577 -899 3509 -899Q3432 -899 3386.5 -869Q3341 -839 3341 -787Q3341 -749 3366.5 -725Q3392 -701 3436.5 -686.5Q3481 -672 3537 -662L3649 -643Q3735 -629 3812.5 -594.5Q3890 -560 3939 -496Q3988 -432 3988 -328Q3988 -213 3925.5 -134Q3863 -55 3754.5 -14.5Q3646 26 3509 26ZM4199 0V-1080H4487V-906Q4535 -1000 4618.5 -1053Q4702 -1106 4814 -1106Q4926 -1106 5004 -1050.5Q5082 -995 5120 -888Q5180 -1000 5271.5 -1053Q5363 -1106 5467 -1106Q5631 -1106 5718.5 -990.5Q5806 -875 5806 -659V0H5508V-662Q5508 -723 5495.5 -772.5Q5483 -822 5452 -851.5Q5421 -881 5363 -881Q5294 -881 5247 -836Q5200 -791 5175.5 -712.5Q5151 -634 5151 -532V0H4853V-662Q4853 -723 4841 -773Q4829 -823 4797.5 -852Q4766 -881 4709 -881Q4641 -881 4593.5 -836.5Q4546 -792 4521.5 -713.5Q4497 -635 4497 -531V0ZM6070 0V-1080H6368V0ZM6219 -1209Q6130 -1209 6076 -1263Q6022 -1317 6022 -1406Q6022 -1496 6076 -1549.5Q6130 -1603 6219 -1603Q6309 -1603 6362.5 -1549.5Q6416 -1496 6416 -1406Q6416 -1317 6362.5 -1263Q6309 -1209 6219 -1209ZM6962 0Q6842 0 6777.5 -58.5Q6713 -117 6713 -227V-862H6559V-1080H6713V-1292L7011 -1364V-1080H7211V-862H7011V-274Q7011 -241 7020.5 -229.5Q7030 -218 7061 -218H7226V0ZM7434 0V-1500H7732V-827L7715 -871Q7763 -982 7853.5 -1044Q7944 -1106 8072 -1106Q8198 -1106 8278 -1049Q8358 -992 8397 -891Q8436 -790 8436 -658V0H8138V-623Q8138 -756 8103 -818.5Q8068 -881 7971 -881Q7854 -881 7793 -792Q7732 -703 7732 -525V0Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="artifact-icon" viewBox="-3 -3 70 70">
+    <rect x="-3" y="-3" width="70" height="70" fill="#1f2a1c"/>
+    <path d="M0 0L40 0L40 33L26.5 33L32 45L8 45L13.5 33L0 33Z" fill="#d9432b"/>
+    <path d="M43 0L64 0L64 14L43 14Z" fill="#f6efdc"/>
+    <path d="M0 36L8.82 36L3.32 48L36.68 48L31.18 36L40 36L40 64L0 64Z" fill="#f2b63c"/>
+    <path d="M43 17L64 17L64 64L43 64Z" fill="#2f6fc4"/>
   </symbol>
   <symbol id="mark-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
 
@@ -102,7 +113,7 @@
 <section class="hero" aria-labelledby="intro">
   <canvas class="risograph" aria-hidden="true"></canvas>
   <header>
-    <a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg> Exhibit</a>
+    <a href="#top" class="brand" aria-label="Jigsmith"><svg aria-hidden="true"><use href="#logo"/></svg></a>
     <div class="tools">
       <button class="theme" aria-label="Switch to dusk"><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
       <a class="pill" href="#stay">Get updates</a>
@@ -209,7 +220,7 @@
 <section class="story wrap" id="features">
   <div>
     <h2>Build an app<br> for yourself.</h2>
-    <p>Exhibit is an open-source app builder. Ask its AI assistant for a trail journal that tracks distance and elevation. Your new app appears in your gallery as an Artifact.</p>
+    <p>Jigsmith is an open-source app builder. Ask its AI assistant for a trail journal that tracks distance and elevation. Your new app appears in your gallery as an Artifact.</p>
     <div class="chapters">
       <details open name="story">
         <summary><svg aria-hidden="true"><use href="#ph-brush"/></svg> Make it yours <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
@@ -229,7 +240,7 @@
       </details>
       <details name="story">
         <summary><svg aria-hidden="true"><use href="#download"/></svg> Take your apps with you <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-        <p>Save any Artifact as a single HTML file. <a class="text-link" download href="focus.html?v=b9298760">Download the focus timer <svg aria-hidden="true"><use href="#download"/></svg></a> and try it offline in your browser.</p>
+        <p>Save any Artifact as a single HTML file. <a class="text-link" download href="focus.html?v=213e59d5">Download the focus timer <svg aria-hidden="true"><use href="#download"/></svg></a> and try it offline in your browser.</p>
       </details>
     </div>
   </div>
@@ -273,7 +284,7 @@
     </div>
     <div class="scene portable" hidden>
       <div class="file" aria-hidden="true"><svg><use href="#download"/></svg>focus.html</div>
-      <iframe title="Try the downloadable focus timer" loading="lazy" src="focus.html?v=b9298760"></iframe>
+      <iframe title="Try the downloadable focus timer" loading="lazy" src="focus.html?v=213e59d5"></iframe>
     </div>
   </div>
 </section>
@@ -283,7 +294,7 @@
     <canvas class="risograph" aria-hidden="true"></canvas>
     <div class="wrap">
       <h2 id="assistants-heading">Bring your favorite AI.</h2>
-      <p>Ask your assistant to turn this week’s recipes into an Exhibit shopping list you can check off at the store.</p>
+      <p>Ask your assistant to turn this week’s recipes into a Jigsmith shopping list you can check off at the store.</p>
       <ul class="companions" aria-label="Connection guides for AI assistants">
         <li class="companion claude">
           <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" aria-label="Claude connection guide">
@@ -313,8 +324,8 @@
       </ul>
       <details class="setup">
         <summary>How to connect <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-        <p>Exhibit connects to assistants through the Model Context Protocol (MCP). If you see <strong>Connected agents</strong> in Exhibit’s settings, copy the address there. Choose your assistant above for its setup guide. Availability depends on your plan, region and settings.</p>
-        <p>When you approve, your assistant can access all the apps you own in Exhibit and their saved data. You can turn off access in Settings at any time.</p>
+        <p>Jigsmith connects to assistants through the Model Context Protocol (MCP). If you see <strong>Connected agents</strong> in Jigsmith’s settings, copy the address there. Choose your assistant above for its setup guide. Availability depends on your plan, region and settings.</p>
+        <p>When you approve, your assistant can access all the apps you own in Jigsmith and their saved data. You can turn off access in Settings at any time.</p>
       </details>
     </div>
   </div>
@@ -367,7 +378,7 @@
       </div>
 
       <div class="packing-card">
-        <h3><svg aria-hidden="true"><use href="#mark"/></svg> Packing list</h3>
+        <h3><svg aria-hidden="true"><use href="#artifact-icon"/></svg> Packing list</h3>
         <div class="last-forecast" aria-live="polite" aria-atomic="true">Sunny · 24°C · 5% rain</div>
         <ul aria-label="Suggested packing list">
           <li><label><input type="checkbox"><span>Walking shoes</span>
@@ -411,59 +422,59 @@
         </ul>
       </div>
     </div>
-    <p class="connector-note"><svg aria-hidden="true"><use href="#lock"/></svg><span>Exhibit’s experimental connectors keep your sign-in details private. Disconnecting stops new updates and keeps what your app already saved.</span></p>
+    <p class="connector-note"><svg aria-hidden="true"><use href="#lock"/></svg><span>Jigsmith’s experimental connectors keep your sign-in details private. Disconnecting stops new updates and keeps what your app already saved.</span></p>
   </section>
 </section>
 
 <section class="faq wrap" id="faq">
-  <h2>Using Exhibit.</h2>
+  <h2>Using Jigsmith.</h2>
   <div>
     <details>
-      <summary>Can I use Exhibit today? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <summary>Can I use Jigsmith today? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
       <p>You can host your own gallery today or try the <a href="demo/?v=16b9b671">interactive demo</a> without an account. Add a book, split a bill or log a run. The demo resets each app when you reopen it. <a href="#stay">Get updates</a> when the hosted version opens.</p>
     </details>
     <details>
-      <summary>Can I self-host Exhibit? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Yes. You can run Exhibit on your own server with Docker Compose or build it from source. Follow the <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">self-hosting guide</a> to set up your gallery. Exhibit is still in early development, so keep backups of important data.</p>
+      <summary>Can I self-host Jigsmith? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
+      <p>Yes. You can run Jigsmith on your own server with Docker Compose or build it from source. Follow the <a href="https://github.com/momja/Jigsmith/blob/main/docs/deployment.md">self-hosting guide</a> to set up your gallery. Jigsmith is still in early development, so keep backups of important data.</p>
     </details>
     <details>
       <summary>Do I need to code or use AI? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Neither is required. Remix an app someone shared with you, paste in an existing HTML app or describe what you want to Exhibit’s built-in AI assistant.</p>
+      <p>Neither is required. Remix an app someone shared with you, paste in an existing HTML app or describe what you want to Jigsmith’s built-in AI assistant.</p>
     </details>
     <details>
       <summary>Can I import an app from Claude or ChatGPT? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Ask your assistant for a single HTML file with the styles and JavaScript included. In your own Exhibit gallery, choose <strong>Add artifact → Paste HTML</strong>, paste the code and select <strong>Add to Gallery</strong>. By default, the app can’t reach outside websites.</p>
+      <p>Ask your assistant for a single HTML file with the styles and JavaScript included. In your own Jigsmith gallery, choose <strong>Add artifact → Paste HTML</strong>, paste the code and select <strong>Add to Gallery</strong>. By default, the app can’t reach outside websites.</p>
     </details>
     <details>
       <summary>Where does my data live? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Exhibit syncs saved app data through your Exhibit server so you can pick up on another device. Self-host to choose where that server runs. When you use AI, the model provider processes your prompts and the app context sent to it.</p>
+      <p>Jigsmith syncs saved app data through your Jigsmith server so you can pick up on another device. Self-host to choose where that server runs. When you use AI, the model provider processes your prompts and the app context sent to it.</p>
     </details>
     <details>
       <summary>Can I take my apps with me? <svg aria-hidden="true"><use href="#ph-plus"/></svg></summary>
-      <p>Yes. Download the HTML and open it in your browser without Exhibit. Export stored data as JSON and assets as a ZIP. Features that rely on Exhibit, like sync and connectors, need a running server.</p>
+      <p>Yes. Download the HTML and open it in your browser without Jigsmith. Export stored data as JSON and assets as a ZIP. Features that rely on Jigsmith, like sync and connectors, need a running server.</p>
     </details>
   </div>
 </section>
 <section id="stay" class="stay">
   <canvas class="risograph" aria-hidden="true"></canvas>
   <h2>Be first in line.</h2>
-  <p>Get an email when the hosted version of Exhibit opens.</p>
+  <p>Get an email when the hosted version of Jigsmith opens.</p>
   <form class="join">
     <input type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
     <button class="pill primary" disabled>Get updates</button>
   </form>
   <noscript>Enable JavaScript to join the list.</noscript>
   <p class="join-say" role="status"></p>
-  <small>Only Exhibit news. <a href="privacy.html">Privacy policy</a></small>
+  <small>Only Jigsmith news. <a href="privacy.html">Privacy policy</a></small>
 </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg> Exhibit</a>
+  <a class="brand" href="#top" aria-label="Jigsmith"><svg aria-hidden="true"><use href="#logo"/></svg></a>
   <nav aria-label="Footer">
     <span>
       <a href="demo/?v=16b9b671">Demo</a>
-      <a href="https://github.com/momja/Exhibit">GitHub</a>
-      <a href="https://github.com/momja/Exhibit/blob/main/docs/deployment.md">Self-host</a>
+      <a href="https://github.com/momja/Jigsmith">GitHub</a>
+      <a href="https://github.com/momja/Jigsmith/blob/main/docs/deployment.md">Self-host</a>
     </span>
     <span>
       <a href="privacy.html">Privacy policy</a>
@@ -477,13 +488,13 @@
   <div class="dialog-head"><span id="sample-title"></span><button aria-label="Close sample"><svg aria-hidden="true"><use href="#ph-x"/></svg></button></div>
   <div class="sample"></div>
   <div class="extra"></div>
-  <a class="text-link" hidden download href="focus.html?v=b9298760">Download focus timer <svg aria-hidden="true"><use href="#download"/></svg></a>
+  <a class="text-link" hidden download href="focus.html?v=213e59d5">Download focus timer <svg aria-hidden="true"><use href="#download"/></svg></a>
   <p class="hint"></p>
 </dialog>
 <dialog id="demo" aria-labelledby="demo-title">
   <div class="dialog-head">
-    <span id="demo-title"><svg aria-hidden="true"><use href="#grid"/></svg> Exhibit demo</span>
-    <a href="demo/?v=16b9b671" class="gallery-back" target="exhibit-gallery" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Back to gallery</a>
+    <span id="demo-title"><svg aria-hidden="true"><use href="#grid"/></svg> Jigsmith demo</span>
+    <a href="demo/?v=16b9b671" class="gallery-back" target="jigsmith-gallery" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Back to gallery</a>
     <a href="demo/?v=16b9b671" class="standalone" aria-label="Open standalone demo" title="Open standalone demo"><svg aria-hidden="true"><use href="#ph-arrows-out"/></svg></a>
     <button aria-label="Close demo"><svg aria-hidden="true"><use href="#ph-x"/></svg></button>
   </div>
